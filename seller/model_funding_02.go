@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -14,6 +14,457 @@ import (
 	"encoding/json"
 	"fmt"
 )
+
+// GetFundingPoolResponse struct for GetFundingPoolResponse
+type GetFundingPoolResponse struct {
+	Data FundingPoolResponseDataPool `json:"data"`
+}
+
+// NewGetFundingPoolResponse instantiates a new GetFundingPoolResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetFundingPoolResponse(data FundingPoolResponseDataPool) *GetFundingPoolResponse {
+	this := GetFundingPoolResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetFundingPoolResponseWithDefaults instantiates a new GetFundingPoolResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetFundingPoolResponseWithDefaults() *GetFundingPoolResponse {
+	this := GetFundingPoolResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetFundingPoolResponse) GetData() FundingPoolResponseDataPool {
+	if o == nil {
+		var ret FundingPoolResponseDataPool
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingPoolResponse) GetDataOk() (*FundingPoolResponseDataPool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetFundingPoolResponse) SetData(v FundingPoolResponseDataPool) {
+	o.Data = v
+}
+
+func (o GetFundingPoolResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetFundingPoolResponse struct {
+	value *GetFundingPoolResponse
+	isSet bool
+}
+
+func (v NullableGetFundingPoolResponse) Get() *GetFundingPoolResponse {
+	return v.value
+}
+
+func (v *NullableGetFundingPoolResponse) Set(val *GetFundingPoolResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetFundingPoolResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetFundingPoolResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetFundingPoolResponse(val *GetFundingPoolResponse) *NullableGetFundingPoolResponse {
+	return &NullableGetFundingPoolResponse{value: val, isSet: true}
+}
+
+func (v NullableGetFundingPoolResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetFundingPoolResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetFundingSpendableResponse struct for GetFundingSpendableResponse
+type GetFundingSpendableResponse struct {
+	Data GetFundingSpendableResponseData `json:"data"`
+}
+
+// NewGetFundingSpendableResponse instantiates a new GetFundingSpendableResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetFundingSpendableResponse(data GetFundingSpendableResponseData) *GetFundingSpendableResponse {
+	this := GetFundingSpendableResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetFundingSpendableResponseWithDefaults instantiates a new GetFundingSpendableResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetFundingSpendableResponseWithDefaults() *GetFundingSpendableResponse {
+	this := GetFundingSpendableResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetFundingSpendableResponse) GetData() GetFundingSpendableResponseData {
+	if o == nil {
+		var ret GetFundingSpendableResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingSpendableResponse) GetDataOk() (*GetFundingSpendableResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetFundingSpendableResponse) SetData(v GetFundingSpendableResponseData) {
+	o.Data = v
+}
+
+func (o GetFundingSpendableResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetFundingSpendableResponse struct {
+	value *GetFundingSpendableResponse
+	isSet bool
+}
+
+func (v NullableGetFundingSpendableResponse) Get() *GetFundingSpendableResponse {
+	return v.value
+}
+
+func (v *NullableGetFundingSpendableResponse) Set(val *GetFundingSpendableResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetFundingSpendableResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetFundingSpendableResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetFundingSpendableResponse(val *GetFundingSpendableResponse) *NullableGetFundingSpendableResponse {
+	return &NullableGetFundingSpendableResponse{value: val, isSet: true}
+}
+
+func (v NullableGetFundingSpendableResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetFundingSpendableResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetFundingSpendableResponseData struct for GetFundingSpendableResponseData
+type GetFundingSpendableResponseData struct {
+	Uses []GetFundingSpendableResponseDataUses `json:"uses"`
+	AsOf string `json:"asOf"`
+}
+
+// NewGetFundingSpendableResponseData instantiates a new GetFundingSpendableResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetFundingSpendableResponseData(uses []GetFundingSpendableResponseDataUses, asOf string) *GetFundingSpendableResponseData {
+	this := GetFundingSpendableResponseData{}
+	this.Uses = uses
+	this.AsOf = asOf
+	return &this
+}
+
+// NewGetFundingSpendableResponseDataWithDefaults instantiates a new GetFundingSpendableResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetFundingSpendableResponseDataWithDefaults() *GetFundingSpendableResponseData {
+	this := GetFundingSpendableResponseData{}
+	return &this
+}
+
+// GetUses returns the Uses field value
+func (o *GetFundingSpendableResponseData) GetUses() []GetFundingSpendableResponseDataUses {
+	if o == nil {
+		var ret []GetFundingSpendableResponseDataUses
+		return ret
+	}
+
+	return o.Uses
+}
+
+// GetUsesOk returns a tuple with the Uses field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingSpendableResponseData) GetUsesOk() ([]GetFundingSpendableResponseDataUses, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Uses, true
+}
+
+// SetUses sets field value
+func (o *GetFundingSpendableResponseData) SetUses(v []GetFundingSpendableResponseDataUses) {
+	o.Uses = v
+}
+
+// GetAsOf returns the AsOf field value
+func (o *GetFundingSpendableResponseData) GetAsOf() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AsOf
+}
+
+// GetAsOfOk returns a tuple with the AsOf field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingSpendableResponseData) GetAsOfOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AsOf, true
+}
+
+// SetAsOf sets field value
+func (o *GetFundingSpendableResponseData) SetAsOf(v string) {
+	o.AsOf = v
+}
+
+func (o GetFundingSpendableResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["uses"] = o.Uses
+	}
+	if true {
+		toSerialize["asOf"] = o.AsOf
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetFundingSpendableResponseData struct {
+	value *GetFundingSpendableResponseData
+	isSet bool
+}
+
+func (v NullableGetFundingSpendableResponseData) Get() *GetFundingSpendableResponseData {
+	return v.value
+}
+
+func (v *NullableGetFundingSpendableResponseData) Set(val *GetFundingSpendableResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetFundingSpendableResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetFundingSpendableResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetFundingSpendableResponseData(val *GetFundingSpendableResponseData) *NullableGetFundingSpendableResponseData {
+	return &NullableGetFundingSpendableResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetFundingSpendableResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetFundingSpendableResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetFundingSpendableResponseDataUses struct for GetFundingSpendableResponseDataUses
+type GetFundingSpendableResponseDataUses struct {
+	Use string `json:"use"`
+	Label string `json:"label"`
+	SpendableCents float32 `json:"spendableCents"`
+}
+
+// NewGetFundingSpendableResponseDataUses instantiates a new GetFundingSpendableResponseDataUses object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetFundingSpendableResponseDataUses(use string, label string, spendableCents float32) *GetFundingSpendableResponseDataUses {
+	this := GetFundingSpendableResponseDataUses{}
+	this.Use = use
+	this.Label = label
+	this.SpendableCents = spendableCents
+	return &this
+}
+
+// NewGetFundingSpendableResponseDataUsesWithDefaults instantiates a new GetFundingSpendableResponseDataUses object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetFundingSpendableResponseDataUsesWithDefaults() *GetFundingSpendableResponseDataUses {
+	this := GetFundingSpendableResponseDataUses{}
+	return &this
+}
+
+// GetUse returns the Use field value
+func (o *GetFundingSpendableResponseDataUses) GetUse() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Use
+}
+
+// GetUseOk returns a tuple with the Use field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingSpendableResponseDataUses) GetUseOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Use, true
+}
+
+// SetUse sets field value
+func (o *GetFundingSpendableResponseDataUses) SetUse(v string) {
+	o.Use = v
+}
+
+// GetLabel returns the Label field value
+func (o *GetFundingSpendableResponseDataUses) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingSpendableResponseDataUses) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetFundingSpendableResponseDataUses) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetSpendableCents returns the SpendableCents field value
+func (o *GetFundingSpendableResponseDataUses) GetSpendableCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SpendableCents
+}
+
+// GetSpendableCentsOk returns a tuple with the SpendableCents field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingSpendableResponseDataUses) GetSpendableCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SpendableCents, true
+}
+
+// SetSpendableCents sets field value
+func (o *GetFundingSpendableResponseDataUses) SetSpendableCents(v float32) {
+	o.SpendableCents = v
+}
+
+func (o GetFundingSpendableResponseDataUses) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["use"] = o.Use
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["spendableCents"] = o.SpendableCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetFundingSpendableResponseDataUses struct {
+	value *GetFundingSpendableResponseDataUses
+	isSet bool
+}
+
+func (v NullableGetFundingSpendableResponseDataUses) Get() *GetFundingSpendableResponseDataUses {
+	return v.value
+}
+
+func (v *NullableGetFundingSpendableResponseDataUses) Set(val *GetFundingSpendableResponseDataUses) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetFundingSpendableResponseDataUses) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetFundingSpendableResponseDataUses) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetFundingSpendableResponseDataUses(val *GetFundingSpendableResponseDataUses) *NullableGetFundingSpendableResponseDataUses {
+	return &NullableGetFundingSpendableResponseDataUses{value: val, isSet: true}
+}
+
+func (v NullableGetFundingSpendableResponseDataUses) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetFundingSpendableResponseDataUses) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
 
 // GetFundingStatementResponse struct for GetFundingStatementResponse
 type GetFundingStatementResponse struct {

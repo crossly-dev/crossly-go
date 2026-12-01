@@ -434,7 +434,7 @@ Name | Type | Description  | Notes
 
 ## ListCategorySearch
 
-> ListCategorySearchResponse ListCategorySearch(ctx).Q(q).Path(path).Limit(limit).Execute()
+> ListCategorySearchResponse ListCategorySearch(ctx).Q(q).NodePath(nodePath).Limit(limit).Execute()
 
 Search or browse Crossly's canonical categories (the ids listings take as categoryId).
 
@@ -454,12 +454,12 @@ import (
 
 func main() {
     q := "q_example" // string |  (optional)
-    path := "path_example" // string |  (optional)
+    nodePath := "nodePath_example" // string |  (optional)
     limit := int32(56) // int32 |  (optional) (default to 25)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TaxonomyApi.ListCategorySearch(context.Background()).Q(q).Path(path).Limit(limit).Execute()
+    resp, r, err := apiClient.TaxonomyApi.ListCategorySearch(context.Background()).Q(q).NodePath(nodePath).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TaxonomyApi.ListCategorySearch``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -481,7 +481,7 @@ Other parameters are passed through a pointer to a apiListCategorySearchRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **string** |  | 
- **path** | **string** |  | 
+ **nodePath** | **string** |  | 
  **limit** | **int32** |  | [default to 25]
 
 ### Return type

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -7629,8 +7629,8 @@ type GetVaultMarketAlertPrefResponseMatrix struct {
 	Fill GetVaultMarketAlertPrefResponseMatrixFill `json:"fill"`
 	Account GetVaultMarketAlertPrefResponseMatrixFill `json:"account"`
 	Price GetVaultMarketAlertPrefResponseMatrixFill `json:"price"`
-	Auction GetVaultMarketAlertPrefResponseMatrixFill `json:"auction"`
 	Follow GetVaultMarketAlertPrefResponseMatrixFill `json:"follow"`
+	Auction GetVaultMarketAlertPrefResponseMatrixFill `json:"auction"`
 	Prediction GetVaultMarketAlertPrefResponseMatrixFill `json:"prediction"`
 	OptionExpiry GetVaultMarketAlertPrefResponseMatrixFill `json:"option_expiry"`
 	MarginCall GetVaultMarketAlertPrefResponseMatrixFill `json:"margin_call"`
@@ -7649,13 +7649,13 @@ type GetVaultMarketAlertPrefResponseMatrix struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetVaultMarketAlertPrefResponseMatrix(fill GetVaultMarketAlertPrefResponseMatrixFill, account GetVaultMarketAlertPrefResponseMatrixFill, price GetVaultMarketAlertPrefResponseMatrixFill, auction GetVaultMarketAlertPrefResponseMatrixFill, follow GetVaultMarketAlertPrefResponseMatrixFill, prediction GetVaultMarketAlertPrefResponseMatrixFill, optionExpiry GetVaultMarketAlertPrefResponseMatrixFill, marginCall GetVaultMarketAlertPrefResponseMatrixFill, adl GetVaultMarketAlertPrefResponseMatrixFill, p2pLoan GetVaultMarketAlertPrefResponseMatrixFill, marketOpen GetVaultMarketAlertPrefResponseMatrixFill, receiptToken GetVaultMarketAlertPrefResponseMatrixFill, setGoal GetVaultMarketAlertPrefResponseMatrixFill, shareOffering GetVaultMarketAlertPrefResponseMatrixFill, shareVote GetVaultMarketAlertPrefResponseMatrixFill, optionSettlement GetVaultMarketAlertPrefResponseMatrixFill, predictionOdds GetVaultMarketAlertPrefResponseMatrixFill) *GetVaultMarketAlertPrefResponseMatrix {
+func NewGetVaultMarketAlertPrefResponseMatrix(fill GetVaultMarketAlertPrefResponseMatrixFill, account GetVaultMarketAlertPrefResponseMatrixFill, price GetVaultMarketAlertPrefResponseMatrixFill, follow GetVaultMarketAlertPrefResponseMatrixFill, auction GetVaultMarketAlertPrefResponseMatrixFill, prediction GetVaultMarketAlertPrefResponseMatrixFill, optionExpiry GetVaultMarketAlertPrefResponseMatrixFill, marginCall GetVaultMarketAlertPrefResponseMatrixFill, adl GetVaultMarketAlertPrefResponseMatrixFill, p2pLoan GetVaultMarketAlertPrefResponseMatrixFill, marketOpen GetVaultMarketAlertPrefResponseMatrixFill, receiptToken GetVaultMarketAlertPrefResponseMatrixFill, setGoal GetVaultMarketAlertPrefResponseMatrixFill, shareOffering GetVaultMarketAlertPrefResponseMatrixFill, shareVote GetVaultMarketAlertPrefResponseMatrixFill, optionSettlement GetVaultMarketAlertPrefResponseMatrixFill, predictionOdds GetVaultMarketAlertPrefResponseMatrixFill) *GetVaultMarketAlertPrefResponseMatrix {
 	this := GetVaultMarketAlertPrefResponseMatrix{}
 	this.Fill = fill
 	this.Account = account
 	this.Price = price
-	this.Auction = auction
 	this.Follow = follow
+	this.Auction = auction
 	this.Prediction = prediction
 	this.OptionExpiry = optionExpiry
 	this.MarginCall = marginCall
@@ -7751,30 +7751,6 @@ func (o *GetVaultMarketAlertPrefResponseMatrix) SetPrice(v GetVaultMarketAlertPr
 	o.Price = v
 }
 
-// GetAuction returns the Auction field value
-func (o *GetVaultMarketAlertPrefResponseMatrix) GetAuction() GetVaultMarketAlertPrefResponseMatrixFill {
-	if o == nil {
-		var ret GetVaultMarketAlertPrefResponseMatrixFill
-		return ret
-	}
-
-	return o.Auction
-}
-
-// GetAuctionOk returns a tuple with the Auction field value
-// and a boolean to check if the value has been set.
-func (o *GetVaultMarketAlertPrefResponseMatrix) GetAuctionOk() (*GetVaultMarketAlertPrefResponseMatrixFill, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Auction, true
-}
-
-// SetAuction sets field value
-func (o *GetVaultMarketAlertPrefResponseMatrix) SetAuction(v GetVaultMarketAlertPrefResponseMatrixFill) {
-	o.Auction = v
-}
-
 // GetFollow returns the Follow field value
 func (o *GetVaultMarketAlertPrefResponseMatrix) GetFollow() GetVaultMarketAlertPrefResponseMatrixFill {
 	if o == nil {
@@ -7797,6 +7773,30 @@ func (o *GetVaultMarketAlertPrefResponseMatrix) GetFollowOk() (*GetVaultMarketAl
 // SetFollow sets field value
 func (o *GetVaultMarketAlertPrefResponseMatrix) SetFollow(v GetVaultMarketAlertPrefResponseMatrixFill) {
 	o.Follow = v
+}
+
+// GetAuction returns the Auction field value
+func (o *GetVaultMarketAlertPrefResponseMatrix) GetAuction() GetVaultMarketAlertPrefResponseMatrixFill {
+	if o == nil {
+		var ret GetVaultMarketAlertPrefResponseMatrixFill
+		return ret
+	}
+
+	return o.Auction
+}
+
+// GetAuctionOk returns a tuple with the Auction field value
+// and a boolean to check if the value has been set.
+func (o *GetVaultMarketAlertPrefResponseMatrix) GetAuctionOk() (*GetVaultMarketAlertPrefResponseMatrixFill, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Auction, true
+}
+
+// SetAuction sets field value
+func (o *GetVaultMarketAlertPrefResponseMatrix) SetAuction(v GetVaultMarketAlertPrefResponseMatrixFill) {
+	o.Auction = v
 }
 
 // GetPrediction returns the Prediction field value
@@ -8099,10 +8099,10 @@ func (o GetVaultMarketAlertPrefResponseMatrix) MarshalJSON() ([]byte, error) {
 		toSerialize["price"] = o.Price
 	}
 	if true {
-		toSerialize["auction"] = o.Auction
+		toSerialize["follow"] = o.Follow
 	}
 	if true {
-		toSerialize["follow"] = o.Follow
+		toSerialize["auction"] = o.Auction
 	}
 	if true {
 		toSerialize["prediction"] = o.Prediction

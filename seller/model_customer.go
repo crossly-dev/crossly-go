@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -512,6 +512,885 @@ func (v *NullableCreateCustomerRefreshProfileResponsePlatforms) UnmarshalJSON(sr
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateCustomerSendCouponRequest struct for CreateCustomerSendCouponRequest
+type CreateCustomerSendCouponRequest struct {
+	// The buyer's thread; omitted = the code is made, not sent.
+	ConversationId *string `json:"conversationId,omitempty"`
+	// A single-use copy of this code of yours.
+	DiscountCodeId *string `json:"discountCodeId,omitempty"`
+	Quick *CreateCustomerSendCouponRequestQuick `json:"quick,omitempty"`
+	// With discountCodeId: end sooner.
+	ExpiresDays *int32 `json:"expiresDays,omitempty"`
+	// `{code}` and `{expires}` are filled in.
+	Message *string `json:"message,omitempty"`
+}
+
+// NewCreateCustomerSendCouponRequest instantiates a new CreateCustomerSendCouponRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCustomerSendCouponRequest() *CreateCustomerSendCouponRequest {
+	this := CreateCustomerSendCouponRequest{}
+	return &this
+}
+
+// NewCreateCustomerSendCouponRequestWithDefaults instantiates a new CreateCustomerSendCouponRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCustomerSendCouponRequestWithDefaults() *CreateCustomerSendCouponRequest {
+	this := CreateCustomerSendCouponRequest{}
+	return &this
+}
+
+// GetConversationId returns the ConversationId field value if set, zero value otherwise.
+func (o *CreateCustomerSendCouponRequest) GetConversationId() string {
+	if o == nil || o.ConversationId == nil {
+		var ret string
+		return ret
+	}
+	return *o.ConversationId
+}
+
+// GetConversationIdOk returns a tuple with the ConversationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCustomerSendCouponRequest) GetConversationIdOk() (*string, bool) {
+	if o == nil || o.ConversationId == nil {
+		return nil, false
+	}
+	return o.ConversationId, true
+}
+
+// HasConversationId returns a boolean if a field has been set.
+func (o *CreateCustomerSendCouponRequest) HasConversationId() bool {
+	if o != nil && o.ConversationId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetConversationId gets a reference to the given string and assigns it to the ConversationId field.
+func (o *CreateCustomerSendCouponRequest) SetConversationId(v string) {
+	o.ConversationId = &v
+}
+
+// GetDiscountCodeId returns the DiscountCodeId field value if set, zero value otherwise.
+func (o *CreateCustomerSendCouponRequest) GetDiscountCodeId() string {
+	if o == nil || o.DiscountCodeId == nil {
+		var ret string
+		return ret
+	}
+	return *o.DiscountCodeId
+}
+
+// GetDiscountCodeIdOk returns a tuple with the DiscountCodeId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCustomerSendCouponRequest) GetDiscountCodeIdOk() (*string, bool) {
+	if o == nil || o.DiscountCodeId == nil {
+		return nil, false
+	}
+	return o.DiscountCodeId, true
+}
+
+// HasDiscountCodeId returns a boolean if a field has been set.
+func (o *CreateCustomerSendCouponRequest) HasDiscountCodeId() bool {
+	if o != nil && o.DiscountCodeId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDiscountCodeId gets a reference to the given string and assigns it to the DiscountCodeId field.
+func (o *CreateCustomerSendCouponRequest) SetDiscountCodeId(v string) {
+	o.DiscountCodeId = &v
+}
+
+// GetQuick returns the Quick field value if set, zero value otherwise.
+func (o *CreateCustomerSendCouponRequest) GetQuick() CreateCustomerSendCouponRequestQuick {
+	if o == nil || o.Quick == nil {
+		var ret CreateCustomerSendCouponRequestQuick
+		return ret
+	}
+	return *o.Quick
+}
+
+// GetQuickOk returns a tuple with the Quick field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCustomerSendCouponRequest) GetQuickOk() (*CreateCustomerSendCouponRequestQuick, bool) {
+	if o == nil || o.Quick == nil {
+		return nil, false
+	}
+	return o.Quick, true
+}
+
+// HasQuick returns a boolean if a field has been set.
+func (o *CreateCustomerSendCouponRequest) HasQuick() bool {
+	if o != nil && o.Quick != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetQuick gets a reference to the given CreateCustomerSendCouponRequestQuick and assigns it to the Quick field.
+func (o *CreateCustomerSendCouponRequest) SetQuick(v CreateCustomerSendCouponRequestQuick) {
+	o.Quick = &v
+}
+
+// GetExpiresDays returns the ExpiresDays field value if set, zero value otherwise.
+func (o *CreateCustomerSendCouponRequest) GetExpiresDays() int32 {
+	if o == nil || o.ExpiresDays == nil {
+		var ret int32
+		return ret
+	}
+	return *o.ExpiresDays
+}
+
+// GetExpiresDaysOk returns a tuple with the ExpiresDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCustomerSendCouponRequest) GetExpiresDaysOk() (*int32, bool) {
+	if o == nil || o.ExpiresDays == nil {
+		return nil, false
+	}
+	return o.ExpiresDays, true
+}
+
+// HasExpiresDays returns a boolean if a field has been set.
+func (o *CreateCustomerSendCouponRequest) HasExpiresDays() bool {
+	if o != nil && o.ExpiresDays != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExpiresDays gets a reference to the given int32 and assigns it to the ExpiresDays field.
+func (o *CreateCustomerSendCouponRequest) SetExpiresDays(v int32) {
+	o.ExpiresDays = &v
+}
+
+// GetMessage returns the Message field value if set, zero value otherwise.
+func (o *CreateCustomerSendCouponRequest) GetMessage() string {
+	if o == nil || o.Message == nil {
+		var ret string
+		return ret
+	}
+	return *o.Message
+}
+
+// GetMessageOk returns a tuple with the Message field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCustomerSendCouponRequest) GetMessageOk() (*string, bool) {
+	if o == nil || o.Message == nil {
+		return nil, false
+	}
+	return o.Message, true
+}
+
+// HasMessage returns a boolean if a field has been set.
+func (o *CreateCustomerSendCouponRequest) HasMessage() bool {
+	if o != nil && o.Message != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMessage gets a reference to the given string and assigns it to the Message field.
+func (o *CreateCustomerSendCouponRequest) SetMessage(v string) {
+	o.Message = &v
+}
+
+func (o CreateCustomerSendCouponRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ConversationId != nil {
+		toSerialize["conversationId"] = o.ConversationId
+	}
+	if o.DiscountCodeId != nil {
+		toSerialize["discountCodeId"] = o.DiscountCodeId
+	}
+	if o.Quick != nil {
+		toSerialize["quick"] = o.Quick
+	}
+	if o.ExpiresDays != nil {
+		toSerialize["expiresDays"] = o.ExpiresDays
+	}
+	if o.Message != nil {
+		toSerialize["message"] = o.Message
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCustomerSendCouponRequest struct {
+	value *CreateCustomerSendCouponRequest
+	isSet bool
+}
+
+func (v NullableCreateCustomerSendCouponRequest) Get() *CreateCustomerSendCouponRequest {
+	return v.value
+}
+
+func (v *NullableCreateCustomerSendCouponRequest) Set(val *CreateCustomerSendCouponRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCustomerSendCouponRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCustomerSendCouponRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCustomerSendCouponRequest(val *CreateCustomerSendCouponRequest) *NullableCreateCustomerSendCouponRequest {
+	return &NullableCreateCustomerSendCouponRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateCustomerSendCouponRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCustomerSendCouponRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCustomerSendCouponRequestQuick struct for CreateCustomerSendCouponRequestQuick
+type CreateCustomerSendCouponRequestQuick struct {
+	Pct int32 `json:"pct"`
+	ExpiresDays *int32 `json:"expiresDays,omitempty"`
+}
+
+// NewCreateCustomerSendCouponRequestQuick instantiates a new CreateCustomerSendCouponRequestQuick object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCustomerSendCouponRequestQuick(pct int32) *CreateCustomerSendCouponRequestQuick {
+	this := CreateCustomerSendCouponRequestQuick{}
+	this.Pct = pct
+	var expiresDays int32 = 30
+	this.ExpiresDays = &expiresDays
+	return &this
+}
+
+// NewCreateCustomerSendCouponRequestQuickWithDefaults instantiates a new CreateCustomerSendCouponRequestQuick object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCustomerSendCouponRequestQuickWithDefaults() *CreateCustomerSendCouponRequestQuick {
+	this := CreateCustomerSendCouponRequestQuick{}
+	var expiresDays int32 = 30
+	this.ExpiresDays = &expiresDays
+	return &this
+}
+
+// GetPct returns the Pct field value
+func (o *CreateCustomerSendCouponRequestQuick) GetPct() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Pct
+}
+
+// GetPctOk returns a tuple with the Pct field value
+// and a boolean to check if the value has been set.
+func (o *CreateCustomerSendCouponRequestQuick) GetPctOk() (*int32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Pct, true
+}
+
+// SetPct sets field value
+func (o *CreateCustomerSendCouponRequestQuick) SetPct(v int32) {
+	o.Pct = v
+}
+
+// GetExpiresDays returns the ExpiresDays field value if set, zero value otherwise.
+func (o *CreateCustomerSendCouponRequestQuick) GetExpiresDays() int32 {
+	if o == nil || o.ExpiresDays == nil {
+		var ret int32
+		return ret
+	}
+	return *o.ExpiresDays
+}
+
+// GetExpiresDaysOk returns a tuple with the ExpiresDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCustomerSendCouponRequestQuick) GetExpiresDaysOk() (*int32, bool) {
+	if o == nil || o.ExpiresDays == nil {
+		return nil, false
+	}
+	return o.ExpiresDays, true
+}
+
+// HasExpiresDays returns a boolean if a field has been set.
+func (o *CreateCustomerSendCouponRequestQuick) HasExpiresDays() bool {
+	if o != nil && o.ExpiresDays != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExpiresDays gets a reference to the given int32 and assigns it to the ExpiresDays field.
+func (o *CreateCustomerSendCouponRequestQuick) SetExpiresDays(v int32) {
+	o.ExpiresDays = &v
+}
+
+func (o CreateCustomerSendCouponRequestQuick) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["pct"] = o.Pct
+	}
+	if o.ExpiresDays != nil {
+		toSerialize["expiresDays"] = o.ExpiresDays
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCustomerSendCouponRequestQuick struct {
+	value *CreateCustomerSendCouponRequestQuick
+	isSet bool
+}
+
+func (v NullableCreateCustomerSendCouponRequestQuick) Get() *CreateCustomerSendCouponRequestQuick {
+	return v.value
+}
+
+func (v *NullableCreateCustomerSendCouponRequestQuick) Set(val *CreateCustomerSendCouponRequestQuick) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCustomerSendCouponRequestQuick) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCustomerSendCouponRequestQuick) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCustomerSendCouponRequestQuick(val *CreateCustomerSendCouponRequestQuick) *NullableCreateCustomerSendCouponRequestQuick {
+	return &NullableCreateCustomerSendCouponRequestQuick{value: val, isSet: true}
+}
+
+func (v NullableCreateCustomerSendCouponRequestQuick) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCustomerSendCouponRequestQuick) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCustomerSendCouponResponse struct for CreateCustomerSendCouponResponse
+type CreateCustomerSendCouponResponse struct {
+	Coupon CreateCustomerSendCouponResponseCoupon `json:"coupon"`
+	// True when the reply was written into the thread (it then settles like any reply).
+	Sent bool `json:"sent"`
+	MessageId NullableString `json:"messageId,omitempty"`
+	ConversationId NullableString `json:"conversationId,omitempty"`
+	Body string `json:"body"`
+}
+
+// NewCreateCustomerSendCouponResponse instantiates a new CreateCustomerSendCouponResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCustomerSendCouponResponse(coupon CreateCustomerSendCouponResponseCoupon, sent bool, body string) *CreateCustomerSendCouponResponse {
+	this := CreateCustomerSendCouponResponse{}
+	this.Coupon = coupon
+	this.Sent = sent
+	this.Body = body
+	return &this
+}
+
+// NewCreateCustomerSendCouponResponseWithDefaults instantiates a new CreateCustomerSendCouponResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCustomerSendCouponResponseWithDefaults() *CreateCustomerSendCouponResponse {
+	this := CreateCustomerSendCouponResponse{}
+	return &this
+}
+
+// GetCoupon returns the Coupon field value
+func (o *CreateCustomerSendCouponResponse) GetCoupon() CreateCustomerSendCouponResponseCoupon {
+	if o == nil {
+		var ret CreateCustomerSendCouponResponseCoupon
+		return ret
+	}
+
+	return o.Coupon
+}
+
+// GetCouponOk returns a tuple with the Coupon field value
+// and a boolean to check if the value has been set.
+func (o *CreateCustomerSendCouponResponse) GetCouponOk() (*CreateCustomerSendCouponResponseCoupon, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Coupon, true
+}
+
+// SetCoupon sets field value
+func (o *CreateCustomerSendCouponResponse) SetCoupon(v CreateCustomerSendCouponResponseCoupon) {
+	o.Coupon = v
+}
+
+// GetSent returns the Sent field value
+func (o *CreateCustomerSendCouponResponse) GetSent() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Sent
+}
+
+// GetSentOk returns a tuple with the Sent field value
+// and a boolean to check if the value has been set.
+func (o *CreateCustomerSendCouponResponse) GetSentOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Sent, true
+}
+
+// SetSent sets field value
+func (o *CreateCustomerSendCouponResponse) SetSent(v bool) {
+	o.Sent = v
+}
+
+// GetMessageId returns the MessageId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateCustomerSendCouponResponse) GetMessageId() string {
+	if o == nil || o.MessageId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.MessageId.Get()
+}
+
+// GetMessageIdOk returns a tuple with the MessageId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateCustomerSendCouponResponse) GetMessageIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MessageId.Get(), o.MessageId.IsSet()
+}
+
+// HasMessageId returns a boolean if a field has been set.
+func (o *CreateCustomerSendCouponResponse) HasMessageId() bool {
+	if o != nil && o.MessageId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMessageId gets a reference to the given NullableString and assigns it to the MessageId field.
+func (o *CreateCustomerSendCouponResponse) SetMessageId(v string) {
+	o.MessageId.Set(&v)
+}
+// SetMessageIdNil sets the value for MessageId to be an explicit nil
+func (o *CreateCustomerSendCouponResponse) SetMessageIdNil() {
+	o.MessageId.Set(nil)
+}
+
+// UnsetMessageId ensures that no value is present for MessageId, not even an explicit nil
+func (o *CreateCustomerSendCouponResponse) UnsetMessageId() {
+	o.MessageId.Unset()
+}
+
+// GetConversationId returns the ConversationId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateCustomerSendCouponResponse) GetConversationId() string {
+	if o == nil || o.ConversationId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ConversationId.Get()
+}
+
+// GetConversationIdOk returns a tuple with the ConversationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateCustomerSendCouponResponse) GetConversationIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ConversationId.Get(), o.ConversationId.IsSet()
+}
+
+// HasConversationId returns a boolean if a field has been set.
+func (o *CreateCustomerSendCouponResponse) HasConversationId() bool {
+	if o != nil && o.ConversationId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetConversationId gets a reference to the given NullableString and assigns it to the ConversationId field.
+func (o *CreateCustomerSendCouponResponse) SetConversationId(v string) {
+	o.ConversationId.Set(&v)
+}
+// SetConversationIdNil sets the value for ConversationId to be an explicit nil
+func (o *CreateCustomerSendCouponResponse) SetConversationIdNil() {
+	o.ConversationId.Set(nil)
+}
+
+// UnsetConversationId ensures that no value is present for ConversationId, not even an explicit nil
+func (o *CreateCustomerSendCouponResponse) UnsetConversationId() {
+	o.ConversationId.Unset()
+}
+
+// GetBody returns the Body field value
+func (o *CreateCustomerSendCouponResponse) GetBody() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Body
+}
+
+// GetBodyOk returns a tuple with the Body field value
+// and a boolean to check if the value has been set.
+func (o *CreateCustomerSendCouponResponse) GetBodyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Body, true
+}
+
+// SetBody sets field value
+func (o *CreateCustomerSendCouponResponse) SetBody(v string) {
+	o.Body = v
+}
+
+func (o CreateCustomerSendCouponResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["coupon"] = o.Coupon
+	}
+	if true {
+		toSerialize["sent"] = o.Sent
+	}
+	if o.MessageId.IsSet() {
+		toSerialize["messageId"] = o.MessageId.Get()
+	}
+	if o.ConversationId.IsSet() {
+		toSerialize["conversationId"] = o.ConversationId.Get()
+	}
+	if true {
+		toSerialize["body"] = o.Body
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCustomerSendCouponResponse struct {
+	value *CreateCustomerSendCouponResponse
+	isSet bool
+}
+
+func (v NullableCreateCustomerSendCouponResponse) Get() *CreateCustomerSendCouponResponse {
+	return v.value
+}
+
+func (v *NullableCreateCustomerSendCouponResponse) Set(val *CreateCustomerSendCouponResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCustomerSendCouponResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCustomerSendCouponResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCustomerSendCouponResponse(val *CreateCustomerSendCouponResponse) *NullableCreateCustomerSendCouponResponse {
+	return &NullableCreateCustomerSendCouponResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateCustomerSendCouponResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCustomerSendCouponResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCustomerSendCouponResponseCoupon struct for CreateCustomerSendCouponResponseCoupon
+type CreateCustomerSendCouponResponseCoupon struct {
+	CodeId string `json:"codeId"`
+	Code string `json:"code"`
+	// Percent off (1-90) for a percent code; null for other kinds.
+	PercentOff NullableFloat32 `json:"percentOff,omitempty"`
+	// Amount off in cents for a fixed code; null for other kinds.
+	AmountOffCents NullableFloat32 `json:"amountOffCents,omitempty"`
+	ExpiresAt NullableString `json:"expiresAt,omitempty"`
+}
+
+// NewCreateCustomerSendCouponResponseCoupon instantiates a new CreateCustomerSendCouponResponseCoupon object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCustomerSendCouponResponseCoupon(codeId string, code string) *CreateCustomerSendCouponResponseCoupon {
+	this := CreateCustomerSendCouponResponseCoupon{}
+	this.CodeId = codeId
+	this.Code = code
+	return &this
+}
+
+// NewCreateCustomerSendCouponResponseCouponWithDefaults instantiates a new CreateCustomerSendCouponResponseCoupon object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCustomerSendCouponResponseCouponWithDefaults() *CreateCustomerSendCouponResponseCoupon {
+	this := CreateCustomerSendCouponResponseCoupon{}
+	return &this
+}
+
+// GetCodeId returns the CodeId field value
+func (o *CreateCustomerSendCouponResponseCoupon) GetCodeId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CodeId
+}
+
+// GetCodeIdOk returns a tuple with the CodeId field value
+// and a boolean to check if the value has been set.
+func (o *CreateCustomerSendCouponResponseCoupon) GetCodeIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CodeId, true
+}
+
+// SetCodeId sets field value
+func (o *CreateCustomerSendCouponResponseCoupon) SetCodeId(v string) {
+	o.CodeId = v
+}
+
+// GetCode returns the Code field value
+func (o *CreateCustomerSendCouponResponseCoupon) GetCode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Code
+}
+
+// GetCodeOk returns a tuple with the Code field value
+// and a boolean to check if the value has been set.
+func (o *CreateCustomerSendCouponResponseCoupon) GetCodeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Code, true
+}
+
+// SetCode sets field value
+func (o *CreateCustomerSendCouponResponseCoupon) SetCode(v string) {
+	o.Code = v
+}
+
+// GetPercentOff returns the PercentOff field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateCustomerSendCouponResponseCoupon) GetPercentOff() float32 {
+	if o == nil || o.PercentOff.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PercentOff.Get()
+}
+
+// GetPercentOffOk returns a tuple with the PercentOff field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateCustomerSendCouponResponseCoupon) GetPercentOffOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PercentOff.Get(), o.PercentOff.IsSet()
+}
+
+// HasPercentOff returns a boolean if a field has been set.
+func (o *CreateCustomerSendCouponResponseCoupon) HasPercentOff() bool {
+	if o != nil && o.PercentOff.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPercentOff gets a reference to the given NullableFloat32 and assigns it to the PercentOff field.
+func (o *CreateCustomerSendCouponResponseCoupon) SetPercentOff(v float32) {
+	o.PercentOff.Set(&v)
+}
+// SetPercentOffNil sets the value for PercentOff to be an explicit nil
+func (o *CreateCustomerSendCouponResponseCoupon) SetPercentOffNil() {
+	o.PercentOff.Set(nil)
+}
+
+// UnsetPercentOff ensures that no value is present for PercentOff, not even an explicit nil
+func (o *CreateCustomerSendCouponResponseCoupon) UnsetPercentOff() {
+	o.PercentOff.Unset()
+}
+
+// GetAmountOffCents returns the AmountOffCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateCustomerSendCouponResponseCoupon) GetAmountOffCents() float32 {
+	if o == nil || o.AmountOffCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AmountOffCents.Get()
+}
+
+// GetAmountOffCentsOk returns a tuple with the AmountOffCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateCustomerSendCouponResponseCoupon) GetAmountOffCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AmountOffCents.Get(), o.AmountOffCents.IsSet()
+}
+
+// HasAmountOffCents returns a boolean if a field has been set.
+func (o *CreateCustomerSendCouponResponseCoupon) HasAmountOffCents() bool {
+	if o != nil && o.AmountOffCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAmountOffCents gets a reference to the given NullableFloat32 and assigns it to the AmountOffCents field.
+func (o *CreateCustomerSendCouponResponseCoupon) SetAmountOffCents(v float32) {
+	o.AmountOffCents.Set(&v)
+}
+// SetAmountOffCentsNil sets the value for AmountOffCents to be an explicit nil
+func (o *CreateCustomerSendCouponResponseCoupon) SetAmountOffCentsNil() {
+	o.AmountOffCents.Set(nil)
+}
+
+// UnsetAmountOffCents ensures that no value is present for AmountOffCents, not even an explicit nil
+func (o *CreateCustomerSendCouponResponseCoupon) UnsetAmountOffCents() {
+	o.AmountOffCents.Unset()
+}
+
+// GetExpiresAt returns the ExpiresAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateCustomerSendCouponResponseCoupon) GetExpiresAt() string {
+	if o == nil || o.ExpiresAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ExpiresAt.Get()
+}
+
+// GetExpiresAtOk returns a tuple with the ExpiresAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateCustomerSendCouponResponseCoupon) GetExpiresAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ExpiresAt.Get(), o.ExpiresAt.IsSet()
+}
+
+// HasExpiresAt returns a boolean if a field has been set.
+func (o *CreateCustomerSendCouponResponseCoupon) HasExpiresAt() bool {
+	if o != nil && o.ExpiresAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExpiresAt gets a reference to the given NullableString and assigns it to the ExpiresAt field.
+func (o *CreateCustomerSendCouponResponseCoupon) SetExpiresAt(v string) {
+	o.ExpiresAt.Set(&v)
+}
+// SetExpiresAtNil sets the value for ExpiresAt to be an explicit nil
+func (o *CreateCustomerSendCouponResponseCoupon) SetExpiresAtNil() {
+	o.ExpiresAt.Set(nil)
+}
+
+// UnsetExpiresAt ensures that no value is present for ExpiresAt, not even an explicit nil
+func (o *CreateCustomerSendCouponResponseCoupon) UnsetExpiresAt() {
+	o.ExpiresAt.Unset()
+}
+
+func (o CreateCustomerSendCouponResponseCoupon) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["codeId"] = o.CodeId
+	}
+	if true {
+		toSerialize["code"] = o.Code
+	}
+	if o.PercentOff.IsSet() {
+		toSerialize["percentOff"] = o.PercentOff.Get()
+	}
+	if o.AmountOffCents.IsSet() {
+		toSerialize["amountOffCents"] = o.AmountOffCents.Get()
+	}
+	if o.ExpiresAt.IsSet() {
+		toSerialize["expiresAt"] = o.ExpiresAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCustomerSendCouponResponseCoupon struct {
+	value *CreateCustomerSendCouponResponseCoupon
+	isSet bool
+}
+
+func (v NullableCreateCustomerSendCouponResponseCoupon) Get() *CreateCustomerSendCouponResponseCoupon {
+	return v.value
+}
+
+func (v *NullableCreateCustomerSendCouponResponseCoupon) Set(val *CreateCustomerSendCouponResponseCoupon) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCustomerSendCouponResponseCoupon) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCustomerSendCouponResponseCoupon) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCustomerSendCouponResponseCoupon(val *CreateCustomerSendCouponResponseCoupon) *NullableCreateCustomerSendCouponResponseCoupon {
+	return &NullableCreateCustomerSendCouponResponseCoupon{value: val, isSet: true}
+}
+
+func (v NullableCreateCustomerSendCouponResponseCoupon) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCustomerSendCouponResponseCoupon) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // GetCustomerNoteResponse struct for GetCustomerNoteResponse
 type GetCustomerNoteResponse struct {
 	Notes *string `json:"notes,omitempty"`
@@ -652,6 +1531,1975 @@ func (v NullableGetCustomerNoteResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableGetCustomerNoteResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCustomerResolveResponse struct for GetCustomerResolveResponse
+type GetCustomerResolveResponse struct {
+	NormalizedHandle string `json:"normalizedHandle"`
+	// The platform the panel was opened from (the thread's / order's), when given.
+	Platform NullableString `json:"platform,omitempty"`
+	// The seller has at least one live order from this buyer.
+	Known bool `json:"known"`
+	Platforms []string `json:"platforms"`
+	TotalOrders float32 `json:"totalOrders"`
+	TotalSpent float32 `json:"totalSpent"`
+	FirstOrderAt NullableString `json:"firstOrderAt,omitempty"`
+	LastOrderAt NullableString `json:"lastOrderAt,omitempty"`
+	ReturnsCount float32 `json:"returnsCount"`
+	DisputesCount float32 `json:"disputesCount"`
+	LastOrder NullableGetCustomerResolveResponseLastOrder `json:"lastOrder,omitempty"`
+	AvatarUrl NullableString `json:"avatarUrl,omitempty"`
+	DisplayName NullableString `json:"displayName,omitempty"`
+	BestRating NullableGetCustomerResolveResponseBestRating `json:"bestRating,omitempty"`
+	// The buyer's Crossly account, when they bought on the seller's Crossly shop.
+	BuyerUserId NullableString `json:"buyerUserId,omitempty"`
+	Loyalty NullableGetCustomerResolveResponseLoyalty `json:"loyalty,omitempty"`
+	OpenOffers []GetCustomerResolveResponseOpenOffers `json:"openOffers"`
+	Notes string `json:"notes"`
+	Flags GetCustomerResolveResponseFlags `json:"flags"`
+}
+
+// NewGetCustomerResolveResponse instantiates a new GetCustomerResolveResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCustomerResolveResponse(normalizedHandle string, known bool, platforms []string, totalOrders float32, totalSpent float32, returnsCount float32, disputesCount float32, openOffers []GetCustomerResolveResponseOpenOffers, notes string, flags GetCustomerResolveResponseFlags) *GetCustomerResolveResponse {
+	this := GetCustomerResolveResponse{}
+	this.NormalizedHandle = normalizedHandle
+	this.Known = known
+	this.Platforms = platforms
+	this.TotalOrders = totalOrders
+	this.TotalSpent = totalSpent
+	this.ReturnsCount = returnsCount
+	this.DisputesCount = disputesCount
+	this.OpenOffers = openOffers
+	this.Notes = notes
+	this.Flags = flags
+	return &this
+}
+
+// NewGetCustomerResolveResponseWithDefaults instantiates a new GetCustomerResolveResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCustomerResolveResponseWithDefaults() *GetCustomerResolveResponse {
+	this := GetCustomerResolveResponse{}
+	return &this
+}
+
+// GetNormalizedHandle returns the NormalizedHandle field value
+func (o *GetCustomerResolveResponse) GetNormalizedHandle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.NormalizedHandle
+}
+
+// GetNormalizedHandleOk returns a tuple with the NormalizedHandle field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponse) GetNormalizedHandleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NormalizedHandle, true
+}
+
+// SetNormalizedHandle sets field value
+func (o *GetCustomerResolveResponse) SetNormalizedHandle(v string) {
+	o.NormalizedHandle = v
+}
+
+// GetPlatform returns the Platform field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponse) GetPlatform() string {
+	if o == nil || o.Platform.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Platform.Get()
+}
+
+// GetPlatformOk returns a tuple with the Platform field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponse) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Platform.Get(), o.Platform.IsSet()
+}
+
+// HasPlatform returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponse) HasPlatform() bool {
+	if o != nil && o.Platform.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatform gets a reference to the given NullableString and assigns it to the Platform field.
+func (o *GetCustomerResolveResponse) SetPlatform(v string) {
+	o.Platform.Set(&v)
+}
+// SetPlatformNil sets the value for Platform to be an explicit nil
+func (o *GetCustomerResolveResponse) SetPlatformNil() {
+	o.Platform.Set(nil)
+}
+
+// UnsetPlatform ensures that no value is present for Platform, not even an explicit nil
+func (o *GetCustomerResolveResponse) UnsetPlatform() {
+	o.Platform.Unset()
+}
+
+// GetKnown returns the Known field value
+func (o *GetCustomerResolveResponse) GetKnown() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Known
+}
+
+// GetKnownOk returns a tuple with the Known field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponse) GetKnownOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Known, true
+}
+
+// SetKnown sets field value
+func (o *GetCustomerResolveResponse) SetKnown(v bool) {
+	o.Known = v
+}
+
+// GetPlatforms returns the Platforms field value
+func (o *GetCustomerResolveResponse) GetPlatforms() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Platforms
+}
+
+// GetPlatformsOk returns a tuple with the Platforms field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponse) GetPlatformsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Platforms, true
+}
+
+// SetPlatforms sets field value
+func (o *GetCustomerResolveResponse) SetPlatforms(v []string) {
+	o.Platforms = v
+}
+
+// GetTotalOrders returns the TotalOrders field value
+func (o *GetCustomerResolveResponse) GetTotalOrders() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.TotalOrders
+}
+
+// GetTotalOrdersOk returns a tuple with the TotalOrders field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponse) GetTotalOrdersOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TotalOrders, true
+}
+
+// SetTotalOrders sets field value
+func (o *GetCustomerResolveResponse) SetTotalOrders(v float32) {
+	o.TotalOrders = v
+}
+
+// GetTotalSpent returns the TotalSpent field value
+func (o *GetCustomerResolveResponse) GetTotalSpent() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.TotalSpent
+}
+
+// GetTotalSpentOk returns a tuple with the TotalSpent field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponse) GetTotalSpentOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TotalSpent, true
+}
+
+// SetTotalSpent sets field value
+func (o *GetCustomerResolveResponse) SetTotalSpent(v float32) {
+	o.TotalSpent = v
+}
+
+// GetFirstOrderAt returns the FirstOrderAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponse) GetFirstOrderAt() string {
+	if o == nil || o.FirstOrderAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FirstOrderAt.Get()
+}
+
+// GetFirstOrderAtOk returns a tuple with the FirstOrderAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponse) GetFirstOrderAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FirstOrderAt.Get(), o.FirstOrderAt.IsSet()
+}
+
+// HasFirstOrderAt returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponse) HasFirstOrderAt() bool {
+	if o != nil && o.FirstOrderAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFirstOrderAt gets a reference to the given NullableString and assigns it to the FirstOrderAt field.
+func (o *GetCustomerResolveResponse) SetFirstOrderAt(v string) {
+	o.FirstOrderAt.Set(&v)
+}
+// SetFirstOrderAtNil sets the value for FirstOrderAt to be an explicit nil
+func (o *GetCustomerResolveResponse) SetFirstOrderAtNil() {
+	o.FirstOrderAt.Set(nil)
+}
+
+// UnsetFirstOrderAt ensures that no value is present for FirstOrderAt, not even an explicit nil
+func (o *GetCustomerResolveResponse) UnsetFirstOrderAt() {
+	o.FirstOrderAt.Unset()
+}
+
+// GetLastOrderAt returns the LastOrderAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponse) GetLastOrderAt() string {
+	if o == nil || o.LastOrderAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LastOrderAt.Get()
+}
+
+// GetLastOrderAtOk returns a tuple with the LastOrderAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponse) GetLastOrderAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastOrderAt.Get(), o.LastOrderAt.IsSet()
+}
+
+// HasLastOrderAt returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponse) HasLastOrderAt() bool {
+	if o != nil && o.LastOrderAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastOrderAt gets a reference to the given NullableString and assigns it to the LastOrderAt field.
+func (o *GetCustomerResolveResponse) SetLastOrderAt(v string) {
+	o.LastOrderAt.Set(&v)
+}
+// SetLastOrderAtNil sets the value for LastOrderAt to be an explicit nil
+func (o *GetCustomerResolveResponse) SetLastOrderAtNil() {
+	o.LastOrderAt.Set(nil)
+}
+
+// UnsetLastOrderAt ensures that no value is present for LastOrderAt, not even an explicit nil
+func (o *GetCustomerResolveResponse) UnsetLastOrderAt() {
+	o.LastOrderAt.Unset()
+}
+
+// GetReturnsCount returns the ReturnsCount field value
+func (o *GetCustomerResolveResponse) GetReturnsCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ReturnsCount
+}
+
+// GetReturnsCountOk returns a tuple with the ReturnsCount field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponse) GetReturnsCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ReturnsCount, true
+}
+
+// SetReturnsCount sets field value
+func (o *GetCustomerResolveResponse) SetReturnsCount(v float32) {
+	o.ReturnsCount = v
+}
+
+// GetDisputesCount returns the DisputesCount field value
+func (o *GetCustomerResolveResponse) GetDisputesCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.DisputesCount
+}
+
+// GetDisputesCountOk returns a tuple with the DisputesCount field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponse) GetDisputesCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DisputesCount, true
+}
+
+// SetDisputesCount sets field value
+func (o *GetCustomerResolveResponse) SetDisputesCount(v float32) {
+	o.DisputesCount = v
+}
+
+// GetLastOrder returns the LastOrder field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponse) GetLastOrder() GetCustomerResolveResponseLastOrder {
+	if o == nil || o.LastOrder.Get() == nil {
+		var ret GetCustomerResolveResponseLastOrder
+		return ret
+	}
+	return *o.LastOrder.Get()
+}
+
+// GetLastOrderOk returns a tuple with the LastOrder field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponse) GetLastOrderOk() (*GetCustomerResolveResponseLastOrder, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastOrder.Get(), o.LastOrder.IsSet()
+}
+
+// HasLastOrder returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponse) HasLastOrder() bool {
+	if o != nil && o.LastOrder.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastOrder gets a reference to the given NullableGetCustomerResolveResponseLastOrder and assigns it to the LastOrder field.
+func (o *GetCustomerResolveResponse) SetLastOrder(v GetCustomerResolveResponseLastOrder) {
+	o.LastOrder.Set(&v)
+}
+// SetLastOrderNil sets the value for LastOrder to be an explicit nil
+func (o *GetCustomerResolveResponse) SetLastOrderNil() {
+	o.LastOrder.Set(nil)
+}
+
+// UnsetLastOrder ensures that no value is present for LastOrder, not even an explicit nil
+func (o *GetCustomerResolveResponse) UnsetLastOrder() {
+	o.LastOrder.Unset()
+}
+
+// GetAvatarUrl returns the AvatarUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponse) GetAvatarUrl() string {
+	if o == nil || o.AvatarUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AvatarUrl.Get()
+}
+
+// GetAvatarUrlOk returns a tuple with the AvatarUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponse) GetAvatarUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AvatarUrl.Get(), o.AvatarUrl.IsSet()
+}
+
+// HasAvatarUrl returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponse) HasAvatarUrl() bool {
+	if o != nil && o.AvatarUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAvatarUrl gets a reference to the given NullableString and assigns it to the AvatarUrl field.
+func (o *GetCustomerResolveResponse) SetAvatarUrl(v string) {
+	o.AvatarUrl.Set(&v)
+}
+// SetAvatarUrlNil sets the value for AvatarUrl to be an explicit nil
+func (o *GetCustomerResolveResponse) SetAvatarUrlNil() {
+	o.AvatarUrl.Set(nil)
+}
+
+// UnsetAvatarUrl ensures that no value is present for AvatarUrl, not even an explicit nil
+func (o *GetCustomerResolveResponse) UnsetAvatarUrl() {
+	o.AvatarUrl.Unset()
+}
+
+// GetDisplayName returns the DisplayName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponse) GetDisplayName() string {
+	if o == nil || o.DisplayName.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DisplayName.Get()
+}
+
+// GetDisplayNameOk returns a tuple with the DisplayName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponse) GetDisplayNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DisplayName.Get(), o.DisplayName.IsSet()
+}
+
+// HasDisplayName returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponse) HasDisplayName() bool {
+	if o != nil && o.DisplayName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDisplayName gets a reference to the given NullableString and assigns it to the DisplayName field.
+func (o *GetCustomerResolveResponse) SetDisplayName(v string) {
+	o.DisplayName.Set(&v)
+}
+// SetDisplayNameNil sets the value for DisplayName to be an explicit nil
+func (o *GetCustomerResolveResponse) SetDisplayNameNil() {
+	o.DisplayName.Set(nil)
+}
+
+// UnsetDisplayName ensures that no value is present for DisplayName, not even an explicit nil
+func (o *GetCustomerResolveResponse) UnsetDisplayName() {
+	o.DisplayName.Unset()
+}
+
+// GetBestRating returns the BestRating field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponse) GetBestRating() GetCustomerResolveResponseBestRating {
+	if o == nil || o.BestRating.Get() == nil {
+		var ret GetCustomerResolveResponseBestRating
+		return ret
+	}
+	return *o.BestRating.Get()
+}
+
+// GetBestRatingOk returns a tuple with the BestRating field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponse) GetBestRatingOk() (*GetCustomerResolveResponseBestRating, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BestRating.Get(), o.BestRating.IsSet()
+}
+
+// HasBestRating returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponse) HasBestRating() bool {
+	if o != nil && o.BestRating.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBestRating gets a reference to the given NullableGetCustomerResolveResponseBestRating and assigns it to the BestRating field.
+func (o *GetCustomerResolveResponse) SetBestRating(v GetCustomerResolveResponseBestRating) {
+	o.BestRating.Set(&v)
+}
+// SetBestRatingNil sets the value for BestRating to be an explicit nil
+func (o *GetCustomerResolveResponse) SetBestRatingNil() {
+	o.BestRating.Set(nil)
+}
+
+// UnsetBestRating ensures that no value is present for BestRating, not even an explicit nil
+func (o *GetCustomerResolveResponse) UnsetBestRating() {
+	o.BestRating.Unset()
+}
+
+// GetBuyerUserId returns the BuyerUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponse) GetBuyerUserId() string {
+	if o == nil || o.BuyerUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BuyerUserId.Get()
+}
+
+// GetBuyerUserIdOk returns a tuple with the BuyerUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponse) GetBuyerUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BuyerUserId.Get(), o.BuyerUserId.IsSet()
+}
+
+// HasBuyerUserId returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponse) HasBuyerUserId() bool {
+	if o != nil && o.BuyerUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBuyerUserId gets a reference to the given NullableString and assigns it to the BuyerUserId field.
+func (o *GetCustomerResolveResponse) SetBuyerUserId(v string) {
+	o.BuyerUserId.Set(&v)
+}
+// SetBuyerUserIdNil sets the value for BuyerUserId to be an explicit nil
+func (o *GetCustomerResolveResponse) SetBuyerUserIdNil() {
+	o.BuyerUserId.Set(nil)
+}
+
+// UnsetBuyerUserId ensures that no value is present for BuyerUserId, not even an explicit nil
+func (o *GetCustomerResolveResponse) UnsetBuyerUserId() {
+	o.BuyerUserId.Unset()
+}
+
+// GetLoyalty returns the Loyalty field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponse) GetLoyalty() GetCustomerResolveResponseLoyalty {
+	if o == nil || o.Loyalty.Get() == nil {
+		var ret GetCustomerResolveResponseLoyalty
+		return ret
+	}
+	return *o.Loyalty.Get()
+}
+
+// GetLoyaltyOk returns a tuple with the Loyalty field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponse) GetLoyaltyOk() (*GetCustomerResolveResponseLoyalty, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Loyalty.Get(), o.Loyalty.IsSet()
+}
+
+// HasLoyalty returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponse) HasLoyalty() bool {
+	if o != nil && o.Loyalty.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLoyalty gets a reference to the given NullableGetCustomerResolveResponseLoyalty and assigns it to the Loyalty field.
+func (o *GetCustomerResolveResponse) SetLoyalty(v GetCustomerResolveResponseLoyalty) {
+	o.Loyalty.Set(&v)
+}
+// SetLoyaltyNil sets the value for Loyalty to be an explicit nil
+func (o *GetCustomerResolveResponse) SetLoyaltyNil() {
+	o.Loyalty.Set(nil)
+}
+
+// UnsetLoyalty ensures that no value is present for Loyalty, not even an explicit nil
+func (o *GetCustomerResolveResponse) UnsetLoyalty() {
+	o.Loyalty.Unset()
+}
+
+// GetOpenOffers returns the OpenOffers field value
+func (o *GetCustomerResolveResponse) GetOpenOffers() []GetCustomerResolveResponseOpenOffers {
+	if o == nil {
+		var ret []GetCustomerResolveResponseOpenOffers
+		return ret
+	}
+
+	return o.OpenOffers
+}
+
+// GetOpenOffersOk returns a tuple with the OpenOffers field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponse) GetOpenOffersOk() ([]GetCustomerResolveResponseOpenOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OpenOffers, true
+}
+
+// SetOpenOffers sets field value
+func (o *GetCustomerResolveResponse) SetOpenOffers(v []GetCustomerResolveResponseOpenOffers) {
+	o.OpenOffers = v
+}
+
+// GetNotes returns the Notes field value
+func (o *GetCustomerResolveResponse) GetNotes() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Notes
+}
+
+// GetNotesOk returns a tuple with the Notes field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponse) GetNotesOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Notes, true
+}
+
+// SetNotes sets field value
+func (o *GetCustomerResolveResponse) SetNotes(v string) {
+	o.Notes = v
+}
+
+// GetFlags returns the Flags field value
+func (o *GetCustomerResolveResponse) GetFlags() GetCustomerResolveResponseFlags {
+	if o == nil {
+		var ret GetCustomerResolveResponseFlags
+		return ret
+	}
+
+	return o.Flags
+}
+
+// GetFlagsOk returns a tuple with the Flags field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponse) GetFlagsOk() (*GetCustomerResolveResponseFlags, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Flags, true
+}
+
+// SetFlags sets field value
+func (o *GetCustomerResolveResponse) SetFlags(v GetCustomerResolveResponseFlags) {
+	o.Flags = v
+}
+
+func (o GetCustomerResolveResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["normalizedHandle"] = o.NormalizedHandle
+	}
+	if o.Platform.IsSet() {
+		toSerialize["platform"] = o.Platform.Get()
+	}
+	if true {
+		toSerialize["known"] = o.Known
+	}
+	if true {
+		toSerialize["platforms"] = o.Platforms
+	}
+	if true {
+		toSerialize["totalOrders"] = o.TotalOrders
+	}
+	if true {
+		toSerialize["totalSpent"] = o.TotalSpent
+	}
+	if o.FirstOrderAt.IsSet() {
+		toSerialize["firstOrderAt"] = o.FirstOrderAt.Get()
+	}
+	if o.LastOrderAt.IsSet() {
+		toSerialize["lastOrderAt"] = o.LastOrderAt.Get()
+	}
+	if true {
+		toSerialize["returnsCount"] = o.ReturnsCount
+	}
+	if true {
+		toSerialize["disputesCount"] = o.DisputesCount
+	}
+	if o.LastOrder.IsSet() {
+		toSerialize["lastOrder"] = o.LastOrder.Get()
+	}
+	if o.AvatarUrl.IsSet() {
+		toSerialize["avatarUrl"] = o.AvatarUrl.Get()
+	}
+	if o.DisplayName.IsSet() {
+		toSerialize["displayName"] = o.DisplayName.Get()
+	}
+	if o.BestRating.IsSet() {
+		toSerialize["bestRating"] = o.BestRating.Get()
+	}
+	if o.BuyerUserId.IsSet() {
+		toSerialize["buyerUserId"] = o.BuyerUserId.Get()
+	}
+	if o.Loyalty.IsSet() {
+		toSerialize["loyalty"] = o.Loyalty.Get()
+	}
+	if true {
+		toSerialize["openOffers"] = o.OpenOffers
+	}
+	if true {
+		toSerialize["notes"] = o.Notes
+	}
+	if true {
+		toSerialize["flags"] = o.Flags
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCustomerResolveResponse struct {
+	value *GetCustomerResolveResponse
+	isSet bool
+}
+
+func (v NullableGetCustomerResolveResponse) Get() *GetCustomerResolveResponse {
+	return v.value
+}
+
+func (v *NullableGetCustomerResolveResponse) Set(val *GetCustomerResolveResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCustomerResolveResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCustomerResolveResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCustomerResolveResponse(val *GetCustomerResolveResponse) *NullableGetCustomerResolveResponse {
+	return &NullableGetCustomerResolveResponse{value: val, isSet: true}
+}
+
+func (v NullableGetCustomerResolveResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCustomerResolveResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCustomerResolveResponseBestRating struct for GetCustomerResolveResponseBestRating
+type GetCustomerResolveResponseBestRating struct {
+	Value float32 `json:"value"`
+	Count NullableFloat32 `json:"count,omitempty"`
+	Platform string `json:"platform"`
+}
+
+// NewGetCustomerResolveResponseBestRating instantiates a new GetCustomerResolveResponseBestRating object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCustomerResolveResponseBestRating(value float32, platform string) *GetCustomerResolveResponseBestRating {
+	this := GetCustomerResolveResponseBestRating{}
+	this.Value = value
+	this.Platform = platform
+	return &this
+}
+
+// NewGetCustomerResolveResponseBestRatingWithDefaults instantiates a new GetCustomerResolveResponseBestRating object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCustomerResolveResponseBestRatingWithDefaults() *GetCustomerResolveResponseBestRating {
+	this := GetCustomerResolveResponseBestRating{}
+	return &this
+}
+
+// GetValue returns the Value field value
+func (o *GetCustomerResolveResponseBestRating) GetValue() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseBestRating) GetValueOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Value, true
+}
+
+// SetValue sets field value
+func (o *GetCustomerResolveResponseBestRating) SetValue(v float32) {
+	o.Value = v
+}
+
+// GetCount returns the Count field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponseBestRating) GetCount() float32 {
+	if o == nil || o.Count.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Count.Get()
+}
+
+// GetCountOk returns a tuple with the Count field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponseBestRating) GetCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Count.Get(), o.Count.IsSet()
+}
+
+// HasCount returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponseBestRating) HasCount() bool {
+	if o != nil && o.Count.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCount gets a reference to the given NullableFloat32 and assigns it to the Count field.
+func (o *GetCustomerResolveResponseBestRating) SetCount(v float32) {
+	o.Count.Set(&v)
+}
+// SetCountNil sets the value for Count to be an explicit nil
+func (o *GetCustomerResolveResponseBestRating) SetCountNil() {
+	o.Count.Set(nil)
+}
+
+// UnsetCount ensures that no value is present for Count, not even an explicit nil
+func (o *GetCustomerResolveResponseBestRating) UnsetCount() {
+	o.Count.Unset()
+}
+
+// GetPlatform returns the Platform field value
+func (o *GetCustomerResolveResponseBestRating) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseBestRating) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *GetCustomerResolveResponseBestRating) SetPlatform(v string) {
+	o.Platform = v
+}
+
+func (o GetCustomerResolveResponseBestRating) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["value"] = o.Value
+	}
+	if o.Count.IsSet() {
+		toSerialize["count"] = o.Count.Get()
+	}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCustomerResolveResponseBestRating struct {
+	value *GetCustomerResolveResponseBestRating
+	isSet bool
+}
+
+func (v NullableGetCustomerResolveResponseBestRating) Get() *GetCustomerResolveResponseBestRating {
+	return v.value
+}
+
+func (v *NullableGetCustomerResolveResponseBestRating) Set(val *GetCustomerResolveResponseBestRating) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCustomerResolveResponseBestRating) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCustomerResolveResponseBestRating) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCustomerResolveResponseBestRating(val *GetCustomerResolveResponseBestRating) *NullableGetCustomerResolveResponseBestRating {
+	return &NullableGetCustomerResolveResponseBestRating{value: val, isSet: true}
+}
+
+func (v NullableGetCustomerResolveResponseBestRating) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCustomerResolveResponseBestRating) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCustomerResolveResponseFlags struct for GetCustomerResolveResponseFlags
+type GetCustomerResolveResponseFlags struct {
+	Vip bool `json:"vip"`
+	Problem bool `json:"problem"`
+}
+
+// NewGetCustomerResolveResponseFlags instantiates a new GetCustomerResolveResponseFlags object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCustomerResolveResponseFlags(vip bool, problem bool) *GetCustomerResolveResponseFlags {
+	this := GetCustomerResolveResponseFlags{}
+	this.Vip = vip
+	this.Problem = problem
+	return &this
+}
+
+// NewGetCustomerResolveResponseFlagsWithDefaults instantiates a new GetCustomerResolveResponseFlags object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCustomerResolveResponseFlagsWithDefaults() *GetCustomerResolveResponseFlags {
+	this := GetCustomerResolveResponseFlags{}
+	return &this
+}
+
+// GetVip returns the Vip field value
+func (o *GetCustomerResolveResponseFlags) GetVip() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Vip
+}
+
+// GetVipOk returns a tuple with the Vip field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseFlags) GetVipOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Vip, true
+}
+
+// SetVip sets field value
+func (o *GetCustomerResolveResponseFlags) SetVip(v bool) {
+	o.Vip = v
+}
+
+// GetProblem returns the Problem field value
+func (o *GetCustomerResolveResponseFlags) GetProblem() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Problem
+}
+
+// GetProblemOk returns a tuple with the Problem field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseFlags) GetProblemOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Problem, true
+}
+
+// SetProblem sets field value
+func (o *GetCustomerResolveResponseFlags) SetProblem(v bool) {
+	o.Problem = v
+}
+
+func (o GetCustomerResolveResponseFlags) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["vip"] = o.Vip
+	}
+	if true {
+		toSerialize["problem"] = o.Problem
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCustomerResolveResponseFlags struct {
+	value *GetCustomerResolveResponseFlags
+	isSet bool
+}
+
+func (v NullableGetCustomerResolveResponseFlags) Get() *GetCustomerResolveResponseFlags {
+	return v.value
+}
+
+func (v *NullableGetCustomerResolveResponseFlags) Set(val *GetCustomerResolveResponseFlags) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCustomerResolveResponseFlags) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCustomerResolveResponseFlags) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCustomerResolveResponseFlags(val *GetCustomerResolveResponseFlags) *NullableGetCustomerResolveResponseFlags {
+	return &NullableGetCustomerResolveResponseFlags{value: val, isSet: true}
+}
+
+func (v NullableGetCustomerResolveResponseFlags) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCustomerResolveResponseFlags) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCustomerResolveResponseLastOrder struct for GetCustomerResolveResponseLastOrder
+type GetCustomerResolveResponseLastOrder struct {
+	Id string `json:"id"`
+	Platform string `json:"platform"`
+	Title NullableString `json:"title,omitempty"`
+	SalePrice NullableString `json:"salePrice,omitempty"`
+	Status string `json:"status"`
+	CreatedAt string `json:"createdAt"`
+}
+
+// NewGetCustomerResolveResponseLastOrder instantiates a new GetCustomerResolveResponseLastOrder object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCustomerResolveResponseLastOrder(id string, platform string, status string, createdAt string) *GetCustomerResolveResponseLastOrder {
+	this := GetCustomerResolveResponseLastOrder{}
+	this.Id = id
+	this.Platform = platform
+	this.Status = status
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewGetCustomerResolveResponseLastOrderWithDefaults instantiates a new GetCustomerResolveResponseLastOrder object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCustomerResolveResponseLastOrderWithDefaults() *GetCustomerResolveResponseLastOrder {
+	this := GetCustomerResolveResponseLastOrder{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetCustomerResolveResponseLastOrder) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseLastOrder) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetCustomerResolveResponseLastOrder) SetId(v string) {
+	o.Id = v
+}
+
+// GetPlatform returns the Platform field value
+func (o *GetCustomerResolveResponseLastOrder) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseLastOrder) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *GetCustomerResolveResponseLastOrder) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponseLastOrder) GetTitle() string {
+	if o == nil || o.Title.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title.Get()
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponseLastOrder) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Title.Get(), o.Title.IsSet()
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponseLastOrder) HasTitle() bool {
+	if o != nil && o.Title.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
+func (o *GetCustomerResolveResponseLastOrder) SetTitle(v string) {
+	o.Title.Set(&v)
+}
+// SetTitleNil sets the value for Title to be an explicit nil
+func (o *GetCustomerResolveResponseLastOrder) SetTitleNil() {
+	o.Title.Set(nil)
+}
+
+// UnsetTitle ensures that no value is present for Title, not even an explicit nil
+func (o *GetCustomerResolveResponseLastOrder) UnsetTitle() {
+	o.Title.Unset()
+}
+
+// GetSalePrice returns the SalePrice field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponseLastOrder) GetSalePrice() string {
+	if o == nil || o.SalePrice.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SalePrice.Get()
+}
+
+// GetSalePriceOk returns a tuple with the SalePrice field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponseLastOrder) GetSalePriceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SalePrice.Get(), o.SalePrice.IsSet()
+}
+
+// HasSalePrice returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponseLastOrder) HasSalePrice() bool {
+	if o != nil && o.SalePrice.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSalePrice gets a reference to the given NullableString and assigns it to the SalePrice field.
+func (o *GetCustomerResolveResponseLastOrder) SetSalePrice(v string) {
+	o.SalePrice.Set(&v)
+}
+// SetSalePriceNil sets the value for SalePrice to be an explicit nil
+func (o *GetCustomerResolveResponseLastOrder) SetSalePriceNil() {
+	o.SalePrice.Set(nil)
+}
+
+// UnsetSalePrice ensures that no value is present for SalePrice, not even an explicit nil
+func (o *GetCustomerResolveResponseLastOrder) UnsetSalePrice() {
+	o.SalePrice.Unset()
+}
+
+// GetStatus returns the Status field value
+func (o *GetCustomerResolveResponseLastOrder) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseLastOrder) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *GetCustomerResolveResponseLastOrder) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *GetCustomerResolveResponseLastOrder) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseLastOrder) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *GetCustomerResolveResponseLastOrder) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+func (o GetCustomerResolveResponseLastOrder) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if o.Title.IsSet() {
+		toSerialize["title"] = o.Title.Get()
+	}
+	if o.SalePrice.IsSet() {
+		toSerialize["salePrice"] = o.SalePrice.Get()
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCustomerResolveResponseLastOrder struct {
+	value *GetCustomerResolveResponseLastOrder
+	isSet bool
+}
+
+func (v NullableGetCustomerResolveResponseLastOrder) Get() *GetCustomerResolveResponseLastOrder {
+	return v.value
+}
+
+func (v *NullableGetCustomerResolveResponseLastOrder) Set(val *GetCustomerResolveResponseLastOrder) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCustomerResolveResponseLastOrder) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCustomerResolveResponseLastOrder) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCustomerResolveResponseLastOrder(val *GetCustomerResolveResponseLastOrder) *NullableGetCustomerResolveResponseLastOrder {
+	return &NullableGetCustomerResolveResponseLastOrder{value: val, isSet: true}
+}
+
+func (v NullableGetCustomerResolveResponseLastOrder) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCustomerResolveResponseLastOrder) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCustomerResolveResponseLoyalty struct for GetCustomerResolveResponseLoyalty
+type GetCustomerResolveResponseLoyalty struct {
+	ClubId string `json:"clubId"`
+	ClubName string `json:"clubName"`
+	TierName NullableString `json:"tierName,omitempty"`
+	TierColor NullableString `json:"tierColor,omitempty"`
+	Points float32 `json:"points"`
+	SpendCents float32 `json:"spendCents"`
+	Orders float32 `json:"orders"`
+}
+
+// NewGetCustomerResolveResponseLoyalty instantiates a new GetCustomerResolveResponseLoyalty object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCustomerResolveResponseLoyalty(clubId string, clubName string, points float32, spendCents float32, orders float32) *GetCustomerResolveResponseLoyalty {
+	this := GetCustomerResolveResponseLoyalty{}
+	this.ClubId = clubId
+	this.ClubName = clubName
+	this.Points = points
+	this.SpendCents = spendCents
+	this.Orders = orders
+	return &this
+}
+
+// NewGetCustomerResolveResponseLoyaltyWithDefaults instantiates a new GetCustomerResolveResponseLoyalty object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCustomerResolveResponseLoyaltyWithDefaults() *GetCustomerResolveResponseLoyalty {
+	this := GetCustomerResolveResponseLoyalty{}
+	return &this
+}
+
+// GetClubId returns the ClubId field value
+func (o *GetCustomerResolveResponseLoyalty) GetClubId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ClubId
+}
+
+// GetClubIdOk returns a tuple with the ClubId field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseLoyalty) GetClubIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ClubId, true
+}
+
+// SetClubId sets field value
+func (o *GetCustomerResolveResponseLoyalty) SetClubId(v string) {
+	o.ClubId = v
+}
+
+// GetClubName returns the ClubName field value
+func (o *GetCustomerResolveResponseLoyalty) GetClubName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ClubName
+}
+
+// GetClubNameOk returns a tuple with the ClubName field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseLoyalty) GetClubNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ClubName, true
+}
+
+// SetClubName sets field value
+func (o *GetCustomerResolveResponseLoyalty) SetClubName(v string) {
+	o.ClubName = v
+}
+
+// GetTierName returns the TierName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponseLoyalty) GetTierName() string {
+	if o == nil || o.TierName.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.TierName.Get()
+}
+
+// GetTierNameOk returns a tuple with the TierName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponseLoyalty) GetTierNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TierName.Get(), o.TierName.IsSet()
+}
+
+// HasTierName returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponseLoyalty) HasTierName() bool {
+	if o != nil && o.TierName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTierName gets a reference to the given NullableString and assigns it to the TierName field.
+func (o *GetCustomerResolveResponseLoyalty) SetTierName(v string) {
+	o.TierName.Set(&v)
+}
+// SetTierNameNil sets the value for TierName to be an explicit nil
+func (o *GetCustomerResolveResponseLoyalty) SetTierNameNil() {
+	o.TierName.Set(nil)
+}
+
+// UnsetTierName ensures that no value is present for TierName, not even an explicit nil
+func (o *GetCustomerResolveResponseLoyalty) UnsetTierName() {
+	o.TierName.Unset()
+}
+
+// GetTierColor returns the TierColor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponseLoyalty) GetTierColor() string {
+	if o == nil || o.TierColor.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.TierColor.Get()
+}
+
+// GetTierColorOk returns a tuple with the TierColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponseLoyalty) GetTierColorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TierColor.Get(), o.TierColor.IsSet()
+}
+
+// HasTierColor returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponseLoyalty) HasTierColor() bool {
+	if o != nil && o.TierColor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTierColor gets a reference to the given NullableString and assigns it to the TierColor field.
+func (o *GetCustomerResolveResponseLoyalty) SetTierColor(v string) {
+	o.TierColor.Set(&v)
+}
+// SetTierColorNil sets the value for TierColor to be an explicit nil
+func (o *GetCustomerResolveResponseLoyalty) SetTierColorNil() {
+	o.TierColor.Set(nil)
+}
+
+// UnsetTierColor ensures that no value is present for TierColor, not even an explicit nil
+func (o *GetCustomerResolveResponseLoyalty) UnsetTierColor() {
+	o.TierColor.Unset()
+}
+
+// GetPoints returns the Points field value
+func (o *GetCustomerResolveResponseLoyalty) GetPoints() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Points
+}
+
+// GetPointsOk returns a tuple with the Points field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseLoyalty) GetPointsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Points, true
+}
+
+// SetPoints sets field value
+func (o *GetCustomerResolveResponseLoyalty) SetPoints(v float32) {
+	o.Points = v
+}
+
+// GetSpendCents returns the SpendCents field value
+func (o *GetCustomerResolveResponseLoyalty) GetSpendCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SpendCents
+}
+
+// GetSpendCentsOk returns a tuple with the SpendCents field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseLoyalty) GetSpendCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SpendCents, true
+}
+
+// SetSpendCents sets field value
+func (o *GetCustomerResolveResponseLoyalty) SetSpendCents(v float32) {
+	o.SpendCents = v
+}
+
+// GetOrders returns the Orders field value
+func (o *GetCustomerResolveResponseLoyalty) GetOrders() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Orders
+}
+
+// GetOrdersOk returns a tuple with the Orders field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseLoyalty) GetOrdersOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Orders, true
+}
+
+// SetOrders sets field value
+func (o *GetCustomerResolveResponseLoyalty) SetOrders(v float32) {
+	o.Orders = v
+}
+
+func (o GetCustomerResolveResponseLoyalty) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["clubId"] = o.ClubId
+	}
+	if true {
+		toSerialize["clubName"] = o.ClubName
+	}
+	if o.TierName.IsSet() {
+		toSerialize["tierName"] = o.TierName.Get()
+	}
+	if o.TierColor.IsSet() {
+		toSerialize["tierColor"] = o.TierColor.Get()
+	}
+	if true {
+		toSerialize["points"] = o.Points
+	}
+	if true {
+		toSerialize["spendCents"] = o.SpendCents
+	}
+	if true {
+		toSerialize["orders"] = o.Orders
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCustomerResolveResponseLoyalty struct {
+	value *GetCustomerResolveResponseLoyalty
+	isSet bool
+}
+
+func (v NullableGetCustomerResolveResponseLoyalty) Get() *GetCustomerResolveResponseLoyalty {
+	return v.value
+}
+
+func (v *NullableGetCustomerResolveResponseLoyalty) Set(val *GetCustomerResolveResponseLoyalty) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCustomerResolveResponseLoyalty) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCustomerResolveResponseLoyalty) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCustomerResolveResponseLoyalty(val *GetCustomerResolveResponseLoyalty) *NullableGetCustomerResolveResponseLoyalty {
+	return &NullableGetCustomerResolveResponseLoyalty{value: val, isSet: true}
+}
+
+func (v NullableGetCustomerResolveResponseLoyalty) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCustomerResolveResponseLoyalty) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCustomerResolveResponseOpenOffers struct for GetCustomerResolveResponseOpenOffers
+type GetCustomerResolveResponseOpenOffers struct {
+	Id string `json:"id"`
+	Platform string `json:"platform"`
+	AmountCents float32 `json:"amountCents"`
+	CounterCents NullableFloat32 `json:"counterCents,omitempty"`
+	Status string `json:"status"`
+	ListingId NullableString `json:"listingId,omitempty"`
+	ReceivedAt string `json:"receivedAt"`
+	ExpiresAt NullableString `json:"expiresAt,omitempty"`
+}
+
+// NewGetCustomerResolveResponseOpenOffers instantiates a new GetCustomerResolveResponseOpenOffers object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCustomerResolveResponseOpenOffers(id string, platform string, amountCents float32, status string, receivedAt string) *GetCustomerResolveResponseOpenOffers {
+	this := GetCustomerResolveResponseOpenOffers{}
+	this.Id = id
+	this.Platform = platform
+	this.AmountCents = amountCents
+	this.Status = status
+	this.ReceivedAt = receivedAt
+	return &this
+}
+
+// NewGetCustomerResolveResponseOpenOffersWithDefaults instantiates a new GetCustomerResolveResponseOpenOffers object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCustomerResolveResponseOpenOffersWithDefaults() *GetCustomerResolveResponseOpenOffers {
+	this := GetCustomerResolveResponseOpenOffers{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetCustomerResolveResponseOpenOffers) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseOpenOffers) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetCustomerResolveResponseOpenOffers) SetId(v string) {
+	o.Id = v
+}
+
+// GetPlatform returns the Platform field value
+func (o *GetCustomerResolveResponseOpenOffers) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseOpenOffers) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *GetCustomerResolveResponseOpenOffers) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetAmountCents returns the AmountCents field value
+func (o *GetCustomerResolveResponseOpenOffers) GetAmountCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AmountCents
+}
+
+// GetAmountCentsOk returns a tuple with the AmountCents field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseOpenOffers) GetAmountCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AmountCents, true
+}
+
+// SetAmountCents sets field value
+func (o *GetCustomerResolveResponseOpenOffers) SetAmountCents(v float32) {
+	o.AmountCents = v
+}
+
+// GetCounterCents returns the CounterCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponseOpenOffers) GetCounterCents() float32 {
+	if o == nil || o.CounterCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.CounterCents.Get()
+}
+
+// GetCounterCentsOk returns a tuple with the CounterCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponseOpenOffers) GetCounterCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CounterCents.Get(), o.CounterCents.IsSet()
+}
+
+// HasCounterCents returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponseOpenOffers) HasCounterCents() bool {
+	if o != nil && o.CounterCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCounterCents gets a reference to the given NullableFloat32 and assigns it to the CounterCents field.
+func (o *GetCustomerResolveResponseOpenOffers) SetCounterCents(v float32) {
+	o.CounterCents.Set(&v)
+}
+// SetCounterCentsNil sets the value for CounterCents to be an explicit nil
+func (o *GetCustomerResolveResponseOpenOffers) SetCounterCentsNil() {
+	o.CounterCents.Set(nil)
+}
+
+// UnsetCounterCents ensures that no value is present for CounterCents, not even an explicit nil
+func (o *GetCustomerResolveResponseOpenOffers) UnsetCounterCents() {
+	o.CounterCents.Unset()
+}
+
+// GetStatus returns the Status field value
+func (o *GetCustomerResolveResponseOpenOffers) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseOpenOffers) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *GetCustomerResolveResponseOpenOffers) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetListingId returns the ListingId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponseOpenOffers) GetListingId() string {
+	if o == nil || o.ListingId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ListingId.Get()
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponseOpenOffers) GetListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ListingId.Get(), o.ListingId.IsSet()
+}
+
+// HasListingId returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponseOpenOffers) HasListingId() bool {
+	if o != nil && o.ListingId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetListingId gets a reference to the given NullableString and assigns it to the ListingId field.
+func (o *GetCustomerResolveResponseOpenOffers) SetListingId(v string) {
+	o.ListingId.Set(&v)
+}
+// SetListingIdNil sets the value for ListingId to be an explicit nil
+func (o *GetCustomerResolveResponseOpenOffers) SetListingIdNil() {
+	o.ListingId.Set(nil)
+}
+
+// UnsetListingId ensures that no value is present for ListingId, not even an explicit nil
+func (o *GetCustomerResolveResponseOpenOffers) UnsetListingId() {
+	o.ListingId.Unset()
+}
+
+// GetReceivedAt returns the ReceivedAt field value
+func (o *GetCustomerResolveResponseOpenOffers) GetReceivedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ReceivedAt
+}
+
+// GetReceivedAtOk returns a tuple with the ReceivedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetCustomerResolveResponseOpenOffers) GetReceivedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ReceivedAt, true
+}
+
+// SetReceivedAt sets field value
+func (o *GetCustomerResolveResponseOpenOffers) SetReceivedAt(v string) {
+	o.ReceivedAt = v
+}
+
+// GetExpiresAt returns the ExpiresAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCustomerResolveResponseOpenOffers) GetExpiresAt() string {
+	if o == nil || o.ExpiresAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ExpiresAt.Get()
+}
+
+// GetExpiresAtOk returns a tuple with the ExpiresAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCustomerResolveResponseOpenOffers) GetExpiresAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ExpiresAt.Get(), o.ExpiresAt.IsSet()
+}
+
+// HasExpiresAt returns a boolean if a field has been set.
+func (o *GetCustomerResolveResponseOpenOffers) HasExpiresAt() bool {
+	if o != nil && o.ExpiresAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExpiresAt gets a reference to the given NullableString and assigns it to the ExpiresAt field.
+func (o *GetCustomerResolveResponseOpenOffers) SetExpiresAt(v string) {
+	o.ExpiresAt.Set(&v)
+}
+// SetExpiresAtNil sets the value for ExpiresAt to be an explicit nil
+func (o *GetCustomerResolveResponseOpenOffers) SetExpiresAtNil() {
+	o.ExpiresAt.Set(nil)
+}
+
+// UnsetExpiresAt ensures that no value is present for ExpiresAt, not even an explicit nil
+func (o *GetCustomerResolveResponseOpenOffers) UnsetExpiresAt() {
+	o.ExpiresAt.Unset()
+}
+
+func (o GetCustomerResolveResponseOpenOffers) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if true {
+		toSerialize["amountCents"] = o.AmountCents
+	}
+	if o.CounterCents.IsSet() {
+		toSerialize["counterCents"] = o.CounterCents.Get()
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if o.ListingId.IsSet() {
+		toSerialize["listingId"] = o.ListingId.Get()
+	}
+	if true {
+		toSerialize["receivedAt"] = o.ReceivedAt
+	}
+	if o.ExpiresAt.IsSet() {
+		toSerialize["expiresAt"] = o.ExpiresAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCustomerResolveResponseOpenOffers struct {
+	value *GetCustomerResolveResponseOpenOffers
+	isSet bool
+}
+
+func (v NullableGetCustomerResolveResponseOpenOffers) Get() *GetCustomerResolveResponseOpenOffers {
+	return v.value
+}
+
+func (v *NullableGetCustomerResolveResponseOpenOffers) Set(val *GetCustomerResolveResponseOpenOffers) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCustomerResolveResponseOpenOffers) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCustomerResolveResponseOpenOffers) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCustomerResolveResponseOpenOffers(val *GetCustomerResolveResponseOpenOffers) *NullableGetCustomerResolveResponseOpenOffers {
+	return &NullableGetCustomerResolveResponseOpenOffers{value: val, isSet: true}
+}
+
+func (v NullableGetCustomerResolveResponseOpenOffers) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCustomerResolveResponseOpenOffers) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -3487,7 +6335,7 @@ type ListCustomersItem struct {
 	TotalSpent float32 `json:"totalSpent"`
 	AvatarUrl NullableString `json:"avatarUrl,omitempty"`
 	DisplayName NullableString `json:"displayName,omitempty"`
-	BestRating NullableListCustomersItemBestRating `json:"bestRating,omitempty"`
+	BestRating NullableGetCustomerResolveResponseBestRating `json:"bestRating,omitempty"`
 }
 
 // NewListCustomersItem instantiates a new ListCustomersItem object
@@ -3692,9 +6540,9 @@ func (o *ListCustomersItem) UnsetDisplayName() {
 }
 
 // GetBestRating returns the BestRating field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListCustomersItem) GetBestRating() ListCustomersItemBestRating {
+func (o *ListCustomersItem) GetBestRating() GetCustomerResolveResponseBestRating {
 	if o == nil || o.BestRating.Get() == nil {
-		var ret ListCustomersItemBestRating
+		var ret GetCustomerResolveResponseBestRating
 		return ret
 	}
 	return *o.BestRating.Get()
@@ -3703,7 +6551,7 @@ func (o *ListCustomersItem) GetBestRating() ListCustomersItemBestRating {
 // GetBestRatingOk returns a tuple with the BestRating field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListCustomersItem) GetBestRatingOk() (*ListCustomersItemBestRating, bool) {
+func (o *ListCustomersItem) GetBestRatingOk() (*GetCustomerResolveResponseBestRating, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -3719,8 +6567,8 @@ func (o *ListCustomersItem) HasBestRating() bool {
 	return false
 }
 
-// SetBestRating gets a reference to the given NullableListCustomersItemBestRating and assigns it to the BestRating field.
-func (o *ListCustomersItem) SetBestRating(v ListCustomersItemBestRating) {
+// SetBestRating gets a reference to the given NullableGetCustomerResolveResponseBestRating and assigns it to the BestRating field.
+func (o *ListCustomersItem) SetBestRating(v GetCustomerResolveResponseBestRating) {
 	o.BestRating.Set(&v)
 }
 // SetBestRatingNil sets the value for BestRating to be an explicit nil
@@ -3791,172 +6639,6 @@ func (v NullableListCustomersItem) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListCustomersItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListCustomersItemBestRating struct for ListCustomersItemBestRating
-type ListCustomersItemBestRating struct {
-	Value float32 `json:"value"`
-	Count NullableFloat32 `json:"count,omitempty"`
-	Platform string `json:"platform"`
-}
-
-// NewListCustomersItemBestRating instantiates a new ListCustomersItemBestRating object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListCustomersItemBestRating(value float32, platform string) *ListCustomersItemBestRating {
-	this := ListCustomersItemBestRating{}
-	this.Value = value
-	this.Platform = platform
-	return &this
-}
-
-// NewListCustomersItemBestRatingWithDefaults instantiates a new ListCustomersItemBestRating object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListCustomersItemBestRatingWithDefaults() *ListCustomersItemBestRating {
-	this := ListCustomersItemBestRating{}
-	return &this
-}
-
-// GetValue returns the Value field value
-func (o *ListCustomersItemBestRating) GetValue() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Value
-}
-
-// GetValueOk returns a tuple with the Value field value
-// and a boolean to check if the value has been set.
-func (o *ListCustomersItemBestRating) GetValueOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Value, true
-}
-
-// SetValue sets field value
-func (o *ListCustomersItemBestRating) SetValue(v float32) {
-	o.Value = v
-}
-
-// GetCount returns the Count field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListCustomersItemBestRating) GetCount() float32 {
-	if o == nil || o.Count.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Count.Get()
-}
-
-// GetCountOk returns a tuple with the Count field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListCustomersItemBestRating) GetCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Count.Get(), o.Count.IsSet()
-}
-
-// HasCount returns a boolean if a field has been set.
-func (o *ListCustomersItemBestRating) HasCount() bool {
-	if o != nil && o.Count.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCount gets a reference to the given NullableFloat32 and assigns it to the Count field.
-func (o *ListCustomersItemBestRating) SetCount(v float32) {
-	o.Count.Set(&v)
-}
-// SetCountNil sets the value for Count to be an explicit nil
-func (o *ListCustomersItemBestRating) SetCountNil() {
-	o.Count.Set(nil)
-}
-
-// UnsetCount ensures that no value is present for Count, not even an explicit nil
-func (o *ListCustomersItemBestRating) UnsetCount() {
-	o.Count.Unset()
-}
-
-// GetPlatform returns the Platform field value
-func (o *ListCustomersItemBestRating) GetPlatform() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Platform
-}
-
-// GetPlatformOk returns a tuple with the Platform field value
-// and a boolean to check if the value has been set.
-func (o *ListCustomersItemBestRating) GetPlatformOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Platform, true
-}
-
-// SetPlatform sets field value
-func (o *ListCustomersItemBestRating) SetPlatform(v string) {
-	o.Platform = v
-}
-
-func (o ListCustomersItemBestRating) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["value"] = o.Value
-	}
-	if o.Count.IsSet() {
-		toSerialize["count"] = o.Count.Get()
-	}
-	if true {
-		toSerialize["platform"] = o.Platform
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListCustomersItemBestRating struct {
-	value *ListCustomersItemBestRating
-	isSet bool
-}
-
-func (v NullableListCustomersItemBestRating) Get() *ListCustomersItemBestRating {
-	return v.value
-}
-
-func (v *NullableListCustomersItemBestRating) Set(val *ListCustomersItemBestRating) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListCustomersItemBestRating) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListCustomersItemBestRating) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListCustomersItemBestRating(val *ListCustomersItemBestRating) *NullableListCustomersItemBestRating {
-	return &NullableListCustomersItemBestRating{value: val, isSet: true}
-}
-
-func (v NullableListCustomersItemBestRating) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListCustomersItemBestRating) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -4122,6 +6804,140 @@ func (v NullableListCustomersResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListCustomersResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateCustomerFlagRequest struct for UpdateCustomerFlagRequest
+type UpdateCustomerFlagRequest struct {
+	Vip *bool `json:"vip,omitempty"`
+	Problem *bool `json:"problem,omitempty"`
+}
+
+// NewUpdateCustomerFlagRequest instantiates a new UpdateCustomerFlagRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateCustomerFlagRequest() *UpdateCustomerFlagRequest {
+	this := UpdateCustomerFlagRequest{}
+	return &this
+}
+
+// NewUpdateCustomerFlagRequestWithDefaults instantiates a new UpdateCustomerFlagRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateCustomerFlagRequestWithDefaults() *UpdateCustomerFlagRequest {
+	this := UpdateCustomerFlagRequest{}
+	return &this
+}
+
+// GetVip returns the Vip field value if set, zero value otherwise.
+func (o *UpdateCustomerFlagRequest) GetVip() bool {
+	if o == nil || o.Vip == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Vip
+}
+
+// GetVipOk returns a tuple with the Vip field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateCustomerFlagRequest) GetVipOk() (*bool, bool) {
+	if o == nil || o.Vip == nil {
+		return nil, false
+	}
+	return o.Vip, true
+}
+
+// HasVip returns a boolean if a field has been set.
+func (o *UpdateCustomerFlagRequest) HasVip() bool {
+	if o != nil && o.Vip != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetVip gets a reference to the given bool and assigns it to the Vip field.
+func (o *UpdateCustomerFlagRequest) SetVip(v bool) {
+	o.Vip = &v
+}
+
+// GetProblem returns the Problem field value if set, zero value otherwise.
+func (o *UpdateCustomerFlagRequest) GetProblem() bool {
+	if o == nil || o.Problem == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Problem
+}
+
+// GetProblemOk returns a tuple with the Problem field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateCustomerFlagRequest) GetProblemOk() (*bool, bool) {
+	if o == nil || o.Problem == nil {
+		return nil, false
+	}
+	return o.Problem, true
+}
+
+// HasProblem returns a boolean if a field has been set.
+func (o *UpdateCustomerFlagRequest) HasProblem() bool {
+	if o != nil && o.Problem != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetProblem gets a reference to the given bool and assigns it to the Problem field.
+func (o *UpdateCustomerFlagRequest) SetProblem(v bool) {
+	o.Problem = &v
+}
+
+func (o UpdateCustomerFlagRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Vip != nil {
+		toSerialize["vip"] = o.Vip
+	}
+	if o.Problem != nil {
+		toSerialize["problem"] = o.Problem
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateCustomerFlagRequest struct {
+	value *UpdateCustomerFlagRequest
+	isSet bool
+}
+
+func (v NullableUpdateCustomerFlagRequest) Get() *UpdateCustomerFlagRequest {
+	return v.value
+}
+
+func (v *NullableUpdateCustomerFlagRequest) Set(val *UpdateCustomerFlagRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateCustomerFlagRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateCustomerFlagRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateCustomerFlagRequest(val *UpdateCustomerFlagRequest) *NullableUpdateCustomerFlagRequest {
+	return &NullableUpdateCustomerFlagRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateCustomerFlagRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateCustomerFlagRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

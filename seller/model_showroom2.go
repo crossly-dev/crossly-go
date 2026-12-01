@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -4006,8 +4006,8 @@ const (
 	UPDATESHOWROOM2RESPONSEDATASETTINGSGROUPBYITEM_title UpdateShowroom2ResponseDataSettingsGroupByItem = "title"
 	UPDATESHOWROOM2RESPONSEDATASETTINGSGROUPBYITEM_valueOption UpdateShowroom2ResponseDataSettingsGroupByItem = "value"
 	UPDATESHOWROOM2RESPONSEDATASETTINGSGROUPBYITEM_set UpdateShowroom2ResponseDataSettingsGroupByItem = "set"
-	UPDATESHOWROOM2RESPONSEDATASETTINGSGROUPBYITEM_team UpdateShowroom2ResponseDataSettingsGroupByItem = "team"
 	UPDATESHOWROOM2RESPONSEDATASETTINGSGROUPBYITEM_year UpdateShowroom2ResponseDataSettingsGroupByItem = "year"
+	UPDATESHOWROOM2RESPONSEDATASETTINGSGROUPBYITEM_team UpdateShowroom2ResponseDataSettingsGroupByItem = "team"
 	UPDATESHOWROOM2RESPONSEDATASETTINGSGROUPBYITEM_grade UpdateShowroom2ResponseDataSettingsGroupByItem = "grade"
 	UPDATESHOWROOM2RESPONSEDATASETTINGSGROUPBYITEM_game UpdateShowroom2ResponseDataSettingsGroupByItem = "game"
 	UPDATESHOWROOM2RESPONSEDATASETTINGSGROUPBYITEM_franchise UpdateShowroom2ResponseDataSettingsGroupByItem = "franchise"
@@ -4027,8 +4027,8 @@ var AllowedUpdateShowroom2ResponseDataSettingsGroupByItemEnumValues = []UpdateSh
 	"title",
 	"value",
 	"set",
-	"team",
 	"year",
+	"team",
 	"grade",
 	"game",
 	"franchise",
@@ -4250,8 +4250,8 @@ const (
 	UPDATESHOWROOM2RESPONSEDATASETTINGSSORTBYITEM_title UpdateShowroom2ResponseDataSettingsSortByItem = "title"
 	UPDATESHOWROOM2RESPONSEDATASETTINGSSORTBYITEM_valueOption UpdateShowroom2ResponseDataSettingsSortByItem = "value"
 	UPDATESHOWROOM2RESPONSEDATASETTINGSSORTBYITEM_set UpdateShowroom2ResponseDataSettingsSortByItem = "set"
-	UPDATESHOWROOM2RESPONSEDATASETTINGSSORTBYITEM_team UpdateShowroom2ResponseDataSettingsSortByItem = "team"
 	UPDATESHOWROOM2RESPONSEDATASETTINGSSORTBYITEM_year UpdateShowroom2ResponseDataSettingsSortByItem = "year"
+	UPDATESHOWROOM2RESPONSEDATASETTINGSSORTBYITEM_team UpdateShowroom2ResponseDataSettingsSortByItem = "team"
 	UPDATESHOWROOM2RESPONSEDATASETTINGSSORTBYITEM_grade UpdateShowroom2ResponseDataSettingsSortByItem = "grade"
 	UPDATESHOWROOM2RESPONSEDATASETTINGSSORTBYITEM_game UpdateShowroom2ResponseDataSettingsSortByItem = "game"
 	UPDATESHOWROOM2RESPONSEDATASETTINGSSORTBYITEM_franchise UpdateShowroom2ResponseDataSettingsSortByItem = "franchise"
@@ -4271,8 +4271,8 @@ var AllowedUpdateShowroom2ResponseDataSettingsSortByItemEnumValues = []UpdateSho
 	"title",
 	"value",
 	"set",
-	"team",
 	"year",
+	"team",
 	"grade",
 	"game",
 	"franchise",

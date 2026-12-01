@@ -79,7 +79,7 @@ Name | Type | Description  | Notes
 
 ## CreateBreakCancel
 
-> UpdateGroupBuyResponse CreateBreakCancel(ctx, id).Execute()
+> DeleteLiveClipResponse CreateBreakCancel(ctx, id).Execute()
 
 Cancel a break before any spot is paid for; after that, refund those orders instead (409).
 
@@ -105,7 +105,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `BreaksApi.CreateBreakCancel``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `CreateBreakCancel`: UpdateGroupBuyResponse
+    // response from `CreateBreakCancel`: DeleteLiveClipResponse
     fmt.Fprintf(os.Stdout, "Response from `BreaksApi.CreateBreakCancel`: %v\n", resp)
 }
 ```
@@ -129,7 +129,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -213,7 +213,7 @@ Name | Type | Description  | Notes
 
 ## CreateBreakOpened
 
-> UpdateGroupBuyResponse CreateBreakOpened(ctx, id).Execute()
+> DeleteLiveClipResponse CreateBreakOpened(ctx, id).Execute()
 
 Mark the product opened on stream.
 
@@ -239,7 +239,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `BreaksApi.CreateBreakOpened``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `CreateBreakOpened`: UpdateGroupBuyResponse
+    // response from `CreateBreakOpened`: DeleteLiveClipResponse
     fmt.Fprintf(os.Stdout, "Response from `BreaksApi.CreateBreakOpened`: %v\n", resp)
 }
 ```
@@ -263,7 +263,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -280,7 +280,7 @@ Name | Type | Description  | Notes
 
 ## CreateBreakSpotHit
 
-> UpdateGroupBuyResponse CreateBreakSpotHit(ctx, id, spotId).CreateBreakSpotHitRequest(createBreakSpotHitRequest).Execute()
+> DeleteLiveClipResponse CreateBreakSpotHit(ctx, id, spotId).CreateBreakSpotHitRequest(createBreakSpotHitRequest).Execute()
 
 Record what a spot pulled.
 
@@ -308,7 +308,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `BreaksApi.CreateBreakSpotHit``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `CreateBreakSpotHit`: UpdateGroupBuyResponse
+    // response from `CreateBreakSpotHit`: DeleteLiveClipResponse
     fmt.Fprintf(os.Stdout, "Response from `BreaksApi.CreateBreakSpotHit`: %v\n", resp)
 }
 ```
@@ -335,7 +335,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 

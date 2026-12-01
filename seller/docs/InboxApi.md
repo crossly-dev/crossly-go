@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateInboxAiSuggest**](InboxApi.md#CreateInboxAiSuggest) | **Post** /v1/inbox/ai-suggest | AI reply suggestion for a conversation.
 [**CreateInboxCannedResponse**](InboxApi.md#CreateInboxCannedResponse) | **Post** /v1/inbox/canned-responses | Create a canned response (added to the end of the list).
-[**CreateInboxConversationBulk**](InboxApi.md#CreateInboxConversationBulk) | **Post** /v1/inbox/conversations/bulk | Bulk mark read / mark unread / soft-delete conversations.
+[**CreateInboxConversationBulk**](InboxApi.md#CreateInboxConversationBulk) | **Post** /v1/inbox/conversations/bulk | Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
 [**CreateInboxConversationBulkAiRespond**](InboxApi.md#CreateInboxConversationBulkAiRespond) | **Post** /v1/inbox/conversations/bulk-ai-respond | AI reply suggestion for multiple conversations — draft or send.
 [**CreateInboxConversationOfferAction**](InboxApi.md#CreateInboxConversationOfferAction) | **Post** /v1/inbox/conversations/{id}/offer-action | Accept / counter / decline an active offer on a conversation.
 [**CreateInboxMessageTriage**](InboxApi.md#CreateInboxMessageTriage) | **Post** /v1/inbox/messages/{id}/triage | Manually re-triage a buyer message.
@@ -18,15 +18,18 @@ Method | HTTP request | Description
 [**CreateVideoRequestUploadUrl**](InboxApi.md#CreateVideoRequestUploadUrl) | **Post** /v1/video-requests/upload-url | A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
 [**DeleteInboxCannedResponse**](InboxApi.md#DeleteInboxCannedResponse) | **Delete** /v1/inbox/canned-responses/{id} | Delete a canned response.
 [**GetInbox**](InboxApi.md#GetInbox) | **Get** /v1/inbox/{id} | Get one conversation with its messages and the item it is about (itemTitle, itemThumbnail, itemPrice, itemCurrency, itemUrl on the platform, listingId in Crossly, crosslyListingSlug, canSendOffer). An offer made in the thread is a message with offerAmount + offerStatus.
+[**GetInboxAssignee**](InboxApi.md#GetInboxAssignee) | **Get** /v1/inbox/assignees | Who a conversation can be assigned to: the account owner and every active teammate.
 [**GetInboxCannedResponse**](InboxApi.md#GetInboxCannedResponse) | **Get** /v1/inbox/canned-responses | List canned responses in the seller&#39;s order.
 [**GetInboxConversationMessage**](InboxApi.md#GetInboxConversationMessage) | **Get** /v1/inbox/conversations/{id}/messages | Paginated messages for a conversation.
 [**GetInboxConversationUnreadCount**](InboxApi.md#GetInboxConversationUnreadCount) | **Get** /v1/inbox/conversations/unread-count | Unread conversation count (threads only; /v1/inbox/counts adds offers).
 [**GetInboxCount**](InboxApi.md#GetInboxCount) | **Get** /v1/inbox/counts | Inbox badges: unread and needs-reply, split into conversations and offers.
-[**ListInbox**](InboxApi.md#ListInbox) | **Get** /v1/inbox | List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts.
+[**GetInboxSetting**](InboxApi.md#GetInboxSetting) | **Get** /v1/inbox/settings | Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+[**ListInbox**](InboxApi.md#ListInbox) | **Get** /v1/inbox | List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts; &#x60;assignee&#x60; (me | none | a user id) and &#x60;snoozed&#x60; to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
 [**ListVideoRequests**](InboxApi.md#ListVideoRequests) | **Get** /v1/video-requests | Buyers asking for a video of your items. status: open (default), answered, declined or all.
 [**UpdateInboxCannedResponse**](InboxApi.md#UpdateInboxCannedResponse) | **Put** /v1/inbox/canned-responses/{id} | Update a canned response.
 [**UpdateInboxCannedResponseOrder**](InboxApi.md#UpdateInboxCannedResponseOrder) | **Put** /v1/inbox/canned-responses/order | Reorder canned responses.
-[**UpdateInboxConversation**](InboxApi.md#UpdateInboxConversation) | **Patch** /v1/inbox/conversations/{id} | Mark read / change status / close conversation.
+[**UpdateInboxConversation**](InboxApi.md#UpdateInboxConversation) | **Patch** /v1/inbox/conversations/{id} | Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null &#x3D; unassign) or snooze it (snoozedUntil ISO, null &#x3D; bring it back).
+[**UpdateInboxSetting**](InboxApi.md#UpdateInboxSetting) | **Put** /v1/inbox/settings | Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
 
 
 
@@ -160,7 +163,7 @@ Name | Type | Description  | Notes
 
 > CreateInboxConversationBulkResponse CreateInboxConversationBulk(ctx).CreateInboxConversationBulkRequest(createInboxConversationBulkRequest).Execute()
 
-Bulk mark read / mark unread / soft-delete conversations.
+Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
 
 ### Example
 
@@ -958,6 +961,64 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetInboxAssignee
+
+> GetInboxAssigneeResponse GetInboxAssignee(ctx).Execute()
+
+Who a conversation can be assigned to: the account owner and every active teammate.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InboxApi.GetInboxAssignee(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.GetInboxAssignee``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetInboxAssignee`: GetInboxAssigneeResponse
+    fmt.Fprintf(os.Stdout, "Response from `InboxApi.GetInboxAssignee`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetInboxAssigneeRequest struct via the builder pattern
+
+
+### Return type
+
+**GetInboxAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## GetInboxCannedResponse
 
 > GetInboxCannedResponseResponse GetInboxCannedResponse(ctx).Execute()
@@ -1199,11 +1260,69 @@ Other parameters are passed through a pointer to a apiGetInboxCountRequest struc
 [[Back to README]](../README.md)
 
 
+## GetInboxSetting
+
+> GetInboxSettingResponse GetInboxSetting(ctx).Execute()
+
+Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InboxApi.GetInboxSetting(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.GetInboxSetting``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetInboxSetting`: GetInboxSettingResponse
+    fmt.Fprintf(os.Stdout, "Response from `InboxApi.GetInboxSetting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetInboxSettingRequest struct via the builder pattern
+
+
+### Return type
+
+**GetInboxSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## ListInbox
 
-> ListInboxResponse ListInbox(ctx).Page(page).Limit(limit).Filter(filter).Execute()
+> ListInboxResponse ListInbox(ctx).Page(page).Limit(limit).Filter(filter).Assignee(assignee).Snoozed(snoozed).Execute()
 
-List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts.
+List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts; `assignee` (me | none | a user id) and `snoozed` to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
 
 ### Example
 
@@ -1221,10 +1340,12 @@ func main() {
     page := int32(56) // int32 |  (optional) (default to 1)
     limit := int32(56) // int32 |  (optional) (default to 25)
     filter := "filter_example" // string | unread | needs_reply (services/inbox/attention.ts). Omit for all. (optional)
+    assignee := "assignee_example" // string | me (the caller) | none (unassigned) | a user id. (optional)
+    snoozed := true // bool | true = only threads snoozed until later. Otherwise snoozed threads are left out until they wake. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InboxApi.ListInbox(context.Background()).Page(page).Limit(limit).Filter(filter).Execute()
+    resp, r, err := apiClient.InboxApi.ListInbox(context.Background()).Page(page).Limit(limit).Filter(filter).Assignee(assignee).Snoozed(snoozed).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.ListInbox``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1248,6 +1369,8 @@ Name | Type | Description  | Notes
  **page** | **int32** |  | [default to 1]
  **limit** | **int32** |  | [default to 25]
  **filter** | **string** | unread | needs_reply (services/inbox/attention.ts). Omit for all. | 
+ **assignee** | **string** | me (the caller) | none (unassigned) | a user id. | 
+ **snoozed** | **bool** | true &#x3D; only threads snoozed until later. Otherwise snoozed threads are left out until they wake. | 
 
 ### Return type
 
@@ -1467,7 +1590,7 @@ Name | Type | Description  | Notes
 
 > UpdateInboxConversationResponse UpdateInboxConversation(ctx, id).UpdateInboxConversationRequest(updateInboxConversationRequest).Execute()
 
-Mark read / change status / close conversation.
+Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null = unassign) or snooze it (snoozedUntil ISO, null = bring it back).
 
 ### Example
 
@@ -1518,6 +1641,69 @@ Name | Type | Description  | Notes
 ### Return type
 
 **UpdateInboxConversationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateInboxSetting
+
+> GetInboxSettingResponse UpdateInboxSetting(ctx).UpdateInboxSettingRequest(updateInboxSettingRequest).Execute()
+
+Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    updateInboxSettingRequest := *openapiclient.NewUpdateInboxSettingRequest() // UpdateInboxSettingRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InboxApi.UpdateInboxSetting(context.Background()).UpdateInboxSettingRequest(updateInboxSettingRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.UpdateInboxSetting``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateInboxSetting`: GetInboxSettingResponse
+    fmt.Fprintf(os.Stdout, "Response from `InboxApi.UpdateInboxSetting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateInboxSettingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateInboxSettingRequest** | **UpdateInboxSettingRequest** |  | 
+
+### Return type
+
+**GetInboxSettingResponse**
 
 ### Authorization
 

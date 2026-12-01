@@ -329,7 +329,7 @@ Name | Type | Description  | Notes
 
 ## CreateSandboxSimulateOrderCancelled
 
-> CreateSandboxSimulateOrderCancelledResponse CreateSandboxSimulateOrderCancelled(ctx).OrderIdReasonRequest(orderIdReasonRequest).Execute()
+> CreateSandboxSimulateOrderCancelledResponse CreateSandboxSimulateOrderCancelled(ctx).CreateSandboxSimulateOrderCancelledRequest(createSandboxSimulateOrderCancelledRequest).Execute()
 
 The buyer or the marketplace cancels an order (order.cancelled).
 
@@ -346,11 +346,11 @@ import (
 )
 
 func main() {
-    orderIdReasonRequest := *openapiclient.NewOrderIdReasonRequest("OrderId_example") // OrderIdReasonRequest | 
+    createSandboxSimulateOrderCancelledRequest := *openapiclient.NewCreateSandboxSimulateOrderCancelledRequest("OrderId_example") // CreateSandboxSimulateOrderCancelledRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateOrderCancelled(context.Background()).OrderIdReasonRequest(orderIdReasonRequest).Execute()
+    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateOrderCancelled(context.Background()).CreateSandboxSimulateOrderCancelledRequest(createSandboxSimulateOrderCancelledRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SandboxApi.CreateSandboxSimulateOrderCancelled``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -371,7 +371,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateOrder
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **orderIdReasonRequest** | **OrderIdReasonRequest** |  | 
+ **createSandboxSimulateOrderCancelledRequest** | **CreateSandboxSimulateOrderCancelledRequest** |  | 
 
 ### Return type
 
@@ -392,7 +392,7 @@ Name | Type | Description  | Notes
 
 ## CreateSandboxSimulateOrderDelivered
 
-> CreateSandboxSimulateOrderDeliveredResponse CreateSandboxSimulateOrderDelivered(ctx).OrderIdReasonRequest(orderIdReasonRequest).Execute()
+> CreateSandboxSimulateOrderDeliveredResponse CreateSandboxSimulateOrderDelivered(ctx).CreateSandboxSimulateOrderCancelledRequest(createSandboxSimulateOrderCancelledRequest).Execute()
 
 The carrier delivers a shipped order (order.delivered).
 
@@ -409,11 +409,11 @@ import (
 )
 
 func main() {
-    orderIdReasonRequest := *openapiclient.NewOrderIdReasonRequest("OrderId_example") // OrderIdReasonRequest | 
+    createSandboxSimulateOrderCancelledRequest := *openapiclient.NewCreateSandboxSimulateOrderCancelledRequest("OrderId_example") // CreateSandboxSimulateOrderCancelledRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateOrderDelivered(context.Background()).OrderIdReasonRequest(orderIdReasonRequest).Execute()
+    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateOrderDelivered(context.Background()).CreateSandboxSimulateOrderCancelledRequest(createSandboxSimulateOrderCancelledRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SandboxApi.CreateSandboxSimulateOrderDelivered``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -434,7 +434,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateOrder
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **orderIdReasonRequest** | **OrderIdReasonRequest** |  | 
+ **createSandboxSimulateOrderCancelledRequest** | **CreateSandboxSimulateOrderCancelledRequest** |  | 
 
 ### Return type
 

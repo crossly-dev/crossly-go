@@ -288,7 +288,7 @@ import (
 )
 
 func main() {
-    includeRevoked := "includeRevoked_example" // string |  (optional)
+    includeRevoked := true // bool |  (optional)
     experienceId := "experienceId_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
@@ -314,7 +314,7 @@ Other parameters are passed through a pointer to a apiListCreatorExperienceKeysR
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **includeRevoked** | **string** |  | 
+ **includeRevoked** | **bool** |  | 
  **experienceId** | **string** |  | 
 
 ### Return type

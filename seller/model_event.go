@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -2737,14 +2737,14 @@ type GetEventPolicyResponseData struct {
 	Matrix []GetEventPolicyResponseDataMatrix `json:"matrix"`
 	Rules []GetEventPolicyResponseDataRules `json:"rules"`
 	Platforms []GetEventPolicyResponseDataPlatforms `json:"platforms"`
-	Apps []IdName `json:"apps"`
+	Apps []ListIntegrationQuickbookTaxCodesItem `json:"apps"`
 }
 
 // NewGetEventPolicyResponseData instantiates a new GetEventPolicyResponseData object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetEventPolicyResponseData(matrix []GetEventPolicyResponseDataMatrix, rules []GetEventPolicyResponseDataRules, platforms []GetEventPolicyResponseDataPlatforms, apps []IdName) *GetEventPolicyResponseData {
+func NewGetEventPolicyResponseData(matrix []GetEventPolicyResponseDataMatrix, rules []GetEventPolicyResponseDataRules, platforms []GetEventPolicyResponseDataPlatforms, apps []ListIntegrationQuickbookTaxCodesItem) *GetEventPolicyResponseData {
 	this := GetEventPolicyResponseData{}
 	this.Matrix = matrix
 	this.Rules = rules
@@ -2834,9 +2834,9 @@ func (o *GetEventPolicyResponseData) SetPlatforms(v []GetEventPolicyResponseData
 }
 
 // GetApps returns the Apps field value
-func (o *GetEventPolicyResponseData) GetApps() []IdName {
+func (o *GetEventPolicyResponseData) GetApps() []ListIntegrationQuickbookTaxCodesItem {
 	if o == nil {
-		var ret []IdName
+		var ret []ListIntegrationQuickbookTaxCodesItem
 		return ret
 	}
 
@@ -2845,7 +2845,7 @@ func (o *GetEventPolicyResponseData) GetApps() []IdName {
 
 // GetAppsOk returns a tuple with the Apps field value
 // and a boolean to check if the value has been set.
-func (o *GetEventPolicyResponseData) GetAppsOk() ([]IdName, bool) {
+func (o *GetEventPolicyResponseData) GetAppsOk() ([]ListIntegrationQuickbookTaxCodesItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -2853,7 +2853,7 @@ func (o *GetEventPolicyResponseData) GetAppsOk() ([]IdName, bool) {
 }
 
 // SetApps sets field value
-func (o *GetEventPolicyResponseData) SetApps(v []IdName) {
+func (o *GetEventPolicyResponseData) SetApps(v []ListIntegrationQuickbookTaxCodesItem) {
 	o.Apps = v
 }
 
@@ -3095,13 +3095,13 @@ type GetEventPolicyResponseDataMatrixAllowedItem string
 const (
 	GETEVENTPOLICYRESPONSEDATAMATRIXALLOWEDITEM_RECORD GetEventPolicyResponseDataMatrixAllowedItem = "record"
 	GETEVENTPOLICYRESPONSEDATAMATRIXALLOWEDITEM_IGNORE GetEventPolicyResponseDataMatrixAllowedItem = "ignore"
+	GETEVENTPOLICYRESPONSEDATAMATRIXALLOWEDITEM_NOTIFY GetEventPolicyResponseDataMatrixAllowedItem = "notify"
 	GETEVENTPOLICYRESPONSEDATAMATRIXALLOWEDITEM_REVIEW GetEventPolicyResponseDataMatrixAllowedItem = "review"
 	GETEVENTPOLICYRESPONSEDATAMATRIXALLOWEDITEM_MARK_ENDED GetEventPolicyResponseDataMatrixAllowedItem = "mark_ended"
-	GETEVENTPOLICYRESPONSEDATAMATRIXALLOWEDITEM_NOTIFY GetEventPolicyResponseDataMatrixAllowedItem = "notify"
+	GETEVENTPOLICYRESPONSEDATAMATRIXALLOWEDITEM_IMPORT GetEventPolicyResponseDataMatrixAllowedItem = "import"
 	GETEVENTPOLICYRESPONSEDATAMATRIXALLOWEDITEM_RECORD_AND_DELIST GetEventPolicyResponseDataMatrixAllowedItem = "record_and_delist"
 	GETEVENTPOLICYRESPONSEDATAMATRIXALLOWEDITEM_IMPORT_AND_RECORD GetEventPolicyResponseDataMatrixAllowedItem = "import_and_record"
 	GETEVENTPOLICYRESPONSEDATAMATRIXALLOWEDITEM_MARK_ENDED_AND_DELIST GetEventPolicyResponseDataMatrixAllowedItem = "mark_ended_and_delist"
-	GETEVENTPOLICYRESPONSEDATAMATRIXALLOWEDITEM_IMPORT GetEventPolicyResponseDataMatrixAllowedItem = "import"
 	GETEVENTPOLICYRESPONSEDATAMATRIXALLOWEDITEM_APPLY GetEventPolicyResponseDataMatrixAllowedItem = "apply"
 	GETEVENTPOLICYRESPONSEDATAMATRIXALLOWEDITEM_APPLY_AND_RESTOCK GetEventPolicyResponseDataMatrixAllowedItem = "apply_and_restock"
 )
@@ -3110,13 +3110,13 @@ const (
 var AllowedGetEventPolicyResponseDataMatrixAllowedItemEnumValues = []GetEventPolicyResponseDataMatrixAllowedItem{
 	"record",
 	"ignore",
+	"notify",
 	"review",
 	"mark_ended",
-	"notify",
+	"import",
 	"record_and_delist",
 	"import_and_record",
 	"mark_ended_and_delist",
-	"import",
 	"apply",
 	"apply_and_restock",
 }

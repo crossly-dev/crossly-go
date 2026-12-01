@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1939,11 +1939,12 @@ type GetMarketProductResponseDataProduct struct {
 	CreatedAt time.Time `json:"createdAt"`
 	Status string `json:"status"`
 	RetailCents NullableFloat32 `json:"retailCents,omitempty"`
+	ExternalId NullableString `json:"externalId,omitempty"`
+	ApprovedAt NullableTime `json:"approvedAt,omitempty"`
 	ImageUrl NullableString `json:"imageUrl,omitempty"`
+	Featured bool `json:"featured"`
 	CategorySlug string `json:"categorySlug"`
 	ApprovedByUserId NullableString `json:"approvedByUserId,omitempty"`
-	ApprovedAt NullableTime `json:"approvedAt,omitempty"`
-	ExternalId NullableString `json:"externalId,omitempty"`
 	Model NullableString `json:"model,omitempty"`
 	Colorway NullableString `json:"colorway,omitempty"`
 	StyleCode NullableString `json:"styleCode,omitempty"`
@@ -1958,7 +1959,6 @@ type GetMarketProductResponseDataProduct struct {
 	PreferredProviderSlug NullableString `json:"preferredProviderSlug,omitempty"`
 	AllowPreBid bool `json:"allowPreBid"`
 	PreBidOpensAt NullableTime `json:"preBidOpensAt,omitempty"`
-	Featured bool `json:"featured"`
 	ExternalSource NullableString `json:"externalSource,omitempty"`
 	ExternalSyncedAt NullableTime `json:"externalSyncedAt,omitempty"`
 	GradedGradeKeys []string `json:"gradedGradeKeys"`
@@ -1978,18 +1978,18 @@ type GetMarketProductResponseDataProduct struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetMarketProductResponseDataProduct(images GetMarketProductResponseDataProductImages, id string, name string, createdAt time.Time, status string, categorySlug string, proposedVariants []GetMarketProductResponseDataProductProposedVariants, verification map[string]interface{}, allowPreBid bool, featured bool, gradedGradeKeys []string, tradesCount float32, popularity float32, colorFamily []string) *GetMarketProductResponseDataProduct {
+func NewGetMarketProductResponseDataProduct(images GetMarketProductResponseDataProductImages, id string, name string, createdAt time.Time, status string, featured bool, categorySlug string, proposedVariants []GetMarketProductResponseDataProductProposedVariants, verification map[string]interface{}, allowPreBid bool, gradedGradeKeys []string, tradesCount float32, popularity float32, colorFamily []string) *GetMarketProductResponseDataProduct {
 	this := GetMarketProductResponseDataProduct{}
 	this.Images = images
 	this.Id = id
 	this.Name = name
 	this.CreatedAt = createdAt
 	this.Status = status
+	this.Featured = featured
 	this.CategorySlug = categorySlug
 	this.ProposedVariants = proposedVariants
 	this.Verification = verification
 	this.AllowPreBid = allowPreBid
-	this.Featured = featured
 	this.GradedGradeKeys = gradedGradeKeys
 	this.TradesCount = tradesCount
 	this.Popularity = popularity
@@ -2209,6 +2209,90 @@ func (o *GetMarketProductResponseDataProduct) UnsetRetailCents() {
 	o.RetailCents.Unset()
 }
 
+// GetExternalId returns the ExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetMarketProductResponseDataProduct) GetExternalId() string {
+	if o == nil || o.ExternalId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ExternalId.Get()
+}
+
+// GetExternalIdOk returns a tuple with the ExternalId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetMarketProductResponseDataProduct) GetExternalIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ExternalId.Get(), o.ExternalId.IsSet()
+}
+
+// HasExternalId returns a boolean if a field has been set.
+func (o *GetMarketProductResponseDataProduct) HasExternalId() bool {
+	if o != nil && o.ExternalId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExternalId gets a reference to the given NullableString and assigns it to the ExternalId field.
+func (o *GetMarketProductResponseDataProduct) SetExternalId(v string) {
+	o.ExternalId.Set(&v)
+}
+// SetExternalIdNil sets the value for ExternalId to be an explicit nil
+func (o *GetMarketProductResponseDataProduct) SetExternalIdNil() {
+	o.ExternalId.Set(nil)
+}
+
+// UnsetExternalId ensures that no value is present for ExternalId, not even an explicit nil
+func (o *GetMarketProductResponseDataProduct) UnsetExternalId() {
+	o.ExternalId.Unset()
+}
+
+// GetApprovedAt returns the ApprovedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetMarketProductResponseDataProduct) GetApprovedAt() time.Time {
+	if o == nil || o.ApprovedAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.ApprovedAt.Get()
+}
+
+// GetApprovedAtOk returns a tuple with the ApprovedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetMarketProductResponseDataProduct) GetApprovedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ApprovedAt.Get(), o.ApprovedAt.IsSet()
+}
+
+// HasApprovedAt returns a boolean if a field has been set.
+func (o *GetMarketProductResponseDataProduct) HasApprovedAt() bool {
+	if o != nil && o.ApprovedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetApprovedAt gets a reference to the given NullableTime and assigns it to the ApprovedAt field.
+func (o *GetMarketProductResponseDataProduct) SetApprovedAt(v time.Time) {
+	o.ApprovedAt.Set(&v)
+}
+// SetApprovedAtNil sets the value for ApprovedAt to be an explicit nil
+func (o *GetMarketProductResponseDataProduct) SetApprovedAtNil() {
+	o.ApprovedAt.Set(nil)
+}
+
+// UnsetApprovedAt ensures that no value is present for ApprovedAt, not even an explicit nil
+func (o *GetMarketProductResponseDataProduct) UnsetApprovedAt() {
+	o.ApprovedAt.Unset()
+}
+
 // GetImageUrl returns the ImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GetMarketProductResponseDataProduct) GetImageUrl() string {
 	if o == nil || o.ImageUrl.Get() == nil {
@@ -2249,6 +2333,30 @@ func (o *GetMarketProductResponseDataProduct) SetImageUrlNil() {
 // UnsetImageUrl ensures that no value is present for ImageUrl, not even an explicit nil
 func (o *GetMarketProductResponseDataProduct) UnsetImageUrl() {
 	o.ImageUrl.Unset()
+}
+
+// GetFeatured returns the Featured field value
+func (o *GetMarketProductResponseDataProduct) GetFeatured() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Featured
+}
+
+// GetFeaturedOk returns a tuple with the Featured field value
+// and a boolean to check if the value has been set.
+func (o *GetMarketProductResponseDataProduct) GetFeaturedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Featured, true
+}
+
+// SetFeatured sets field value
+func (o *GetMarketProductResponseDataProduct) SetFeatured(v bool) {
+	o.Featured = v
 }
 
 // GetCategorySlug returns the CategorySlug field value
@@ -2315,90 +2423,6 @@ func (o *GetMarketProductResponseDataProduct) SetApprovedByUserIdNil() {
 // UnsetApprovedByUserId ensures that no value is present for ApprovedByUserId, not even an explicit nil
 func (o *GetMarketProductResponseDataProduct) UnsetApprovedByUserId() {
 	o.ApprovedByUserId.Unset()
-}
-
-// GetApprovedAt returns the ApprovedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetMarketProductResponseDataProduct) GetApprovedAt() time.Time {
-	if o == nil || o.ApprovedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.ApprovedAt.Get()
-}
-
-// GetApprovedAtOk returns a tuple with the ApprovedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetMarketProductResponseDataProduct) GetApprovedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ApprovedAt.Get(), o.ApprovedAt.IsSet()
-}
-
-// HasApprovedAt returns a boolean if a field has been set.
-func (o *GetMarketProductResponseDataProduct) HasApprovedAt() bool {
-	if o != nil && o.ApprovedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetApprovedAt gets a reference to the given NullableTime and assigns it to the ApprovedAt field.
-func (o *GetMarketProductResponseDataProduct) SetApprovedAt(v time.Time) {
-	o.ApprovedAt.Set(&v)
-}
-// SetApprovedAtNil sets the value for ApprovedAt to be an explicit nil
-func (o *GetMarketProductResponseDataProduct) SetApprovedAtNil() {
-	o.ApprovedAt.Set(nil)
-}
-
-// UnsetApprovedAt ensures that no value is present for ApprovedAt, not even an explicit nil
-func (o *GetMarketProductResponseDataProduct) UnsetApprovedAt() {
-	o.ApprovedAt.Unset()
-}
-
-// GetExternalId returns the ExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetMarketProductResponseDataProduct) GetExternalId() string {
-	if o == nil || o.ExternalId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ExternalId.Get()
-}
-
-// GetExternalIdOk returns a tuple with the ExternalId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetMarketProductResponseDataProduct) GetExternalIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ExternalId.Get(), o.ExternalId.IsSet()
-}
-
-// HasExternalId returns a boolean if a field has been set.
-func (o *GetMarketProductResponseDataProduct) HasExternalId() bool {
-	if o != nil && o.ExternalId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetExternalId gets a reference to the given NullableString and assigns it to the ExternalId field.
-func (o *GetMarketProductResponseDataProduct) SetExternalId(v string) {
-	o.ExternalId.Set(&v)
-}
-// SetExternalIdNil sets the value for ExternalId to be an explicit nil
-func (o *GetMarketProductResponseDataProduct) SetExternalIdNil() {
-	o.ExternalId.Set(nil)
-}
-
-// UnsetExternalId ensures that no value is present for ExternalId, not even an explicit nil
-func (o *GetMarketProductResponseDataProduct) UnsetExternalId() {
-	o.ExternalId.Unset()
 }
 
 // GetModel returns the Model field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -2926,30 +2950,6 @@ func (o *GetMarketProductResponseDataProduct) UnsetPreBidOpensAt() {
 	o.PreBidOpensAt.Unset()
 }
 
-// GetFeatured returns the Featured field value
-func (o *GetMarketProductResponseDataProduct) GetFeatured() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Featured
-}
-
-// GetFeaturedOk returns a tuple with the Featured field value
-// and a boolean to check if the value has been set.
-func (o *GetMarketProductResponseDataProduct) GetFeaturedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Featured, true
-}
-
-// SetFeatured sets field value
-func (o *GetMarketProductResponseDataProduct) SetFeatured(v bool) {
-	o.Featured = v
-}
-
 // GetExternalSource returns the ExternalSource field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GetMarketProductResponseDataProduct) GetExternalSource() string {
 	if o == nil || o.ExternalSource.Get() == nil {
@@ -3447,20 +3447,23 @@ func (o GetMarketProductResponseDataProduct) MarshalJSON() ([]byte, error) {
 	if o.RetailCents.IsSet() {
 		toSerialize["retailCents"] = o.RetailCents.Get()
 	}
+	if o.ExternalId.IsSet() {
+		toSerialize["externalId"] = o.ExternalId.Get()
+	}
+	if o.ApprovedAt.IsSet() {
+		toSerialize["approvedAt"] = o.ApprovedAt.Get()
+	}
 	if o.ImageUrl.IsSet() {
 		toSerialize["imageUrl"] = o.ImageUrl.Get()
+	}
+	if true {
+		toSerialize["featured"] = o.Featured
 	}
 	if true {
 		toSerialize["categorySlug"] = o.CategorySlug
 	}
 	if o.ApprovedByUserId.IsSet() {
 		toSerialize["approvedByUserId"] = o.ApprovedByUserId.Get()
-	}
-	if o.ApprovedAt.IsSet() {
-		toSerialize["approvedAt"] = o.ApprovedAt.Get()
-	}
-	if o.ExternalId.IsSet() {
-		toSerialize["externalId"] = o.ExternalId.Get()
 	}
 	if o.Model.IsSet() {
 		toSerialize["model"] = o.Model.Get()
@@ -3503,9 +3506,6 @@ func (o GetMarketProductResponseDataProduct) MarshalJSON() ([]byte, error) {
 	}
 	if o.PreBidOpensAt.IsSet() {
 		toSerialize["preBidOpensAt"] = o.PreBidOpensAt.Get()
-	}
-	if true {
-		toSerialize["featured"] = o.Featured
 	}
 	if o.ExternalSource.IsSet() {
 		toSerialize["externalSource"] = o.ExternalSource.Get()
@@ -3849,8 +3849,8 @@ type GetMarketProductResponseDataVariants struct {
 	Id string `json:"id"`
 	Label string `json:"label"`
 	SortKey float32 `json:"sortKey"`
-	SkuId string `json:"skuId"`
 	ExternalId NullableString `json:"externalId,omitempty"`
+	SkuId string `json:"skuId"`
 	ExternalSource NullableString `json:"externalSource,omitempty"`
 	ExternalSyncedAt NullableTime `json:"externalSyncedAt,omitempty"`
 	LastSaleCents NullableFloat32 `json:"lastSaleCents,omitempty"`
@@ -3954,30 +3954,6 @@ func (o *GetMarketProductResponseDataVariants) SetSortKey(v float32) {
 	o.SortKey = v
 }
 
-// GetSkuId returns the SkuId field value
-func (o *GetMarketProductResponseDataVariants) GetSkuId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SkuId
-}
-
-// GetSkuIdOk returns a tuple with the SkuId field value
-// and a boolean to check if the value has been set.
-func (o *GetMarketProductResponseDataVariants) GetSkuIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SkuId, true
-}
-
-// SetSkuId sets field value
-func (o *GetMarketProductResponseDataVariants) SetSkuId(v string) {
-	o.SkuId = v
-}
-
 // GetExternalId returns the ExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GetMarketProductResponseDataVariants) GetExternalId() string {
 	if o == nil || o.ExternalId.Get() == nil {
@@ -4018,6 +3994,30 @@ func (o *GetMarketProductResponseDataVariants) SetExternalIdNil() {
 // UnsetExternalId ensures that no value is present for ExternalId, not even an explicit nil
 func (o *GetMarketProductResponseDataVariants) UnsetExternalId() {
 	o.ExternalId.Unset()
+}
+
+// GetSkuId returns the SkuId field value
+func (o *GetMarketProductResponseDataVariants) GetSkuId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SkuId
+}
+
+// GetSkuIdOk returns a tuple with the SkuId field value
+// and a boolean to check if the value has been set.
+func (o *GetMarketProductResponseDataVariants) GetSkuIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SkuId, true
+}
+
+// SetSkuId sets field value
+func (o *GetMarketProductResponseDataVariants) SetSkuId(v string) {
+	o.SkuId = v
 }
 
 // GetExternalSource returns the ExternalSource field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -4307,11 +4307,11 @@ func (o GetMarketProductResponseDataVariants) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["sortKey"] = o.SortKey
 	}
-	if true {
-		toSerialize["skuId"] = o.SkuId
-	}
 	if o.ExternalId.IsSet() {
 		toSerialize["externalId"] = o.ExternalId.Get()
+	}
+	if true {
+		toSerialize["skuId"] = o.SkuId
 	}
 	if o.ExternalSource.IsSet() {
 		toSerialize["externalSource"] = o.ExternalSource.Get()

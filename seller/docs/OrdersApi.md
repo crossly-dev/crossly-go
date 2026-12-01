@@ -6,12 +6,18 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateLiveShipmentLabel**](OrdersApi.md#CreateLiveShipmentLabel) | **Post** /v1/live-shipments/{id}/label | Buy ONE label for a show box, rated for all its orders packed together; every order takes its tracking and the buyer’s extra postage is refunded.
 [**CreateLiveShipmentShip**](OrdersApi.md#CreateLiveShipmentShip) | **Post** /v1/live-shipments/{id}/ship | Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
+[**CreateOrderBulkCancel**](OrdersApi.md#CreateOrderBulkCancel) | **Post** /v1/orders/bulk-cancel | Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
 [**CreateOrderBulkDelete**](OrdersApi.md#CreateOrderBulkDelete) | **Post** /v1/orders/bulk-delete | Bulk soft- or hard-delete orders by id.
 [**CreateOrderBulkExport**](OrdersApi.md#CreateOrderBulkExport) | **Post** /v1/orders/bulk-export | Bulk export selected orders as CSV.
+[**CreateOrderBulkMarkCompleted**](OrdersApi.md#CreateOrderBulkMarkCompleted) | **Post** /v1/orders/bulk-mark-completed | Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+[**CreateOrderBulkMarkDelivered**](OrdersApi.md#CreateOrderBulkMarkDelivered) | **Post** /v1/orders/bulk-mark-delivered | Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
 [**CreateOrderBulkMarkDisputed**](OrdersApi.md#CreateOrderBulkMarkDisputed) | **Post** /v1/orders/bulk-mark-disputed | Bulk mark orders as disputed with a shared reason.
 [**CreateOrderBulkMarkShipped**](OrdersApi.md#CreateOrderBulkMarkShipped) | **Post** /v1/orders/bulk-mark-shipped | Bulk flip status&#x3D;shipped, clear the reserved-stock marker, and notify each platform.
+[**CreateOrderBulkMessage**](OrdersApi.md#CreateOrderBulkMessage) | **Post** /v1/orders/bulk-message | Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order&#39;s channel or its existing conversation. Per-order results.
 [**CreateOrderBulkPackingSlip**](OrdersApi.md#CreateOrderBulkPackingSlip) | **Post** /v1/orders/bulk-packing-slips | Bulk packing slips PDF.
+[**CreateOrderBulkReprintLabel**](OrdersApi.md#CreateOrderBulkReprintLabel) | **Post** /v1/orders/bulk-reprint-labels | One PDF of the selected orders&#39; existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
 [**CreateOrderCancel**](OrdersApi.md#CreateOrderCancel) | **Post** /v1/orders/{id}/cancel | Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
+[**CreateOrderCancelRequestRespond**](OrdersApi.md#CreateOrderCancelRequestRespond) | **Post** /v1/orders/{id}/cancel-request/respond | Approve or decline the buyer&#39;s cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
 [**CreateOrderCorrectTracking**](OrdersApi.md#CreateOrderCorrectTracking) | **Post** /v1/orders/{id}/correct-tracking | Correct a wrong tracking number the marketplace already holds.
 [**CreateOrderDispute**](OrdersApi.md#CreateOrderDispute) | **Post** /v1/orders/{id}/dispute | Flag an order as disputed.
 [**CreateOrderImport**](OrdersApi.md#CreateOrderImport) | **Post** /v1/orders/import | Manually (re-)pull one or more connected platforms&#39; order history for a day-window.
@@ -21,7 +27,7 @@ Method | HTTP request | Description
 [**CreateOrderLinkListing**](OrdersApi.md#CreateOrderLinkListing) | **Post** /v1/orders/{id}/link-listing | Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
 [**CreateOrderMessage**](OrdersApi.md#CreateOrderMessage) | **Post** /v1/orders/{id}/message | Message the order&#39;s buyer on the marketplace.
 [**CreateOrderOrderChat**](OrdersApi.md#CreateOrderOrderChat) | **Post** /v1/orders/{id}/order-chat | Send a message to the order&#39;s buyer chat on the marketplace. Mirrored into the Crossly inbox.
-[**CreateOrderPackScan**](OrdersApi.md#CreateOrderPackScan) | **Post** /v1/orders/{id}/pack-scan | Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
+[**CreateOrderPackScan**](OrdersApi.md#CreateOrderPackScan) | **Post** /v1/orders/{id}/pack-scan | Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
 [**CreateOrderPickup**](OrdersApi.md#CreateOrderPickup) | **Post** /v1/orders/pickups | Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
 [**CreateOrderPickupLabel**](OrdersApi.md#CreateOrderPickupLabel) | **Post** /v1/orders/{id}/pickup-label | Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 [**CreateOrderPlatformLabelPackage**](OrdersApi.md#CreateOrderPlatformLabelPackage) | **Post** /v1/orders/{id}/platform-label/package | Save the package (weight oz, box inches) the marketplace prices the label from.
@@ -35,6 +41,7 @@ Method | HTTP request | Description
 [**CreateOrderRefundById**](OrdersApi.md#CreateOrderRefundById) | **Post** /v1/orders/{id}/refunds | Refund an order, in full or in part. &#x60;amount&#x60; is dollars; omit it for everything left (or the line items&#39; value). Crossly-marketplace orders refund the buyer&#39;s card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order&#39;s status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
 [**CreateOrderRefundResolve**](OrdersApi.md#CreateOrderRefundResolve) | **Post** /v1/orders/{id}/refunds/{refundId}/resolve | Settle an &#x60;unverified&#x60; refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead.
 [**CreateOrderScanForm**](OrdersApi.md#CreateOrderScanForm) | **Post** /v1/orders/scan-forms | Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
+[**CreateOrderShipGroupLabel**](OrdersApi.md#CreateOrderShipGroupLabel) | **Post** /v1/orders/ship-groups/{key}/label | Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member&#39;s marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
 [**CreateOrderTracking**](OrdersApi.md#CreateOrderTracking) | **Post** /v1/orders/{id}/tracking | Submit tracking number + carrier and notify the platform.
 [**CreateOrderWhatnotLabel**](OrdersApi.md#CreateOrderWhatnotLabel) | **Post** /v1/orders/{id}/whatnot/label | Generate the Whatnot shipping label and record it on the order.
 [**CreateOrderWhatnotPackage**](OrdersApi.md#CreateOrderWhatnotPackage) | **Post** /v1/orders/{id}/whatnot/package | Save a Whatnot shipment package (weight oz, box inches).
@@ -54,6 +61,7 @@ Method | HTTP request | Description
 [**GetDeviceScale**](OrdersApi.md#GetDeviceScale) | **Get** /v1/devices/scale | Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
 [**GetOrder**](OrdersApi.md#GetOrder) | **Get** /v1/orders/{id} | Get one order, with its sale price, fees, SKU and line items.
 [**GetOrderCancelEligibility**](OrdersApi.md#GetOrderCancelEligibility) | **Get** /v1/orders/{id}/cancel-eligibility | Whether this order can be cancelled, and which reason codes the marketplace accepts.
+[**GetOrderCancelRequest**](OrdersApi.md#GetOrderCancelRequest) | **Get** /v1/orders/{id}/cancel-request | The buyer&#39;s cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
 [**GetOrderCount**](OrdersApi.md#GetOrderCount) | **Get** /v1/orders/counts | Tab badge counts by status.
 [**GetOrderDeliveryPhoto**](OrdersApi.md#GetOrderDeliveryPhoto) | **Get** /v1/orders/{id}/delivery-photo | The courier&#39;s delivery photo for this order, pulled automatically, with where it came from.
 [**GetOrderEvidence**](OrdersApi.md#GetOrderEvidence) | **Get** /v1/orders/{id}/evidence | Everything recorded about how this order was packed and how it arrived.
@@ -69,7 +77,9 @@ Method | HTTP request | Description
 [**GetOrderRefundOption**](OrdersApi.md#GetOrderRefundOption) | **Get** /v1/orders/{id}/refund-options | What a refund on this order may be, from the platform&#39;s declared capability: whether Crossly can refund it at all, full and/or partial, what a partial is measured against (total &#x3D; what the buyer paid, item &#x3D; the item price only), whether it may precede shipment, the platform&#39;s own reason keys (when listed, a refund&#39;s reason must be one of them), whether a comment is sent, whether the refund IS cancelling the sale (cancelsSale: Mercari, full only), whether the window closes when the order completes (untilCompleted; windowClosed &#x3D; it has) and a one-line note on what the platform does not allow.
 [**GetOrderSalesTax**](OrdersApi.md#GetOrderSalesTax) | **Get** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 [**GetOrderScanForm**](OrdersApi.md#GetOrderScanForm) | **Get** /v1/orders/scan-forms/{id} | One SCAN form; a queued form is re-read from the carrier and its PDF appears once built.
+[**GetOrderShipGroup**](OrdersApi.md#GetOrderShipGroup) | **Get** /v1/orders/ship-groups/{key} | One ship-together group. 404 once a member shipped or was cancelled.
 [**GetOrderShipment**](OrdersApi.md#GetOrderShipment) | **Get** /v1/orders/{id}/shipments | List the parcels an order shipped in.
+[**GetOrderShippingProtection**](OrdersApi.md#GetOrderShippingProtection) | **Get** /v1/orders/{id}/shipping-protection | Insurance, signature and customs starting values for a Crossly Shipping label.
 [**GetOrderSuggestedParcel**](OrdersApi.md#GetOrderSuggestedParcel) | **Get** /v1/orders/{id}/suggested-parcel | The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
 [**GetOrderWhatnotPackingSlip**](OrdersApi.md#GetOrderWhatnotPackingSlip) | **Get** /v1/orders/{id}/whatnot/packing-slip | A fresh link to Whatnot&#39;s packing slip PDF.
 [**GetOrderWhatnotShipment**](OrdersApi.md#GetOrderWhatnotShipment) | **Get** /v1/orders/{id}/whatnot/shipment | Whatnot shipment for an order (package, label, tracking). Records a label found on it.
@@ -78,10 +88,13 @@ Method | HTTP request | Description
 [**GetRentalInventory**](OrdersApi.md#GetRentalInventory) | **Get** /v1/rentals/inventory/{inventoryItemId} | An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
 [**ListLayaways**](OrdersApi.md#ListLayaways) | **Get** /v1/layaways | Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
 [**ListLiveShipments**](OrdersApi.md#ListLiveShipments) | **Get** /v1/live-shipments | Your show boxes: every buyer’s orders from one live show, to ship together.
+[**ListLiveStreamVaultFulfilment**](OrdersApi.md#ListLiveStreamVaultFulfilment) | **Get** /v1/live-streams/{id}/vault-fulfilment | A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+[**ListOrderCancelRequests**](OrdersApi.md#ListOrderCancelRequests) | **Get** /v1/orders/cancel-requests | Buyer cancel requests still waiting on you, newest first.
 [**ListOrderPickupReady**](OrdersApi.md#ListOrderPickupReady) | **Get** /v1/orders/pickup-ready | Orders with a purchased Crossly Shipping label a courier can collect or a SCAN form can cover, grouped by carrier.
 [**ListOrderPickups**](OrdersApi.md#ListOrderPickups) | **Get** /v1/orders/pickups | Booked carrier pickups, newest first.
 [**ListOrderRefunds**](OrdersApi.md#ListOrderRefunds) | **Get** /v1/orders/{id}/refunds | Every refund requested on this order through the API or a cancel, newest first (amounts in dollars).
 [**ListOrderScanForms**](OrdersApi.md#ListOrderScanForms) | **Get** /v1/orders/scan-forms | SCAN forms, newest first.
+[**ListOrderShipGroups**](OrdersApi.md#ListOrderShipGroups) | **Get** /v1/orders/ship-groups | Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
 [**ListOrderUnits**](OrdersApi.md#ListOrderUnits) | **Get** /v1/orders/{id}/units | List the identified units that shipped on an order.
 [**ListOrders**](OrdersApi.md#ListOrders) | **Get** /v1/orders | List orders, each with its sale price, fees, SKU and line items.
 [**ListRentalHistory**](OrdersApi.md#ListRentalHistory) | **Get** /v1/rentals/history | Active rentals and history, filtered by view, status, dates, item or a search.
@@ -228,6 +241,69 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CreateOrderBulkCancel
+
+> CreateOrderBulkCancelResponse CreateOrderBulkCancel(ctx).CreateOrderBulkCancelRequest(createOrderBulkCancelRequest).Execute()
+
+Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createOrderBulkCancelRequest := *openapiclient.NewCreateOrderBulkCancelRequest([]string{"OrderIds_example"}) // CreateOrderBulkCancelRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.CreateOrderBulkCancel(context.Background()).CreateOrderBulkCancelRequest(createOrderBulkCancelRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderBulkCancel``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateOrderBulkCancel`: CreateOrderBulkCancelResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.CreateOrderBulkCancel`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateOrderBulkCancelRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkCancelRequest** | **CreateOrderBulkCancelRequest** |  | 
+
+### Return type
+
+**CreateOrderBulkCancelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## CreateOrderBulkDelete
 
 > CreateOrderBulkDeleteResponse CreateOrderBulkDelete(ctx).CreateOrderBulkDeleteRequest(createOrderBulkDeleteRequest).Execute()
@@ -340,6 +416,132 @@ Name | Type | Description  | Notes
 ### Return type
 
 **string**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: text/csv, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateOrderBulkMarkCompleted
+
+> CreateOrderBulkMarkCompletedResponse CreateOrderBulkMarkCompleted(ctx).CreateOrderBulkExportRequest(createOrderBulkExportRequest).Execute()
+
+Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createOrderBulkExportRequest := *openapiclient.NewCreateOrderBulkExportRequest([]string{"OrderIds_example"}) // CreateOrderBulkExportRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.CreateOrderBulkMarkCompleted(context.Background()).CreateOrderBulkExportRequest(createOrderBulkExportRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderBulkMarkCompleted``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateOrderBulkMarkCompleted`: CreateOrderBulkMarkCompletedResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.CreateOrderBulkMarkCompleted`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateOrderBulkMarkCompletedRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest** |  | 
+
+### Return type
+
+**CreateOrderBulkMarkCompletedResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateOrderBulkMarkDelivered
+
+> CreateOrderBulkMarkCompletedResponse CreateOrderBulkMarkDelivered(ctx).CreateOrderBulkExportRequest(createOrderBulkExportRequest).Execute()
+
+Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createOrderBulkExportRequest := *openapiclient.NewCreateOrderBulkExportRequest([]string{"OrderIds_example"}) // CreateOrderBulkExportRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.CreateOrderBulkMarkDelivered(context.Background()).CreateOrderBulkExportRequest(createOrderBulkExportRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderBulkMarkDelivered``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateOrderBulkMarkDelivered`: CreateOrderBulkMarkCompletedResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.CreateOrderBulkMarkDelivered`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateOrderBulkMarkDeliveredRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest** |  | 
+
+### Return type
+
+**CreateOrderBulkMarkCompletedResponse**
 
 ### Authorization
 
@@ -480,6 +682,69 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CreateOrderBulkMessage
+
+> CreateOrderBulkMessageResponse CreateOrderBulkMessage(ctx).CreateOrderBulkMessageRequest(createOrderBulkMessageRequest).Execute()
+
+Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order's channel or its existing conversation. Per-order results.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createOrderBulkMessageRequest := *openapiclient.NewCreateOrderBulkMessageRequest([]string{"OrderIds_example"}) // CreateOrderBulkMessageRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.CreateOrderBulkMessage(context.Background()).CreateOrderBulkMessageRequest(createOrderBulkMessageRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderBulkMessage``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateOrderBulkMessage`: CreateOrderBulkMessageResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.CreateOrderBulkMessage`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateOrderBulkMessageRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkMessageRequest** | **CreateOrderBulkMessageRequest** |  | 
+
+### Return type
+
+**CreateOrderBulkMessageResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## CreateOrderBulkPackingSlip
 
 > *os.File CreateOrderBulkPackingSlip(ctx).CreateOrderBulkExportRequest(createOrderBulkExportRequest).Execute()
@@ -525,6 +790,69 @@ Other parameters are passed through a pointer to a apiCreateOrderBulkPackingSlip
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest** |  | 
+
+### Return type
+
+***os.File**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/pdf, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateOrderBulkReprintLabel
+
+> *os.File CreateOrderBulkReprintLabel(ctx).CreateOrderBulkReprintLabelRequest(createOrderBulkReprintLabelRequest).Execute()
+
+One PDF of the selected orders' existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createOrderBulkReprintLabelRequest := *openapiclient.NewCreateOrderBulkReprintLabelRequest([]string{"OrderIds_example"}) // CreateOrderBulkReprintLabelRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.CreateOrderBulkReprintLabel(context.Background()).CreateOrderBulkReprintLabelRequest(createOrderBulkReprintLabelRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderBulkReprintLabel``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateOrderBulkReprintLabel`: *os.File
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.CreateOrderBulkReprintLabel`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateOrderBulkReprintLabelRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkReprintLabelRequest** | **CreateOrderBulkReprintLabelRequest** |  | 
 
 ### Return type
 
@@ -598,6 +926,75 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateOrderCancelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateOrderCancelRequestRespond
+
+> CreateOrderCancelRequestRespondResponse CreateOrderCancelRequestRespond(ctx, id).CreateOrderCancelRequestRespondRequest(createOrderCancelRequestRespondRequest).Execute()
+
+Approve or decline the buyer's cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderCancelRequestRespondRequest := *openapiclient.NewCreateOrderCancelRequestRespondRequest("Decision_example") // CreateOrderCancelRequestRespondRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.CreateOrderCancelRequestRespond(context.Background(), id).CreateOrderCancelRequestRespondRequest(createOrderCancelRequestRespondRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderCancelRequestRespond``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateOrderCancelRequestRespond`: CreateOrderCancelRequestRespondResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.CreateOrderCancelRequestRespond`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateOrderCancelRequestRespondRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **createOrderCancelRequestRespondRequest** | **CreateOrderCancelRequestRespondRequest** |  | 
+
+### Return type
+
+**CreateOrderCancelRequestRespondResponse**
 
 ### Authorization
 
@@ -1235,7 +1632,7 @@ Name | Type | Description  | Notes
 
 > CreateOrderPackScanResponse CreateOrderPackScan(ctx, id).CreateOrderPackScanRequest(createOrderPackScanRequest).Execute()
 
-Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
+Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
 
 ### Example
 
@@ -1840,6 +2237,8 @@ Name | Type | Description  | Notes
 
 Crossly Shipping rate quote for an order.
 
+
+
 ### Example
 
 ```go
@@ -2162,6 +2561,75 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateOrderScanFormResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateOrderShipGroupLabel
+
+> CreateOrderShipGroupLabelResponse CreateOrderShipGroupLabel(ctx, key).CreateOrderShipGroupLabelRequest(createOrderShipGroupLabelRequest).Execute()
+
+Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member's marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    key := "key_example" // string | The group key from GET /v1/orders/ship-groups (a-… or b-…).
+    createOrderShipGroupLabelRequest := *openapiclient.NewCreateOrderShipGroupLabelRequest("RateId_example") // CreateOrderShipGroupLabelRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.CreateOrderShipGroupLabel(context.Background(), key).CreateOrderShipGroupLabelRequest(createOrderShipGroupLabelRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderShipGroupLabel``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateOrderShipGroupLabel`: CreateOrderShipGroupLabelResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.CreateOrderShipGroupLabel`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**key** | **string** | The group key from GET /v1/orders/ship-groups (a-… or b-…). | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateOrderShipGroupLabelRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **createOrderShipGroupLabelRequest** | **CreateOrderShipGroupLabelRequest** |  | 
+
+### Return type
+
+**CreateOrderShipGroupLabelResponse**
 
 ### Authorization
 
@@ -3468,6 +3936,73 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetOrderCancelRequest
+
+> GetOrderCancelRequestResponse GetOrderCancelRequest(ctx, id).Execute()
+
+The buyer's cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.GetOrderCancelRequest(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.GetOrderCancelRequest``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetOrderCancelRequest`: GetOrderCancelRequestResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.GetOrderCancelRequest`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetOrderCancelRequestRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetOrderCancelRequestResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## GetOrderCount
 
 > map[string]float32 GetOrderCount(ctx).Execute()
@@ -4474,6 +5009,73 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetOrderShipGroup
+
+> GetOrderShipGroupResponse GetOrderShipGroup(ctx, key).Execute()
+
+One ship-together group. 404 once a member shipped or was cancelled.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    key := "key_example" // string | The group key from GET /v1/orders/ship-groups (a-… or b-…).
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.GetOrderShipGroup(context.Background(), key).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.GetOrderShipGroup``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetOrderShipGroup`: GetOrderShipGroupResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.GetOrderShipGroup`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**key** | **string** | The group key from GET /v1/orders/ship-groups (a-… or b-…). | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetOrderShipGroupRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetOrderShipGroupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## GetOrderShipment
 
 > GetOrderShipmentResponse GetOrderShipment(ctx, id).Execute()
@@ -4529,6 +5131,75 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetOrderShipmentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetOrderShippingProtection
+
+> GetOrderShippingProtectionResponse GetOrderShippingProtection(ctx, id).Execute()
+
+Insurance, signature and customs starting values for a Crossly Shipping label.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.GetOrderShippingProtection(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.GetOrderShippingProtection``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetOrderShippingProtection`: GetOrderShippingProtectionResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.GetOrderShippingProtection`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetOrderShippingProtectionRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetOrderShippingProtectionResponse**
 
 ### Authorization
 
@@ -5068,6 +5739,131 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ListLiveStreamVaultFulfilment
+
+> ListLiveStreamVaultFulfilmentResponse ListLiveStreamVaultFulfilment(ctx, id).Execute()
+
+A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.ListLiveStreamVaultFulfilment(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.ListLiveStreamVaultFulfilment``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListLiveStreamVaultFulfilment`: ListLiveStreamVaultFulfilmentResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.ListLiveStreamVaultFulfilment`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListLiveStreamVaultFulfilmentRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**ListLiveStreamVaultFulfilmentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListOrderCancelRequests
+
+> ListOrderCancelRequestsResponse ListOrderCancelRequests(ctx).Execute()
+
+Buyer cancel requests still waiting on you, newest first.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.ListOrderCancelRequests(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.ListOrderCancelRequests``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListOrderCancelRequests`: ListOrderCancelRequestsResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.ListOrderCancelRequests`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListOrderCancelRequestsRequest struct via the builder pattern
+
+
+### Return type
+
+**ListOrderCancelRequestsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## ListOrderPickupReady
 
 > ListOrderPickupReadyResponse ListOrderPickupReady(ctx).Execute()
@@ -5295,6 +6091,64 @@ Other parameters are passed through a pointer to a apiListOrderScanFormsRequest 
 ### Return type
 
 **ListOrderScanFormsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListOrderShipGroups
+
+> ListOrderShipGroupsResponse ListOrderShipGroups(ctx).Execute()
+
+Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.ListOrderShipGroups(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.ListOrderShipGroups``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListOrderShipGroups`: ListOrderShipGroupsResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.ListOrderShipGroups`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListOrderShipGroupsRequest struct via the builder pattern
+
+
+### Return type
+
+**ListOrderShipGroupsResponse**
 
 ### Authorization
 

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -966,6 +966,7 @@ type ListConversationsItem struct {
 	ListingId NullableString `json:"listingId,omitempty"`
 	PlatformListingId NullableString `json:"platformListingId,omitempty"`
 	BuyerUsername NullableString `json:"buyerUsername,omitempty"`
+	OrderId NullableString `json:"orderId,omitempty"`
 	PlatformConversationId string `json:"platformConversationId"`
 	BuyerPlatformId NullableString `json:"buyerPlatformId,omitempty"`
 	BuyerAvatarUrl NullableString `json:"buyerAvatarUrl,omitempty"`
@@ -979,6 +980,9 @@ type ListConversationsItem struct {
 	LastMessageAt NullableTime `json:"lastMessageAt,omitempty"`
 	SupersededAt NullableTime `json:"supersededAt,omitempty"`
 	IsStarred bool `json:"isStarred"`
+	AssigneeUserId NullableString `json:"assigneeUserId,omitempty"`
+	SnoozedUntil NullableTime `json:"snoozedUntil,omitempty"`
+	FirstUnansweredAt NullableTime `json:"firstUnansweredAt,omitempty"`
 }
 
 // NewListConversationsItem instantiates a new ListConversationsItem object
@@ -1386,6 +1390,48 @@ func (o *ListConversationsItem) SetBuyerUsernameNil() {
 // UnsetBuyerUsername ensures that no value is present for BuyerUsername, not even an explicit nil
 func (o *ListConversationsItem) UnsetBuyerUsername() {
 	o.BuyerUsername.Unset()
+}
+
+// GetOrderId returns the OrderId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListConversationsItem) GetOrderId() string {
+	if o == nil || o.OrderId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OrderId.Get()
+}
+
+// GetOrderIdOk returns a tuple with the OrderId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListConversationsItem) GetOrderIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OrderId.Get(), o.OrderId.IsSet()
+}
+
+// HasOrderId returns a boolean if a field has been set.
+func (o *ListConversationsItem) HasOrderId() bool {
+	if o != nil && o.OrderId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrderId gets a reference to the given NullableString and assigns it to the OrderId field.
+func (o *ListConversationsItem) SetOrderId(v string) {
+	o.OrderId.Set(&v)
+}
+// SetOrderIdNil sets the value for OrderId to be an explicit nil
+func (o *ListConversationsItem) SetOrderIdNil() {
+	o.OrderId.Set(nil)
+}
+
+// UnsetOrderId ensures that no value is present for OrderId, not even an explicit nil
+func (o *ListConversationsItem) UnsetOrderId() {
+	o.OrderId.Unset()
 }
 
 // GetPlatformConversationId returns the PlatformConversationId field value
@@ -1844,6 +1890,132 @@ func (o *ListConversationsItem) SetIsStarred(v bool) {
 	o.IsStarred = v
 }
 
+// GetAssigneeUserId returns the AssigneeUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListConversationsItem) GetAssigneeUserId() string {
+	if o == nil || o.AssigneeUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AssigneeUserId.Get()
+}
+
+// GetAssigneeUserIdOk returns a tuple with the AssigneeUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListConversationsItem) GetAssigneeUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AssigneeUserId.Get(), o.AssigneeUserId.IsSet()
+}
+
+// HasAssigneeUserId returns a boolean if a field has been set.
+func (o *ListConversationsItem) HasAssigneeUserId() bool {
+	if o != nil && o.AssigneeUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAssigneeUserId gets a reference to the given NullableString and assigns it to the AssigneeUserId field.
+func (o *ListConversationsItem) SetAssigneeUserId(v string) {
+	o.AssigneeUserId.Set(&v)
+}
+// SetAssigneeUserIdNil sets the value for AssigneeUserId to be an explicit nil
+func (o *ListConversationsItem) SetAssigneeUserIdNil() {
+	o.AssigneeUserId.Set(nil)
+}
+
+// UnsetAssigneeUserId ensures that no value is present for AssigneeUserId, not even an explicit nil
+func (o *ListConversationsItem) UnsetAssigneeUserId() {
+	o.AssigneeUserId.Unset()
+}
+
+// GetSnoozedUntil returns the SnoozedUntil field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListConversationsItem) GetSnoozedUntil() time.Time {
+	if o == nil || o.SnoozedUntil.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.SnoozedUntil.Get()
+}
+
+// GetSnoozedUntilOk returns a tuple with the SnoozedUntil field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListConversationsItem) GetSnoozedUntilOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SnoozedUntil.Get(), o.SnoozedUntil.IsSet()
+}
+
+// HasSnoozedUntil returns a boolean if a field has been set.
+func (o *ListConversationsItem) HasSnoozedUntil() bool {
+	if o != nil && o.SnoozedUntil.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSnoozedUntil gets a reference to the given NullableTime and assigns it to the SnoozedUntil field.
+func (o *ListConversationsItem) SetSnoozedUntil(v time.Time) {
+	o.SnoozedUntil.Set(&v)
+}
+// SetSnoozedUntilNil sets the value for SnoozedUntil to be an explicit nil
+func (o *ListConversationsItem) SetSnoozedUntilNil() {
+	o.SnoozedUntil.Set(nil)
+}
+
+// UnsetSnoozedUntil ensures that no value is present for SnoozedUntil, not even an explicit nil
+func (o *ListConversationsItem) UnsetSnoozedUntil() {
+	o.SnoozedUntil.Unset()
+}
+
+// GetFirstUnansweredAt returns the FirstUnansweredAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListConversationsItem) GetFirstUnansweredAt() time.Time {
+	if o == nil || o.FirstUnansweredAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.FirstUnansweredAt.Get()
+}
+
+// GetFirstUnansweredAtOk returns a tuple with the FirstUnansweredAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListConversationsItem) GetFirstUnansweredAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FirstUnansweredAt.Get(), o.FirstUnansweredAt.IsSet()
+}
+
+// HasFirstUnansweredAt returns a boolean if a field has been set.
+func (o *ListConversationsItem) HasFirstUnansweredAt() bool {
+	if o != nil && o.FirstUnansweredAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFirstUnansweredAt gets a reference to the given NullableTime and assigns it to the FirstUnansweredAt field.
+func (o *ListConversationsItem) SetFirstUnansweredAt(v time.Time) {
+	o.FirstUnansweredAt.Set(&v)
+}
+// SetFirstUnansweredAtNil sets the value for FirstUnansweredAt to be an explicit nil
+func (o *ListConversationsItem) SetFirstUnansweredAtNil() {
+	o.FirstUnansweredAt.Set(nil)
+}
+
+// UnsetFirstUnansweredAt ensures that no value is present for FirstUnansweredAt, not even an explicit nil
+func (o *ListConversationsItem) UnsetFirstUnansweredAt() {
+	o.FirstUnansweredAt.Unset()
+}
+
 func (o ListConversationsItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -1881,6 +2053,9 @@ func (o ListConversationsItem) MarshalJSON() ([]byte, error) {
 	}
 	if o.BuyerUsername.IsSet() {
 		toSerialize["buyerUsername"] = o.BuyerUsername.Get()
+	}
+	if o.OrderId.IsSet() {
+		toSerialize["orderId"] = o.OrderId.Get()
 	}
 	if true {
 		toSerialize["platformConversationId"] = o.PlatformConversationId
@@ -1920,6 +2095,15 @@ func (o ListConversationsItem) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["isStarred"] = o.IsStarred
+	}
+	if o.AssigneeUserId.IsSet() {
+		toSerialize["assigneeUserId"] = o.AssigneeUserId.Get()
+	}
+	if o.SnoozedUntil.IsSet() {
+		toSerialize["snoozedUntil"] = o.SnoozedUntil.Get()
+	}
+	if o.FirstUnansweredAt.IsSet() {
+		toSerialize["firstUnansweredAt"] = o.FirstUnansweredAt.Get()
 	}
 	return json.Marshal(toSerialize)
 }

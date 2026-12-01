@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -4138,8 +4138,8 @@ type ListLookbookCampaignRecipientsItem struct {
 	Name NullableString `json:"name,omitempty"`
 	CreatedAt time.Time `json:"createdAt"`
 	Status string `json:"status"`
-	SentAt NullableTime `json:"sentAt,omitempty"`
 	Error NullableString `json:"error,omitempty"`
+	SentAt NullableTime `json:"sentAt,omitempty"`
 	Attempts float32 `json:"attempts"`
 	EmailLower string `json:"emailLower"`
 	HandleLower NullableString `json:"handleLower,omitempty"`
@@ -4294,48 +4294,6 @@ func (o *ListLookbookCampaignRecipientsItem) SetStatus(v string) {
 	o.Status = v
 }
 
-// GetSentAt returns the SentAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListLookbookCampaignRecipientsItem) GetSentAt() time.Time {
-	if o == nil || o.SentAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.SentAt.Get()
-}
-
-// GetSentAtOk returns a tuple with the SentAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListLookbookCampaignRecipientsItem) GetSentAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SentAt.Get(), o.SentAt.IsSet()
-}
-
-// HasSentAt returns a boolean if a field has been set.
-func (o *ListLookbookCampaignRecipientsItem) HasSentAt() bool {
-	if o != nil && o.SentAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSentAt gets a reference to the given NullableTime and assigns it to the SentAt field.
-func (o *ListLookbookCampaignRecipientsItem) SetSentAt(v time.Time) {
-	o.SentAt.Set(&v)
-}
-// SetSentAtNil sets the value for SentAt to be an explicit nil
-func (o *ListLookbookCampaignRecipientsItem) SetSentAtNil() {
-	o.SentAt.Set(nil)
-}
-
-// UnsetSentAt ensures that no value is present for SentAt, not even an explicit nil
-func (o *ListLookbookCampaignRecipientsItem) UnsetSentAt() {
-	o.SentAt.Unset()
-}
-
 // GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ListLookbookCampaignRecipientsItem) GetError() string {
 	if o == nil || o.Error.Get() == nil {
@@ -4376,6 +4334,48 @@ func (o *ListLookbookCampaignRecipientsItem) SetErrorNil() {
 // UnsetError ensures that no value is present for Error, not even an explicit nil
 func (o *ListLookbookCampaignRecipientsItem) UnsetError() {
 	o.Error.Unset()
+}
+
+// GetSentAt returns the SentAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListLookbookCampaignRecipientsItem) GetSentAt() time.Time {
+	if o == nil || o.SentAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.SentAt.Get()
+}
+
+// GetSentAtOk returns a tuple with the SentAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListLookbookCampaignRecipientsItem) GetSentAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SentAt.Get(), o.SentAt.IsSet()
+}
+
+// HasSentAt returns a boolean if a field has been set.
+func (o *ListLookbookCampaignRecipientsItem) HasSentAt() bool {
+	if o != nil && o.SentAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSentAt gets a reference to the given NullableTime and assigns it to the SentAt field.
+func (o *ListLookbookCampaignRecipientsItem) SetSentAt(v time.Time) {
+	o.SentAt.Set(&v)
+}
+// SetSentAtNil sets the value for SentAt to be an explicit nil
+func (o *ListLookbookCampaignRecipientsItem) SetSentAtNil() {
+	o.SentAt.Set(nil)
+}
+
+// UnsetSentAt ensures that no value is present for SentAt, not even an explicit nil
+func (o *ListLookbookCampaignRecipientsItem) UnsetSentAt() {
+	o.SentAt.Unset()
 }
 
 // GetAttempts returns the Attempts field value
@@ -4848,11 +4848,11 @@ func (o ListLookbookCampaignRecipientsItem) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["status"] = o.Status
 	}
-	if o.SentAt.IsSet() {
-		toSerialize["sentAt"] = o.SentAt.Get()
-	}
 	if o.Error.IsSet() {
 		toSerialize["error"] = o.Error.Get()
+	}
+	if o.SentAt.IsSet() {
+		toSerialize["sentAt"] = o.SentAt.Get()
 	}
 	if true {
 		toSerialize["attempts"] = o.Attempts
@@ -5102,12 +5102,12 @@ type ListLookbookCampaignsItem struct {
 	Id string `json:"id"`
 	CreatedAt time.Time `json:"createdAt"`
 	Status string `json:"status"`
+	SellerUserId string `json:"sellerUserId"`
+	Error NullableString `json:"error,omitempty"`
 	Subject string `json:"subject"`
 	StartedAt NullableTime `json:"startedAt,omitempty"`
 	FinishedAt NullableTime `json:"finishedAt,omitempty"`
 	SkippedCount float32 `json:"skippedCount"`
-	Error NullableString `json:"error,omitempty"`
-	SellerUserId string `json:"sellerUserId"`
 	ScheduledAt time.Time `json:"scheduledAt"`
 	DesignVersion float32 `json:"designVersion"`
 	CollectionId string `json:"collectionId"`
@@ -5130,14 +5130,14 @@ type ListLookbookCampaignsItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListLookbookCampaignsItem(id string, createdAt time.Time, status string, subject string, skippedCount float32, sellerUserId string, scheduledAt time.Time, designVersion float32, collectionId string, footerAddress string, recipientsTotal float32, sentCount float32, failedCount float32, openedCount float32, clickedCount float32, bouncedCount float32, unsubscribedCount float32, createdVia string) *ListLookbookCampaignsItem {
+func NewListLookbookCampaignsItem(id string, createdAt time.Time, status string, sellerUserId string, subject string, skippedCount float32, scheduledAt time.Time, designVersion float32, collectionId string, footerAddress string, recipientsTotal float32, sentCount float32, failedCount float32, openedCount float32, clickedCount float32, bouncedCount float32, unsubscribedCount float32, createdVia string) *ListLookbookCampaignsItem {
 	this := ListLookbookCampaignsItem{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.Status = status
+	this.SellerUserId = sellerUserId
 	this.Subject = subject
 	this.SkippedCount = skippedCount
-	this.SellerUserId = sellerUserId
 	this.ScheduledAt = scheduledAt
 	this.DesignVersion = designVersion
 	this.CollectionId = collectionId
@@ -5231,6 +5231,72 @@ func (o *ListLookbookCampaignsItem) GetStatusOk() (*string, bool) {
 // SetStatus sets field value
 func (o *ListLookbookCampaignsItem) SetStatus(v string) {
 	o.Status = v
+}
+
+// GetSellerUserId returns the SellerUserId field value
+func (o *ListLookbookCampaignsItem) GetSellerUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SellerUserId
+}
+
+// GetSellerUserIdOk returns a tuple with the SellerUserId field value
+// and a boolean to check if the value has been set.
+func (o *ListLookbookCampaignsItem) GetSellerUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SellerUserId, true
+}
+
+// SetSellerUserId sets field value
+func (o *ListLookbookCampaignsItem) SetSellerUserId(v string) {
+	o.SellerUserId = v
+}
+
+// GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListLookbookCampaignsItem) GetError() string {
+	if o == nil || o.Error.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Error.Get()
+}
+
+// GetErrorOk returns a tuple with the Error field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListLookbookCampaignsItem) GetErrorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Error.Get(), o.Error.IsSet()
+}
+
+// HasError returns a boolean if a field has been set.
+func (o *ListLookbookCampaignsItem) HasError() bool {
+	if o != nil && o.Error.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetError gets a reference to the given NullableString and assigns it to the Error field.
+func (o *ListLookbookCampaignsItem) SetError(v string) {
+	o.Error.Set(&v)
+}
+// SetErrorNil sets the value for Error to be an explicit nil
+func (o *ListLookbookCampaignsItem) SetErrorNil() {
+	o.Error.Set(nil)
+}
+
+// UnsetError ensures that no value is present for Error, not even an explicit nil
+func (o *ListLookbookCampaignsItem) UnsetError() {
+	o.Error.Unset()
 }
 
 // GetSubject returns the Subject field value
@@ -5363,72 +5429,6 @@ func (o *ListLookbookCampaignsItem) GetSkippedCountOk() (*float32, bool) {
 // SetSkippedCount sets field value
 func (o *ListLookbookCampaignsItem) SetSkippedCount(v float32) {
 	o.SkippedCount = v
-}
-
-// GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListLookbookCampaignsItem) GetError() string {
-	if o == nil || o.Error.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Error.Get()
-}
-
-// GetErrorOk returns a tuple with the Error field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListLookbookCampaignsItem) GetErrorOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Error.Get(), o.Error.IsSet()
-}
-
-// HasError returns a boolean if a field has been set.
-func (o *ListLookbookCampaignsItem) HasError() bool {
-	if o != nil && o.Error.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetError gets a reference to the given NullableString and assigns it to the Error field.
-func (o *ListLookbookCampaignsItem) SetError(v string) {
-	o.Error.Set(&v)
-}
-// SetErrorNil sets the value for Error to be an explicit nil
-func (o *ListLookbookCampaignsItem) SetErrorNil() {
-	o.Error.Set(nil)
-}
-
-// UnsetError ensures that no value is present for Error, not even an explicit nil
-func (o *ListLookbookCampaignsItem) UnsetError() {
-	o.Error.Unset()
-}
-
-// GetSellerUserId returns the SellerUserId field value
-func (o *ListLookbookCampaignsItem) GetSellerUserId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SellerUserId
-}
-
-// GetSellerUserIdOk returns a tuple with the SellerUserId field value
-// and a boolean to check if the value has been set.
-func (o *ListLookbookCampaignsItem) GetSellerUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SellerUserId, true
-}
-
-// SetSellerUserId sets field value
-func (o *ListLookbookCampaignsItem) SetSellerUserId(v string) {
-	o.SellerUserId = v
 }
 
 // GetScheduledAt returns the ScheduledAt field value
@@ -5899,6 +5899,12 @@ func (o ListLookbookCampaignsItem) MarshalJSON() ([]byte, error) {
 		toSerialize["status"] = o.Status
 	}
 	if true {
+		toSerialize["sellerUserId"] = o.SellerUserId
+	}
+	if o.Error.IsSet() {
+		toSerialize["error"] = o.Error.Get()
+	}
+	if true {
 		toSerialize["subject"] = o.Subject
 	}
 	if o.StartedAt.IsSet() {
@@ -5909,12 +5915,6 @@ func (o ListLookbookCampaignsItem) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["skippedCount"] = o.SkippedCount
-	}
-	if o.Error.IsSet() {
-		toSerialize["error"] = o.Error.Get()
-	}
-	if true {
-		toSerialize["sellerUserId"] = o.SellerUserId
 	}
 	if true {
 		toSerialize["scheduledAt"] = o.ScheduledAt

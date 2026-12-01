@@ -741,7 +741,7 @@ Name | Type | Description  | Notes
 
 ## DeleteWorldExperiencePlaceStudioScript
 
-> DeleteWorldExperiencePlaceCollabScriptResponse DeleteWorldExperiencePlaceStudioScript(ctx, experienceId, placeId).Path(path).Execute()
+> DeleteWorldExperiencePlaceCollabScriptResponse DeleteWorldExperiencePlaceStudioScript(ctx, experienceId, placeId).NodePath(nodePath).Execute()
 
 Discard your draft of a script.
 
@@ -760,11 +760,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
-    path := "path_example" // string | 
+    nodePath := "nodePath_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.DeleteWorldExperiencePlaceStudioScript(context.Background(), experienceId, placeId).Path(path).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.DeleteWorldExperiencePlaceStudioScript(context.Background(), experienceId, placeId).NodePath(nodePath).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.DeleteWorldExperiencePlaceStudioScript``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -792,7 +792,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **path** | **string** |  | 
+ **nodePath** | **string** |  | 
 
 ### Return type
 
@@ -949,7 +949,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldExperiencePlaceStudioInstance
 
-> GetWorldExperiencePlaceStudioInstanceResponse GetWorldExperiencePlaceStudioInstance(ctx, experienceId, placeId).Path(path).Id(id).Execute()
+> GetWorldExperiencePlaceStudioInstanceResponse GetWorldExperiencePlaceStudioInstance(ctx, experienceId, placeId).NodePath(nodePath).Id(id).Execute()
 
 One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
 
@@ -968,12 +968,12 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
-    path := "path_example" // string |  (optional)
+    nodePath := "nodePath_example" // string |  (optional)
     id := "id_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioInstance(context.Background(), experienceId, placeId).Path(path).Id(id).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioInstance(context.Background(), experienceId, placeId).NodePath(nodePath).Id(id).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.GetWorldExperiencePlaceStudioInstance``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1001,7 +1001,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **path** | **string** |  | 
+ **nodePath** | **string** |  | 
  **id** | **string** |  | 
 
 ### Return type
@@ -1173,7 +1173,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldExperiencePlaceStudioScript
 
-> GetWorldExperiencePlaceStudioScriptResponse GetWorldExperiencePlaceStudioScript(ctx, experienceId, placeId).Path(path).Execute()
+> GetWorldExperiencePlaceStudioScriptResponse GetWorldExperiencePlaceStudioScript(ctx, experienceId, placeId).NodePath(nodePath).Execute()
 
 A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
 
@@ -1192,11 +1192,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
-    path := "path_example" // string | 
+    nodePath := "nodePath_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioScript(context.Background(), experienceId, placeId).Path(path).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioScript(context.Background(), experienceId, placeId).NodePath(nodePath).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.GetWorldExperiencePlaceStudioScript``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1224,7 +1224,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **path** | **string** |  | 
+ **nodePath** | **string** |  | 
 
 ### Return type
 
@@ -1245,7 +1245,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldExperiencePlaceStudioSnapshot
 
-> GetWorldExperiencePlaceStudioSnapshotResponse GetWorldExperiencePlaceStudioSnapshot(ctx, experienceId, placeId).Path(path).View(view).Labels(labels).Execute()
+> GetWorldExperiencePlaceStudioSnapshotResponse GetWorldExperiencePlaceStudioSnapshot(ctx, experienceId, placeId).NodePath(nodePath).View(view).Labels(labels).Execute()
 
 A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
 
@@ -1264,13 +1264,13 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
-    path := "path_example" // string |  (optional)
+    nodePath := "nodePath_example" // string |  (optional)
     view := "view_example" // string |  (optional)
-    labels := "labels_example" // string |  (optional)
+    labels := true // bool |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioSnapshot(context.Background(), experienceId, placeId).Path(path).View(view).Labels(labels).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioSnapshot(context.Background(), experienceId, placeId).NodePath(nodePath).View(view).Labels(labels).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.GetWorldExperiencePlaceStudioSnapshot``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1298,9 +1298,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **path** | **string** |  | 
+ **nodePath** | **string** |  | 
  **view** | **string** |  | 
- **labels** | **string** |  | 
+ **labels** | **bool** |  | 
 
 ### Return type
 
@@ -1321,7 +1321,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldExperiencePlaceStudioTree
 
-> GetWorldExperiencePlaceStudioTreeResponse GetWorldExperiencePlaceStudioTree(ctx, experienceId, placeId).Path(path).Depth(depth).Execute()
+> GetWorldExperiencePlaceStudioTreeResponse GetWorldExperiencePlaceStudioTree(ctx, experienceId, placeId).NodePath(nodePath).Depth(depth).Execute()
 
 The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
 
@@ -1340,12 +1340,12 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
-    path := "path_example" // string |  (optional)
+    nodePath := "nodePath_example" // string |  (optional)
     depth := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioTree(context.Background(), experienceId, placeId).Path(path).Depth(depth).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioTree(context.Background(), experienceId, placeId).NodePath(nodePath).Depth(depth).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.GetWorldExperiencePlaceStudioTree``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1373,7 +1373,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **path** | **string** |  | 
+ **nodePath** | **string** |  | 
  **depth** | **float32** |  | 
 
 ### Return type

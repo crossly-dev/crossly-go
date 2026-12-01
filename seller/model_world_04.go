@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -9053,7 +9053,7 @@ func (v *NullableCreateWorldHomeGuestbookResponse) UnmarshalJSON(src []byte) err
 // CreateWorldHomeGuestbookResponseData struct for CreateWorldHomeGuestbookResponseData
 type CreateWorldHomeGuestbookResponseData struct {
 	Id string `json:"id"`
-	Author GetHomeResponseGuestbookAuthor `json:"author"`
+	Author NameObject `json:"author"`
 	Body string `json:"body"`
 	CreatedAt string `json:"createdAt"`
 	Mine bool `json:"mine"`
@@ -9063,7 +9063,7 @@ type CreateWorldHomeGuestbookResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateWorldHomeGuestbookResponseData(id string, author GetHomeResponseGuestbookAuthor, body string, createdAt string, mine bool) *CreateWorldHomeGuestbookResponseData {
+func NewCreateWorldHomeGuestbookResponseData(id string, author NameObject, body string, createdAt string, mine bool) *CreateWorldHomeGuestbookResponseData {
 	this := CreateWorldHomeGuestbookResponseData{}
 	this.Id = id
 	this.Author = author
@@ -9106,9 +9106,9 @@ func (o *CreateWorldHomeGuestbookResponseData) SetId(v string) {
 }
 
 // GetAuthor returns the Author field value
-func (o *CreateWorldHomeGuestbookResponseData) GetAuthor() GetHomeResponseGuestbookAuthor {
+func (o *CreateWorldHomeGuestbookResponseData) GetAuthor() NameObject {
 	if o == nil {
-		var ret GetHomeResponseGuestbookAuthor
+		var ret NameObject
 		return ret
 	}
 
@@ -9117,7 +9117,7 @@ func (o *CreateWorldHomeGuestbookResponseData) GetAuthor() GetHomeResponseGuestb
 
 // GetAuthorOk returns a tuple with the Author field value
 // and a boolean to check if the value has been set.
-func (o *CreateWorldHomeGuestbookResponseData) GetAuthorOk() (*GetHomeResponseGuestbookAuthor, bool) {
+func (o *CreateWorldHomeGuestbookResponseData) GetAuthorOk() (*NameObject, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -9125,7 +9125,7 @@ func (o *CreateWorldHomeGuestbookResponseData) GetAuthorOk() (*GetHomeResponseGu
 }
 
 // SetAuthor sets field value
-func (o *CreateWorldHomeGuestbookResponseData) SetAuthor(v GetHomeResponseGuestbookAuthor) {
+func (o *CreateWorldHomeGuestbookResponseData) SetAuthor(v NameObject) {
 	o.Author = v
 }
 

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -754,11 +754,11 @@ type ListNetworkPoolLogItem struct {
 	Id string `json:"id"`
 	Platform string `json:"platform"`
 	ActionType string `json:"actionType"`
+	RuleId NullableString `json:"ruleId,omitempty"`
 	TargetUserId string `json:"targetUserId"`
 	EngagerUserId string `json:"engagerUserId"`
 	TargetListingId NullableString `json:"targetListingId,omitempty"`
 	TargetPlatformListingId NullableString `json:"targetPlatformListingId,omitempty"`
-	RuleId NullableString `json:"ruleId,omitempty"`
 	PerformedAt time.Time `json:"performedAt"`
 }
 
@@ -855,6 +855,48 @@ func (o *ListNetworkPoolLogItem) GetActionTypeOk() (*string, bool) {
 // SetActionType sets field value
 func (o *ListNetworkPoolLogItem) SetActionType(v string) {
 	o.ActionType = v
+}
+
+// GetRuleId returns the RuleId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListNetworkPoolLogItem) GetRuleId() string {
+	if o == nil || o.RuleId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RuleId.Get()
+}
+
+// GetRuleIdOk returns a tuple with the RuleId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListNetworkPoolLogItem) GetRuleIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RuleId.Get(), o.RuleId.IsSet()
+}
+
+// HasRuleId returns a boolean if a field has been set.
+func (o *ListNetworkPoolLogItem) HasRuleId() bool {
+	if o != nil && o.RuleId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRuleId gets a reference to the given NullableString and assigns it to the RuleId field.
+func (o *ListNetworkPoolLogItem) SetRuleId(v string) {
+	o.RuleId.Set(&v)
+}
+// SetRuleIdNil sets the value for RuleId to be an explicit nil
+func (o *ListNetworkPoolLogItem) SetRuleIdNil() {
+	o.RuleId.Set(nil)
+}
+
+// UnsetRuleId ensures that no value is present for RuleId, not even an explicit nil
+func (o *ListNetworkPoolLogItem) UnsetRuleId() {
+	o.RuleId.Unset()
 }
 
 // GetTargetUserId returns the TargetUserId field value
@@ -989,48 +1031,6 @@ func (o *ListNetworkPoolLogItem) UnsetTargetPlatformListingId() {
 	o.TargetPlatformListingId.Unset()
 }
 
-// GetRuleId returns the RuleId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListNetworkPoolLogItem) GetRuleId() string {
-	if o == nil || o.RuleId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.RuleId.Get()
-}
-
-// GetRuleIdOk returns a tuple with the RuleId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListNetworkPoolLogItem) GetRuleIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RuleId.Get(), o.RuleId.IsSet()
-}
-
-// HasRuleId returns a boolean if a field has been set.
-func (o *ListNetworkPoolLogItem) HasRuleId() bool {
-	if o != nil && o.RuleId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRuleId gets a reference to the given NullableString and assigns it to the RuleId field.
-func (o *ListNetworkPoolLogItem) SetRuleId(v string) {
-	o.RuleId.Set(&v)
-}
-// SetRuleIdNil sets the value for RuleId to be an explicit nil
-func (o *ListNetworkPoolLogItem) SetRuleIdNil() {
-	o.RuleId.Set(nil)
-}
-
-// UnsetRuleId ensures that no value is present for RuleId, not even an explicit nil
-func (o *ListNetworkPoolLogItem) UnsetRuleId() {
-	o.RuleId.Unset()
-}
-
 // GetPerformedAt returns the PerformedAt field value
 func (o *ListNetworkPoolLogItem) GetPerformedAt() time.Time {
 	if o == nil {
@@ -1066,6 +1066,9 @@ func (o ListNetworkPoolLogItem) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["actionType"] = o.ActionType
 	}
+	if o.RuleId.IsSet() {
+		toSerialize["ruleId"] = o.RuleId.Get()
+	}
 	if true {
 		toSerialize["targetUserId"] = o.TargetUserId
 	}
@@ -1077,9 +1080,6 @@ func (o ListNetworkPoolLogItem) MarshalJSON() ([]byte, error) {
 	}
 	if o.TargetPlatformListingId.IsSet() {
 		toSerialize["targetPlatformListingId"] = o.TargetPlatformListingId.Get()
-	}
-	if o.RuleId.IsSet() {
-		toSerialize["ruleId"] = o.RuleId.Get()
 	}
 	if true {
 		toSerialize["performedAt"] = o.PerformedAt

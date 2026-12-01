@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -321,8 +321,8 @@ type UpdateWholesaleBuyerTermResponseData struct {
 	Id string `json:"id"`
 	Active bool `json:"active"`
 	CreatedAt time.Time `json:"createdAt"`
-	BuyerUserId string `json:"buyerUserId"`
 	SellerUserId string `json:"sellerUserId"`
+	BuyerUserId string `json:"buyerUserId"`
 	NetDays float32 `json:"netDays"`
 	CreditLimitCents NullableFloat32 `json:"creditLimitCents,omitempty"`
 	DiscountPercentBps float32 `json:"discountPercentBps"`
@@ -332,13 +332,13 @@ type UpdateWholesaleBuyerTermResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateWholesaleBuyerTermResponseData(id string, active bool, createdAt time.Time, buyerUserId string, sellerUserId string, netDays float32, discountPercentBps float32) *UpdateWholesaleBuyerTermResponseData {
+func NewUpdateWholesaleBuyerTermResponseData(id string, active bool, createdAt time.Time, sellerUserId string, buyerUserId string, netDays float32, discountPercentBps float32) *UpdateWholesaleBuyerTermResponseData {
 	this := UpdateWholesaleBuyerTermResponseData{}
 	this.Id = id
 	this.Active = active
 	this.CreatedAt = createdAt
-	this.BuyerUserId = buyerUserId
 	this.SellerUserId = sellerUserId
+	this.BuyerUserId = buyerUserId
 	this.NetDays = netDays
 	this.DiscountPercentBps = discountPercentBps
 	return &this
@@ -424,30 +424,6 @@ func (o *UpdateWholesaleBuyerTermResponseData) SetCreatedAt(v time.Time) {
 	o.CreatedAt = v
 }
 
-// GetBuyerUserId returns the BuyerUserId field value
-func (o *UpdateWholesaleBuyerTermResponseData) GetBuyerUserId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.BuyerUserId
-}
-
-// GetBuyerUserIdOk returns a tuple with the BuyerUserId field value
-// and a boolean to check if the value has been set.
-func (o *UpdateWholesaleBuyerTermResponseData) GetBuyerUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.BuyerUserId, true
-}
-
-// SetBuyerUserId sets field value
-func (o *UpdateWholesaleBuyerTermResponseData) SetBuyerUserId(v string) {
-	o.BuyerUserId = v
-}
-
 // GetSellerUserId returns the SellerUserId field value
 func (o *UpdateWholesaleBuyerTermResponseData) GetSellerUserId() string {
 	if o == nil {
@@ -470,6 +446,30 @@ func (o *UpdateWholesaleBuyerTermResponseData) GetSellerUserIdOk() (*string, boo
 // SetSellerUserId sets field value
 func (o *UpdateWholesaleBuyerTermResponseData) SetSellerUserId(v string) {
 	o.SellerUserId = v
+}
+
+// GetBuyerUserId returns the BuyerUserId field value
+func (o *UpdateWholesaleBuyerTermResponseData) GetBuyerUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BuyerUserId
+}
+
+// GetBuyerUserIdOk returns a tuple with the BuyerUserId field value
+// and a boolean to check if the value has been set.
+func (o *UpdateWholesaleBuyerTermResponseData) GetBuyerUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BuyerUserId, true
+}
+
+// SetBuyerUserId sets field value
+func (o *UpdateWholesaleBuyerTermResponseData) SetBuyerUserId(v string) {
+	o.BuyerUserId = v
 }
 
 // GetNetDays returns the NetDays field value
@@ -574,10 +574,10 @@ func (o UpdateWholesaleBuyerTermResponseData) MarshalJSON() ([]byte, error) {
 		toSerialize["createdAt"] = o.CreatedAt
 	}
 	if true {
-		toSerialize["buyerUserId"] = o.BuyerUserId
+		toSerialize["sellerUserId"] = o.SellerUserId
 	}
 	if true {
-		toSerialize["sellerUserId"] = o.SellerUserId
+		toSerialize["buyerUserId"] = o.BuyerUserId
 	}
 	if true {
 		toSerialize["netDays"] = o.NetDays

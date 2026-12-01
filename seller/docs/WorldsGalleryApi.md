@@ -364,7 +364,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceGalleryOrder
 
-> UpdateWorldExperienceGalleryRoleResponse UpdateWorldExperienceGalleryOrder(ctx, experienceId).CreateListingByIdRequest(createListingByIdRequest).Execute()
+> UpdateWorldExperienceGalleryRoleResponse UpdateWorldExperienceGalleryOrder(ctx, experienceId).CreateSaleBulkDeleteRequest(createSaleBulkDeleteRequest).Execute()
 
 Set the order on the game's page: the ids you list first, the rest after in their current order.
 
@@ -382,11 +382,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
-    createListingByIdRequest := *openapiclient.NewCreateListingByIdRequest([]string{"Ids_example"}) // CreateListingByIdRequest |  (optional)
+    createSaleBulkDeleteRequest := *openapiclient.NewCreateSaleBulkDeleteRequest([]string{"Ids_example"}) // CreateSaleBulkDeleteRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsGalleryApi.UpdateWorldExperienceGalleryOrder(context.Background(), experienceId).CreateListingByIdRequest(createListingByIdRequest).Execute()
+    resp, r, err := apiClient.WorldsGalleryApi.UpdateWorldExperienceGalleryOrder(context.Background(), experienceId).CreateSaleBulkDeleteRequest(createSaleBulkDeleteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsGalleryApi.UpdateWorldExperienceGalleryOrder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -412,7 +412,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldExperienceGalle
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **createListingByIdRequest** | **CreateListingByIdRequest** |  | 
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest** |  | 
 
 ### Return type
 

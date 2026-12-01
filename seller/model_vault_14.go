@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -7586,6 +7586,7 @@ type GetVaultMarketPositionResponseAuctionsItem struct {
 	Reason string `json:"reason"`
 	StartedAt time.Time `json:"startedAt"`
 	PriceCents interface{} `json:"priceCents"`
+	CheckedAt NullableTime `json:"checkedAt,omitempty"`
 	TradeId NullableString `json:"tradeId,omitempty"`
 	BidId NullableString `json:"bidId,omitempty"`
 	AskId NullableString `json:"askId,omitempty"`
@@ -7593,7 +7594,6 @@ type GetVaultMarketPositionResponseAuctionsItem struct {
 	PositionId string `json:"positionId"`
 	MarkCents interface{} `json:"markCents"`
 	SettledAt NullableTime `json:"settledAt,omitempty"`
-	CheckedAt NullableTime `json:"checkedAt,omitempty"`
 }
 
 // NewGetVaultMarketPositionResponseAuctionsItem instantiates a new GetVaultMarketPositionResponseAuctionsItem object
@@ -7790,6 +7790,48 @@ func (o *GetVaultMarketPositionResponseAuctionsItem) GetPriceCentsOk() (*interfa
 // SetPriceCents sets field value
 func (o *GetVaultMarketPositionResponseAuctionsItem) SetPriceCents(v interface{}) {
 	o.PriceCents = v
+}
+
+// GetCheckedAt returns the CheckedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetVaultMarketPositionResponseAuctionsItem) GetCheckedAt() time.Time {
+	if o == nil || o.CheckedAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.CheckedAt.Get()
+}
+
+// GetCheckedAtOk returns a tuple with the CheckedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetVaultMarketPositionResponseAuctionsItem) GetCheckedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CheckedAt.Get(), o.CheckedAt.IsSet()
+}
+
+// HasCheckedAt returns a boolean if a field has been set.
+func (o *GetVaultMarketPositionResponseAuctionsItem) HasCheckedAt() bool {
+	if o != nil && o.CheckedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCheckedAt gets a reference to the given NullableTime and assigns it to the CheckedAt field.
+func (o *GetVaultMarketPositionResponseAuctionsItem) SetCheckedAt(v time.Time) {
+	o.CheckedAt.Set(&v)
+}
+// SetCheckedAtNil sets the value for CheckedAt to be an explicit nil
+func (o *GetVaultMarketPositionResponseAuctionsItem) SetCheckedAtNil() {
+	o.CheckedAt.Set(nil)
+}
+
+// UnsetCheckedAt ensures that no value is present for CheckedAt, not even an explicit nil
+func (o *GetVaultMarketPositionResponseAuctionsItem) UnsetCheckedAt() {
+	o.CheckedAt.Unset()
 }
 
 // GetTradeId returns the TradeId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -8052,48 +8094,6 @@ func (o *GetVaultMarketPositionResponseAuctionsItem) UnsetSettledAt() {
 	o.SettledAt.Unset()
 }
 
-// GetCheckedAt returns the CheckedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetVaultMarketPositionResponseAuctionsItem) GetCheckedAt() time.Time {
-	if o == nil || o.CheckedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.CheckedAt.Get()
-}
-
-// GetCheckedAtOk returns a tuple with the CheckedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetVaultMarketPositionResponseAuctionsItem) GetCheckedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CheckedAt.Get(), o.CheckedAt.IsSet()
-}
-
-// HasCheckedAt returns a boolean if a field has been set.
-func (o *GetVaultMarketPositionResponseAuctionsItem) HasCheckedAt() bool {
-	if o != nil && o.CheckedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCheckedAt gets a reference to the given NullableTime and assigns it to the CheckedAt field.
-func (o *GetVaultMarketPositionResponseAuctionsItem) SetCheckedAt(v time.Time) {
-	o.CheckedAt.Set(&v)
-}
-// SetCheckedAtNil sets the value for CheckedAt to be an explicit nil
-func (o *GetVaultMarketPositionResponseAuctionsItem) SetCheckedAtNil() {
-	o.CheckedAt.Set(nil)
-}
-
-// UnsetCheckedAt ensures that no value is present for CheckedAt, not even an explicit nil
-func (o *GetVaultMarketPositionResponseAuctionsItem) UnsetCheckedAt() {
-	o.CheckedAt.Unset()
-}
-
 func (o GetVaultMarketPositionResponseAuctionsItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -8117,6 +8117,9 @@ func (o GetVaultMarketPositionResponseAuctionsItem) MarshalJSON() ([]byte, error
 	if o.PriceCents != nil {
 		toSerialize["priceCents"] = o.PriceCents
 	}
+	if o.CheckedAt.IsSet() {
+		toSerialize["checkedAt"] = o.CheckedAt.Get()
+	}
 	if o.TradeId.IsSet() {
 		toSerialize["tradeId"] = o.TradeId.Get()
 	}
@@ -8137,9 +8140,6 @@ func (o GetVaultMarketPositionResponseAuctionsItem) MarshalJSON() ([]byte, error
 	}
 	if o.SettledAt.IsSet() {
 		toSerialize["settledAt"] = o.SettledAt.Get()
-	}
-	if o.CheckedAt.IsSet() {
-		toSerialize["checkedAt"] = o.CheckedAt.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -8816,6 +8816,7 @@ func (v *NullableGetVaultMarketPositionResponseLegs) UnmarshalJSON(src []byte) e
 type GetVaultMarketPositionResponseLoans struct {
 	Id string `json:"id"`
 	Status string `json:"status"`
+	AprBps float32 `json:"aprBps"`
 	ClosedAt NullableTime `json:"closedAt,omitempty"`
 	OpenedAt time.Time `json:"openedAt"`
 	VaultItemId string `json:"vaultItemId"`
@@ -8825,7 +8826,6 @@ type GetVaultMarketPositionResponseLoans struct {
 	FeesPaidCents float32 `json:"feesPaidCents"`
 	LatePenaltyPaidCents float32 `json:"latePenaltyPaidCents"`
 	LenderUserId string `json:"lenderUserId"`
-	AprBps float32 `json:"aprBps"`
 	MarkCentsAtOpen float32 `json:"markCentsAtOpen"`
 	FeesAccruedCents string `json:"feesAccruedCents"`
 	LenderStorageCents float32 `json:"lenderStorageCents"`
@@ -8839,10 +8839,11 @@ type GetVaultMarketPositionResponseLoans struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetVaultMarketPositionResponseLoans(id string, status string, openedAt time.Time, vaultItemId string, positionId string, bookKey string, feesPaidCents float32, latePenaltyPaidCents float32, lenderUserId string, aprBps float32, markCentsAtOpen float32, feesAccruedCents string, lenderStorageCents float32, latePenaltyAccruedCents string) *GetVaultMarketPositionResponseLoans {
+func NewGetVaultMarketPositionResponseLoans(id string, status string, aprBps float32, openedAt time.Time, vaultItemId string, positionId string, bookKey string, feesPaidCents float32, latePenaltyPaidCents float32, lenderUserId string, markCentsAtOpen float32, feesAccruedCents string, lenderStorageCents float32, latePenaltyAccruedCents string) *GetVaultMarketPositionResponseLoans {
 	this := GetVaultMarketPositionResponseLoans{}
 	this.Id = id
 	this.Status = status
+	this.AprBps = aprBps
 	this.OpenedAt = openedAt
 	this.VaultItemId = vaultItemId
 	this.PositionId = positionId
@@ -8850,7 +8851,6 @@ func NewGetVaultMarketPositionResponseLoans(id string, status string, openedAt t
 	this.FeesPaidCents = feesPaidCents
 	this.LatePenaltyPaidCents = latePenaltyPaidCents
 	this.LenderUserId = lenderUserId
-	this.AprBps = aprBps
 	this.MarkCentsAtOpen = markCentsAtOpen
 	this.FeesAccruedCents = feesAccruedCents
 	this.LenderStorageCents = lenderStorageCents
@@ -8912,6 +8912,30 @@ func (o *GetVaultMarketPositionResponseLoans) GetStatusOk() (*string, bool) {
 // SetStatus sets field value
 func (o *GetVaultMarketPositionResponseLoans) SetStatus(v string) {
 	o.Status = v
+}
+
+// GetAprBps returns the AprBps field value
+func (o *GetVaultMarketPositionResponseLoans) GetAprBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AprBps
+}
+
+// GetAprBpsOk returns a tuple with the AprBps field value
+// and a boolean to check if the value has been set.
+func (o *GetVaultMarketPositionResponseLoans) GetAprBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AprBps, true
+}
+
+// SetAprBps sets field value
+func (o *GetVaultMarketPositionResponseLoans) SetAprBps(v float32) {
+	o.AprBps = v
 }
 
 // GetClosedAt returns the ClosedAt field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -9166,30 +9190,6 @@ func (o *GetVaultMarketPositionResponseLoans) SetLenderUserId(v string) {
 	o.LenderUserId = v
 }
 
-// GetAprBps returns the AprBps field value
-func (o *GetVaultMarketPositionResponseLoans) GetAprBps() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.AprBps
-}
-
-// GetAprBpsOk returns a tuple with the AprBps field value
-// and a boolean to check if the value has been set.
-func (o *GetVaultMarketPositionResponseLoans) GetAprBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AprBps, true
-}
-
-// SetAprBps sets field value
-func (o *GetVaultMarketPositionResponseLoans) SetAprBps(v float32) {
-	o.AprBps = v
-}
-
 // GetMarkCentsAtOpen returns the MarkCentsAtOpen field value
 func (o *GetVaultMarketPositionResponseLoans) GetMarkCentsAtOpen() float32 {
 	if o == nil {
@@ -9420,6 +9420,9 @@ func (o GetVaultMarketPositionResponseLoans) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["status"] = o.Status
 	}
+	if true {
+		toSerialize["aprBps"] = o.AprBps
+	}
 	if o.ClosedAt.IsSet() {
 		toSerialize["closedAt"] = o.ClosedAt.Get()
 	}
@@ -9446,9 +9449,6 @@ func (o GetVaultMarketPositionResponseLoans) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["lenderUserId"] = o.LenderUserId
-	}
-	if true {
-		toSerialize["aprBps"] = o.AprBps
 	}
 	if true {
 		toSerialize["markCentsAtOpen"] = o.MarkCentsAtOpen

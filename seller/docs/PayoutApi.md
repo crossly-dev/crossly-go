@@ -274,7 +274,7 @@ Other parameters are passed through a pointer to a apiGetPayoutConnectRequest st
 
 ## GetPayoutEstimate
 
-> GetPayoutEstimateResponse GetPayoutEstimate(ctx).Execute()
+> GetPayoutEstimateResponse GetPayoutEstimate(ctx).Platform(platform).PriceCents(priceCents).ShippingCents(shippingCents).ShippingPaidBy(shippingPaidBy).WeightOz(weightOz).Execute()
 
 What one platform nets at a given price, after fees and shipping.
 
@@ -291,10 +291,15 @@ import (
 )
 
 func main() {
+    platform := "platform_example" // string | The platform id (e.g. ebay, poshmark).
+    priceCents := float32(8.14) // float32 | The sale price, in cents.
+    shippingCents := float32(8.14) // float32 | Shipping charged or paid, in cents. (optional)
+    shippingPaidBy := "shippingPaidBy_example" // string |  (optional)
+    weightOz := float32(8.14) // float32 | Package weight in ounces, for platforms whose label cost depends on it. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.PayoutApi.GetPayoutEstimate(context.Background()).Execute()
+    resp, r, err := apiClient.PayoutApi.GetPayoutEstimate(context.Background()).Platform(platform).PriceCents(priceCents).ShippingCents(shippingCents).ShippingPaidBy(shippingPaidBy).WeightOz(weightOz).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `PayoutApi.GetPayoutEstimate``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -306,12 +311,20 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetPayoutEstimateRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **string** | The platform id (e.g. ebay, poshmark). | 
+ **priceCents** | **float32** | The sale price, in cents. | 
+ **shippingCents** | **float32** | Shipping charged or paid, in cents. | 
+ **shippingPaidBy** | **string** |  | 
+ **weightOz** | **float32** | Package weight in ounces, for platforms whose label cost depends on it. | 
 
 ### Return type
 

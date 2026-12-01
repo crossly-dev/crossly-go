@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -43,7 +43,7 @@ func (r ApiCreateSavedViewRequest) Execute() (*ListSavedViewsItem, *http.Respons
 }
 
 /*
-CreateSavedView Create a saved view preset.
+CreateSavedView Create a saved view in the store (private or shared, optionally pinned).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateSavedViewRequest
@@ -206,7 +206,7 @@ func (r ApiDeleteSavedViewRequest) Execute() (*OkResponse, *http.Response, error
 }
 
 /*
-DeleteSavedView Delete a saved view preset.
+DeleteSavedView Delete a saved view.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
@@ -371,7 +371,7 @@ func (r ApiListSavedViewsRequest) Execute() (*ListSavedViewsResponse, *http.Resp
 }
 
 /*
-ListSavedViews List the seller's saved view presets.
+ListSavedViews List the seller's saved views in the store (private ones of the caller + the store's shared ones).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiListSavedViewsRequest
@@ -537,7 +537,7 @@ func (r ApiUpdateSavedViewRequest) Execute() (*ListSavedViewsItem, *http.Respons
 }
 
 /*
-UpdateSavedView Update a saved view preset.
+UpdateSavedView Update a saved view, or set it as your default.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id

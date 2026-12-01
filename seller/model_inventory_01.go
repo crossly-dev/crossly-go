@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -12,8 +12,1161 @@ package crossly
 
 import (
 	"encoding/json"
+	"fmt"
 	"time"
 )
+
+// CreateInventoryAdjustRequest struct for CreateInventoryAdjustRequest
+type CreateInventoryAdjustRequest struct {
+	Reason string `json:"reason"`
+	// A signed change to Available. Send this or setTo.
+	Delta *float32 `json:"delta,omitempty"`
+	// The Available count to end at.
+	SetTo *float32 `json:"setTo,omitempty"`
+	Note NullableString `json:"note,omitempty"`
+	// Identified units to mark written off (damaged, lost, written_off).
+	UnitIds []string `json:"unitIds,omitempty"`
+	// Push the new count to the marketplaces. Default true.
+	SyncMarketplaces *bool `json:"syncMarketplaces,omitempty"`
+}
+
+// NewCreateInventoryAdjustRequest instantiates a new CreateInventoryAdjustRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryAdjustRequest(reason string) *CreateInventoryAdjustRequest {
+	this := CreateInventoryAdjustRequest{}
+	this.Reason = reason
+	return &this
+}
+
+// NewCreateInventoryAdjustRequestWithDefaults instantiates a new CreateInventoryAdjustRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryAdjustRequestWithDefaults() *CreateInventoryAdjustRequest {
+	this := CreateInventoryAdjustRequest{}
+	return &this
+}
+
+// GetReason returns the Reason field value
+func (o *CreateInventoryAdjustRequest) GetReason() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryAdjustRequest) GetReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Reason, true
+}
+
+// SetReason sets field value
+func (o *CreateInventoryAdjustRequest) SetReason(v string) {
+	o.Reason = v
+}
+
+// GetDelta returns the Delta field value if set, zero value otherwise.
+func (o *CreateInventoryAdjustRequest) GetDelta() float32 {
+	if o == nil || o.Delta == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Delta
+}
+
+// GetDeltaOk returns a tuple with the Delta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryAdjustRequest) GetDeltaOk() (*float32, bool) {
+	if o == nil || o.Delta == nil {
+		return nil, false
+	}
+	return o.Delta, true
+}
+
+// HasDelta returns a boolean if a field has been set.
+func (o *CreateInventoryAdjustRequest) HasDelta() bool {
+	if o != nil && o.Delta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDelta gets a reference to the given float32 and assigns it to the Delta field.
+func (o *CreateInventoryAdjustRequest) SetDelta(v float32) {
+	o.Delta = &v
+}
+
+// GetSetTo returns the SetTo field value if set, zero value otherwise.
+func (o *CreateInventoryAdjustRequest) GetSetTo() float32 {
+	if o == nil || o.SetTo == nil {
+		var ret float32
+		return ret
+	}
+	return *o.SetTo
+}
+
+// GetSetToOk returns a tuple with the SetTo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryAdjustRequest) GetSetToOk() (*float32, bool) {
+	if o == nil || o.SetTo == nil {
+		return nil, false
+	}
+	return o.SetTo, true
+}
+
+// HasSetTo returns a boolean if a field has been set.
+func (o *CreateInventoryAdjustRequest) HasSetTo() bool {
+	if o != nil && o.SetTo != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSetTo gets a reference to the given float32 and assigns it to the SetTo field.
+func (o *CreateInventoryAdjustRequest) SetSetTo(v float32) {
+	o.SetTo = &v
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryAdjustRequest) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryAdjustRequest) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateInventoryAdjustRequest) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *CreateInventoryAdjustRequest) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *CreateInventoryAdjustRequest) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *CreateInventoryAdjustRequest) UnsetNote() {
+	o.Note.Unset()
+}
+
+// GetUnitIds returns the UnitIds field value if set, zero value otherwise.
+func (o *CreateInventoryAdjustRequest) GetUnitIds() []string {
+	if o == nil || o.UnitIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.UnitIds
+}
+
+// GetUnitIdsOk returns a tuple with the UnitIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryAdjustRequest) GetUnitIdsOk() ([]string, bool) {
+	if o == nil || o.UnitIds == nil {
+		return nil, false
+	}
+	return o.UnitIds, true
+}
+
+// HasUnitIds returns a boolean if a field has been set.
+func (o *CreateInventoryAdjustRequest) HasUnitIds() bool {
+	if o != nil && o.UnitIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetUnitIds gets a reference to the given []string and assigns it to the UnitIds field.
+func (o *CreateInventoryAdjustRequest) SetUnitIds(v []string) {
+	o.UnitIds = v
+}
+
+// GetSyncMarketplaces returns the SyncMarketplaces field value if set, zero value otherwise.
+func (o *CreateInventoryAdjustRequest) GetSyncMarketplaces() bool {
+	if o == nil || o.SyncMarketplaces == nil {
+		var ret bool
+		return ret
+	}
+	return *o.SyncMarketplaces
+}
+
+// GetSyncMarketplacesOk returns a tuple with the SyncMarketplaces field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryAdjustRequest) GetSyncMarketplacesOk() (*bool, bool) {
+	if o == nil || o.SyncMarketplaces == nil {
+		return nil, false
+	}
+	return o.SyncMarketplaces, true
+}
+
+// HasSyncMarketplaces returns a boolean if a field has been set.
+func (o *CreateInventoryAdjustRequest) HasSyncMarketplaces() bool {
+	if o != nil && o.SyncMarketplaces != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSyncMarketplaces gets a reference to the given bool and assigns it to the SyncMarketplaces field.
+func (o *CreateInventoryAdjustRequest) SetSyncMarketplaces(v bool) {
+	o.SyncMarketplaces = &v
+}
+
+func (o CreateInventoryAdjustRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["reason"] = o.Reason
+	}
+	if o.Delta != nil {
+		toSerialize["delta"] = o.Delta
+	}
+	if o.SetTo != nil {
+		toSerialize["setTo"] = o.SetTo
+	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	if o.UnitIds != nil {
+		toSerialize["unitIds"] = o.UnitIds
+	}
+	if o.SyncMarketplaces != nil {
+		toSerialize["syncMarketplaces"] = o.SyncMarketplaces
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryAdjustRequest struct {
+	value *CreateInventoryAdjustRequest
+	isSet bool
+}
+
+func (v NullableCreateInventoryAdjustRequest) Get() *CreateInventoryAdjustRequest {
+	return v.value
+}
+
+func (v *NullableCreateInventoryAdjustRequest) Set(val *CreateInventoryAdjustRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryAdjustRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryAdjustRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryAdjustRequest(val *CreateInventoryAdjustRequest) *NullableCreateInventoryAdjustRequest {
+	return &NullableCreateInventoryAdjustRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryAdjustRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryAdjustRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInventoryAdjustResponse struct for CreateInventoryAdjustResponse
+type CreateInventoryAdjustResponse struct {
+	Data CreateInventoryAdjustResponseData `json:"data"`
+}
+
+// NewCreateInventoryAdjustResponse instantiates a new CreateInventoryAdjustResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryAdjustResponse(data CreateInventoryAdjustResponseData) *CreateInventoryAdjustResponse {
+	this := CreateInventoryAdjustResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateInventoryAdjustResponseWithDefaults instantiates a new CreateInventoryAdjustResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryAdjustResponseWithDefaults() *CreateInventoryAdjustResponse {
+	this := CreateInventoryAdjustResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateInventoryAdjustResponse) GetData() CreateInventoryAdjustResponseData {
+	if o == nil {
+		var ret CreateInventoryAdjustResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryAdjustResponse) GetDataOk() (*CreateInventoryAdjustResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateInventoryAdjustResponse) SetData(v CreateInventoryAdjustResponseData) {
+	o.Data = v
+}
+
+func (o CreateInventoryAdjustResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryAdjustResponse struct {
+	value *CreateInventoryAdjustResponse
+	isSet bool
+}
+
+func (v NullableCreateInventoryAdjustResponse) Get() *CreateInventoryAdjustResponse {
+	return v.value
+}
+
+func (v *NullableCreateInventoryAdjustResponse) Set(val *CreateInventoryAdjustResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryAdjustResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryAdjustResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryAdjustResponse(val *CreateInventoryAdjustResponse) *NullableCreateInventoryAdjustResponse {
+	return &NullableCreateInventoryAdjustResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryAdjustResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryAdjustResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInventoryAdjustResponseData struct for CreateInventoryAdjustResponseData
+type CreateInventoryAdjustResponseData struct {
+	Adjustment ListInventoryAdjustmentsItem `json:"adjustment"`
+	Quantity CreateInventoryAdjustResponseDataQuantity `json:"quantity"`
+	UnitsWrittenOff float32 `json:"unitsWrittenOff"`
+	Cascade NullableCreateInventoryAdjustResponseDataCascade `json:"cascade,omitempty"`
+}
+
+// NewCreateInventoryAdjustResponseData instantiates a new CreateInventoryAdjustResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryAdjustResponseData(adjustment ListInventoryAdjustmentsItem, quantity CreateInventoryAdjustResponseDataQuantity, unitsWrittenOff float32) *CreateInventoryAdjustResponseData {
+	this := CreateInventoryAdjustResponseData{}
+	this.Adjustment = adjustment
+	this.Quantity = quantity
+	this.UnitsWrittenOff = unitsWrittenOff
+	return &this
+}
+
+// NewCreateInventoryAdjustResponseDataWithDefaults instantiates a new CreateInventoryAdjustResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryAdjustResponseDataWithDefaults() *CreateInventoryAdjustResponseData {
+	this := CreateInventoryAdjustResponseData{}
+	return &this
+}
+
+// GetAdjustment returns the Adjustment field value
+func (o *CreateInventoryAdjustResponseData) GetAdjustment() ListInventoryAdjustmentsItem {
+	if o == nil {
+		var ret ListInventoryAdjustmentsItem
+		return ret
+	}
+
+	return o.Adjustment
+}
+
+// GetAdjustmentOk returns a tuple with the Adjustment field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryAdjustResponseData) GetAdjustmentOk() (*ListInventoryAdjustmentsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Adjustment, true
+}
+
+// SetAdjustment sets field value
+func (o *CreateInventoryAdjustResponseData) SetAdjustment(v ListInventoryAdjustmentsItem) {
+	o.Adjustment = v
+}
+
+// GetQuantity returns the Quantity field value
+func (o *CreateInventoryAdjustResponseData) GetQuantity() CreateInventoryAdjustResponseDataQuantity {
+	if o == nil {
+		var ret CreateInventoryAdjustResponseDataQuantity
+		return ret
+	}
+
+	return o.Quantity
+}
+
+// GetQuantityOk returns a tuple with the Quantity field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryAdjustResponseData) GetQuantityOk() (*CreateInventoryAdjustResponseDataQuantity, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Quantity, true
+}
+
+// SetQuantity sets field value
+func (o *CreateInventoryAdjustResponseData) SetQuantity(v CreateInventoryAdjustResponseDataQuantity) {
+	o.Quantity = v
+}
+
+// GetUnitsWrittenOff returns the UnitsWrittenOff field value
+func (o *CreateInventoryAdjustResponseData) GetUnitsWrittenOff() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.UnitsWrittenOff
+}
+
+// GetUnitsWrittenOffOk returns a tuple with the UnitsWrittenOff field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryAdjustResponseData) GetUnitsWrittenOffOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UnitsWrittenOff, true
+}
+
+// SetUnitsWrittenOff sets field value
+func (o *CreateInventoryAdjustResponseData) SetUnitsWrittenOff(v float32) {
+	o.UnitsWrittenOff = v
+}
+
+// GetCascade returns the Cascade field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryAdjustResponseData) GetCascade() CreateInventoryAdjustResponseDataCascade {
+	if o == nil || o.Cascade.Get() == nil {
+		var ret CreateInventoryAdjustResponseDataCascade
+		return ret
+	}
+	return *o.Cascade.Get()
+}
+
+// GetCascadeOk returns a tuple with the Cascade field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryAdjustResponseData) GetCascadeOk() (*CreateInventoryAdjustResponseDataCascade, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Cascade.Get(), o.Cascade.IsSet()
+}
+
+// HasCascade returns a boolean if a field has been set.
+func (o *CreateInventoryAdjustResponseData) HasCascade() bool {
+	if o != nil && o.Cascade.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCascade gets a reference to the given NullableCreateInventoryAdjustResponseDataCascade and assigns it to the Cascade field.
+func (o *CreateInventoryAdjustResponseData) SetCascade(v CreateInventoryAdjustResponseDataCascade) {
+	o.Cascade.Set(&v)
+}
+// SetCascadeNil sets the value for Cascade to be an explicit nil
+func (o *CreateInventoryAdjustResponseData) SetCascadeNil() {
+	o.Cascade.Set(nil)
+}
+
+// UnsetCascade ensures that no value is present for Cascade, not even an explicit nil
+func (o *CreateInventoryAdjustResponseData) UnsetCascade() {
+	o.Cascade.Unset()
+}
+
+func (o CreateInventoryAdjustResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["adjustment"] = o.Adjustment
+	}
+	if true {
+		toSerialize["quantity"] = o.Quantity
+	}
+	if true {
+		toSerialize["unitsWrittenOff"] = o.UnitsWrittenOff
+	}
+	if o.Cascade.IsSet() {
+		toSerialize["cascade"] = o.Cascade.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryAdjustResponseData struct {
+	value *CreateInventoryAdjustResponseData
+	isSet bool
+}
+
+func (v NullableCreateInventoryAdjustResponseData) Get() *CreateInventoryAdjustResponseData {
+	return v.value
+}
+
+func (v *NullableCreateInventoryAdjustResponseData) Set(val *CreateInventoryAdjustResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryAdjustResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryAdjustResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryAdjustResponseData(val *CreateInventoryAdjustResponseData) *NullableCreateInventoryAdjustResponseData {
+	return &NullableCreateInventoryAdjustResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryAdjustResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryAdjustResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInventoryAdjustResponseDataCascade struct for CreateInventoryAdjustResponseDataCascade
+type CreateInventoryAdjustResponseDataCascade struct {
+	SyncedPlatforms []string `json:"syncedPlatforms,omitempty"`
+	RelistPlatforms []string `json:"relistPlatforms,omitempty"`
+	RestockPromptsCreated NullableFloat32 `json:"restockPromptsCreated,omitempty"`
+	RestockPromptIds []string `json:"restockPromptIds,omitempty"`
+	ReactivateJobs NullableFloat32 `json:"reactivateJobs,omitempty"`
+	BulkJobId NullableString `json:"bulkJobId,omitempty"`
+	Failed NullableBool `json:"failed,omitempty"`
+	Error NullableString `json:"error,omitempty"`
+}
+
+// NewCreateInventoryAdjustResponseDataCascade instantiates a new CreateInventoryAdjustResponseDataCascade object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryAdjustResponseDataCascade() *CreateInventoryAdjustResponseDataCascade {
+	this := CreateInventoryAdjustResponseDataCascade{}
+	return &this
+}
+
+// NewCreateInventoryAdjustResponseDataCascadeWithDefaults instantiates a new CreateInventoryAdjustResponseDataCascade object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryAdjustResponseDataCascadeWithDefaults() *CreateInventoryAdjustResponseDataCascade {
+	this := CreateInventoryAdjustResponseDataCascade{}
+	return &this
+}
+
+// GetSyncedPlatforms returns the SyncedPlatforms field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryAdjustResponseDataCascade) GetSyncedPlatforms() []string {
+	if o == nil  {
+		var ret []string
+		return ret
+	}
+	return o.SyncedPlatforms
+}
+
+// GetSyncedPlatformsOk returns a tuple with the SyncedPlatforms field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryAdjustResponseDataCascade) GetSyncedPlatformsOk() ([]string, bool) {
+	if o == nil || o.SyncedPlatforms == nil {
+		return nil, false
+	}
+	return o.SyncedPlatforms, true
+}
+
+// HasSyncedPlatforms returns a boolean if a field has been set.
+func (o *CreateInventoryAdjustResponseDataCascade) HasSyncedPlatforms() bool {
+	if o != nil && o.SyncedPlatforms != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSyncedPlatforms gets a reference to the given []string and assigns it to the SyncedPlatforms field.
+func (o *CreateInventoryAdjustResponseDataCascade) SetSyncedPlatforms(v []string) {
+	o.SyncedPlatforms = v
+}
+
+// GetRelistPlatforms returns the RelistPlatforms field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryAdjustResponseDataCascade) GetRelistPlatforms() []string {
+	if o == nil  {
+		var ret []string
+		return ret
+	}
+	return o.RelistPlatforms
+}
+
+// GetRelistPlatformsOk returns a tuple with the RelistPlatforms field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryAdjustResponseDataCascade) GetRelistPlatformsOk() ([]string, bool) {
+	if o == nil || o.RelistPlatforms == nil {
+		return nil, false
+	}
+	return o.RelistPlatforms, true
+}
+
+// HasRelistPlatforms returns a boolean if a field has been set.
+func (o *CreateInventoryAdjustResponseDataCascade) HasRelistPlatforms() bool {
+	if o != nil && o.RelistPlatforms != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRelistPlatforms gets a reference to the given []string and assigns it to the RelistPlatforms field.
+func (o *CreateInventoryAdjustResponseDataCascade) SetRelistPlatforms(v []string) {
+	o.RelistPlatforms = v
+}
+
+// GetRestockPromptsCreated returns the RestockPromptsCreated field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryAdjustResponseDataCascade) GetRestockPromptsCreated() float32 {
+	if o == nil || o.RestockPromptsCreated.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.RestockPromptsCreated.Get()
+}
+
+// GetRestockPromptsCreatedOk returns a tuple with the RestockPromptsCreated field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryAdjustResponseDataCascade) GetRestockPromptsCreatedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RestockPromptsCreated.Get(), o.RestockPromptsCreated.IsSet()
+}
+
+// HasRestockPromptsCreated returns a boolean if a field has been set.
+func (o *CreateInventoryAdjustResponseDataCascade) HasRestockPromptsCreated() bool {
+	if o != nil && o.RestockPromptsCreated.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRestockPromptsCreated gets a reference to the given NullableFloat32 and assigns it to the RestockPromptsCreated field.
+func (o *CreateInventoryAdjustResponseDataCascade) SetRestockPromptsCreated(v float32) {
+	o.RestockPromptsCreated.Set(&v)
+}
+// SetRestockPromptsCreatedNil sets the value for RestockPromptsCreated to be an explicit nil
+func (o *CreateInventoryAdjustResponseDataCascade) SetRestockPromptsCreatedNil() {
+	o.RestockPromptsCreated.Set(nil)
+}
+
+// UnsetRestockPromptsCreated ensures that no value is present for RestockPromptsCreated, not even an explicit nil
+func (o *CreateInventoryAdjustResponseDataCascade) UnsetRestockPromptsCreated() {
+	o.RestockPromptsCreated.Unset()
+}
+
+// GetRestockPromptIds returns the RestockPromptIds field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryAdjustResponseDataCascade) GetRestockPromptIds() []string {
+	if o == nil  {
+		var ret []string
+		return ret
+	}
+	return o.RestockPromptIds
+}
+
+// GetRestockPromptIdsOk returns a tuple with the RestockPromptIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryAdjustResponseDataCascade) GetRestockPromptIdsOk() ([]string, bool) {
+	if o == nil || o.RestockPromptIds == nil {
+		return nil, false
+	}
+	return o.RestockPromptIds, true
+}
+
+// HasRestockPromptIds returns a boolean if a field has been set.
+func (o *CreateInventoryAdjustResponseDataCascade) HasRestockPromptIds() bool {
+	if o != nil && o.RestockPromptIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRestockPromptIds gets a reference to the given []string and assigns it to the RestockPromptIds field.
+func (o *CreateInventoryAdjustResponseDataCascade) SetRestockPromptIds(v []string) {
+	o.RestockPromptIds = v
+}
+
+// GetReactivateJobs returns the ReactivateJobs field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryAdjustResponseDataCascade) GetReactivateJobs() float32 {
+	if o == nil || o.ReactivateJobs.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ReactivateJobs.Get()
+}
+
+// GetReactivateJobsOk returns a tuple with the ReactivateJobs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryAdjustResponseDataCascade) GetReactivateJobsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ReactivateJobs.Get(), o.ReactivateJobs.IsSet()
+}
+
+// HasReactivateJobs returns a boolean if a field has been set.
+func (o *CreateInventoryAdjustResponseDataCascade) HasReactivateJobs() bool {
+	if o != nil && o.ReactivateJobs.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReactivateJobs gets a reference to the given NullableFloat32 and assigns it to the ReactivateJobs field.
+func (o *CreateInventoryAdjustResponseDataCascade) SetReactivateJobs(v float32) {
+	o.ReactivateJobs.Set(&v)
+}
+// SetReactivateJobsNil sets the value for ReactivateJobs to be an explicit nil
+func (o *CreateInventoryAdjustResponseDataCascade) SetReactivateJobsNil() {
+	o.ReactivateJobs.Set(nil)
+}
+
+// UnsetReactivateJobs ensures that no value is present for ReactivateJobs, not even an explicit nil
+func (o *CreateInventoryAdjustResponseDataCascade) UnsetReactivateJobs() {
+	o.ReactivateJobs.Unset()
+}
+
+// GetBulkJobId returns the BulkJobId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryAdjustResponseDataCascade) GetBulkJobId() string {
+	if o == nil || o.BulkJobId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BulkJobId.Get()
+}
+
+// GetBulkJobIdOk returns a tuple with the BulkJobId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryAdjustResponseDataCascade) GetBulkJobIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BulkJobId.Get(), o.BulkJobId.IsSet()
+}
+
+// HasBulkJobId returns a boolean if a field has been set.
+func (o *CreateInventoryAdjustResponseDataCascade) HasBulkJobId() bool {
+	if o != nil && o.BulkJobId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBulkJobId gets a reference to the given NullableString and assigns it to the BulkJobId field.
+func (o *CreateInventoryAdjustResponseDataCascade) SetBulkJobId(v string) {
+	o.BulkJobId.Set(&v)
+}
+// SetBulkJobIdNil sets the value for BulkJobId to be an explicit nil
+func (o *CreateInventoryAdjustResponseDataCascade) SetBulkJobIdNil() {
+	o.BulkJobId.Set(nil)
+}
+
+// UnsetBulkJobId ensures that no value is present for BulkJobId, not even an explicit nil
+func (o *CreateInventoryAdjustResponseDataCascade) UnsetBulkJobId() {
+	o.BulkJobId.Unset()
+}
+
+// GetFailed returns the Failed field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryAdjustResponseDataCascade) GetFailed() bool {
+	if o == nil || o.Failed.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Failed.Get()
+}
+
+// GetFailedOk returns a tuple with the Failed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryAdjustResponseDataCascade) GetFailedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Failed.Get(), o.Failed.IsSet()
+}
+
+// HasFailed returns a boolean if a field has been set.
+func (o *CreateInventoryAdjustResponseDataCascade) HasFailed() bool {
+	if o != nil && o.Failed.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFailed gets a reference to the given NullableBool and assigns it to the Failed field.
+func (o *CreateInventoryAdjustResponseDataCascade) SetFailed(v bool) {
+	o.Failed.Set(&v)
+}
+// SetFailedNil sets the value for Failed to be an explicit nil
+func (o *CreateInventoryAdjustResponseDataCascade) SetFailedNil() {
+	o.Failed.Set(nil)
+}
+
+// UnsetFailed ensures that no value is present for Failed, not even an explicit nil
+func (o *CreateInventoryAdjustResponseDataCascade) UnsetFailed() {
+	o.Failed.Unset()
+}
+
+// GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryAdjustResponseDataCascade) GetError() string {
+	if o == nil || o.Error.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Error.Get()
+}
+
+// GetErrorOk returns a tuple with the Error field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryAdjustResponseDataCascade) GetErrorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Error.Get(), o.Error.IsSet()
+}
+
+// HasError returns a boolean if a field has been set.
+func (o *CreateInventoryAdjustResponseDataCascade) HasError() bool {
+	if o != nil && o.Error.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetError gets a reference to the given NullableString and assigns it to the Error field.
+func (o *CreateInventoryAdjustResponseDataCascade) SetError(v string) {
+	o.Error.Set(&v)
+}
+// SetErrorNil sets the value for Error to be an explicit nil
+func (o *CreateInventoryAdjustResponseDataCascade) SetErrorNil() {
+	o.Error.Set(nil)
+}
+
+// UnsetError ensures that no value is present for Error, not even an explicit nil
+func (o *CreateInventoryAdjustResponseDataCascade) UnsetError() {
+	o.Error.Unset()
+}
+
+func (o CreateInventoryAdjustResponseDataCascade) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.SyncedPlatforms != nil {
+		toSerialize["syncedPlatforms"] = o.SyncedPlatforms
+	}
+	if o.RelistPlatforms != nil {
+		toSerialize["relistPlatforms"] = o.RelistPlatforms
+	}
+	if o.RestockPromptsCreated.IsSet() {
+		toSerialize["restockPromptsCreated"] = o.RestockPromptsCreated.Get()
+	}
+	if o.RestockPromptIds != nil {
+		toSerialize["restockPromptIds"] = o.RestockPromptIds
+	}
+	if o.ReactivateJobs.IsSet() {
+		toSerialize["reactivateJobs"] = o.ReactivateJobs.Get()
+	}
+	if o.BulkJobId.IsSet() {
+		toSerialize["bulkJobId"] = o.BulkJobId.Get()
+	}
+	if o.Failed.IsSet() {
+		toSerialize["failed"] = o.Failed.Get()
+	}
+	if o.Error.IsSet() {
+		toSerialize["error"] = o.Error.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryAdjustResponseDataCascade struct {
+	value *CreateInventoryAdjustResponseDataCascade
+	isSet bool
+}
+
+func (v NullableCreateInventoryAdjustResponseDataCascade) Get() *CreateInventoryAdjustResponseDataCascade {
+	return v.value
+}
+
+func (v *NullableCreateInventoryAdjustResponseDataCascade) Set(val *CreateInventoryAdjustResponseDataCascade) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryAdjustResponseDataCascade) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryAdjustResponseDataCascade) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryAdjustResponseDataCascade(val *CreateInventoryAdjustResponseDataCascade) *NullableCreateInventoryAdjustResponseDataCascade {
+	return &NullableCreateInventoryAdjustResponseDataCascade{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryAdjustResponseDataCascade) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryAdjustResponseDataCascade) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInventoryAdjustResponseDataQuantity struct for CreateInventoryAdjustResponseDataQuantity
+type CreateInventoryAdjustResponseDataQuantity struct {
+	Available float32 `json:"available"`
+	Reserved float32 `json:"reserved"`
+	Sold float32 `json:"sold"`
+	Total float32 `json:"total"`
+}
+
+// NewCreateInventoryAdjustResponseDataQuantity instantiates a new CreateInventoryAdjustResponseDataQuantity object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryAdjustResponseDataQuantity(available float32, reserved float32, sold float32, total float32) *CreateInventoryAdjustResponseDataQuantity {
+	this := CreateInventoryAdjustResponseDataQuantity{}
+	this.Available = available
+	this.Reserved = reserved
+	this.Sold = sold
+	this.Total = total
+	return &this
+}
+
+// NewCreateInventoryAdjustResponseDataQuantityWithDefaults instantiates a new CreateInventoryAdjustResponseDataQuantity object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryAdjustResponseDataQuantityWithDefaults() *CreateInventoryAdjustResponseDataQuantity {
+	this := CreateInventoryAdjustResponseDataQuantity{}
+	return &this
+}
+
+// GetAvailable returns the Available field value
+func (o *CreateInventoryAdjustResponseDataQuantity) GetAvailable() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Available
+}
+
+// GetAvailableOk returns a tuple with the Available field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryAdjustResponseDataQuantity) GetAvailableOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Available, true
+}
+
+// SetAvailable sets field value
+func (o *CreateInventoryAdjustResponseDataQuantity) SetAvailable(v float32) {
+	o.Available = v
+}
+
+// GetReserved returns the Reserved field value
+func (o *CreateInventoryAdjustResponseDataQuantity) GetReserved() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Reserved
+}
+
+// GetReservedOk returns a tuple with the Reserved field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryAdjustResponseDataQuantity) GetReservedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Reserved, true
+}
+
+// SetReserved sets field value
+func (o *CreateInventoryAdjustResponseDataQuantity) SetReserved(v float32) {
+	o.Reserved = v
+}
+
+// GetSold returns the Sold field value
+func (o *CreateInventoryAdjustResponseDataQuantity) GetSold() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Sold
+}
+
+// GetSoldOk returns a tuple with the Sold field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryAdjustResponseDataQuantity) GetSoldOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Sold, true
+}
+
+// SetSold sets field value
+func (o *CreateInventoryAdjustResponseDataQuantity) SetSold(v float32) {
+	o.Sold = v
+}
+
+// GetTotal returns the Total field value
+func (o *CreateInventoryAdjustResponseDataQuantity) GetTotal() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Total
+}
+
+// GetTotalOk returns a tuple with the Total field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryAdjustResponseDataQuantity) GetTotalOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Total, true
+}
+
+// SetTotal sets field value
+func (o *CreateInventoryAdjustResponseDataQuantity) SetTotal(v float32) {
+	o.Total = v
+}
+
+func (o CreateInventoryAdjustResponseDataQuantity) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["available"] = o.Available
+	}
+	if true {
+		toSerialize["reserved"] = o.Reserved
+	}
+	if true {
+		toSerialize["sold"] = o.Sold
+	}
+	if true {
+		toSerialize["total"] = o.Total
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryAdjustResponseDataQuantity struct {
+	value *CreateInventoryAdjustResponseDataQuantity
+	isSet bool
+}
+
+func (v NullableCreateInventoryAdjustResponseDataQuantity) Get() *CreateInventoryAdjustResponseDataQuantity {
+	return v.value
+}
+
+func (v *NullableCreateInventoryAdjustResponseDataQuantity) Set(val *CreateInventoryAdjustResponseDataQuantity) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryAdjustResponseDataQuantity) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryAdjustResponseDataQuantity) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryAdjustResponseDataQuantity(val *CreateInventoryAdjustResponseDataQuantity) *NullableCreateInventoryAdjustResponseDataQuantity {
+	return &NullableCreateInventoryAdjustResponseDataQuantity{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryAdjustResponseDataQuantity) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryAdjustResponseDataQuantity) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
 
 // CreateInventoryBulkArchiveResponse struct for CreateInventoryBulkArchiveResponse
 type CreateInventoryBulkArchiveResponse struct {
@@ -964,6 +2117,155 @@ func (v *NullableCreateInventoryBulkLabelRequest) UnmarshalJSON(src []byte) erro
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateInventoryBulkLabelResponse struct for CreateInventoryBulkLabelResponse
+type CreateInventoryBulkLabelResponse struct {
+	Success bool `json:"success"`
+	Updated float32 `json:"updated"`
+	BulkJobId string `json:"bulkJobId"`
+}
+
+// NewCreateInventoryBulkLabelResponse instantiates a new CreateInventoryBulkLabelResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryBulkLabelResponse(success bool, updated float32, bulkJobId string) *CreateInventoryBulkLabelResponse {
+	this := CreateInventoryBulkLabelResponse{}
+	this.Success = success
+	this.Updated = updated
+	this.BulkJobId = bulkJobId
+	return &this
+}
+
+// NewCreateInventoryBulkLabelResponseWithDefaults instantiates a new CreateInventoryBulkLabelResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryBulkLabelResponseWithDefaults() *CreateInventoryBulkLabelResponse {
+	this := CreateInventoryBulkLabelResponse{}
+	return &this
+}
+
+// GetSuccess returns the Success field value
+func (o *CreateInventoryBulkLabelResponse) GetSuccess() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Success
+}
+
+// GetSuccessOk returns a tuple with the Success field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryBulkLabelResponse) GetSuccessOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Success, true
+}
+
+// SetSuccess sets field value
+func (o *CreateInventoryBulkLabelResponse) SetSuccess(v bool) {
+	o.Success = v
+}
+
+// GetUpdated returns the Updated field value
+func (o *CreateInventoryBulkLabelResponse) GetUpdated() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Updated
+}
+
+// GetUpdatedOk returns a tuple with the Updated field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryBulkLabelResponse) GetUpdatedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Updated, true
+}
+
+// SetUpdated sets field value
+func (o *CreateInventoryBulkLabelResponse) SetUpdated(v float32) {
+	o.Updated = v
+}
+
+// GetBulkJobId returns the BulkJobId field value
+func (o *CreateInventoryBulkLabelResponse) GetBulkJobId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BulkJobId
+}
+
+// GetBulkJobIdOk returns a tuple with the BulkJobId field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryBulkLabelResponse) GetBulkJobIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BulkJobId, true
+}
+
+// SetBulkJobId sets field value
+func (o *CreateInventoryBulkLabelResponse) SetBulkJobId(v string) {
+	o.BulkJobId = v
+}
+
+func (o CreateInventoryBulkLabelResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["success"] = o.Success
+	}
+	if true {
+		toSerialize["updated"] = o.Updated
+	}
+	if true {
+		toSerialize["bulkJobId"] = o.BulkJobId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryBulkLabelResponse struct {
+	value *CreateInventoryBulkLabelResponse
+	isSet bool
+}
+
+func (v NullableCreateInventoryBulkLabelResponse) Get() *CreateInventoryBulkLabelResponse {
+	return v.value
+}
+
+func (v *NullableCreateInventoryBulkLabelResponse) Set(val *CreateInventoryBulkLabelResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryBulkLabelResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryBulkLabelResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryBulkLabelResponse(val *CreateInventoryBulkLabelResponse) *NullableCreateInventoryBulkLabelResponse {
+	return &NullableCreateInventoryBulkLabelResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryBulkLabelResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryBulkLabelResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateInventoryBulkQuantityResponse struct for CreateInventoryBulkQuantityResponse
 type CreateInventoryBulkQuantityResponse struct {
 	// Rows whose available stock actually changed.
@@ -1909,16 +3211,18 @@ type CreateInventoryCsvImportResponse struct {
 	ListingsCreated float32 `json:"listingsCreated"`
 	// New rows left out because the monthly item limit was reached.
 	SkippedOverLimit float32 `json:"skippedOverLimit"`
-	Capacity CreateInventoryCsvImportResponseCapacity `json:"capacity"`
+	Capacity CreateImportCompetitorResponseCapacity `json:"capacity"`
 	// True when nothing was written — a preview pass.
 	DryRun bool `json:"dryRun"`
+	// Per-row outcome, in file order — only when the caller asked (`withRows`).
+	Rows []CreateInventoryCsvImportResponseRows `json:"rows,omitempty"`
 }
 
 // NewCreateInventoryCsvImportResponse instantiates a new CreateInventoryCsvImportResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateInventoryCsvImportResponse(problems []CreateInventoryCsvImportResponseProblems, problemCount float32, maxRows float32, created float32, updated float32, usable float32, totalRows float32, listingsCreated float32, skippedOverLimit float32, capacity CreateInventoryCsvImportResponseCapacity, dryRun bool) *CreateInventoryCsvImportResponse {
+func NewCreateInventoryCsvImportResponse(problems []CreateInventoryCsvImportResponseProblems, problemCount float32, maxRows float32, created float32, updated float32, usable float32, totalRows float32, listingsCreated float32, skippedOverLimit float32, capacity CreateImportCompetitorResponseCapacity, dryRun bool) *CreateInventoryCsvImportResponse {
 	this := CreateInventoryCsvImportResponse{}
 	this.Problems = problems
 	this.ProblemCount = problemCount
@@ -2159,9 +3463,9 @@ func (o *CreateInventoryCsvImportResponse) SetSkippedOverLimit(v float32) {
 }
 
 // GetCapacity returns the Capacity field value
-func (o *CreateInventoryCsvImportResponse) GetCapacity() CreateInventoryCsvImportResponseCapacity {
+func (o *CreateInventoryCsvImportResponse) GetCapacity() CreateImportCompetitorResponseCapacity {
 	if o == nil {
-		var ret CreateInventoryCsvImportResponseCapacity
+		var ret CreateImportCompetitorResponseCapacity
 		return ret
 	}
 
@@ -2170,7 +3474,7 @@ func (o *CreateInventoryCsvImportResponse) GetCapacity() CreateInventoryCsvImpor
 
 // GetCapacityOk returns a tuple with the Capacity field value
 // and a boolean to check if the value has been set.
-func (o *CreateInventoryCsvImportResponse) GetCapacityOk() (*CreateInventoryCsvImportResponseCapacity, bool) {
+func (o *CreateInventoryCsvImportResponse) GetCapacityOk() (*CreateImportCompetitorResponseCapacity, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -2178,7 +3482,7 @@ func (o *CreateInventoryCsvImportResponse) GetCapacityOk() (*CreateInventoryCsvI
 }
 
 // SetCapacity sets field value
-func (o *CreateInventoryCsvImportResponse) SetCapacity(v CreateInventoryCsvImportResponseCapacity) {
+func (o *CreateInventoryCsvImportResponse) SetCapacity(v CreateImportCompetitorResponseCapacity) {
 	o.Capacity = v
 }
 
@@ -2204,6 +3508,39 @@ func (o *CreateInventoryCsvImportResponse) GetDryRunOk() (*bool, bool) {
 // SetDryRun sets field value
 func (o *CreateInventoryCsvImportResponse) SetDryRun(v bool) {
 	o.DryRun = v
+}
+
+// GetRows returns the Rows field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryCsvImportResponse) GetRows() []CreateInventoryCsvImportResponseRows {
+	if o == nil  {
+		var ret []CreateInventoryCsvImportResponseRows
+		return ret
+	}
+	return o.Rows
+}
+
+// GetRowsOk returns a tuple with the Rows field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryCsvImportResponse) GetRowsOk() ([]CreateInventoryCsvImportResponseRows, bool) {
+	if o == nil || o.Rows == nil {
+		return nil, false
+	}
+	return o.Rows, true
+}
+
+// HasRows returns a boolean if a field has been set.
+func (o *CreateInventoryCsvImportResponse) HasRows() bool {
+	if o != nil && o.Rows != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRows gets a reference to the given []CreateInventoryCsvImportResponseRows and assigns it to the Rows field.
+func (o *CreateInventoryCsvImportResponse) SetRows(v []CreateInventoryCsvImportResponseRows) {
+	o.Rows = v
 }
 
 func (o CreateInventoryCsvImportResponse) MarshalJSON() ([]byte, error) {
@@ -2241,6 +3578,9 @@ func (o CreateInventoryCsvImportResponse) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["dryRun"] = o.DryRun
 	}
+	if o.Rows != nil {
+		toSerialize["rows"] = o.Rows
+	}
 	return json.Marshal(toSerialize)
 }
 
@@ -2276,221 +3616,6 @@ func (v NullableCreateInventoryCsvImportResponse) MarshalJSON() ([]byte, error) 
 }
 
 func (v *NullableCreateInventoryCsvImportResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateInventoryCsvImportResponseCapacity struct for CreateInventoryCsvImportResponseCapacity
-type CreateInventoryCsvImportResponseCapacity struct {
-	// Items the plan allows per calendar month. `null` = unlimited.
-	Limit NullableFloat32 `json:"limit,omitempty"`
-	// Items already created this month, before this import.
-	Used float32 `json:"used"`
-	// New items this import may still add. `null` = unlimited.
-	Remaining NullableFloat32 `json:"remaining,omitempty"`
-	Tier string `json:"tier"`
-}
-
-// NewCreateInventoryCsvImportResponseCapacity instantiates a new CreateInventoryCsvImportResponseCapacity object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateInventoryCsvImportResponseCapacity(used float32, tier string) *CreateInventoryCsvImportResponseCapacity {
-	this := CreateInventoryCsvImportResponseCapacity{}
-	this.Used = used
-	this.Tier = tier
-	return &this
-}
-
-// NewCreateInventoryCsvImportResponseCapacityWithDefaults instantiates a new CreateInventoryCsvImportResponseCapacity object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateInventoryCsvImportResponseCapacityWithDefaults() *CreateInventoryCsvImportResponseCapacity {
-	this := CreateInventoryCsvImportResponseCapacity{}
-	return &this
-}
-
-// GetLimit returns the Limit field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateInventoryCsvImportResponseCapacity) GetLimit() float32 {
-	if o == nil || o.Limit.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Limit.Get()
-}
-
-// GetLimitOk returns a tuple with the Limit field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateInventoryCsvImportResponseCapacity) GetLimitOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Limit.Get(), o.Limit.IsSet()
-}
-
-// HasLimit returns a boolean if a field has been set.
-func (o *CreateInventoryCsvImportResponseCapacity) HasLimit() bool {
-	if o != nil && o.Limit.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLimit gets a reference to the given NullableFloat32 and assigns it to the Limit field.
-func (o *CreateInventoryCsvImportResponseCapacity) SetLimit(v float32) {
-	o.Limit.Set(&v)
-}
-// SetLimitNil sets the value for Limit to be an explicit nil
-func (o *CreateInventoryCsvImportResponseCapacity) SetLimitNil() {
-	o.Limit.Set(nil)
-}
-
-// UnsetLimit ensures that no value is present for Limit, not even an explicit nil
-func (o *CreateInventoryCsvImportResponseCapacity) UnsetLimit() {
-	o.Limit.Unset()
-}
-
-// GetUsed returns the Used field value
-func (o *CreateInventoryCsvImportResponseCapacity) GetUsed() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Used
-}
-
-// GetUsedOk returns a tuple with the Used field value
-// and a boolean to check if the value has been set.
-func (o *CreateInventoryCsvImportResponseCapacity) GetUsedOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Used, true
-}
-
-// SetUsed sets field value
-func (o *CreateInventoryCsvImportResponseCapacity) SetUsed(v float32) {
-	o.Used = v
-}
-
-// GetRemaining returns the Remaining field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateInventoryCsvImportResponseCapacity) GetRemaining() float32 {
-	if o == nil || o.Remaining.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Remaining.Get()
-}
-
-// GetRemainingOk returns a tuple with the Remaining field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateInventoryCsvImportResponseCapacity) GetRemainingOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Remaining.Get(), o.Remaining.IsSet()
-}
-
-// HasRemaining returns a boolean if a field has been set.
-func (o *CreateInventoryCsvImportResponseCapacity) HasRemaining() bool {
-	if o != nil && o.Remaining.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRemaining gets a reference to the given NullableFloat32 and assigns it to the Remaining field.
-func (o *CreateInventoryCsvImportResponseCapacity) SetRemaining(v float32) {
-	o.Remaining.Set(&v)
-}
-// SetRemainingNil sets the value for Remaining to be an explicit nil
-func (o *CreateInventoryCsvImportResponseCapacity) SetRemainingNil() {
-	o.Remaining.Set(nil)
-}
-
-// UnsetRemaining ensures that no value is present for Remaining, not even an explicit nil
-func (o *CreateInventoryCsvImportResponseCapacity) UnsetRemaining() {
-	o.Remaining.Unset()
-}
-
-// GetTier returns the Tier field value
-func (o *CreateInventoryCsvImportResponseCapacity) GetTier() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Tier
-}
-
-// GetTierOk returns a tuple with the Tier field value
-// and a boolean to check if the value has been set.
-func (o *CreateInventoryCsvImportResponseCapacity) GetTierOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Tier, true
-}
-
-// SetTier sets field value
-func (o *CreateInventoryCsvImportResponseCapacity) SetTier(v string) {
-	o.Tier = v
-}
-
-func (o CreateInventoryCsvImportResponseCapacity) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if o.Limit.IsSet() {
-		toSerialize["limit"] = o.Limit.Get()
-	}
-	if true {
-		toSerialize["used"] = o.Used
-	}
-	if o.Remaining.IsSet() {
-		toSerialize["remaining"] = o.Remaining.Get()
-	}
-	if true {
-		toSerialize["tier"] = o.Tier
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateInventoryCsvImportResponseCapacity struct {
-	value *CreateInventoryCsvImportResponseCapacity
-	isSet bool
-}
-
-func (v NullableCreateInventoryCsvImportResponseCapacity) Get() *CreateInventoryCsvImportResponseCapacity {
-	return v.value
-}
-
-func (v *NullableCreateInventoryCsvImportResponseCapacity) Set(val *CreateInventoryCsvImportResponseCapacity) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateInventoryCsvImportResponseCapacity) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateInventoryCsvImportResponseCapacity) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateInventoryCsvImportResponseCapacity(val *CreateInventoryCsvImportResponseCapacity) *NullableCreateInventoryCsvImportResponseCapacity {
-	return &NullableCreateInventoryCsvImportResponseCapacity{value: val, isSet: true}
-}
-
-func (v NullableCreateInventoryCsvImportResponseCapacity) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateInventoryCsvImportResponseCapacity) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -2612,6 +3737,220 @@ func (v NullableCreateInventoryCsvImportResponseProblems) MarshalJSON() ([]byte,
 }
 
 func (v *NullableCreateInventoryCsvImportResponseProblems) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInventoryCsvImportResponseRows struct for CreateInventoryCsvImportResponseRows
+type CreateInventoryCsvImportResponseRows struct {
+	Line float32 `json:"line"`
+	Action string `json:"action"`
+	// Set after a commit: the item written. On a dry run, only for an update of an item already on file.
+	ItemId NullableString `json:"itemId,omitempty"`
+	// Set after a commit, on a create: the draft listing that holds the row's price.
+	ListingId NullableString `json:"listingId,omitempty"`
+}
+
+// NewCreateInventoryCsvImportResponseRows instantiates a new CreateInventoryCsvImportResponseRows object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryCsvImportResponseRows(line float32, action string) *CreateInventoryCsvImportResponseRows {
+	this := CreateInventoryCsvImportResponseRows{}
+	this.Line = line
+	this.Action = action
+	return &this
+}
+
+// NewCreateInventoryCsvImportResponseRowsWithDefaults instantiates a new CreateInventoryCsvImportResponseRows object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryCsvImportResponseRowsWithDefaults() *CreateInventoryCsvImportResponseRows {
+	this := CreateInventoryCsvImportResponseRows{}
+	return &this
+}
+
+// GetLine returns the Line field value
+func (o *CreateInventoryCsvImportResponseRows) GetLine() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Line
+}
+
+// GetLineOk returns a tuple with the Line field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryCsvImportResponseRows) GetLineOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Line, true
+}
+
+// SetLine sets field value
+func (o *CreateInventoryCsvImportResponseRows) SetLine(v float32) {
+	o.Line = v
+}
+
+// GetAction returns the Action field value
+func (o *CreateInventoryCsvImportResponseRows) GetAction() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Action
+}
+
+// GetActionOk returns a tuple with the Action field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryCsvImportResponseRows) GetActionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Action, true
+}
+
+// SetAction sets field value
+func (o *CreateInventoryCsvImportResponseRows) SetAction(v string) {
+	o.Action = v
+}
+
+// GetItemId returns the ItemId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryCsvImportResponseRows) GetItemId() string {
+	if o == nil || o.ItemId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ItemId.Get()
+}
+
+// GetItemIdOk returns a tuple with the ItemId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryCsvImportResponseRows) GetItemIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ItemId.Get(), o.ItemId.IsSet()
+}
+
+// HasItemId returns a boolean if a field has been set.
+func (o *CreateInventoryCsvImportResponseRows) HasItemId() bool {
+	if o != nil && o.ItemId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetItemId gets a reference to the given NullableString and assigns it to the ItemId field.
+func (o *CreateInventoryCsvImportResponseRows) SetItemId(v string) {
+	o.ItemId.Set(&v)
+}
+// SetItemIdNil sets the value for ItemId to be an explicit nil
+func (o *CreateInventoryCsvImportResponseRows) SetItemIdNil() {
+	o.ItemId.Set(nil)
+}
+
+// UnsetItemId ensures that no value is present for ItemId, not even an explicit nil
+func (o *CreateInventoryCsvImportResponseRows) UnsetItemId() {
+	o.ItemId.Unset()
+}
+
+// GetListingId returns the ListingId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryCsvImportResponseRows) GetListingId() string {
+	if o == nil || o.ListingId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ListingId.Get()
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryCsvImportResponseRows) GetListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ListingId.Get(), o.ListingId.IsSet()
+}
+
+// HasListingId returns a boolean if a field has been set.
+func (o *CreateInventoryCsvImportResponseRows) HasListingId() bool {
+	if o != nil && o.ListingId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetListingId gets a reference to the given NullableString and assigns it to the ListingId field.
+func (o *CreateInventoryCsvImportResponseRows) SetListingId(v string) {
+	o.ListingId.Set(&v)
+}
+// SetListingIdNil sets the value for ListingId to be an explicit nil
+func (o *CreateInventoryCsvImportResponseRows) SetListingIdNil() {
+	o.ListingId.Set(nil)
+}
+
+// UnsetListingId ensures that no value is present for ListingId, not even an explicit nil
+func (o *CreateInventoryCsvImportResponseRows) UnsetListingId() {
+	o.ListingId.Unset()
+}
+
+func (o CreateInventoryCsvImportResponseRows) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["line"] = o.Line
+	}
+	if true {
+		toSerialize["action"] = o.Action
+	}
+	if o.ItemId.IsSet() {
+		toSerialize["itemId"] = o.ItemId.Get()
+	}
+	if o.ListingId.IsSet() {
+		toSerialize["listingId"] = o.ListingId.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryCsvImportResponseRows struct {
+	value *CreateInventoryCsvImportResponseRows
+	isSet bool
+}
+
+func (v NullableCreateInventoryCsvImportResponseRows) Get() *CreateInventoryCsvImportResponseRows {
+	return v.value
+}
+
+func (v *NullableCreateInventoryCsvImportResponseRows) Set(val *CreateInventoryCsvImportResponseRows) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryCsvImportResponseRows) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryCsvImportResponseRows) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryCsvImportResponseRows(val *CreateInventoryCsvImportResponseRows) *NullableCreateInventoryCsvImportResponseRows {
+	return &NullableCreateInventoryCsvImportResponseRows{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryCsvImportResponseRows) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryCsvImportResponseRows) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -2802,6 +4141,979 @@ func (v NullableCreateInventoryHoldReleaseResponse) MarshalJSON() ([]byte, error
 }
 
 func (v *NullableCreateInventoryHoldReleaseResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInventoryLabelPrintRequest struct for CreateInventoryLabelPrintRequest
+type CreateInventoryLabelPrintRequest struct {
+	ItemIds []string `json:"itemIds,omitempty"`
+	LocationIds []string `json:"locationIds,omitempty"`
+	Template *string `json:"template,omitempty"`
+	Fields []CreateInventoryLabelPrintRequestFieldsItem `json:"fields,omitempty"`
+	Copies *float32 `json:"copies,omitempty"`
+	AgentId *string `json:"agentId,omitempty"`
+	PrinterName *string `json:"printerName,omitempty"`
+	// Skip the print station: return the PDF link.
+	PdfOnly *bool `json:"pdfOnly,omitempty"`
+}
+
+// NewCreateInventoryLabelPrintRequest instantiates a new CreateInventoryLabelPrintRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryLabelPrintRequest() *CreateInventoryLabelPrintRequest {
+	this := CreateInventoryLabelPrintRequest{}
+	return &this
+}
+
+// NewCreateInventoryLabelPrintRequestWithDefaults instantiates a new CreateInventoryLabelPrintRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryLabelPrintRequestWithDefaults() *CreateInventoryLabelPrintRequest {
+	this := CreateInventoryLabelPrintRequest{}
+	return &this
+}
+
+// GetItemIds returns the ItemIds field value if set, zero value otherwise.
+func (o *CreateInventoryLabelPrintRequest) GetItemIds() []string {
+	if o == nil || o.ItemIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.ItemIds
+}
+
+// GetItemIdsOk returns a tuple with the ItemIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintRequest) GetItemIdsOk() ([]string, bool) {
+	if o == nil || o.ItemIds == nil {
+		return nil, false
+	}
+	return o.ItemIds, true
+}
+
+// HasItemIds returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintRequest) HasItemIds() bool {
+	if o != nil && o.ItemIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetItemIds gets a reference to the given []string and assigns it to the ItemIds field.
+func (o *CreateInventoryLabelPrintRequest) SetItemIds(v []string) {
+	o.ItemIds = v
+}
+
+// GetLocationIds returns the LocationIds field value if set, zero value otherwise.
+func (o *CreateInventoryLabelPrintRequest) GetLocationIds() []string {
+	if o == nil || o.LocationIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.LocationIds
+}
+
+// GetLocationIdsOk returns a tuple with the LocationIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintRequest) GetLocationIdsOk() ([]string, bool) {
+	if o == nil || o.LocationIds == nil {
+		return nil, false
+	}
+	return o.LocationIds, true
+}
+
+// HasLocationIds returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintRequest) HasLocationIds() bool {
+	if o != nil && o.LocationIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationIds gets a reference to the given []string and assigns it to the LocationIds field.
+func (o *CreateInventoryLabelPrintRequest) SetLocationIds(v []string) {
+	o.LocationIds = v
+}
+
+// GetTemplate returns the Template field value if set, zero value otherwise.
+func (o *CreateInventoryLabelPrintRequest) GetTemplate() string {
+	if o == nil || o.Template == nil {
+		var ret string
+		return ret
+	}
+	return *o.Template
+}
+
+// GetTemplateOk returns a tuple with the Template field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintRequest) GetTemplateOk() (*string, bool) {
+	if o == nil || o.Template == nil {
+		return nil, false
+	}
+	return o.Template, true
+}
+
+// HasTemplate returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintRequest) HasTemplate() bool {
+	if o != nil && o.Template != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTemplate gets a reference to the given string and assigns it to the Template field.
+func (o *CreateInventoryLabelPrintRequest) SetTemplate(v string) {
+	o.Template = &v
+}
+
+// GetFields returns the Fields field value if set, zero value otherwise.
+func (o *CreateInventoryLabelPrintRequest) GetFields() []CreateInventoryLabelPrintRequestFieldsItem {
+	if o == nil || o.Fields == nil {
+		var ret []CreateInventoryLabelPrintRequestFieldsItem
+		return ret
+	}
+	return o.Fields
+}
+
+// GetFieldsOk returns a tuple with the Fields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintRequest) GetFieldsOk() ([]CreateInventoryLabelPrintRequestFieldsItem, bool) {
+	if o == nil || o.Fields == nil {
+		return nil, false
+	}
+	return o.Fields, true
+}
+
+// HasFields returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintRequest) HasFields() bool {
+	if o != nil && o.Fields != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFields gets a reference to the given []CreateInventoryLabelPrintRequestFieldsItem and assigns it to the Fields field.
+func (o *CreateInventoryLabelPrintRequest) SetFields(v []CreateInventoryLabelPrintRequestFieldsItem) {
+	o.Fields = v
+}
+
+// GetCopies returns the Copies field value if set, zero value otherwise.
+func (o *CreateInventoryLabelPrintRequest) GetCopies() float32 {
+	if o == nil || o.Copies == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Copies
+}
+
+// GetCopiesOk returns a tuple with the Copies field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintRequest) GetCopiesOk() (*float32, bool) {
+	if o == nil || o.Copies == nil {
+		return nil, false
+	}
+	return o.Copies, true
+}
+
+// HasCopies returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintRequest) HasCopies() bool {
+	if o != nil && o.Copies != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCopies gets a reference to the given float32 and assigns it to the Copies field.
+func (o *CreateInventoryLabelPrintRequest) SetCopies(v float32) {
+	o.Copies = &v
+}
+
+// GetAgentId returns the AgentId field value if set, zero value otherwise.
+func (o *CreateInventoryLabelPrintRequest) GetAgentId() string {
+	if o == nil || o.AgentId == nil {
+		var ret string
+		return ret
+	}
+	return *o.AgentId
+}
+
+// GetAgentIdOk returns a tuple with the AgentId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintRequest) GetAgentIdOk() (*string, bool) {
+	if o == nil || o.AgentId == nil {
+		return nil, false
+	}
+	return o.AgentId, true
+}
+
+// HasAgentId returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintRequest) HasAgentId() bool {
+	if o != nil && o.AgentId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAgentId gets a reference to the given string and assigns it to the AgentId field.
+func (o *CreateInventoryLabelPrintRequest) SetAgentId(v string) {
+	o.AgentId = &v
+}
+
+// GetPrinterName returns the PrinterName field value if set, zero value otherwise.
+func (o *CreateInventoryLabelPrintRequest) GetPrinterName() string {
+	if o == nil || o.PrinterName == nil {
+		var ret string
+		return ret
+	}
+	return *o.PrinterName
+}
+
+// GetPrinterNameOk returns a tuple with the PrinterName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintRequest) GetPrinterNameOk() (*string, bool) {
+	if o == nil || o.PrinterName == nil {
+		return nil, false
+	}
+	return o.PrinterName, true
+}
+
+// HasPrinterName returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintRequest) HasPrinterName() bool {
+	if o != nil && o.PrinterName != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPrinterName gets a reference to the given string and assigns it to the PrinterName field.
+func (o *CreateInventoryLabelPrintRequest) SetPrinterName(v string) {
+	o.PrinterName = &v
+}
+
+// GetPdfOnly returns the PdfOnly field value if set, zero value otherwise.
+func (o *CreateInventoryLabelPrintRequest) GetPdfOnly() bool {
+	if o == nil || o.PdfOnly == nil {
+		var ret bool
+		return ret
+	}
+	return *o.PdfOnly
+}
+
+// GetPdfOnlyOk returns a tuple with the PdfOnly field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintRequest) GetPdfOnlyOk() (*bool, bool) {
+	if o == nil || o.PdfOnly == nil {
+		return nil, false
+	}
+	return o.PdfOnly, true
+}
+
+// HasPdfOnly returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintRequest) HasPdfOnly() bool {
+	if o != nil && o.PdfOnly != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPdfOnly gets a reference to the given bool and assigns it to the PdfOnly field.
+func (o *CreateInventoryLabelPrintRequest) SetPdfOnly(v bool) {
+	o.PdfOnly = &v
+}
+
+func (o CreateInventoryLabelPrintRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ItemIds != nil {
+		toSerialize["itemIds"] = o.ItemIds
+	}
+	if o.LocationIds != nil {
+		toSerialize["locationIds"] = o.LocationIds
+	}
+	if o.Template != nil {
+		toSerialize["template"] = o.Template
+	}
+	if o.Fields != nil {
+		toSerialize["fields"] = o.Fields
+	}
+	if o.Copies != nil {
+		toSerialize["copies"] = o.Copies
+	}
+	if o.AgentId != nil {
+		toSerialize["agentId"] = o.AgentId
+	}
+	if o.PrinterName != nil {
+		toSerialize["printerName"] = o.PrinterName
+	}
+	if o.PdfOnly != nil {
+		toSerialize["pdfOnly"] = o.PdfOnly
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryLabelPrintRequest struct {
+	value *CreateInventoryLabelPrintRequest
+	isSet bool
+}
+
+func (v NullableCreateInventoryLabelPrintRequest) Get() *CreateInventoryLabelPrintRequest {
+	return v.value
+}
+
+func (v *NullableCreateInventoryLabelPrintRequest) Set(val *CreateInventoryLabelPrintRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryLabelPrintRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryLabelPrintRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryLabelPrintRequest(val *CreateInventoryLabelPrintRequest) *NullableCreateInventoryLabelPrintRequest {
+	return &NullableCreateInventoryLabelPrintRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryLabelPrintRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryLabelPrintRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInventoryLabelPrintRequestFieldsItem the model 'CreateInventoryLabelPrintRequestFieldsItem'
+type CreateInventoryLabelPrintRequestFieldsItem string
+
+// List of CreateInventoryLabelPrintRequestFieldsItem
+const (
+	CREATEINVENTORYLABELPRINTREQUESTFIELDSITEM_LOCATION CreateInventoryLabelPrintRequestFieldsItem = "location"
+	CREATEINVENTORYLABELPRINTREQUESTFIELDSITEM_SKU CreateInventoryLabelPrintRequestFieldsItem = "sku"
+	CREATEINVENTORYLABELPRINTREQUESTFIELDSITEM_SIZE CreateInventoryLabelPrintRequestFieldsItem = "size"
+	CREATEINVENTORYLABELPRINTREQUESTFIELDSITEM_TITLE CreateInventoryLabelPrintRequestFieldsItem = "title"
+	CREATEINVENTORYLABELPRINTREQUESTFIELDSITEM_PRICE CreateInventoryLabelPrintRequestFieldsItem = "price"
+)
+
+// All allowed values of CreateInventoryLabelPrintRequestFieldsItem enum
+var AllowedCreateInventoryLabelPrintRequestFieldsItemEnumValues = []CreateInventoryLabelPrintRequestFieldsItem{
+	"location",
+	"sku",
+	"size",
+	"title",
+	"price",
+}
+
+func (v *CreateInventoryLabelPrintRequestFieldsItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := CreateInventoryLabelPrintRequestFieldsItem(value)
+	for _, existing := range AllowedCreateInventoryLabelPrintRequestFieldsItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid CreateInventoryLabelPrintRequestFieldsItem", value)
+}
+
+// NewCreateInventoryLabelPrintRequestFieldsItemFromValue returns a pointer to a valid CreateInventoryLabelPrintRequestFieldsItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewCreateInventoryLabelPrintRequestFieldsItemFromValue(v string) (*CreateInventoryLabelPrintRequestFieldsItem, error) {
+	ev := CreateInventoryLabelPrintRequestFieldsItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for CreateInventoryLabelPrintRequestFieldsItem: valid values are %v", v, AllowedCreateInventoryLabelPrintRequestFieldsItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v CreateInventoryLabelPrintRequestFieldsItem) IsValid() bool {
+	for _, existing := range AllowedCreateInventoryLabelPrintRequestFieldsItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to CreateInventoryLabelPrintRequestFieldsItem value
+func (v CreateInventoryLabelPrintRequestFieldsItem) Ptr() *CreateInventoryLabelPrintRequestFieldsItem {
+	return &v
+}
+
+type NullableCreateInventoryLabelPrintRequestFieldsItem struct {
+	value *CreateInventoryLabelPrintRequestFieldsItem
+	isSet bool
+}
+
+func (v NullableCreateInventoryLabelPrintRequestFieldsItem) Get() *CreateInventoryLabelPrintRequestFieldsItem {
+	return v.value
+}
+
+func (v *NullableCreateInventoryLabelPrintRequestFieldsItem) Set(val *CreateInventoryLabelPrintRequestFieldsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryLabelPrintRequestFieldsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryLabelPrintRequestFieldsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryLabelPrintRequestFieldsItem(val *CreateInventoryLabelPrintRequestFieldsItem) *NullableCreateInventoryLabelPrintRequestFieldsItem {
+	return &NullableCreateInventoryLabelPrintRequestFieldsItem{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryLabelPrintRequestFieldsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryLabelPrintRequestFieldsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInventoryLabelPrintResponse struct for CreateInventoryLabelPrintResponse
+type CreateInventoryLabelPrintResponse struct {
+	Data CreateInventoryLabelPrintResponseData `json:"data"`
+}
+
+// NewCreateInventoryLabelPrintResponse instantiates a new CreateInventoryLabelPrintResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryLabelPrintResponse(data CreateInventoryLabelPrintResponseData) *CreateInventoryLabelPrintResponse {
+	this := CreateInventoryLabelPrintResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateInventoryLabelPrintResponseWithDefaults instantiates a new CreateInventoryLabelPrintResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryLabelPrintResponseWithDefaults() *CreateInventoryLabelPrintResponse {
+	this := CreateInventoryLabelPrintResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateInventoryLabelPrintResponse) GetData() CreateInventoryLabelPrintResponseData {
+	if o == nil {
+		var ret CreateInventoryLabelPrintResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintResponse) GetDataOk() (*CreateInventoryLabelPrintResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateInventoryLabelPrintResponse) SetData(v CreateInventoryLabelPrintResponseData) {
+	o.Data = v
+}
+
+func (o CreateInventoryLabelPrintResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryLabelPrintResponse struct {
+	value *CreateInventoryLabelPrintResponse
+	isSet bool
+}
+
+func (v NullableCreateInventoryLabelPrintResponse) Get() *CreateInventoryLabelPrintResponse {
+	return v.value
+}
+
+func (v *NullableCreateInventoryLabelPrintResponse) Set(val *CreateInventoryLabelPrintResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryLabelPrintResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryLabelPrintResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryLabelPrintResponse(val *CreateInventoryLabelPrintResponse) *NullableCreateInventoryLabelPrintResponse {
+	return &NullableCreateInventoryLabelPrintResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryLabelPrintResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryLabelPrintResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInventoryLabelPrintResponseData struct for CreateInventoryLabelPrintResponseData
+type CreateInventoryLabelPrintResponseData struct {
+	Mode string `json:"mode"`
+	JobId *string `json:"jobId,omitempty"`
+	AgentId NullableString `json:"agentId,omitempty"`
+	Template string `json:"template"`
+	Count float32 `json:"count"`
+	Delivered *bool `json:"delivered,omitempty"`
+	PdfUrl *string `json:"pdfUrl,omitempty"`
+	Url *string `json:"url,omitempty"`
+	Reason NullableString `json:"reason,omitempty"`
+	Message NullableString `json:"message,omitempty"`
+}
+
+// NewCreateInventoryLabelPrintResponseData instantiates a new CreateInventoryLabelPrintResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryLabelPrintResponseData(mode string, template string, count float32) *CreateInventoryLabelPrintResponseData {
+	this := CreateInventoryLabelPrintResponseData{}
+	this.Mode = mode
+	this.Template = template
+	this.Count = count
+	return &this
+}
+
+// NewCreateInventoryLabelPrintResponseDataWithDefaults instantiates a new CreateInventoryLabelPrintResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryLabelPrintResponseDataWithDefaults() *CreateInventoryLabelPrintResponseData {
+	this := CreateInventoryLabelPrintResponseData{}
+	return &this
+}
+
+// GetMode returns the Mode field value
+func (o *CreateInventoryLabelPrintResponseData) GetMode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintResponseData) GetModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mode, true
+}
+
+// SetMode sets field value
+func (o *CreateInventoryLabelPrintResponseData) SetMode(v string) {
+	o.Mode = v
+}
+
+// GetJobId returns the JobId field value if set, zero value otherwise.
+func (o *CreateInventoryLabelPrintResponseData) GetJobId() string {
+	if o == nil || o.JobId == nil {
+		var ret string
+		return ret
+	}
+	return *o.JobId
+}
+
+// GetJobIdOk returns a tuple with the JobId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintResponseData) GetJobIdOk() (*string, bool) {
+	if o == nil || o.JobId == nil {
+		return nil, false
+	}
+	return o.JobId, true
+}
+
+// HasJobId returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintResponseData) HasJobId() bool {
+	if o != nil && o.JobId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetJobId gets a reference to the given string and assigns it to the JobId field.
+func (o *CreateInventoryLabelPrintResponseData) SetJobId(v string) {
+	o.JobId = &v
+}
+
+// GetAgentId returns the AgentId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryLabelPrintResponseData) GetAgentId() string {
+	if o == nil || o.AgentId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AgentId.Get()
+}
+
+// GetAgentIdOk returns a tuple with the AgentId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryLabelPrintResponseData) GetAgentIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AgentId.Get(), o.AgentId.IsSet()
+}
+
+// HasAgentId returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintResponseData) HasAgentId() bool {
+	if o != nil && o.AgentId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAgentId gets a reference to the given NullableString and assigns it to the AgentId field.
+func (o *CreateInventoryLabelPrintResponseData) SetAgentId(v string) {
+	o.AgentId.Set(&v)
+}
+// SetAgentIdNil sets the value for AgentId to be an explicit nil
+func (o *CreateInventoryLabelPrintResponseData) SetAgentIdNil() {
+	o.AgentId.Set(nil)
+}
+
+// UnsetAgentId ensures that no value is present for AgentId, not even an explicit nil
+func (o *CreateInventoryLabelPrintResponseData) UnsetAgentId() {
+	o.AgentId.Unset()
+}
+
+// GetTemplate returns the Template field value
+func (o *CreateInventoryLabelPrintResponseData) GetTemplate() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Template
+}
+
+// GetTemplateOk returns a tuple with the Template field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintResponseData) GetTemplateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Template, true
+}
+
+// SetTemplate sets field value
+func (o *CreateInventoryLabelPrintResponseData) SetTemplate(v string) {
+	o.Template = v
+}
+
+// GetCount returns the Count field value
+func (o *CreateInventoryLabelPrintResponseData) GetCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Count
+}
+
+// GetCountOk returns a tuple with the Count field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintResponseData) GetCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Count, true
+}
+
+// SetCount sets field value
+func (o *CreateInventoryLabelPrintResponseData) SetCount(v float32) {
+	o.Count = v
+}
+
+// GetDelivered returns the Delivered field value if set, zero value otherwise.
+func (o *CreateInventoryLabelPrintResponseData) GetDelivered() bool {
+	if o == nil || o.Delivered == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Delivered
+}
+
+// GetDeliveredOk returns a tuple with the Delivered field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintResponseData) GetDeliveredOk() (*bool, bool) {
+	if o == nil || o.Delivered == nil {
+		return nil, false
+	}
+	return o.Delivered, true
+}
+
+// HasDelivered returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintResponseData) HasDelivered() bool {
+	if o != nil && o.Delivered != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDelivered gets a reference to the given bool and assigns it to the Delivered field.
+func (o *CreateInventoryLabelPrintResponseData) SetDelivered(v bool) {
+	o.Delivered = &v
+}
+
+// GetPdfUrl returns the PdfUrl field value if set, zero value otherwise.
+func (o *CreateInventoryLabelPrintResponseData) GetPdfUrl() string {
+	if o == nil || o.PdfUrl == nil {
+		var ret string
+		return ret
+	}
+	return *o.PdfUrl
+}
+
+// GetPdfUrlOk returns a tuple with the PdfUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintResponseData) GetPdfUrlOk() (*string, bool) {
+	if o == nil || o.PdfUrl == nil {
+		return nil, false
+	}
+	return o.PdfUrl, true
+}
+
+// HasPdfUrl returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintResponseData) HasPdfUrl() bool {
+	if o != nil && o.PdfUrl != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPdfUrl gets a reference to the given string and assigns it to the PdfUrl field.
+func (o *CreateInventoryLabelPrintResponseData) SetPdfUrl(v string) {
+	o.PdfUrl = &v
+}
+
+// GetUrl returns the Url field value if set, zero value otherwise.
+func (o *CreateInventoryLabelPrintResponseData) GetUrl() string {
+	if o == nil || o.Url == nil {
+		var ret string
+		return ret
+	}
+	return *o.Url
+}
+
+// GetUrlOk returns a tuple with the Url field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryLabelPrintResponseData) GetUrlOk() (*string, bool) {
+	if o == nil || o.Url == nil {
+		return nil, false
+	}
+	return o.Url, true
+}
+
+// HasUrl returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintResponseData) HasUrl() bool {
+	if o != nil && o.Url != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetUrl gets a reference to the given string and assigns it to the Url field.
+func (o *CreateInventoryLabelPrintResponseData) SetUrl(v string) {
+	o.Url = &v
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryLabelPrintResponseData) GetReason() string {
+	if o == nil || o.Reason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Reason.Get()
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryLabelPrintResponseData) GetReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Reason.Get(), o.Reason.IsSet()
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintResponseData) HasReason() bool {
+	if o != nil && o.Reason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given NullableString and assigns it to the Reason field.
+func (o *CreateInventoryLabelPrintResponseData) SetReason(v string) {
+	o.Reason.Set(&v)
+}
+// SetReasonNil sets the value for Reason to be an explicit nil
+func (o *CreateInventoryLabelPrintResponseData) SetReasonNil() {
+	o.Reason.Set(nil)
+}
+
+// UnsetReason ensures that no value is present for Reason, not even an explicit nil
+func (o *CreateInventoryLabelPrintResponseData) UnsetReason() {
+	o.Reason.Unset()
+}
+
+// GetMessage returns the Message field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryLabelPrintResponseData) GetMessage() string {
+	if o == nil || o.Message.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Message.Get()
+}
+
+// GetMessageOk returns a tuple with the Message field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryLabelPrintResponseData) GetMessageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Message.Get(), o.Message.IsSet()
+}
+
+// HasMessage returns a boolean if a field has been set.
+func (o *CreateInventoryLabelPrintResponseData) HasMessage() bool {
+	if o != nil && o.Message.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMessage gets a reference to the given NullableString and assigns it to the Message field.
+func (o *CreateInventoryLabelPrintResponseData) SetMessage(v string) {
+	o.Message.Set(&v)
+}
+// SetMessageNil sets the value for Message to be an explicit nil
+func (o *CreateInventoryLabelPrintResponseData) SetMessageNil() {
+	o.Message.Set(nil)
+}
+
+// UnsetMessage ensures that no value is present for Message, not even an explicit nil
+func (o *CreateInventoryLabelPrintResponseData) UnsetMessage() {
+	o.Message.Unset()
+}
+
+func (o CreateInventoryLabelPrintResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["mode"] = o.Mode
+	}
+	if o.JobId != nil {
+		toSerialize["jobId"] = o.JobId
+	}
+	if o.AgentId.IsSet() {
+		toSerialize["agentId"] = o.AgentId.Get()
+	}
+	if true {
+		toSerialize["template"] = o.Template
+	}
+	if true {
+		toSerialize["count"] = o.Count
+	}
+	if o.Delivered != nil {
+		toSerialize["delivered"] = o.Delivered
+	}
+	if o.PdfUrl != nil {
+		toSerialize["pdfUrl"] = o.PdfUrl
+	}
+	if o.Url != nil {
+		toSerialize["url"] = o.Url
+	}
+	if o.Reason.IsSet() {
+		toSerialize["reason"] = o.Reason.Get()
+	}
+	if o.Message.IsSet() {
+		toSerialize["message"] = o.Message.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryLabelPrintResponseData struct {
+	value *CreateInventoryLabelPrintResponseData
+	isSet bool
+}
+
+func (v NullableCreateInventoryLabelPrintResponseData) Get() *CreateInventoryLabelPrintResponseData {
+	return v.value
+}
+
+func (v *NullableCreateInventoryLabelPrintResponseData) Set(val *CreateInventoryLabelPrintResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryLabelPrintResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryLabelPrintResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryLabelPrintResponseData(val *CreateInventoryLabelPrintResponseData) *NullableCreateInventoryLabelPrintResponseData {
+	return &NullableCreateInventoryLabelPrintResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryLabelPrintResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryLabelPrintResponseData) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -3046,6 +5358,461 @@ func (v *NullableCreateInventoryMergeResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateInventoryMoveRequest struct for CreateInventoryMoveRequest
+type CreateInventoryMoveRequest struct {
+	// The location to move them to; null clears their location.
+	LocationId NullableString `json:"locationId"`
+	// Inventory item ids to move (their location and storage bin).
+	Ids []string `json:"ids,omitempty"`
+	// Identified unit ids to place, for copies of one item kept in different bins.
+	UnitIds []string `json:"unitIds,omitempty"`
+}
+
+// NewCreateInventoryMoveRequest instantiates a new CreateInventoryMoveRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryMoveRequest(locationId NullableString) *CreateInventoryMoveRequest {
+	this := CreateInventoryMoveRequest{}
+	this.LocationId = locationId
+	return &this
+}
+
+// NewCreateInventoryMoveRequestWithDefaults instantiates a new CreateInventoryMoveRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryMoveRequestWithDefaults() *CreateInventoryMoveRequest {
+	this := CreateInventoryMoveRequest{}
+	return &this
+}
+
+// GetLocationId returns the LocationId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *CreateInventoryMoveRequest) GetLocationId() string {
+	if o == nil || o.LocationId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.LocationId.Get()
+}
+
+// GetLocationIdOk returns a tuple with the LocationId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryMoveRequest) GetLocationIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LocationId.Get(), o.LocationId.IsSet()
+}
+
+// SetLocationId sets field value
+func (o *CreateInventoryMoveRequest) SetLocationId(v string) {
+	o.LocationId.Set(&v)
+}
+
+// GetIds returns the Ids field value if set, zero value otherwise.
+func (o *CreateInventoryMoveRequest) GetIds() []string {
+	if o == nil || o.Ids == nil {
+		var ret []string
+		return ret
+	}
+	return o.Ids
+}
+
+// GetIdsOk returns a tuple with the Ids field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryMoveRequest) GetIdsOk() ([]string, bool) {
+	if o == nil || o.Ids == nil {
+		return nil, false
+	}
+	return o.Ids, true
+}
+
+// HasIds returns a boolean if a field has been set.
+func (o *CreateInventoryMoveRequest) HasIds() bool {
+	if o != nil && o.Ids != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIds gets a reference to the given []string and assigns it to the Ids field.
+func (o *CreateInventoryMoveRequest) SetIds(v []string) {
+	o.Ids = v
+}
+
+// GetUnitIds returns the UnitIds field value if set, zero value otherwise.
+func (o *CreateInventoryMoveRequest) GetUnitIds() []string {
+	if o == nil || o.UnitIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.UnitIds
+}
+
+// GetUnitIdsOk returns a tuple with the UnitIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryMoveRequest) GetUnitIdsOk() ([]string, bool) {
+	if o == nil || o.UnitIds == nil {
+		return nil, false
+	}
+	return o.UnitIds, true
+}
+
+// HasUnitIds returns a boolean if a field has been set.
+func (o *CreateInventoryMoveRequest) HasUnitIds() bool {
+	if o != nil && o.UnitIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetUnitIds gets a reference to the given []string and assigns it to the UnitIds field.
+func (o *CreateInventoryMoveRequest) SetUnitIds(v []string) {
+	o.UnitIds = v
+}
+
+func (o CreateInventoryMoveRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["locationId"] = o.LocationId.Get()
+	}
+	if o.Ids != nil {
+		toSerialize["ids"] = o.Ids
+	}
+	if o.UnitIds != nil {
+		toSerialize["unitIds"] = o.UnitIds
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryMoveRequest struct {
+	value *CreateInventoryMoveRequest
+	isSet bool
+}
+
+func (v NullableCreateInventoryMoveRequest) Get() *CreateInventoryMoveRequest {
+	return v.value
+}
+
+func (v *NullableCreateInventoryMoveRequest) Set(val *CreateInventoryMoveRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryMoveRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryMoveRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryMoveRequest(val *CreateInventoryMoveRequest) *NullableCreateInventoryMoveRequest {
+	return &NullableCreateInventoryMoveRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryMoveRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryMoveRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInventoryMoveResponse struct for CreateInventoryMoveResponse
+type CreateInventoryMoveResponse struct {
+	Data CreateInventoryMoveResponseData `json:"data"`
+}
+
+// NewCreateInventoryMoveResponse instantiates a new CreateInventoryMoveResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryMoveResponse(data CreateInventoryMoveResponseData) *CreateInventoryMoveResponse {
+	this := CreateInventoryMoveResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateInventoryMoveResponseWithDefaults instantiates a new CreateInventoryMoveResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryMoveResponseWithDefaults() *CreateInventoryMoveResponse {
+	this := CreateInventoryMoveResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateInventoryMoveResponse) GetData() CreateInventoryMoveResponseData {
+	if o == nil {
+		var ret CreateInventoryMoveResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryMoveResponse) GetDataOk() (*CreateInventoryMoveResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateInventoryMoveResponse) SetData(v CreateInventoryMoveResponseData) {
+	o.Data = v
+}
+
+func (o CreateInventoryMoveResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryMoveResponse struct {
+	value *CreateInventoryMoveResponse
+	isSet bool
+}
+
+func (v NullableCreateInventoryMoveResponse) Get() *CreateInventoryMoveResponse {
+	return v.value
+}
+
+func (v *NullableCreateInventoryMoveResponse) Set(val *CreateInventoryMoveResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryMoveResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryMoveResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryMoveResponse(val *CreateInventoryMoveResponse) *NullableCreateInventoryMoveResponse {
+	return &NullableCreateInventoryMoveResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryMoveResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryMoveResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInventoryMoveResponseData struct for CreateInventoryMoveResponseData
+type CreateInventoryMoveResponseData struct {
+	LocationId NullableString `json:"locationId,omitempty"`
+	Moved float32 `json:"moved"`
+	UnitsMoved float32 `json:"unitsMoved"`
+	// Ids that are not the seller's (or do not exist): skipped.
+	Skipped []string `json:"skipped"`
+}
+
+// NewCreateInventoryMoveResponseData instantiates a new CreateInventoryMoveResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryMoveResponseData(moved float32, unitsMoved float32, skipped []string) *CreateInventoryMoveResponseData {
+	this := CreateInventoryMoveResponseData{}
+	this.Moved = moved
+	this.UnitsMoved = unitsMoved
+	this.Skipped = skipped
+	return &this
+}
+
+// NewCreateInventoryMoveResponseDataWithDefaults instantiates a new CreateInventoryMoveResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryMoveResponseDataWithDefaults() *CreateInventoryMoveResponseData {
+	this := CreateInventoryMoveResponseData{}
+	return &this
+}
+
+// GetLocationId returns the LocationId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryMoveResponseData) GetLocationId() string {
+	if o == nil || o.LocationId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LocationId.Get()
+}
+
+// GetLocationIdOk returns a tuple with the LocationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryMoveResponseData) GetLocationIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LocationId.Get(), o.LocationId.IsSet()
+}
+
+// HasLocationId returns a boolean if a field has been set.
+func (o *CreateInventoryMoveResponseData) HasLocationId() bool {
+	if o != nil && o.LocationId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationId gets a reference to the given NullableString and assigns it to the LocationId field.
+func (o *CreateInventoryMoveResponseData) SetLocationId(v string) {
+	o.LocationId.Set(&v)
+}
+// SetLocationIdNil sets the value for LocationId to be an explicit nil
+func (o *CreateInventoryMoveResponseData) SetLocationIdNil() {
+	o.LocationId.Set(nil)
+}
+
+// UnsetLocationId ensures that no value is present for LocationId, not even an explicit nil
+func (o *CreateInventoryMoveResponseData) UnsetLocationId() {
+	o.LocationId.Unset()
+}
+
+// GetMoved returns the Moved field value
+func (o *CreateInventoryMoveResponseData) GetMoved() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Moved
+}
+
+// GetMovedOk returns a tuple with the Moved field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryMoveResponseData) GetMovedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Moved, true
+}
+
+// SetMoved sets field value
+func (o *CreateInventoryMoveResponseData) SetMoved(v float32) {
+	o.Moved = v
+}
+
+// GetUnitsMoved returns the UnitsMoved field value
+func (o *CreateInventoryMoveResponseData) GetUnitsMoved() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.UnitsMoved
+}
+
+// GetUnitsMovedOk returns a tuple with the UnitsMoved field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryMoveResponseData) GetUnitsMovedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UnitsMoved, true
+}
+
+// SetUnitsMoved sets field value
+func (o *CreateInventoryMoveResponseData) SetUnitsMoved(v float32) {
+	o.UnitsMoved = v
+}
+
+// GetSkipped returns the Skipped field value
+func (o *CreateInventoryMoveResponseData) GetSkipped() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Skipped
+}
+
+// GetSkippedOk returns a tuple with the Skipped field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryMoveResponseData) GetSkippedOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Skipped, true
+}
+
+// SetSkipped sets field value
+func (o *CreateInventoryMoveResponseData) SetSkipped(v []string) {
+	o.Skipped = v
+}
+
+func (o CreateInventoryMoveResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.LocationId.IsSet() {
+		toSerialize["locationId"] = o.LocationId.Get()
+	}
+	if true {
+		toSerialize["moved"] = o.Moved
+	}
+	if true {
+		toSerialize["unitsMoved"] = o.UnitsMoved
+	}
+	if true {
+		toSerialize["skipped"] = o.Skipped
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryMoveResponseData struct {
+	value *CreateInventoryMoveResponseData
+	isSet bool
+}
+
+func (v NullableCreateInventoryMoveResponseData) Get() *CreateInventoryMoveResponseData {
+	return v.value
+}
+
+func (v *NullableCreateInventoryMoveResponseData) Set(val *CreateInventoryMoveResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryMoveResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryMoveResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryMoveResponseData(val *CreateInventoryMoveResponseData) *NullableCreateInventoryMoveResponseData {
+	return &NullableCreateInventoryMoveResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryMoveResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryMoveResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateInventoryRequest struct for CreateInventoryRequest
 type CreateInventoryRequest struct {
 	DefaultTitle string `json:"defaultTitle"`
@@ -3081,6 +5848,11 @@ type CreateInventoryRequest struct {
 	// What one unit costs you, in cents (the supplier's price): net profit's cost of goods.
 	CostBasisCents NullableFloat32 `json:"costBasisCents,omitempty"`
 	Supplier NullableCreateInventoryRequestSupplier `json:"supplier,omitempty"`
+	// Reorder point (\"Reorder at\"): due a restock once available stock is at or below it; on.inventory.low_stock fires once per crossing. Par level (\"Restock to\"): the suggested order is par minus available. null clears.
+	ReorderPoint NullableFloat32 `json:"reorderPoint,omitempty"`
+	ParLevel NullableFloat32 `json:"parLevel,omitempty"`
+	// Who the seller reorders from (free text; not `supplier`, the dropship source).
+	PreferredSupplier NullableString `json:"preferredSupplier,omitempty"`
 }
 
 // NewCreateInventoryRequest instantiates a new CreateInventoryRequest object
@@ -4116,6 +6888,132 @@ func (o *CreateInventoryRequest) UnsetSupplier() {
 	o.Supplier.Unset()
 }
 
+// GetReorderPoint returns the ReorderPoint field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryRequest) GetReorderPoint() float32 {
+	if o == nil || o.ReorderPoint.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ReorderPoint.Get()
+}
+
+// GetReorderPointOk returns a tuple with the ReorderPoint field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryRequest) GetReorderPointOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ReorderPoint.Get(), o.ReorderPoint.IsSet()
+}
+
+// HasReorderPoint returns a boolean if a field has been set.
+func (o *CreateInventoryRequest) HasReorderPoint() bool {
+	if o != nil && o.ReorderPoint.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReorderPoint gets a reference to the given NullableFloat32 and assigns it to the ReorderPoint field.
+func (o *CreateInventoryRequest) SetReorderPoint(v float32) {
+	o.ReorderPoint.Set(&v)
+}
+// SetReorderPointNil sets the value for ReorderPoint to be an explicit nil
+func (o *CreateInventoryRequest) SetReorderPointNil() {
+	o.ReorderPoint.Set(nil)
+}
+
+// UnsetReorderPoint ensures that no value is present for ReorderPoint, not even an explicit nil
+func (o *CreateInventoryRequest) UnsetReorderPoint() {
+	o.ReorderPoint.Unset()
+}
+
+// GetParLevel returns the ParLevel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryRequest) GetParLevel() float32 {
+	if o == nil || o.ParLevel.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ParLevel.Get()
+}
+
+// GetParLevelOk returns a tuple with the ParLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryRequest) GetParLevelOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ParLevel.Get(), o.ParLevel.IsSet()
+}
+
+// HasParLevel returns a boolean if a field has been set.
+func (o *CreateInventoryRequest) HasParLevel() bool {
+	if o != nil && o.ParLevel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetParLevel gets a reference to the given NullableFloat32 and assigns it to the ParLevel field.
+func (o *CreateInventoryRequest) SetParLevel(v float32) {
+	o.ParLevel.Set(&v)
+}
+// SetParLevelNil sets the value for ParLevel to be an explicit nil
+func (o *CreateInventoryRequest) SetParLevelNil() {
+	o.ParLevel.Set(nil)
+}
+
+// UnsetParLevel ensures that no value is present for ParLevel, not even an explicit nil
+func (o *CreateInventoryRequest) UnsetParLevel() {
+	o.ParLevel.Unset()
+}
+
+// GetPreferredSupplier returns the PreferredSupplier field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryRequest) GetPreferredSupplier() string {
+	if o == nil || o.PreferredSupplier.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PreferredSupplier.Get()
+}
+
+// GetPreferredSupplierOk returns a tuple with the PreferredSupplier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryRequest) GetPreferredSupplierOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PreferredSupplier.Get(), o.PreferredSupplier.IsSet()
+}
+
+// HasPreferredSupplier returns a boolean if a field has been set.
+func (o *CreateInventoryRequest) HasPreferredSupplier() bool {
+	if o != nil && o.PreferredSupplier.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPreferredSupplier gets a reference to the given NullableString and assigns it to the PreferredSupplier field.
+func (o *CreateInventoryRequest) SetPreferredSupplier(v string) {
+	o.PreferredSupplier.Set(&v)
+}
+// SetPreferredSupplierNil sets the value for PreferredSupplier to be an explicit nil
+func (o *CreateInventoryRequest) SetPreferredSupplierNil() {
+	o.PreferredSupplier.Set(nil)
+}
+
+// UnsetPreferredSupplier ensures that no value is present for PreferredSupplier, not even an explicit nil
+func (o *CreateInventoryRequest) UnsetPreferredSupplier() {
+	o.PreferredSupplier.Unset()
+}
+
 func (o CreateInventoryRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -4211,6 +7109,15 @@ func (o CreateInventoryRequest) MarshalJSON() ([]byte, error) {
 	if o.Supplier.IsSet() {
 		toSerialize["supplier"] = o.Supplier.Get()
 	}
+	if o.ReorderPoint.IsSet() {
+		toSerialize["reorderPoint"] = o.ReorderPoint.Get()
+	}
+	if o.ParLevel.IsSet() {
+		toSerialize["parLevel"] = o.ParLevel.Get()
+	}
+	if o.PreferredSupplier.IsSet() {
+		toSerialize["preferredSupplier"] = o.PreferredSupplier.Get()
+	}
 	return json.Marshal(toSerialize)
 }
 
@@ -4250,7 +7157,7 @@ func (v *NullableCreateInventoryRequest) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
-// CreateInventoryRequestCategory struct for CreateInventoryRequestCategory
+// CreateInventoryRequestCategory Deprecated and ignored: an inventory item has no category (it is a listing fact). Set it on the listing.
 type CreateInventoryRequestCategory struct {
 	Main *string `json:"main,omitempty"`
 	Sub *string `json:"sub,omitempty"`
@@ -4885,6 +7792,644 @@ func (v *NullableCreateInventoryResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateInventoryStockCountApplyRequest struct for CreateInventoryStockCountApplyRequest
+type CreateInventoryStockCountApplyRequest struct {
+	// Mark identified units expected in the scope and never scanned as lost. Default false.
+	MarkMissingLost *bool `json:"markMissingLost,omitempty"`
+	// Leave items nobody counted alone (a partial count). Default false: an uncounted item counts as 0.
+	OnlyCounted *bool `json:"onlyCounted,omitempty"`
+	// Push the new quantities to the marketplaces. Default true.
+	SyncMarketplaces *bool `json:"syncMarketplaces,omitempty"`
+}
+
+// NewCreateInventoryStockCountApplyRequest instantiates a new CreateInventoryStockCountApplyRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryStockCountApplyRequest() *CreateInventoryStockCountApplyRequest {
+	this := CreateInventoryStockCountApplyRequest{}
+	return &this
+}
+
+// NewCreateInventoryStockCountApplyRequestWithDefaults instantiates a new CreateInventoryStockCountApplyRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryStockCountApplyRequestWithDefaults() *CreateInventoryStockCountApplyRequest {
+	this := CreateInventoryStockCountApplyRequest{}
+	return &this
+}
+
+// GetMarkMissingLost returns the MarkMissingLost field value if set, zero value otherwise.
+func (o *CreateInventoryStockCountApplyRequest) GetMarkMissingLost() bool {
+	if o == nil || o.MarkMissingLost == nil {
+		var ret bool
+		return ret
+	}
+	return *o.MarkMissingLost
+}
+
+// GetMarkMissingLostOk returns a tuple with the MarkMissingLost field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryStockCountApplyRequest) GetMarkMissingLostOk() (*bool, bool) {
+	if o == nil || o.MarkMissingLost == nil {
+		return nil, false
+	}
+	return o.MarkMissingLost, true
+}
+
+// HasMarkMissingLost returns a boolean if a field has been set.
+func (o *CreateInventoryStockCountApplyRequest) HasMarkMissingLost() bool {
+	if o != nil && o.MarkMissingLost != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMarkMissingLost gets a reference to the given bool and assigns it to the MarkMissingLost field.
+func (o *CreateInventoryStockCountApplyRequest) SetMarkMissingLost(v bool) {
+	o.MarkMissingLost = &v
+}
+
+// GetOnlyCounted returns the OnlyCounted field value if set, zero value otherwise.
+func (o *CreateInventoryStockCountApplyRequest) GetOnlyCounted() bool {
+	if o == nil || o.OnlyCounted == nil {
+		var ret bool
+		return ret
+	}
+	return *o.OnlyCounted
+}
+
+// GetOnlyCountedOk returns a tuple with the OnlyCounted field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryStockCountApplyRequest) GetOnlyCountedOk() (*bool, bool) {
+	if o == nil || o.OnlyCounted == nil {
+		return nil, false
+	}
+	return o.OnlyCounted, true
+}
+
+// HasOnlyCounted returns a boolean if a field has been set.
+func (o *CreateInventoryStockCountApplyRequest) HasOnlyCounted() bool {
+	if o != nil && o.OnlyCounted != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetOnlyCounted gets a reference to the given bool and assigns it to the OnlyCounted field.
+func (o *CreateInventoryStockCountApplyRequest) SetOnlyCounted(v bool) {
+	o.OnlyCounted = &v
+}
+
+// GetSyncMarketplaces returns the SyncMarketplaces field value if set, zero value otherwise.
+func (o *CreateInventoryStockCountApplyRequest) GetSyncMarketplaces() bool {
+	if o == nil || o.SyncMarketplaces == nil {
+		var ret bool
+		return ret
+	}
+	return *o.SyncMarketplaces
+}
+
+// GetSyncMarketplacesOk returns a tuple with the SyncMarketplaces field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryStockCountApplyRequest) GetSyncMarketplacesOk() (*bool, bool) {
+	if o == nil || o.SyncMarketplaces == nil {
+		return nil, false
+	}
+	return o.SyncMarketplaces, true
+}
+
+// HasSyncMarketplaces returns a boolean if a field has been set.
+func (o *CreateInventoryStockCountApplyRequest) HasSyncMarketplaces() bool {
+	if o != nil && o.SyncMarketplaces != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSyncMarketplaces gets a reference to the given bool and assigns it to the SyncMarketplaces field.
+func (o *CreateInventoryStockCountApplyRequest) SetSyncMarketplaces(v bool) {
+	o.SyncMarketplaces = &v
+}
+
+func (o CreateInventoryStockCountApplyRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.MarkMissingLost != nil {
+		toSerialize["markMissingLost"] = o.MarkMissingLost
+	}
+	if o.OnlyCounted != nil {
+		toSerialize["onlyCounted"] = o.OnlyCounted
+	}
+	if o.SyncMarketplaces != nil {
+		toSerialize["syncMarketplaces"] = o.SyncMarketplaces
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryStockCountApplyRequest struct {
+	value *CreateInventoryStockCountApplyRequest
+	isSet bool
+}
+
+func (v NullableCreateInventoryStockCountApplyRequest) Get() *CreateInventoryStockCountApplyRequest {
+	return v.value
+}
+
+func (v *NullableCreateInventoryStockCountApplyRequest) Set(val *CreateInventoryStockCountApplyRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryStockCountApplyRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryStockCountApplyRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryStockCountApplyRequest(val *CreateInventoryStockCountApplyRequest) *NullableCreateInventoryStockCountApplyRequest {
+	return &NullableCreateInventoryStockCountApplyRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryStockCountApplyRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryStockCountApplyRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInventoryStockCountApplyResponse struct for CreateInventoryStockCountApplyResponse
+type CreateInventoryStockCountApplyResponse struct {
+	Data CreateInventoryStockCountApplyResponseData `json:"data"`
+}
+
+// NewCreateInventoryStockCountApplyResponse instantiates a new CreateInventoryStockCountApplyResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryStockCountApplyResponse(data CreateInventoryStockCountApplyResponseData) *CreateInventoryStockCountApplyResponse {
+	this := CreateInventoryStockCountApplyResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateInventoryStockCountApplyResponseWithDefaults instantiates a new CreateInventoryStockCountApplyResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryStockCountApplyResponseWithDefaults() *CreateInventoryStockCountApplyResponse {
+	this := CreateInventoryStockCountApplyResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateInventoryStockCountApplyResponse) GetData() CreateInventoryStockCountApplyResponseData {
+	if o == nil {
+		var ret CreateInventoryStockCountApplyResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryStockCountApplyResponse) GetDataOk() (*CreateInventoryStockCountApplyResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateInventoryStockCountApplyResponse) SetData(v CreateInventoryStockCountApplyResponseData) {
+	o.Data = v
+}
+
+func (o CreateInventoryStockCountApplyResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryStockCountApplyResponse struct {
+	value *CreateInventoryStockCountApplyResponse
+	isSet bool
+}
+
+func (v NullableCreateInventoryStockCountApplyResponse) Get() *CreateInventoryStockCountApplyResponse {
+	return v.value
+}
+
+func (v *NullableCreateInventoryStockCountApplyResponse) Set(val *CreateInventoryStockCountApplyResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryStockCountApplyResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryStockCountApplyResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryStockCountApplyResponse(val *CreateInventoryStockCountApplyResponse) *NullableCreateInventoryStockCountApplyResponse {
+	return &NullableCreateInventoryStockCountApplyResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryStockCountApplyResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryStockCountApplyResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInventoryStockCountApplyResponseData struct for CreateInventoryStockCountApplyResponseData
+type CreateInventoryStockCountApplyResponseData struct {
+	Count ListInventoryStockCountsItem `json:"count"`
+	Summary CreateInventoryStockCountApplyResponseDataSummary `json:"summary"`
+	// The bulk job the marketplace cascade reports to; null when nothing moved or sync was off.
+	BulkJobId NullableString `json:"bulkJobId,omitempty"`
+}
+
+// NewCreateInventoryStockCountApplyResponseData instantiates a new CreateInventoryStockCountApplyResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryStockCountApplyResponseData(count ListInventoryStockCountsItem, summary CreateInventoryStockCountApplyResponseDataSummary) *CreateInventoryStockCountApplyResponseData {
+	this := CreateInventoryStockCountApplyResponseData{}
+	this.Count = count
+	this.Summary = summary
+	return &this
+}
+
+// NewCreateInventoryStockCountApplyResponseDataWithDefaults instantiates a new CreateInventoryStockCountApplyResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryStockCountApplyResponseDataWithDefaults() *CreateInventoryStockCountApplyResponseData {
+	this := CreateInventoryStockCountApplyResponseData{}
+	return &this
+}
+
+// GetCount returns the Count field value
+func (o *CreateInventoryStockCountApplyResponseData) GetCount() ListInventoryStockCountsItem {
+	if o == nil {
+		var ret ListInventoryStockCountsItem
+		return ret
+	}
+
+	return o.Count
+}
+
+// GetCountOk returns a tuple with the Count field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryStockCountApplyResponseData) GetCountOk() (*ListInventoryStockCountsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Count, true
+}
+
+// SetCount sets field value
+func (o *CreateInventoryStockCountApplyResponseData) SetCount(v ListInventoryStockCountsItem) {
+	o.Count = v
+}
+
+// GetSummary returns the Summary field value
+func (o *CreateInventoryStockCountApplyResponseData) GetSummary() CreateInventoryStockCountApplyResponseDataSummary {
+	if o == nil {
+		var ret CreateInventoryStockCountApplyResponseDataSummary
+		return ret
+	}
+
+	return o.Summary
+}
+
+// GetSummaryOk returns a tuple with the Summary field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryStockCountApplyResponseData) GetSummaryOk() (*CreateInventoryStockCountApplyResponseDataSummary, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Summary, true
+}
+
+// SetSummary sets field value
+func (o *CreateInventoryStockCountApplyResponseData) SetSummary(v CreateInventoryStockCountApplyResponseDataSummary) {
+	o.Summary = v
+}
+
+// GetBulkJobId returns the BulkJobId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryStockCountApplyResponseData) GetBulkJobId() string {
+	if o == nil || o.BulkJobId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BulkJobId.Get()
+}
+
+// GetBulkJobIdOk returns a tuple with the BulkJobId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryStockCountApplyResponseData) GetBulkJobIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BulkJobId.Get(), o.BulkJobId.IsSet()
+}
+
+// HasBulkJobId returns a boolean if a field has been set.
+func (o *CreateInventoryStockCountApplyResponseData) HasBulkJobId() bool {
+	if o != nil && o.BulkJobId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBulkJobId gets a reference to the given NullableString and assigns it to the BulkJobId field.
+func (o *CreateInventoryStockCountApplyResponseData) SetBulkJobId(v string) {
+	o.BulkJobId.Set(&v)
+}
+// SetBulkJobIdNil sets the value for BulkJobId to be an explicit nil
+func (o *CreateInventoryStockCountApplyResponseData) SetBulkJobIdNil() {
+	o.BulkJobId.Set(nil)
+}
+
+// UnsetBulkJobId ensures that no value is present for BulkJobId, not even an explicit nil
+func (o *CreateInventoryStockCountApplyResponseData) UnsetBulkJobId() {
+	o.BulkJobId.Unset()
+}
+
+func (o CreateInventoryStockCountApplyResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["count"] = o.Count
+	}
+	if true {
+		toSerialize["summary"] = o.Summary
+	}
+	if o.BulkJobId.IsSet() {
+		toSerialize["bulkJobId"] = o.BulkJobId.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryStockCountApplyResponseData struct {
+	value *CreateInventoryStockCountApplyResponseData
+	isSet bool
+}
+
+func (v NullableCreateInventoryStockCountApplyResponseData) Get() *CreateInventoryStockCountApplyResponseData {
+	return v.value
+}
+
+func (v *NullableCreateInventoryStockCountApplyResponseData) Set(val *CreateInventoryStockCountApplyResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryStockCountApplyResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryStockCountApplyResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryStockCountApplyResponseData(val *CreateInventoryStockCountApplyResponseData) *NullableCreateInventoryStockCountApplyResponseData {
+	return &NullableCreateInventoryStockCountApplyResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryStockCountApplyResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryStockCountApplyResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInventoryStockCountApplyResponseDataSummary struct for CreateInventoryStockCountApplyResponseDataSummary
+type CreateInventoryStockCountApplyResponseDataSummary struct {
+	ItemsAdjusted float32 `json:"itemsAdjusted"`
+	UnitsAdded float32 `json:"unitsAdded"`
+	UnitsRemoved float32 `json:"unitsRemoved"`
+	UnitsMarkedLost float32 `json:"unitsMarkedLost"`
+	OnlyCounted bool `json:"onlyCounted"`
+}
+
+// NewCreateInventoryStockCountApplyResponseDataSummary instantiates a new CreateInventoryStockCountApplyResponseDataSummary object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInventoryStockCountApplyResponseDataSummary(itemsAdjusted float32, unitsAdded float32, unitsRemoved float32, unitsMarkedLost float32, onlyCounted bool) *CreateInventoryStockCountApplyResponseDataSummary {
+	this := CreateInventoryStockCountApplyResponseDataSummary{}
+	this.ItemsAdjusted = itemsAdjusted
+	this.UnitsAdded = unitsAdded
+	this.UnitsRemoved = unitsRemoved
+	this.UnitsMarkedLost = unitsMarkedLost
+	this.OnlyCounted = onlyCounted
+	return &this
+}
+
+// NewCreateInventoryStockCountApplyResponseDataSummaryWithDefaults instantiates a new CreateInventoryStockCountApplyResponseDataSummary object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInventoryStockCountApplyResponseDataSummaryWithDefaults() *CreateInventoryStockCountApplyResponseDataSummary {
+	this := CreateInventoryStockCountApplyResponseDataSummary{}
+	return &this
+}
+
+// GetItemsAdjusted returns the ItemsAdjusted field value
+func (o *CreateInventoryStockCountApplyResponseDataSummary) GetItemsAdjusted() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ItemsAdjusted
+}
+
+// GetItemsAdjustedOk returns a tuple with the ItemsAdjusted field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryStockCountApplyResponseDataSummary) GetItemsAdjustedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ItemsAdjusted, true
+}
+
+// SetItemsAdjusted sets field value
+func (o *CreateInventoryStockCountApplyResponseDataSummary) SetItemsAdjusted(v float32) {
+	o.ItemsAdjusted = v
+}
+
+// GetUnitsAdded returns the UnitsAdded field value
+func (o *CreateInventoryStockCountApplyResponseDataSummary) GetUnitsAdded() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.UnitsAdded
+}
+
+// GetUnitsAddedOk returns a tuple with the UnitsAdded field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryStockCountApplyResponseDataSummary) GetUnitsAddedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UnitsAdded, true
+}
+
+// SetUnitsAdded sets field value
+func (o *CreateInventoryStockCountApplyResponseDataSummary) SetUnitsAdded(v float32) {
+	o.UnitsAdded = v
+}
+
+// GetUnitsRemoved returns the UnitsRemoved field value
+func (o *CreateInventoryStockCountApplyResponseDataSummary) GetUnitsRemoved() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.UnitsRemoved
+}
+
+// GetUnitsRemovedOk returns a tuple with the UnitsRemoved field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryStockCountApplyResponseDataSummary) GetUnitsRemovedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UnitsRemoved, true
+}
+
+// SetUnitsRemoved sets field value
+func (o *CreateInventoryStockCountApplyResponseDataSummary) SetUnitsRemoved(v float32) {
+	o.UnitsRemoved = v
+}
+
+// GetUnitsMarkedLost returns the UnitsMarkedLost field value
+func (o *CreateInventoryStockCountApplyResponseDataSummary) GetUnitsMarkedLost() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.UnitsMarkedLost
+}
+
+// GetUnitsMarkedLostOk returns a tuple with the UnitsMarkedLost field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryStockCountApplyResponseDataSummary) GetUnitsMarkedLostOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UnitsMarkedLost, true
+}
+
+// SetUnitsMarkedLost sets field value
+func (o *CreateInventoryStockCountApplyResponseDataSummary) SetUnitsMarkedLost(v float32) {
+	o.UnitsMarkedLost = v
+}
+
+// GetOnlyCounted returns the OnlyCounted field value
+func (o *CreateInventoryStockCountApplyResponseDataSummary) GetOnlyCounted() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.OnlyCounted
+}
+
+// GetOnlyCountedOk returns a tuple with the OnlyCounted field value
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryStockCountApplyResponseDataSummary) GetOnlyCountedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OnlyCounted, true
+}
+
+// SetOnlyCounted sets field value
+func (o *CreateInventoryStockCountApplyResponseDataSummary) SetOnlyCounted(v bool) {
+	o.OnlyCounted = v
+}
+
+func (o CreateInventoryStockCountApplyResponseDataSummary) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["itemsAdjusted"] = o.ItemsAdjusted
+	}
+	if true {
+		toSerialize["unitsAdded"] = o.UnitsAdded
+	}
+	if true {
+		toSerialize["unitsRemoved"] = o.UnitsRemoved
+	}
+	if true {
+		toSerialize["unitsMarkedLost"] = o.UnitsMarkedLost
+	}
+	if true {
+		toSerialize["onlyCounted"] = o.OnlyCounted
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInventoryStockCountApplyResponseDataSummary struct {
+	value *CreateInventoryStockCountApplyResponseDataSummary
+	isSet bool
+}
+
+func (v NullableCreateInventoryStockCountApplyResponseDataSummary) Get() *CreateInventoryStockCountApplyResponseDataSummary {
+	return v.value
+}
+
+func (v *NullableCreateInventoryStockCountApplyResponseDataSummary) Set(val *CreateInventoryStockCountApplyResponseDataSummary) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInventoryStockCountApplyResponseDataSummary) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInventoryStockCountApplyResponseDataSummary) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInventoryStockCountApplyResponseDataSummary(val *CreateInventoryStockCountApplyResponseDataSummary) *NullableCreateInventoryStockCountApplyResponseDataSummary {
+	return &NullableCreateInventoryStockCountApplyResponseDataSummary{value: val, isSet: true}
+}
+
+func (v NullableCreateInventoryStockCountApplyResponseDataSummary) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInventoryStockCountApplyResponseDataSummary) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateInventoryUnitIdentifierRequest struct for CreateInventoryUnitIdentifierRequest
 type CreateInventoryUnitIdentifierRequest struct {
 	Value string `json:"value"`
@@ -5271,7 +8816,8 @@ func (v *NullableCreateInventoryUnitIdentifierResponse) UnmarshalJSON(src []byte
 
 // CreateInventoryUnitLookupRequest struct for CreateInventoryUnitLookupRequest
 type CreateInventoryUnitLookupRequest struct {
-	Value string `json:"value"`
+	Code *string `json:"code,omitempty"`
+	Value *string `json:"value,omitempty"`
 	Namespace *string `json:"namespace,omitempty"`
 }
 
@@ -5279,9 +8825,8 @@ type CreateInventoryUnitLookupRequest struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateInventoryUnitLookupRequest(value string) *CreateInventoryUnitLookupRequest {
+func NewCreateInventoryUnitLookupRequest() *CreateInventoryUnitLookupRequest {
 	this := CreateInventoryUnitLookupRequest{}
-	this.Value = value
 	return &this
 }
 
@@ -5293,28 +8838,68 @@ func NewCreateInventoryUnitLookupRequestWithDefaults() *CreateInventoryUnitLooku
 	return &this
 }
 
-// GetValue returns the Value field value
-func (o *CreateInventoryUnitLookupRequest) GetValue() string {
-	if o == nil {
+// GetCode returns the Code field value if set, zero value otherwise.
+func (o *CreateInventoryUnitLookupRequest) GetCode() string {
+	if o == nil || o.Code == nil {
 		var ret string
 		return ret
 	}
-
-	return o.Value
+	return *o.Code
 }
 
-// GetValueOk returns a tuple with the Value field value
+// GetCodeOk returns a tuple with the Code field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateInventoryUnitLookupRequest) GetValueOk() (*string, bool) {
-	if o == nil  {
+func (o *CreateInventoryUnitLookupRequest) GetCodeOk() (*string, bool) {
+	if o == nil || o.Code == nil {
 		return nil, false
 	}
-	return &o.Value, true
+	return o.Code, true
 }
 
-// SetValue sets field value
+// HasCode returns a boolean if a field has been set.
+func (o *CreateInventoryUnitLookupRequest) HasCode() bool {
+	if o != nil && o.Code != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCode gets a reference to the given string and assigns it to the Code field.
+func (o *CreateInventoryUnitLookupRequest) SetCode(v string) {
+	o.Code = &v
+}
+
+// GetValue returns the Value field value if set, zero value otherwise.
+func (o *CreateInventoryUnitLookupRequest) GetValue() string {
+	if o == nil || o.Value == nil {
+		var ret string
+		return ret
+	}
+	return *o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryUnitLookupRequest) GetValueOk() (*string, bool) {
+	if o == nil || o.Value == nil {
+		return nil, false
+	}
+	return o.Value, true
+}
+
+// HasValue returns a boolean if a field has been set.
+func (o *CreateInventoryUnitLookupRequest) HasValue() bool {
+	if o != nil && o.Value != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetValue gets a reference to the given string and assigns it to the Value field.
 func (o *CreateInventoryUnitLookupRequest) SetValue(v string) {
-	o.Value = v
+	o.Value = &v
 }
 
 // GetNamespace returns the Namespace field value if set, zero value otherwise.
@@ -5351,7 +8936,10 @@ func (o *CreateInventoryUnitLookupRequest) SetNamespace(v string) {
 
 func (o CreateInventoryUnitLookupRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
-	if true {
+	if o.Code != nil {
+		toSerialize["code"] = o.Code
+	}
+	if o.Value != nil {
 		toSerialize["value"] = o.Value
 	}
 	if o.Namespace != nil {
@@ -5489,18 +9077,25 @@ func (v *NullableCreateInventoryUnitLookupResponse) UnmarshalJSON(src []byte) er
 
 // CreateInventoryUnitLookupResponseData struct for CreateInventoryUnitLookupResponseData
 type CreateInventoryUnitLookupResponseData struct {
+	UnitId *string `json:"unitId,omitempty"`
+	InventoryItemId *string `json:"inventoryItemId,omitempty"`
+	OrderId NullableString `json:"orderId,omitempty"`
+	Status *string `json:"status,omitempty"`
+	MatchedBy *string `json:"matchedBy,omitempty"`
+	// The unit's serial (or IMEI, ...) as recorded, for the packer to read; null when it has none.
+	Serial NullableString `json:"serial,omitempty"`
+	// The unit's live passport code, when it has one.
+	PassportCode NullableString `json:"passportCode,omitempty"`
 	Found bool `json:"found"`
-	Reason string `json:"reason"`
 }
 
 // NewCreateInventoryUnitLookupResponseData instantiates a new CreateInventoryUnitLookupResponseData object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateInventoryUnitLookupResponseData(found bool, reason string) *CreateInventoryUnitLookupResponseData {
+func NewCreateInventoryUnitLookupResponseData(found bool) *CreateInventoryUnitLookupResponseData {
 	this := CreateInventoryUnitLookupResponseData{}
 	this.Found = found
-	this.Reason = reason
 	return &this
 }
 
@@ -5510,6 +9105,260 @@ func NewCreateInventoryUnitLookupResponseData(found bool, reason string) *Create
 func NewCreateInventoryUnitLookupResponseDataWithDefaults() *CreateInventoryUnitLookupResponseData {
 	this := CreateInventoryUnitLookupResponseData{}
 	return &this
+}
+
+// GetUnitId returns the UnitId field value if set, zero value otherwise.
+func (o *CreateInventoryUnitLookupResponseData) GetUnitId() string {
+	if o == nil || o.UnitId == nil {
+		var ret string
+		return ret
+	}
+	return *o.UnitId
+}
+
+// GetUnitIdOk returns a tuple with the UnitId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryUnitLookupResponseData) GetUnitIdOk() (*string, bool) {
+	if o == nil || o.UnitId == nil {
+		return nil, false
+	}
+	return o.UnitId, true
+}
+
+// HasUnitId returns a boolean if a field has been set.
+func (o *CreateInventoryUnitLookupResponseData) HasUnitId() bool {
+	if o != nil && o.UnitId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetUnitId gets a reference to the given string and assigns it to the UnitId field.
+func (o *CreateInventoryUnitLookupResponseData) SetUnitId(v string) {
+	o.UnitId = &v
+}
+
+// GetInventoryItemId returns the InventoryItemId field value if set, zero value otherwise.
+func (o *CreateInventoryUnitLookupResponseData) GetInventoryItemId() string {
+	if o == nil || o.InventoryItemId == nil {
+		var ret string
+		return ret
+	}
+	return *o.InventoryItemId
+}
+
+// GetInventoryItemIdOk returns a tuple with the InventoryItemId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryUnitLookupResponseData) GetInventoryItemIdOk() (*string, bool) {
+	if o == nil || o.InventoryItemId == nil {
+		return nil, false
+	}
+	return o.InventoryItemId, true
+}
+
+// HasInventoryItemId returns a boolean if a field has been set.
+func (o *CreateInventoryUnitLookupResponseData) HasInventoryItemId() bool {
+	if o != nil && o.InventoryItemId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetInventoryItemId gets a reference to the given string and assigns it to the InventoryItemId field.
+func (o *CreateInventoryUnitLookupResponseData) SetInventoryItemId(v string) {
+	o.InventoryItemId = &v
+}
+
+// GetOrderId returns the OrderId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryUnitLookupResponseData) GetOrderId() string {
+	if o == nil || o.OrderId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OrderId.Get()
+}
+
+// GetOrderIdOk returns a tuple with the OrderId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryUnitLookupResponseData) GetOrderIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OrderId.Get(), o.OrderId.IsSet()
+}
+
+// HasOrderId returns a boolean if a field has been set.
+func (o *CreateInventoryUnitLookupResponseData) HasOrderId() bool {
+	if o != nil && o.OrderId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrderId gets a reference to the given NullableString and assigns it to the OrderId field.
+func (o *CreateInventoryUnitLookupResponseData) SetOrderId(v string) {
+	o.OrderId.Set(&v)
+}
+// SetOrderIdNil sets the value for OrderId to be an explicit nil
+func (o *CreateInventoryUnitLookupResponseData) SetOrderIdNil() {
+	o.OrderId.Set(nil)
+}
+
+// UnsetOrderId ensures that no value is present for OrderId, not even an explicit nil
+func (o *CreateInventoryUnitLookupResponseData) UnsetOrderId() {
+	o.OrderId.Unset()
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *CreateInventoryUnitLookupResponseData) GetStatus() string {
+	if o == nil || o.Status == nil {
+		var ret string
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryUnitLookupResponseData) GetStatusOk() (*string, bool) {
+	if o == nil || o.Status == nil {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *CreateInventoryUnitLookupResponseData) HasStatus() bool {
+	if o != nil && o.Status != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given string and assigns it to the Status field.
+func (o *CreateInventoryUnitLookupResponseData) SetStatus(v string) {
+	o.Status = &v
+}
+
+// GetMatchedBy returns the MatchedBy field value if set, zero value otherwise.
+func (o *CreateInventoryUnitLookupResponseData) GetMatchedBy() string {
+	if o == nil || o.MatchedBy == nil {
+		var ret string
+		return ret
+	}
+	return *o.MatchedBy
+}
+
+// GetMatchedByOk returns a tuple with the MatchedBy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInventoryUnitLookupResponseData) GetMatchedByOk() (*string, bool) {
+	if o == nil || o.MatchedBy == nil {
+		return nil, false
+	}
+	return o.MatchedBy, true
+}
+
+// HasMatchedBy returns a boolean if a field has been set.
+func (o *CreateInventoryUnitLookupResponseData) HasMatchedBy() bool {
+	if o != nil && o.MatchedBy != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMatchedBy gets a reference to the given string and assigns it to the MatchedBy field.
+func (o *CreateInventoryUnitLookupResponseData) SetMatchedBy(v string) {
+	o.MatchedBy = &v
+}
+
+// GetSerial returns the Serial field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryUnitLookupResponseData) GetSerial() string {
+	if o == nil || o.Serial.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Serial.Get()
+}
+
+// GetSerialOk returns a tuple with the Serial field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryUnitLookupResponseData) GetSerialOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Serial.Get(), o.Serial.IsSet()
+}
+
+// HasSerial returns a boolean if a field has been set.
+func (o *CreateInventoryUnitLookupResponseData) HasSerial() bool {
+	if o != nil && o.Serial.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSerial gets a reference to the given NullableString and assigns it to the Serial field.
+func (o *CreateInventoryUnitLookupResponseData) SetSerial(v string) {
+	o.Serial.Set(&v)
+}
+// SetSerialNil sets the value for Serial to be an explicit nil
+func (o *CreateInventoryUnitLookupResponseData) SetSerialNil() {
+	o.Serial.Set(nil)
+}
+
+// UnsetSerial ensures that no value is present for Serial, not even an explicit nil
+func (o *CreateInventoryUnitLookupResponseData) UnsetSerial() {
+	o.Serial.Unset()
+}
+
+// GetPassportCode returns the PassportCode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInventoryUnitLookupResponseData) GetPassportCode() string {
+	if o == nil || o.PassportCode.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PassportCode.Get()
+}
+
+// GetPassportCodeOk returns a tuple with the PassportCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInventoryUnitLookupResponseData) GetPassportCodeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PassportCode.Get(), o.PassportCode.IsSet()
+}
+
+// HasPassportCode returns a boolean if a field has been set.
+func (o *CreateInventoryUnitLookupResponseData) HasPassportCode() bool {
+	if o != nil && o.PassportCode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPassportCode gets a reference to the given NullableString and assigns it to the PassportCode field.
+func (o *CreateInventoryUnitLookupResponseData) SetPassportCode(v string) {
+	o.PassportCode.Set(&v)
+}
+// SetPassportCodeNil sets the value for PassportCode to be an explicit nil
+func (o *CreateInventoryUnitLookupResponseData) SetPassportCodeNil() {
+	o.PassportCode.Set(nil)
+}
+
+// UnsetPassportCode ensures that no value is present for PassportCode, not even an explicit nil
+func (o *CreateInventoryUnitLookupResponseData) UnsetPassportCode() {
+	o.PassportCode.Unset()
 }
 
 // GetFound returns the Found field value
@@ -5536,37 +9385,31 @@ func (o *CreateInventoryUnitLookupResponseData) SetFound(v bool) {
 	o.Found = v
 }
 
-// GetReason returns the Reason field value
-func (o *CreateInventoryUnitLookupResponseData) GetReason() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Reason
-}
-
-// GetReasonOk returns a tuple with the Reason field value
-// and a boolean to check if the value has been set.
-func (o *CreateInventoryUnitLookupResponseData) GetReasonOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Reason, true
-}
-
-// SetReason sets field value
-func (o *CreateInventoryUnitLookupResponseData) SetReason(v string) {
-	o.Reason = v
-}
-
 func (o CreateInventoryUnitLookupResponseData) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["found"] = o.Found
+	if o.UnitId != nil {
+		toSerialize["unitId"] = o.UnitId
+	}
+	if o.InventoryItemId != nil {
+		toSerialize["inventoryItemId"] = o.InventoryItemId
+	}
+	if o.OrderId.IsSet() {
+		toSerialize["orderId"] = o.OrderId.Get()
+	}
+	if o.Status != nil {
+		toSerialize["status"] = o.Status
+	}
+	if o.MatchedBy != nil {
+		toSerialize["matchedBy"] = o.MatchedBy
+	}
+	if o.Serial.IsSet() {
+		toSerialize["serial"] = o.Serial.Get()
+	}
+	if o.PassportCode.IsSet() {
+		toSerialize["passportCode"] = o.PassportCode.Get()
 	}
 	if true {
-		toSerialize["reason"] = o.Reason
+		toSerialize["found"] = o.Found
 	}
 	return json.Marshal(toSerialize)
 }
@@ -7382,6 +11225,1559 @@ func (v *NullableGetInventoryCatalogMatchResponseSuggestions) UnmarshalJSON(src 
 	return json.Unmarshal(src, &v.value)
 }
 
+// GetInventoryKitResponse struct for GetInventoryKitResponse
+type GetInventoryKitResponse struct {
+	Data GetInventoryKitResponseData `json:"data"`
+}
+
+// NewGetInventoryKitResponse instantiates a new GetInventoryKitResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetInventoryKitResponse(data GetInventoryKitResponseData) *GetInventoryKitResponse {
+	this := GetInventoryKitResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetInventoryKitResponseWithDefaults instantiates a new GetInventoryKitResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetInventoryKitResponseWithDefaults() *GetInventoryKitResponse {
+	this := GetInventoryKitResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetInventoryKitResponse) GetData() GetInventoryKitResponseData {
+	if o == nil {
+		var ret GetInventoryKitResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryKitResponse) GetDataOk() (*GetInventoryKitResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetInventoryKitResponse) SetData(v GetInventoryKitResponseData) {
+	o.Data = v
+}
+
+func (o GetInventoryKitResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetInventoryKitResponse struct {
+	value *GetInventoryKitResponse
+	isSet bool
+}
+
+func (v NullableGetInventoryKitResponse) Get() *GetInventoryKitResponse {
+	return v.value
+}
+
+func (v *NullableGetInventoryKitResponse) Set(val *GetInventoryKitResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetInventoryKitResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetInventoryKitResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetInventoryKitResponse(val *GetInventoryKitResponse) *NullableGetInventoryKitResponse {
+	return &NullableGetInventoryKitResponse{value: val, isSet: true}
+}
+
+func (v NullableGetInventoryKitResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetInventoryKitResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetInventoryKitResponseData struct for GetInventoryKitResponseData
+type GetInventoryKitResponseData struct {
+	InventoryItemId string `json:"inventoryItemId"`
+	IsKit bool `json:"isKit"`
+	// Complete kits the components can make now: what every channel the kit is listed on advertises.
+	Available float32 `json:"available"`
+	Components []GetInventoryKitResponseDataComponents `json:"components"`
+}
+
+// NewGetInventoryKitResponseData instantiates a new GetInventoryKitResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetInventoryKitResponseData(inventoryItemId string, isKit bool, available float32, components []GetInventoryKitResponseDataComponents) *GetInventoryKitResponseData {
+	this := GetInventoryKitResponseData{}
+	this.InventoryItemId = inventoryItemId
+	this.IsKit = isKit
+	this.Available = available
+	this.Components = components
+	return &this
+}
+
+// NewGetInventoryKitResponseDataWithDefaults instantiates a new GetInventoryKitResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetInventoryKitResponseDataWithDefaults() *GetInventoryKitResponseData {
+	this := GetInventoryKitResponseData{}
+	return &this
+}
+
+// GetInventoryItemId returns the InventoryItemId field value
+func (o *GetInventoryKitResponseData) GetInventoryItemId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.InventoryItemId
+}
+
+// GetInventoryItemIdOk returns a tuple with the InventoryItemId field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryKitResponseData) GetInventoryItemIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.InventoryItemId, true
+}
+
+// SetInventoryItemId sets field value
+func (o *GetInventoryKitResponseData) SetInventoryItemId(v string) {
+	o.InventoryItemId = v
+}
+
+// GetIsKit returns the IsKit field value
+func (o *GetInventoryKitResponseData) GetIsKit() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsKit
+}
+
+// GetIsKitOk returns a tuple with the IsKit field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryKitResponseData) GetIsKitOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.IsKit, true
+}
+
+// SetIsKit sets field value
+func (o *GetInventoryKitResponseData) SetIsKit(v bool) {
+	o.IsKit = v
+}
+
+// GetAvailable returns the Available field value
+func (o *GetInventoryKitResponseData) GetAvailable() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Available
+}
+
+// GetAvailableOk returns a tuple with the Available field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryKitResponseData) GetAvailableOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Available, true
+}
+
+// SetAvailable sets field value
+func (o *GetInventoryKitResponseData) SetAvailable(v float32) {
+	o.Available = v
+}
+
+// GetComponents returns the Components field value
+func (o *GetInventoryKitResponseData) GetComponents() []GetInventoryKitResponseDataComponents {
+	if o == nil {
+		var ret []GetInventoryKitResponseDataComponents
+		return ret
+	}
+
+	return o.Components
+}
+
+// GetComponentsOk returns a tuple with the Components field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryKitResponseData) GetComponentsOk() ([]GetInventoryKitResponseDataComponents, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Components, true
+}
+
+// SetComponents sets field value
+func (o *GetInventoryKitResponseData) SetComponents(v []GetInventoryKitResponseDataComponents) {
+	o.Components = v
+}
+
+func (o GetInventoryKitResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["inventoryItemId"] = o.InventoryItemId
+	}
+	if true {
+		toSerialize["isKit"] = o.IsKit
+	}
+	if true {
+		toSerialize["available"] = o.Available
+	}
+	if true {
+		toSerialize["components"] = o.Components
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetInventoryKitResponseData struct {
+	value *GetInventoryKitResponseData
+	isSet bool
+}
+
+func (v NullableGetInventoryKitResponseData) Get() *GetInventoryKitResponseData {
+	return v.value
+}
+
+func (v *NullableGetInventoryKitResponseData) Set(val *GetInventoryKitResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetInventoryKitResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetInventoryKitResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetInventoryKitResponseData(val *GetInventoryKitResponseData) *NullableGetInventoryKitResponseData {
+	return &NullableGetInventoryKitResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetInventoryKitResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetInventoryKitResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetInventoryKitResponseDataComponents struct for GetInventoryKitResponseDataComponents
+type GetInventoryKitResponseDataComponents struct {
+	ComponentItemId string `json:"componentItemId"`
+	Qty float32 `json:"qty"`
+	Title string `json:"title"`
+	Sku NullableString `json:"sku,omitempty"`
+	Image NullableString `json:"image,omitempty"`
+	// The component's available units now.
+	Available float32 `json:"available"`
+	// Complete kits this component alone could make (floor(available / qty)).
+	KitsPossible float32 `json:"kitsPossible"`
+	// True for the component that limits the kit.
+	Limiting bool `json:"limiting"`
+}
+
+// NewGetInventoryKitResponseDataComponents instantiates a new GetInventoryKitResponseDataComponents object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetInventoryKitResponseDataComponents(componentItemId string, qty float32, title string, available float32, kitsPossible float32, limiting bool) *GetInventoryKitResponseDataComponents {
+	this := GetInventoryKitResponseDataComponents{}
+	this.ComponentItemId = componentItemId
+	this.Qty = qty
+	this.Title = title
+	this.Available = available
+	this.KitsPossible = kitsPossible
+	this.Limiting = limiting
+	return &this
+}
+
+// NewGetInventoryKitResponseDataComponentsWithDefaults instantiates a new GetInventoryKitResponseDataComponents object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetInventoryKitResponseDataComponentsWithDefaults() *GetInventoryKitResponseDataComponents {
+	this := GetInventoryKitResponseDataComponents{}
+	return &this
+}
+
+// GetComponentItemId returns the ComponentItemId field value
+func (o *GetInventoryKitResponseDataComponents) GetComponentItemId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ComponentItemId
+}
+
+// GetComponentItemIdOk returns a tuple with the ComponentItemId field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryKitResponseDataComponents) GetComponentItemIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ComponentItemId, true
+}
+
+// SetComponentItemId sets field value
+func (o *GetInventoryKitResponseDataComponents) SetComponentItemId(v string) {
+	o.ComponentItemId = v
+}
+
+// GetQty returns the Qty field value
+func (o *GetInventoryKitResponseDataComponents) GetQty() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Qty
+}
+
+// GetQtyOk returns a tuple with the Qty field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryKitResponseDataComponents) GetQtyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Qty, true
+}
+
+// SetQty sets field value
+func (o *GetInventoryKitResponseDataComponents) SetQty(v float32) {
+	o.Qty = v
+}
+
+// GetTitle returns the Title field value
+func (o *GetInventoryKitResponseDataComponents) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryKitResponseDataComponents) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *GetInventoryKitResponseDataComponents) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetSku returns the Sku field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetInventoryKitResponseDataComponents) GetSku() string {
+	if o == nil || o.Sku.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Sku.Get()
+}
+
+// GetSkuOk returns a tuple with the Sku field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetInventoryKitResponseDataComponents) GetSkuOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Sku.Get(), o.Sku.IsSet()
+}
+
+// HasSku returns a boolean if a field has been set.
+func (o *GetInventoryKitResponseDataComponents) HasSku() bool {
+	if o != nil && o.Sku.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSku gets a reference to the given NullableString and assigns it to the Sku field.
+func (o *GetInventoryKitResponseDataComponents) SetSku(v string) {
+	o.Sku.Set(&v)
+}
+// SetSkuNil sets the value for Sku to be an explicit nil
+func (o *GetInventoryKitResponseDataComponents) SetSkuNil() {
+	o.Sku.Set(nil)
+}
+
+// UnsetSku ensures that no value is present for Sku, not even an explicit nil
+func (o *GetInventoryKitResponseDataComponents) UnsetSku() {
+	o.Sku.Unset()
+}
+
+// GetImage returns the Image field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetInventoryKitResponseDataComponents) GetImage() string {
+	if o == nil || o.Image.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Image.Get()
+}
+
+// GetImageOk returns a tuple with the Image field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetInventoryKitResponseDataComponents) GetImageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Image.Get(), o.Image.IsSet()
+}
+
+// HasImage returns a boolean if a field has been set.
+func (o *GetInventoryKitResponseDataComponents) HasImage() bool {
+	if o != nil && o.Image.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetImage gets a reference to the given NullableString and assigns it to the Image field.
+func (o *GetInventoryKitResponseDataComponents) SetImage(v string) {
+	o.Image.Set(&v)
+}
+// SetImageNil sets the value for Image to be an explicit nil
+func (o *GetInventoryKitResponseDataComponents) SetImageNil() {
+	o.Image.Set(nil)
+}
+
+// UnsetImage ensures that no value is present for Image, not even an explicit nil
+func (o *GetInventoryKitResponseDataComponents) UnsetImage() {
+	o.Image.Unset()
+}
+
+// GetAvailable returns the Available field value
+func (o *GetInventoryKitResponseDataComponents) GetAvailable() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Available
+}
+
+// GetAvailableOk returns a tuple with the Available field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryKitResponseDataComponents) GetAvailableOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Available, true
+}
+
+// SetAvailable sets field value
+func (o *GetInventoryKitResponseDataComponents) SetAvailable(v float32) {
+	o.Available = v
+}
+
+// GetKitsPossible returns the KitsPossible field value
+func (o *GetInventoryKitResponseDataComponents) GetKitsPossible() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.KitsPossible
+}
+
+// GetKitsPossibleOk returns a tuple with the KitsPossible field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryKitResponseDataComponents) GetKitsPossibleOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.KitsPossible, true
+}
+
+// SetKitsPossible sets field value
+func (o *GetInventoryKitResponseDataComponents) SetKitsPossible(v float32) {
+	o.KitsPossible = v
+}
+
+// GetLimiting returns the Limiting field value
+func (o *GetInventoryKitResponseDataComponents) GetLimiting() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Limiting
+}
+
+// GetLimitingOk returns a tuple with the Limiting field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryKitResponseDataComponents) GetLimitingOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Limiting, true
+}
+
+// SetLimiting sets field value
+func (o *GetInventoryKitResponseDataComponents) SetLimiting(v bool) {
+	o.Limiting = v
+}
+
+func (o GetInventoryKitResponseDataComponents) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["componentItemId"] = o.ComponentItemId
+	}
+	if true {
+		toSerialize["qty"] = o.Qty
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if o.Sku.IsSet() {
+		toSerialize["sku"] = o.Sku.Get()
+	}
+	if o.Image.IsSet() {
+		toSerialize["image"] = o.Image.Get()
+	}
+	if true {
+		toSerialize["available"] = o.Available
+	}
+	if true {
+		toSerialize["kitsPossible"] = o.KitsPossible
+	}
+	if true {
+		toSerialize["limiting"] = o.Limiting
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetInventoryKitResponseDataComponents struct {
+	value *GetInventoryKitResponseDataComponents
+	isSet bool
+}
+
+func (v NullableGetInventoryKitResponseDataComponents) Get() *GetInventoryKitResponseDataComponents {
+	return v.value
+}
+
+func (v *NullableGetInventoryKitResponseDataComponents) Set(val *GetInventoryKitResponseDataComponents) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetInventoryKitResponseDataComponents) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetInventoryKitResponseDataComponents) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetInventoryKitResponseDataComponents(val *GetInventoryKitResponseDataComponents) *NullableGetInventoryKitResponseDataComponents {
+	return &NullableGetInventoryKitResponseDataComponents{value: val, isSet: true}
+}
+
+func (v NullableGetInventoryKitResponseDataComponents) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetInventoryKitResponseDataComponents) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetInventoryLabelPrintSettingResponse struct for GetInventoryLabelPrintSettingResponse
+type GetInventoryLabelPrintSettingResponse struct {
+	Data GetInventoryLabelPrintSettingResponseData `json:"data"`
+}
+
+// NewGetInventoryLabelPrintSettingResponse instantiates a new GetInventoryLabelPrintSettingResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetInventoryLabelPrintSettingResponse(data GetInventoryLabelPrintSettingResponseData) *GetInventoryLabelPrintSettingResponse {
+	this := GetInventoryLabelPrintSettingResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetInventoryLabelPrintSettingResponseWithDefaults instantiates a new GetInventoryLabelPrintSettingResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetInventoryLabelPrintSettingResponseWithDefaults() *GetInventoryLabelPrintSettingResponse {
+	this := GetInventoryLabelPrintSettingResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetInventoryLabelPrintSettingResponse) GetData() GetInventoryLabelPrintSettingResponseData {
+	if o == nil {
+		var ret GetInventoryLabelPrintSettingResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponse) GetDataOk() (*GetInventoryLabelPrintSettingResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetInventoryLabelPrintSettingResponse) SetData(v GetInventoryLabelPrintSettingResponseData) {
+	o.Data = v
+}
+
+func (o GetInventoryLabelPrintSettingResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetInventoryLabelPrintSettingResponse struct {
+	value *GetInventoryLabelPrintSettingResponse
+	isSet bool
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponse) Get() *GetInventoryLabelPrintSettingResponse {
+	return v.value
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponse) Set(val *GetInventoryLabelPrintSettingResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetInventoryLabelPrintSettingResponse(val *GetInventoryLabelPrintSettingResponse) *NullableGetInventoryLabelPrintSettingResponse {
+	return &NullableGetInventoryLabelPrintSettingResponse{value: val, isSet: true}
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetInventoryLabelPrintSettingResponseData struct for GetInventoryLabelPrintSettingResponseData
+type GetInventoryLabelPrintSettingResponseData struct {
+	Defaults GetInventoryLabelPrintSettingResponseDataDefaults `json:"defaults"`
+	// Every template, for the pickers.
+	Templates []GetInventoryLabelPrintSettingResponseDataTemplates `json:"templates"`
+}
+
+// NewGetInventoryLabelPrintSettingResponseData instantiates a new GetInventoryLabelPrintSettingResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetInventoryLabelPrintSettingResponseData(defaults GetInventoryLabelPrintSettingResponseDataDefaults, templates []GetInventoryLabelPrintSettingResponseDataTemplates) *GetInventoryLabelPrintSettingResponseData {
+	this := GetInventoryLabelPrintSettingResponseData{}
+	this.Defaults = defaults
+	this.Templates = templates
+	return &this
+}
+
+// NewGetInventoryLabelPrintSettingResponseDataWithDefaults instantiates a new GetInventoryLabelPrintSettingResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetInventoryLabelPrintSettingResponseDataWithDefaults() *GetInventoryLabelPrintSettingResponseData {
+	this := GetInventoryLabelPrintSettingResponseData{}
+	return &this
+}
+
+// GetDefaults returns the Defaults field value
+func (o *GetInventoryLabelPrintSettingResponseData) GetDefaults() GetInventoryLabelPrintSettingResponseDataDefaults {
+	if o == nil {
+		var ret GetInventoryLabelPrintSettingResponseDataDefaults
+		return ret
+	}
+
+	return o.Defaults
+}
+
+// GetDefaultsOk returns a tuple with the Defaults field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseData) GetDefaultsOk() (*GetInventoryLabelPrintSettingResponseDataDefaults, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Defaults, true
+}
+
+// SetDefaults sets field value
+func (o *GetInventoryLabelPrintSettingResponseData) SetDefaults(v GetInventoryLabelPrintSettingResponseDataDefaults) {
+	o.Defaults = v
+}
+
+// GetTemplates returns the Templates field value
+func (o *GetInventoryLabelPrintSettingResponseData) GetTemplates() []GetInventoryLabelPrintSettingResponseDataTemplates {
+	if o == nil {
+		var ret []GetInventoryLabelPrintSettingResponseDataTemplates
+		return ret
+	}
+
+	return o.Templates
+}
+
+// GetTemplatesOk returns a tuple with the Templates field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseData) GetTemplatesOk() ([]GetInventoryLabelPrintSettingResponseDataTemplates, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Templates, true
+}
+
+// SetTemplates sets field value
+func (o *GetInventoryLabelPrintSettingResponseData) SetTemplates(v []GetInventoryLabelPrintSettingResponseDataTemplates) {
+	o.Templates = v
+}
+
+func (o GetInventoryLabelPrintSettingResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["defaults"] = o.Defaults
+	}
+	if true {
+		toSerialize["templates"] = o.Templates
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetInventoryLabelPrintSettingResponseData struct {
+	value *GetInventoryLabelPrintSettingResponseData
+	isSet bool
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponseData) Get() *GetInventoryLabelPrintSettingResponseData {
+	return v.value
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponseData) Set(val *GetInventoryLabelPrintSettingResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetInventoryLabelPrintSettingResponseData(val *GetInventoryLabelPrintSettingResponseData) *NullableGetInventoryLabelPrintSettingResponseData {
+	return &NullableGetInventoryLabelPrintSettingResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetInventoryLabelPrintSettingResponseDataDefaults struct for GetInventoryLabelPrintSettingResponseDataDefaults
+type GetInventoryLabelPrintSettingResponseDataDefaults struct {
+	Template string `json:"template"`
+	Fields []GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem `json:"fields"`
+}
+
+// NewGetInventoryLabelPrintSettingResponseDataDefaults instantiates a new GetInventoryLabelPrintSettingResponseDataDefaults object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetInventoryLabelPrintSettingResponseDataDefaults(template string, fields []GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) *GetInventoryLabelPrintSettingResponseDataDefaults {
+	this := GetInventoryLabelPrintSettingResponseDataDefaults{}
+	this.Template = template
+	this.Fields = fields
+	return &this
+}
+
+// NewGetInventoryLabelPrintSettingResponseDataDefaultsWithDefaults instantiates a new GetInventoryLabelPrintSettingResponseDataDefaults object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetInventoryLabelPrintSettingResponseDataDefaultsWithDefaults() *GetInventoryLabelPrintSettingResponseDataDefaults {
+	this := GetInventoryLabelPrintSettingResponseDataDefaults{}
+	return &this
+}
+
+// GetTemplate returns the Template field value
+func (o *GetInventoryLabelPrintSettingResponseDataDefaults) GetTemplate() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Template
+}
+
+// GetTemplateOk returns a tuple with the Template field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataDefaults) GetTemplateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Template, true
+}
+
+// SetTemplate sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataDefaults) SetTemplate(v string) {
+	o.Template = v
+}
+
+// GetFields returns the Fields field value
+func (o *GetInventoryLabelPrintSettingResponseDataDefaults) GetFields() []GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem {
+	if o == nil {
+		var ret []GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem
+		return ret
+	}
+
+	return o.Fields
+}
+
+// GetFieldsOk returns a tuple with the Fields field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataDefaults) GetFieldsOk() ([]GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Fields, true
+}
+
+// SetFields sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataDefaults) SetFields(v []GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) {
+	o.Fields = v
+}
+
+func (o GetInventoryLabelPrintSettingResponseDataDefaults) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["template"] = o.Template
+	}
+	if true {
+		toSerialize["fields"] = o.Fields
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetInventoryLabelPrintSettingResponseDataDefaults struct {
+	value *GetInventoryLabelPrintSettingResponseDataDefaults
+	isSet bool
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponseDataDefaults) Get() *GetInventoryLabelPrintSettingResponseDataDefaults {
+	return v.value
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponseDataDefaults) Set(val *GetInventoryLabelPrintSettingResponseDataDefaults) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponseDataDefaults) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponseDataDefaults) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetInventoryLabelPrintSettingResponseDataDefaults(val *GetInventoryLabelPrintSettingResponseDataDefaults) *NullableGetInventoryLabelPrintSettingResponseDataDefaults {
+	return &NullableGetInventoryLabelPrintSettingResponseDataDefaults{value: val, isSet: true}
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponseDataDefaults) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponseDataDefaults) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem the model 'GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem'
+type GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem string
+
+// List of GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem
+const (
+	GETINVENTORYLABELPRINTSETTINGRESPONSEDATADEFAULTSFIELDSITEM_LOCATION GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem = "location"
+	GETINVENTORYLABELPRINTSETTINGRESPONSEDATADEFAULTSFIELDSITEM_SKU GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem = "sku"
+	GETINVENTORYLABELPRINTSETTINGRESPONSEDATADEFAULTSFIELDSITEM_SIZE GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem = "size"
+	GETINVENTORYLABELPRINTSETTINGRESPONSEDATADEFAULTSFIELDSITEM_TITLE GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem = "title"
+	GETINVENTORYLABELPRINTSETTINGRESPONSEDATADEFAULTSFIELDSITEM_PRICE GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem = "price"
+)
+
+// All allowed values of GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem enum
+var AllowedGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemEnumValues = []GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem{
+	"location",
+	"sku",
+	"size",
+	"title",
+	"price",
+}
+
+func (v *GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem(value)
+	for _, existing := range AllowedGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem", value)
+}
+
+// NewGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemFromValue returns a pointer to a valid GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemFromValue(v string) (*GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem, error) {
+	ev := GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem: valid values are %v", v, AllowedGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) IsValid() bool {
+	for _, existing := range AllowedGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem value
+func (v GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) Ptr() *GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem {
+	return &v
+}
+
+type NullableGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem struct {
+	value *GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem
+	isSet bool
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) Get() *GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem {
+	return v.value
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) Set(val *GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem(val *GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) *NullableGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem {
+	return &NullableGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem{value: val, isSet: true}
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetInventoryLabelPrintSettingResponseDataTemplates struct for GetInventoryLabelPrintSettingResponseDataTemplates
+type GetInventoryLabelPrintSettingResponseDataTemplates struct {
+	Id string `json:"id"`
+	Label string `json:"label"`
+	Hint string `json:"hint"`
+	// The page, in PDF points (72 per inch).
+	PageWPt float32 `json:"pageWPt"`
+	PageHPt float32 `json:"pageHPt"`
+	// One label on the page.
+	CellWPt float32 `json:"cellWPt"`
+	CellHPt float32 `json:"cellHPt"`
+	Cols float32 `json:"cols"`
+	Rows float32 `json:"rows"`
+	// A sheet's first cell: from the page's left and top edges.
+	MarginLeftPt float32 `json:"marginLeftPt"`
+	MarginTopPt float32 `json:"marginTopPt"`
+	// Between cells.
+	GapXPt float32 `json:"gapXPt"`
+	GapYPt float32 `json:"gapYPt"`
+	// What the print station is asked to load; null = no agent prints this size yet, the PDF only.
+	Media NullableString `json:"media,omitempty"`
+	// What goes on the label.
+	Layout string `json:"layout"`
+}
+
+// NewGetInventoryLabelPrintSettingResponseDataTemplates instantiates a new GetInventoryLabelPrintSettingResponseDataTemplates object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetInventoryLabelPrintSettingResponseDataTemplates(id string, label string, hint string, pageWPt float32, pageHPt float32, cellWPt float32, cellHPt float32, cols float32, rows float32, marginLeftPt float32, marginTopPt float32, gapXPt float32, gapYPt float32, layout string) *GetInventoryLabelPrintSettingResponseDataTemplates {
+	this := GetInventoryLabelPrintSettingResponseDataTemplates{}
+	this.Id = id
+	this.Label = label
+	this.Hint = hint
+	this.PageWPt = pageWPt
+	this.PageHPt = pageHPt
+	this.CellWPt = cellWPt
+	this.CellHPt = cellHPt
+	this.Cols = cols
+	this.Rows = rows
+	this.MarginLeftPt = marginLeftPt
+	this.MarginTopPt = marginTopPt
+	this.GapXPt = gapXPt
+	this.GapYPt = gapYPt
+	this.Layout = layout
+	return &this
+}
+
+// NewGetInventoryLabelPrintSettingResponseDataTemplatesWithDefaults instantiates a new GetInventoryLabelPrintSettingResponseDataTemplates object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetInventoryLabelPrintSettingResponseDataTemplatesWithDefaults() *GetInventoryLabelPrintSettingResponseDataTemplates {
+	this := GetInventoryLabelPrintSettingResponseDataTemplates{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetId(v string) {
+	o.Id = v
+}
+
+// GetLabel returns the Label field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetHint returns the Hint field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetHint() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Hint
+}
+
+// GetHintOk returns a tuple with the Hint field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetHintOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Hint, true
+}
+
+// SetHint sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetHint(v string) {
+	o.Hint = v
+}
+
+// GetPageWPt returns the PageWPt field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetPageWPt() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PageWPt
+}
+
+// GetPageWPtOk returns a tuple with the PageWPt field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetPageWPtOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PageWPt, true
+}
+
+// SetPageWPt sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetPageWPt(v float32) {
+	o.PageWPt = v
+}
+
+// GetPageHPt returns the PageHPt field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetPageHPt() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PageHPt
+}
+
+// GetPageHPtOk returns a tuple with the PageHPt field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetPageHPtOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PageHPt, true
+}
+
+// SetPageHPt sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetPageHPt(v float32) {
+	o.PageHPt = v
+}
+
+// GetCellWPt returns the CellWPt field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetCellWPt() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.CellWPt
+}
+
+// GetCellWPtOk returns a tuple with the CellWPt field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetCellWPtOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CellWPt, true
+}
+
+// SetCellWPt sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetCellWPt(v float32) {
+	o.CellWPt = v
+}
+
+// GetCellHPt returns the CellHPt field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetCellHPt() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.CellHPt
+}
+
+// GetCellHPtOk returns a tuple with the CellHPt field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetCellHPtOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CellHPt, true
+}
+
+// SetCellHPt sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetCellHPt(v float32) {
+	o.CellHPt = v
+}
+
+// GetCols returns the Cols field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetCols() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Cols
+}
+
+// GetColsOk returns a tuple with the Cols field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetColsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Cols, true
+}
+
+// SetCols sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetCols(v float32) {
+	o.Cols = v
+}
+
+// GetRows returns the Rows field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetRows() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Rows
+}
+
+// GetRowsOk returns a tuple with the Rows field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetRowsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Rows, true
+}
+
+// SetRows sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetRows(v float32) {
+	o.Rows = v
+}
+
+// GetMarginLeftPt returns the MarginLeftPt field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetMarginLeftPt() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MarginLeftPt
+}
+
+// GetMarginLeftPtOk returns a tuple with the MarginLeftPt field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetMarginLeftPtOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MarginLeftPt, true
+}
+
+// SetMarginLeftPt sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetMarginLeftPt(v float32) {
+	o.MarginLeftPt = v
+}
+
+// GetMarginTopPt returns the MarginTopPt field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetMarginTopPt() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MarginTopPt
+}
+
+// GetMarginTopPtOk returns a tuple with the MarginTopPt field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetMarginTopPtOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MarginTopPt, true
+}
+
+// SetMarginTopPt sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetMarginTopPt(v float32) {
+	o.MarginTopPt = v
+}
+
+// GetGapXPt returns the GapXPt field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetGapXPt() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.GapXPt
+}
+
+// GetGapXPtOk returns a tuple with the GapXPt field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetGapXPtOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.GapXPt, true
+}
+
+// SetGapXPt sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetGapXPt(v float32) {
+	o.GapXPt = v
+}
+
+// GetGapYPt returns the GapYPt field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetGapYPt() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.GapYPt
+}
+
+// GetGapYPtOk returns a tuple with the GapYPt field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetGapYPtOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.GapYPt, true
+}
+
+// SetGapYPt sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetGapYPt(v float32) {
+	o.GapYPt = v
+}
+
+// GetMedia returns the Media field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetMedia() string {
+	if o == nil || o.Media.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Media.Get()
+}
+
+// GetMediaOk returns a tuple with the Media field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetMediaOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Media.Get(), o.Media.IsSet()
+}
+
+// HasMedia returns a boolean if a field has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) HasMedia() bool {
+	if o != nil && o.Media.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMedia gets a reference to the given NullableString and assigns it to the Media field.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetMedia(v string) {
+	o.Media.Set(&v)
+}
+// SetMediaNil sets the value for Media to be an explicit nil
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetMediaNil() {
+	o.Media.Set(nil)
+}
+
+// UnsetMedia ensures that no value is present for Media, not even an explicit nil
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) UnsetMedia() {
+	o.Media.Unset()
+}
+
+// GetLayout returns the Layout field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetLayout() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Layout
+}
+
+// GetLayoutOk returns a tuple with the Layout field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) GetLayoutOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Layout, true
+}
+
+// SetLayout sets field value
+func (o *GetInventoryLabelPrintSettingResponseDataTemplates) SetLayout(v string) {
+	o.Layout = v
+}
+
+func (o GetInventoryLabelPrintSettingResponseDataTemplates) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["hint"] = o.Hint
+	}
+	if true {
+		toSerialize["pageWPt"] = o.PageWPt
+	}
+	if true {
+		toSerialize["pageHPt"] = o.PageHPt
+	}
+	if true {
+		toSerialize["cellWPt"] = o.CellWPt
+	}
+	if true {
+		toSerialize["cellHPt"] = o.CellHPt
+	}
+	if true {
+		toSerialize["cols"] = o.Cols
+	}
+	if true {
+		toSerialize["rows"] = o.Rows
+	}
+	if true {
+		toSerialize["marginLeftPt"] = o.MarginLeftPt
+	}
+	if true {
+		toSerialize["marginTopPt"] = o.MarginTopPt
+	}
+	if true {
+		toSerialize["gapXPt"] = o.GapXPt
+	}
+	if true {
+		toSerialize["gapYPt"] = o.GapYPt
+	}
+	if o.Media.IsSet() {
+		toSerialize["media"] = o.Media.Get()
+	}
+	if true {
+		toSerialize["layout"] = o.Layout
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetInventoryLabelPrintSettingResponseDataTemplates struct {
+	value *GetInventoryLabelPrintSettingResponseDataTemplates
+	isSet bool
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponseDataTemplates) Get() *GetInventoryLabelPrintSettingResponseDataTemplates {
+	return v.value
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponseDataTemplates) Set(val *GetInventoryLabelPrintSettingResponseDataTemplates) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponseDataTemplates) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponseDataTemplates) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetInventoryLabelPrintSettingResponseDataTemplates(val *GetInventoryLabelPrintSettingResponseDataTemplates) *NullableGetInventoryLabelPrintSettingResponseDataTemplates {
+	return &NullableGetInventoryLabelPrintSettingResponseDataTemplates{value: val, isSet: true}
+}
+
+func (v NullableGetInventoryLabelPrintSettingResponseDataTemplates) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetInventoryLabelPrintSettingResponseDataTemplates) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // GetInventoryLabelResponse struct for GetInventoryLabelResponse
 type GetInventoryLabelResponse struct {
 	Labels []string `json:"labels"`
@@ -7469,4850 +12865,6 @@ func (v NullableGetInventoryLabelResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableGetInventoryLabelResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetInventoryLabelStatResponse struct for GetInventoryLabelStatResponse
-type GetInventoryLabelStatResponse struct {
-	Labels []GetInventoryLabelStatResponseLabels `json:"labels"`
-}
-
-// NewGetInventoryLabelStatResponse instantiates a new GetInventoryLabelStatResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetInventoryLabelStatResponse(labels []GetInventoryLabelStatResponseLabels) *GetInventoryLabelStatResponse {
-	this := GetInventoryLabelStatResponse{}
-	this.Labels = labels
-	return &this
-}
-
-// NewGetInventoryLabelStatResponseWithDefaults instantiates a new GetInventoryLabelStatResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetInventoryLabelStatResponseWithDefaults() *GetInventoryLabelStatResponse {
-	this := GetInventoryLabelStatResponse{}
-	return &this
-}
-
-// GetLabels returns the Labels field value
-func (o *GetInventoryLabelStatResponse) GetLabels() []GetInventoryLabelStatResponseLabels {
-	if o == nil {
-		var ret []GetInventoryLabelStatResponseLabels
-		return ret
-	}
-
-	return o.Labels
-}
-
-// GetLabelsOk returns a tuple with the Labels field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryLabelStatResponse) GetLabelsOk() ([]GetInventoryLabelStatResponseLabels, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Labels, true
-}
-
-// SetLabels sets field value
-func (o *GetInventoryLabelStatResponse) SetLabels(v []GetInventoryLabelStatResponseLabels) {
-	o.Labels = v
-}
-
-func (o GetInventoryLabelStatResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["labels"] = o.Labels
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetInventoryLabelStatResponse struct {
-	value *GetInventoryLabelStatResponse
-	isSet bool
-}
-
-func (v NullableGetInventoryLabelStatResponse) Get() *GetInventoryLabelStatResponse {
-	return v.value
-}
-
-func (v *NullableGetInventoryLabelStatResponse) Set(val *GetInventoryLabelStatResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetInventoryLabelStatResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetInventoryLabelStatResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetInventoryLabelStatResponse(val *GetInventoryLabelStatResponse) *NullableGetInventoryLabelStatResponse {
-	return &NullableGetInventoryLabelStatResponse{value: val, isSet: true}
-}
-
-func (v NullableGetInventoryLabelStatResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetInventoryLabelStatResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetInventoryLabelStatResponseLabels struct for GetInventoryLabelStatResponseLabels
-type GetInventoryLabelStatResponseLabels struct {
-	Label string `json:"label"`
-	ItemCount float32 `json:"itemCount"`
-	Color NullableString `json:"color,omitempty"`
-}
-
-// NewGetInventoryLabelStatResponseLabels instantiates a new GetInventoryLabelStatResponseLabels object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetInventoryLabelStatResponseLabels(label string, itemCount float32) *GetInventoryLabelStatResponseLabels {
-	this := GetInventoryLabelStatResponseLabels{}
-	this.Label = label
-	this.ItemCount = itemCount
-	return &this
-}
-
-// NewGetInventoryLabelStatResponseLabelsWithDefaults instantiates a new GetInventoryLabelStatResponseLabels object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetInventoryLabelStatResponseLabelsWithDefaults() *GetInventoryLabelStatResponseLabels {
-	this := GetInventoryLabelStatResponseLabels{}
-	return &this
-}
-
-// GetLabel returns the Label field value
-func (o *GetInventoryLabelStatResponseLabels) GetLabel() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Label
-}
-
-// GetLabelOk returns a tuple with the Label field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryLabelStatResponseLabels) GetLabelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Label, true
-}
-
-// SetLabel sets field value
-func (o *GetInventoryLabelStatResponseLabels) SetLabel(v string) {
-	o.Label = v
-}
-
-// GetItemCount returns the ItemCount field value
-func (o *GetInventoryLabelStatResponseLabels) GetItemCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ItemCount
-}
-
-// GetItemCountOk returns a tuple with the ItemCount field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryLabelStatResponseLabels) GetItemCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ItemCount, true
-}
-
-// SetItemCount sets field value
-func (o *GetInventoryLabelStatResponseLabels) SetItemCount(v float32) {
-	o.ItemCount = v
-}
-
-// GetColor returns the Color field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryLabelStatResponseLabels) GetColor() string {
-	if o == nil || o.Color.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Color.Get()
-}
-
-// GetColorOk returns a tuple with the Color field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryLabelStatResponseLabels) GetColorOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Color.Get(), o.Color.IsSet()
-}
-
-// HasColor returns a boolean if a field has been set.
-func (o *GetInventoryLabelStatResponseLabels) HasColor() bool {
-	if o != nil && o.Color.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetColor gets a reference to the given NullableString and assigns it to the Color field.
-func (o *GetInventoryLabelStatResponseLabels) SetColor(v string) {
-	o.Color.Set(&v)
-}
-// SetColorNil sets the value for Color to be an explicit nil
-func (o *GetInventoryLabelStatResponseLabels) SetColorNil() {
-	o.Color.Set(nil)
-}
-
-// UnsetColor ensures that no value is present for Color, not even an explicit nil
-func (o *GetInventoryLabelStatResponseLabels) UnsetColor() {
-	o.Color.Unset()
-}
-
-func (o GetInventoryLabelStatResponseLabels) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["label"] = o.Label
-	}
-	if true {
-		toSerialize["itemCount"] = o.ItemCount
-	}
-	if o.Color.IsSet() {
-		toSerialize["color"] = o.Color.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetInventoryLabelStatResponseLabels struct {
-	value *GetInventoryLabelStatResponseLabels
-	isSet bool
-}
-
-func (v NullableGetInventoryLabelStatResponseLabels) Get() *GetInventoryLabelStatResponseLabels {
-	return v.value
-}
-
-func (v *NullableGetInventoryLabelStatResponseLabels) Set(val *GetInventoryLabelStatResponseLabels) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetInventoryLabelStatResponseLabels) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetInventoryLabelStatResponseLabels) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetInventoryLabelStatResponseLabels(val *GetInventoryLabelStatResponseLabels) *NullableGetInventoryLabelStatResponseLabels {
-	return &NullableGetInventoryLabelStatResponseLabels{value: val, isSet: true}
-}
-
-func (v NullableGetInventoryLabelStatResponseLabels) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetInventoryLabelStatResponseLabels) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetInventoryResponse struct for GetInventoryResponse
-type GetInventoryResponse struct {
-	PlatformListings []GetInventoryResponsePlatformListings `json:"platformListings"`
-	Category NullableMainSub `json:"category,omitempty"`
-}
-
-// NewGetInventoryResponse instantiates a new GetInventoryResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetInventoryResponse(platformListings []GetInventoryResponsePlatformListings) *GetInventoryResponse {
-	this := GetInventoryResponse{}
-	this.PlatformListings = platformListings
-	return &this
-}
-
-// NewGetInventoryResponseWithDefaults instantiates a new GetInventoryResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetInventoryResponseWithDefaults() *GetInventoryResponse {
-	this := GetInventoryResponse{}
-	return &this
-}
-
-// GetPlatformListings returns the PlatformListings field value
-func (o *GetInventoryResponse) GetPlatformListings() []GetInventoryResponsePlatformListings {
-	if o == nil {
-		var ret []GetInventoryResponsePlatformListings
-		return ret
-	}
-
-	return o.PlatformListings
-}
-
-// GetPlatformListingsOk returns a tuple with the PlatformListings field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponse) GetPlatformListingsOk() ([]GetInventoryResponsePlatformListings, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PlatformListings, true
-}
-
-// SetPlatformListings sets field value
-func (o *GetInventoryResponse) SetPlatformListings(v []GetInventoryResponsePlatformListings) {
-	o.PlatformListings = v
-}
-
-// GetCategory returns the Category field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponse) GetCategory() MainSub {
-	if o == nil || o.Category.Get() == nil {
-		var ret MainSub
-		return ret
-	}
-	return *o.Category.Get()
-}
-
-// GetCategoryOk returns a tuple with the Category field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponse) GetCategoryOk() (*MainSub, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Category.Get(), o.Category.IsSet()
-}
-
-// HasCategory returns a boolean if a field has been set.
-func (o *GetInventoryResponse) HasCategory() bool {
-	if o != nil && o.Category.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCategory gets a reference to the given NullableMainSub and assigns it to the Category field.
-func (o *GetInventoryResponse) SetCategory(v MainSub) {
-	o.Category.Set(&v)
-}
-// SetCategoryNil sets the value for Category to be an explicit nil
-func (o *GetInventoryResponse) SetCategoryNil() {
-	o.Category.Set(nil)
-}
-
-// UnsetCategory ensures that no value is present for Category, not even an explicit nil
-func (o *GetInventoryResponse) UnsetCategory() {
-	o.Category.Unset()
-}
-
-func (o GetInventoryResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["platformListings"] = o.PlatformListings
-	}
-	if o.Category.IsSet() {
-		toSerialize["category"] = o.Category.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetInventoryResponse struct {
-	value *GetInventoryResponse
-	isSet bool
-}
-
-func (v NullableGetInventoryResponse) Get() *GetInventoryResponse {
-	return v.value
-}
-
-func (v *NullableGetInventoryResponse) Set(val *GetInventoryResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetInventoryResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetInventoryResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetInventoryResponse(val *GetInventoryResponse) *NullableGetInventoryResponse {
-	return &NullableGetInventoryResponse{value: val, isSet: true}
-}
-
-func (v NullableGetInventoryResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetInventoryResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetInventoryResponsePlatformListings struct for GetInventoryResponsePlatformListings
-type GetInventoryResponsePlatformListings struct {
-	Id string `json:"id"`
-	UserId string `json:"userId"`
-	Platform string `json:"platform"`
-	AccountSlot float32 `json:"accountSlot"`
-	Status string `json:"status"`
-	MarketplaceId NullableString `json:"marketplaceId,omitempty"`
-	Currency NullableString `json:"currency,omitempty"`
-	StorefrontId NullableString `json:"storefrontId,omitempty"`
-	PlatformConnectionId NullableString `json:"platformConnectionId,omitempty"`
-	Origin string `json:"origin"`
-	Views float32 `json:"views"`
-	Favorites float32 `json:"favorites"`
-	Quantity float32 `json:"quantity"`
-	InventoryItemId NullableString `json:"inventoryItemId,omitempty"`
-	DelistedAt NullableTime `json:"delistedAt,omitempty"`
-	SoldAt NullableTime `json:"soldAt,omitempty"`
-	ListingId string `json:"listingId"`
-	PlatformListingId string `json:"platformListingId"`
-	PlatformListingUrl NullableString `json:"platformListingUrl,omitempty"`
-	StockLocation string `json:"stockLocation"`
-	ListedAt NullableTime `json:"listedAt,omitempty"`
-	SharedAt NullableTime `json:"sharedAt,omitempty"`
-	DelistReason NullableString `json:"delistReason,omitempty"`
-	LastCheckedAt NullableTime `json:"lastCheckedAt,omitempty"`
-	CommentsCount float32 `json:"commentsCount"`
-	Impressions NullableFloat32 `json:"impressions,omitempty"`
-	CtrBps NullableFloat32 `json:"ctrBps,omitempty"`
-	ViewsSemantics NullableString `json:"viewsSemantics,omitempty"`
-	LastStatsSyncedAt NullableTime `json:"lastStatsSyncedAt,omitempty"`
-	ErrorMessage NullableString `json:"errorMessage,omitempty"`
-	DelistRequestedAt NullableTime `json:"delistRequestedAt,omitempty"`
-	DelistRequestedReason NullableString `json:"delistRequestedReason,omitempty"`
-	DelistFailedAt NullableTime `json:"delistFailedAt,omitempty"`
-	DelistError NullableString `json:"delistError,omitempty"`
-	DelistErrorCode NullableString `json:"delistErrorCode,omitempty"`
-	ListedPrice NullableString `json:"listedPrice,omitempty"`
-	CrosslyPriceUsdCents NullableFloat32 `json:"crosslyPriceUsdCents,omitempty"`
-	CrosslyPriceFxAsOf NullableString `json:"crosslyPriceFxAsOf,omitempty"`
-	BundlePromo NullableGetInventoryResponsePlatformListingsBundlePromo `json:"bundlePromo,omitempty"`
-	Hashtags []string `json:"hashtags,omitempty"`
-	IsDraft bool `json:"isDraft"`
-	ScheduledPublishAt NullableTime `json:"scheduledPublishAt,omitempty"`
-	IsDutchAuction bool `json:"isDutchAuction"`
-	DutchStartCents NullableFloat32 `json:"dutchStartCents,omitempty"`
-	DutchFloorCents NullableFloat32 `json:"dutchFloorCents,omitempty"`
-	DutchEndsAt NullableTime `json:"dutchEndsAt,omitempty"`
-	IsPreOrder bool `json:"isPreOrder"`
-	ExpectedShipBy NullableString `json:"expectedShipBy,omitempty"`
-	PreorderDepositPercentBps NullableFloat32 `json:"preorderDepositPercentBps,omitempty"`
-	BoostedAt NullableTime `json:"boostedAt,omitempty"`
-	ImageCaption NullableString `json:"imageCaption,omitempty"`
-	DurationDays NullableFloat32 `json:"durationDays,omitempty"`
-	EndsAt NullableTime `json:"endsAt,omitempty"`
-	BestOfferEnabled bool `json:"bestOfferEnabled"`
-	BestOfferAutoAcceptCents NullableFloat32 `json:"bestOfferAutoAcceptCents,omitempty"`
-	BestOfferAutoDeclineCents NullableFloat32 `json:"bestOfferAutoDeclineCents,omitempty"`
-	AestheticTags []string `json:"aestheticTags,omitempty"`
-	Personalization NullableGetInventoryResponsePlatformListingsPersonalization `json:"personalization,omitempty"`
-	TryDays NullableFloat32 `json:"tryDays,omitempty"`
-	TryFeeCents NullableFloat32 `json:"tryFeeCents,omitempty"`
-	SubscribeDiscountBps NullableFloat32 `json:"subscribeDiscountBps,omitempty"`
-	Measurements NullableGetInventoryResponsePlatformListingsMeasurements `json:"measurements,omitempty"`
-	AllowsLocalPickup bool `json:"allowsLocalPickup"`
-	PickupRadiusMiles NullableFloat32 `json:"pickupRadiusMiles,omitempty"`
-	PickupLat NullableString `json:"pickupLat,omitempty"`
-	PickupLng NullableString `json:"pickupLng,omitempty"`
-	RefurbishedTier NullableString `json:"refurbishedTier,omitempty"`
-	RefurbWarrantyMonths NullableFloat32 `json:"refurbWarrantyMonths,omitempty"`
-	RefurbBatteryPct NullableFloat32 `json:"refurbBatteryPct,omitempty"`
-	CharitySlug NullableString `json:"charitySlug,omitempty"`
-	CharityPercentBps NullableFloat32 `json:"charityPercentBps,omitempty"`
-	CrosslyReturnPolicyId NullableString `json:"crosslyReturnPolicyId,omitempty"`
-	CrosslyShippingPolicyId NullableString `json:"crosslyShippingPolicyId,omitempty"`
-	CrosslyPaymentPolicyId NullableString `json:"crosslyPaymentPolicyId,omitempty"`
-	RetailPriceCents NullableFloat32 `json:"retailPriceCents,omitempty"`
-	RestrictedCountries []string `json:"restrictedCountries,omitempty"`
-	AuctionExtendSeconds NullableFloat32 `json:"auctionExtendSeconds,omitempty"`
-	AuthenticationProviderSlug NullableString `json:"authenticationProviderSlug,omitempty"`
-	AuthenticationRequired bool `json:"authenticationRequired"`
-	HasVariants bool `json:"hasVariants"`
-	CharityId NullableString `json:"charityId,omitempty"`
-	MinOrderQuantity float32 `json:"minOrderQuantity"`
-	WholesaleUnitPriceCents NullableFloat32 `json:"wholesaleUnitPriceCents,omitempty"`
-	WholesaleMinQuantity NullableFloat32 `json:"wholesaleMinQuantity,omitempty"`
-	AuctionReserveCents NullableFloat32 `json:"auctionReserveCents,omitempty"`
-	IsGtc bool `json:"isGtc"`
-	HandlingTimeDays float32 `json:"handlingTimeDays"`
-	ItemLocation NullableString `json:"itemLocation,omitempty"`
-	ItemLocationZip NullableString `json:"itemLocationZip,omitempty"`
-	ItemLocationCountry NullableString `json:"itemLocationCountry,omitempty"`
-	DeclaredShippingCost NullableString `json:"declaredShippingCost,omitempty"`
-	ReturnPolicyText NullableString `json:"returnPolicyText,omitempty"`
-	LastDriftCheckedAt NullableTime `json:"lastDriftCheckedAt,omitempty"`
-	Web3OrderId NullableString `json:"web3OrderId,omitempty"`
-}
-
-// NewGetInventoryResponsePlatformListings instantiates a new GetInventoryResponsePlatformListings object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetInventoryResponsePlatformListings(id string, userId string, platform string, accountSlot float32, status string, origin string, views float32, favorites float32, quantity float32, listingId string, platformListingId string, stockLocation string, commentsCount float32, isDraft bool, isDutchAuction bool, isPreOrder bool, bestOfferEnabled bool, allowsLocalPickup bool, authenticationRequired bool, hasVariants bool, minOrderQuantity float32, isGtc bool, handlingTimeDays float32) *GetInventoryResponsePlatformListings {
-	this := GetInventoryResponsePlatformListings{}
-	this.Id = id
-	this.UserId = userId
-	this.Platform = platform
-	this.AccountSlot = accountSlot
-	this.Status = status
-	this.Origin = origin
-	this.Views = views
-	this.Favorites = favorites
-	this.Quantity = quantity
-	this.ListingId = listingId
-	this.PlatformListingId = platformListingId
-	this.StockLocation = stockLocation
-	this.CommentsCount = commentsCount
-	this.IsDraft = isDraft
-	this.IsDutchAuction = isDutchAuction
-	this.IsPreOrder = isPreOrder
-	this.BestOfferEnabled = bestOfferEnabled
-	this.AllowsLocalPickup = allowsLocalPickup
-	this.AuthenticationRequired = authenticationRequired
-	this.HasVariants = hasVariants
-	this.MinOrderQuantity = minOrderQuantity
-	this.IsGtc = isGtc
-	this.HandlingTimeDays = handlingTimeDays
-	return &this
-}
-
-// NewGetInventoryResponsePlatformListingsWithDefaults instantiates a new GetInventoryResponsePlatformListings object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetInventoryResponsePlatformListingsWithDefaults() *GetInventoryResponsePlatformListings {
-	this := GetInventoryResponsePlatformListings{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *GetInventoryResponsePlatformListings) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *GetInventoryResponsePlatformListings) SetId(v string) {
-	o.Id = v
-}
-
-// GetUserId returns the UserId field value
-func (o *GetInventoryResponsePlatformListings) GetUserId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.UserId
-}
-
-// GetUserIdOk returns a tuple with the UserId field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UserId, true
-}
-
-// SetUserId sets field value
-func (o *GetInventoryResponsePlatformListings) SetUserId(v string) {
-	o.UserId = v
-}
-
-// GetPlatform returns the Platform field value
-func (o *GetInventoryResponsePlatformListings) GetPlatform() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Platform
-}
-
-// GetPlatformOk returns a tuple with the Platform field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetPlatformOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Platform, true
-}
-
-// SetPlatform sets field value
-func (o *GetInventoryResponsePlatformListings) SetPlatform(v string) {
-	o.Platform = v
-}
-
-// GetAccountSlot returns the AccountSlot field value
-func (o *GetInventoryResponsePlatformListings) GetAccountSlot() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.AccountSlot
-}
-
-// GetAccountSlotOk returns a tuple with the AccountSlot field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetAccountSlotOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AccountSlot, true
-}
-
-// SetAccountSlot sets field value
-func (o *GetInventoryResponsePlatformListings) SetAccountSlot(v float32) {
-	o.AccountSlot = v
-}
-
-// GetStatus returns the Status field value
-func (o *GetInventoryResponsePlatformListings) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *GetInventoryResponsePlatformListings) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetMarketplaceId returns the MarketplaceId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetMarketplaceId() string {
-	if o == nil || o.MarketplaceId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.MarketplaceId.Get()
-}
-
-// GetMarketplaceIdOk returns a tuple with the MarketplaceId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetMarketplaceIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MarketplaceId.Get(), o.MarketplaceId.IsSet()
-}
-
-// HasMarketplaceId returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasMarketplaceId() bool {
-	if o != nil && o.MarketplaceId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMarketplaceId gets a reference to the given NullableString and assigns it to the MarketplaceId field.
-func (o *GetInventoryResponsePlatformListings) SetMarketplaceId(v string) {
-	o.MarketplaceId.Set(&v)
-}
-// SetMarketplaceIdNil sets the value for MarketplaceId to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetMarketplaceIdNil() {
-	o.MarketplaceId.Set(nil)
-}
-
-// UnsetMarketplaceId ensures that no value is present for MarketplaceId, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetMarketplaceId() {
-	o.MarketplaceId.Unset()
-}
-
-// GetCurrency returns the Currency field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetCurrency() string {
-	if o == nil || o.Currency.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Currency.Get()
-}
-
-// GetCurrencyOk returns a tuple with the Currency field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetCurrencyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Currency.Get(), o.Currency.IsSet()
-}
-
-// HasCurrency returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasCurrency() bool {
-	if o != nil && o.Currency.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCurrency gets a reference to the given NullableString and assigns it to the Currency field.
-func (o *GetInventoryResponsePlatformListings) SetCurrency(v string) {
-	o.Currency.Set(&v)
-}
-// SetCurrencyNil sets the value for Currency to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetCurrencyNil() {
-	o.Currency.Set(nil)
-}
-
-// UnsetCurrency ensures that no value is present for Currency, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetCurrency() {
-	o.Currency.Unset()
-}
-
-// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetStorefrontId() string {
-	if o == nil || o.StorefrontId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.StorefrontId.Get()
-}
-
-// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetStorefrontIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
-}
-
-// HasStorefrontId returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasStorefrontId() bool {
-	if o != nil && o.StorefrontId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
-func (o *GetInventoryResponsePlatformListings) SetStorefrontId(v string) {
-	o.StorefrontId.Set(&v)
-}
-// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetStorefrontIdNil() {
-	o.StorefrontId.Set(nil)
-}
-
-// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetStorefrontId() {
-	o.StorefrontId.Unset()
-}
-
-// GetPlatformConnectionId returns the PlatformConnectionId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetPlatformConnectionId() string {
-	if o == nil || o.PlatformConnectionId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.PlatformConnectionId.Get()
-}
-
-// GetPlatformConnectionIdOk returns a tuple with the PlatformConnectionId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetPlatformConnectionIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PlatformConnectionId.Get(), o.PlatformConnectionId.IsSet()
-}
-
-// HasPlatformConnectionId returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasPlatformConnectionId() bool {
-	if o != nil && o.PlatformConnectionId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPlatformConnectionId gets a reference to the given NullableString and assigns it to the PlatformConnectionId field.
-func (o *GetInventoryResponsePlatformListings) SetPlatformConnectionId(v string) {
-	o.PlatformConnectionId.Set(&v)
-}
-// SetPlatformConnectionIdNil sets the value for PlatformConnectionId to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetPlatformConnectionIdNil() {
-	o.PlatformConnectionId.Set(nil)
-}
-
-// UnsetPlatformConnectionId ensures that no value is present for PlatformConnectionId, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetPlatformConnectionId() {
-	o.PlatformConnectionId.Unset()
-}
-
-// GetOrigin returns the Origin field value
-func (o *GetInventoryResponsePlatformListings) GetOrigin() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Origin
-}
-
-// GetOriginOk returns a tuple with the Origin field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetOriginOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Origin, true
-}
-
-// SetOrigin sets field value
-func (o *GetInventoryResponsePlatformListings) SetOrigin(v string) {
-	o.Origin = v
-}
-
-// GetViews returns the Views field value
-func (o *GetInventoryResponsePlatformListings) GetViews() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Views
-}
-
-// GetViewsOk returns a tuple with the Views field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetViewsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Views, true
-}
-
-// SetViews sets field value
-func (o *GetInventoryResponsePlatformListings) SetViews(v float32) {
-	o.Views = v
-}
-
-// GetFavorites returns the Favorites field value
-func (o *GetInventoryResponsePlatformListings) GetFavorites() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Favorites
-}
-
-// GetFavoritesOk returns a tuple with the Favorites field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetFavoritesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Favorites, true
-}
-
-// SetFavorites sets field value
-func (o *GetInventoryResponsePlatformListings) SetFavorites(v float32) {
-	o.Favorites = v
-}
-
-// GetQuantity returns the Quantity field value
-func (o *GetInventoryResponsePlatformListings) GetQuantity() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Quantity
-}
-
-// GetQuantityOk returns a tuple with the Quantity field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetQuantityOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Quantity, true
-}
-
-// SetQuantity sets field value
-func (o *GetInventoryResponsePlatformListings) SetQuantity(v float32) {
-	o.Quantity = v
-}
-
-// GetInventoryItemId returns the InventoryItemId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetInventoryItemId() string {
-	if o == nil || o.InventoryItemId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.InventoryItemId.Get()
-}
-
-// GetInventoryItemIdOk returns a tuple with the InventoryItemId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetInventoryItemIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.InventoryItemId.Get(), o.InventoryItemId.IsSet()
-}
-
-// HasInventoryItemId returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasInventoryItemId() bool {
-	if o != nil && o.InventoryItemId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetInventoryItemId gets a reference to the given NullableString and assigns it to the InventoryItemId field.
-func (o *GetInventoryResponsePlatformListings) SetInventoryItemId(v string) {
-	o.InventoryItemId.Set(&v)
-}
-// SetInventoryItemIdNil sets the value for InventoryItemId to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetInventoryItemIdNil() {
-	o.InventoryItemId.Set(nil)
-}
-
-// UnsetInventoryItemId ensures that no value is present for InventoryItemId, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetInventoryItemId() {
-	o.InventoryItemId.Unset()
-}
-
-// GetDelistedAt returns the DelistedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetDelistedAt() time.Time {
-	if o == nil || o.DelistedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.DelistedAt.Get()
-}
-
-// GetDelistedAtOk returns a tuple with the DelistedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetDelistedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DelistedAt.Get(), o.DelistedAt.IsSet()
-}
-
-// HasDelistedAt returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasDelistedAt() bool {
-	if o != nil && o.DelistedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDelistedAt gets a reference to the given NullableTime and assigns it to the DelistedAt field.
-func (o *GetInventoryResponsePlatformListings) SetDelistedAt(v time.Time) {
-	o.DelistedAt.Set(&v)
-}
-// SetDelistedAtNil sets the value for DelistedAt to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetDelistedAtNil() {
-	o.DelistedAt.Set(nil)
-}
-
-// UnsetDelistedAt ensures that no value is present for DelistedAt, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetDelistedAt() {
-	o.DelistedAt.Unset()
-}
-
-// GetSoldAt returns the SoldAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetSoldAt() time.Time {
-	if o == nil || o.SoldAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.SoldAt.Get()
-}
-
-// GetSoldAtOk returns a tuple with the SoldAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetSoldAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SoldAt.Get(), o.SoldAt.IsSet()
-}
-
-// HasSoldAt returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasSoldAt() bool {
-	if o != nil && o.SoldAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSoldAt gets a reference to the given NullableTime and assigns it to the SoldAt field.
-func (o *GetInventoryResponsePlatformListings) SetSoldAt(v time.Time) {
-	o.SoldAt.Set(&v)
-}
-// SetSoldAtNil sets the value for SoldAt to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetSoldAtNil() {
-	o.SoldAt.Set(nil)
-}
-
-// UnsetSoldAt ensures that no value is present for SoldAt, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetSoldAt() {
-	o.SoldAt.Unset()
-}
-
-// GetListingId returns the ListingId field value
-func (o *GetInventoryResponsePlatformListings) GetListingId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ListingId
-}
-
-// GetListingIdOk returns a tuple with the ListingId field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetListingIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ListingId, true
-}
-
-// SetListingId sets field value
-func (o *GetInventoryResponsePlatformListings) SetListingId(v string) {
-	o.ListingId = v
-}
-
-// GetPlatformListingId returns the PlatformListingId field value
-func (o *GetInventoryResponsePlatformListings) GetPlatformListingId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.PlatformListingId
-}
-
-// GetPlatformListingIdOk returns a tuple with the PlatformListingId field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetPlatformListingIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PlatformListingId, true
-}
-
-// SetPlatformListingId sets field value
-func (o *GetInventoryResponsePlatformListings) SetPlatformListingId(v string) {
-	o.PlatformListingId = v
-}
-
-// GetPlatformListingUrl returns the PlatformListingUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetPlatformListingUrl() string {
-	if o == nil || o.PlatformListingUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.PlatformListingUrl.Get()
-}
-
-// GetPlatformListingUrlOk returns a tuple with the PlatformListingUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetPlatformListingUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PlatformListingUrl.Get(), o.PlatformListingUrl.IsSet()
-}
-
-// HasPlatformListingUrl returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasPlatformListingUrl() bool {
-	if o != nil && o.PlatformListingUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPlatformListingUrl gets a reference to the given NullableString and assigns it to the PlatformListingUrl field.
-func (o *GetInventoryResponsePlatformListings) SetPlatformListingUrl(v string) {
-	o.PlatformListingUrl.Set(&v)
-}
-// SetPlatformListingUrlNil sets the value for PlatformListingUrl to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetPlatformListingUrlNil() {
-	o.PlatformListingUrl.Set(nil)
-}
-
-// UnsetPlatformListingUrl ensures that no value is present for PlatformListingUrl, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetPlatformListingUrl() {
-	o.PlatformListingUrl.Unset()
-}
-
-// GetStockLocation returns the StockLocation field value
-func (o *GetInventoryResponsePlatformListings) GetStockLocation() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.StockLocation
-}
-
-// GetStockLocationOk returns a tuple with the StockLocation field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetStockLocationOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.StockLocation, true
-}
-
-// SetStockLocation sets field value
-func (o *GetInventoryResponsePlatformListings) SetStockLocation(v string) {
-	o.StockLocation = v
-}
-
-// GetListedAt returns the ListedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetListedAt() time.Time {
-	if o == nil || o.ListedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.ListedAt.Get()
-}
-
-// GetListedAtOk returns a tuple with the ListedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetListedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ListedAt.Get(), o.ListedAt.IsSet()
-}
-
-// HasListedAt returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasListedAt() bool {
-	if o != nil && o.ListedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetListedAt gets a reference to the given NullableTime and assigns it to the ListedAt field.
-func (o *GetInventoryResponsePlatformListings) SetListedAt(v time.Time) {
-	o.ListedAt.Set(&v)
-}
-// SetListedAtNil sets the value for ListedAt to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetListedAtNil() {
-	o.ListedAt.Set(nil)
-}
-
-// UnsetListedAt ensures that no value is present for ListedAt, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetListedAt() {
-	o.ListedAt.Unset()
-}
-
-// GetSharedAt returns the SharedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetSharedAt() time.Time {
-	if o == nil || o.SharedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.SharedAt.Get()
-}
-
-// GetSharedAtOk returns a tuple with the SharedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetSharedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SharedAt.Get(), o.SharedAt.IsSet()
-}
-
-// HasSharedAt returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasSharedAt() bool {
-	if o != nil && o.SharedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSharedAt gets a reference to the given NullableTime and assigns it to the SharedAt field.
-func (o *GetInventoryResponsePlatformListings) SetSharedAt(v time.Time) {
-	o.SharedAt.Set(&v)
-}
-// SetSharedAtNil sets the value for SharedAt to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetSharedAtNil() {
-	o.SharedAt.Set(nil)
-}
-
-// UnsetSharedAt ensures that no value is present for SharedAt, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetSharedAt() {
-	o.SharedAt.Unset()
-}
-
-// GetDelistReason returns the DelistReason field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetDelistReason() string {
-	if o == nil || o.DelistReason.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DelistReason.Get()
-}
-
-// GetDelistReasonOk returns a tuple with the DelistReason field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetDelistReasonOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DelistReason.Get(), o.DelistReason.IsSet()
-}
-
-// HasDelistReason returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasDelistReason() bool {
-	if o != nil && o.DelistReason.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDelistReason gets a reference to the given NullableString and assigns it to the DelistReason field.
-func (o *GetInventoryResponsePlatformListings) SetDelistReason(v string) {
-	o.DelistReason.Set(&v)
-}
-// SetDelistReasonNil sets the value for DelistReason to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetDelistReasonNil() {
-	o.DelistReason.Set(nil)
-}
-
-// UnsetDelistReason ensures that no value is present for DelistReason, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetDelistReason() {
-	o.DelistReason.Unset()
-}
-
-// GetLastCheckedAt returns the LastCheckedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetLastCheckedAt() time.Time {
-	if o == nil || o.LastCheckedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.LastCheckedAt.Get()
-}
-
-// GetLastCheckedAtOk returns a tuple with the LastCheckedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetLastCheckedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastCheckedAt.Get(), o.LastCheckedAt.IsSet()
-}
-
-// HasLastCheckedAt returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasLastCheckedAt() bool {
-	if o != nil && o.LastCheckedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastCheckedAt gets a reference to the given NullableTime and assigns it to the LastCheckedAt field.
-func (o *GetInventoryResponsePlatformListings) SetLastCheckedAt(v time.Time) {
-	o.LastCheckedAt.Set(&v)
-}
-// SetLastCheckedAtNil sets the value for LastCheckedAt to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetLastCheckedAtNil() {
-	o.LastCheckedAt.Set(nil)
-}
-
-// UnsetLastCheckedAt ensures that no value is present for LastCheckedAt, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetLastCheckedAt() {
-	o.LastCheckedAt.Unset()
-}
-
-// GetCommentsCount returns the CommentsCount field value
-func (o *GetInventoryResponsePlatformListings) GetCommentsCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.CommentsCount
-}
-
-// GetCommentsCountOk returns a tuple with the CommentsCount field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetCommentsCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CommentsCount, true
-}
-
-// SetCommentsCount sets field value
-func (o *GetInventoryResponsePlatformListings) SetCommentsCount(v float32) {
-	o.CommentsCount = v
-}
-
-// GetImpressions returns the Impressions field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetImpressions() float32 {
-	if o == nil || o.Impressions.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Impressions.Get()
-}
-
-// GetImpressionsOk returns a tuple with the Impressions field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetImpressionsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Impressions.Get(), o.Impressions.IsSet()
-}
-
-// HasImpressions returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasImpressions() bool {
-	if o != nil && o.Impressions.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetImpressions gets a reference to the given NullableFloat32 and assigns it to the Impressions field.
-func (o *GetInventoryResponsePlatformListings) SetImpressions(v float32) {
-	o.Impressions.Set(&v)
-}
-// SetImpressionsNil sets the value for Impressions to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetImpressionsNil() {
-	o.Impressions.Set(nil)
-}
-
-// UnsetImpressions ensures that no value is present for Impressions, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetImpressions() {
-	o.Impressions.Unset()
-}
-
-// GetCtrBps returns the CtrBps field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetCtrBps() float32 {
-	if o == nil || o.CtrBps.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.CtrBps.Get()
-}
-
-// GetCtrBpsOk returns a tuple with the CtrBps field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetCtrBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CtrBps.Get(), o.CtrBps.IsSet()
-}
-
-// HasCtrBps returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasCtrBps() bool {
-	if o != nil && o.CtrBps.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCtrBps gets a reference to the given NullableFloat32 and assigns it to the CtrBps field.
-func (o *GetInventoryResponsePlatformListings) SetCtrBps(v float32) {
-	o.CtrBps.Set(&v)
-}
-// SetCtrBpsNil sets the value for CtrBps to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetCtrBpsNil() {
-	o.CtrBps.Set(nil)
-}
-
-// UnsetCtrBps ensures that no value is present for CtrBps, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetCtrBps() {
-	o.CtrBps.Unset()
-}
-
-// GetViewsSemantics returns the ViewsSemantics field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetViewsSemantics() string {
-	if o == nil || o.ViewsSemantics.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ViewsSemantics.Get()
-}
-
-// GetViewsSemanticsOk returns a tuple with the ViewsSemantics field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetViewsSemanticsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ViewsSemantics.Get(), o.ViewsSemantics.IsSet()
-}
-
-// HasViewsSemantics returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasViewsSemantics() bool {
-	if o != nil && o.ViewsSemantics.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetViewsSemantics gets a reference to the given NullableString and assigns it to the ViewsSemantics field.
-func (o *GetInventoryResponsePlatformListings) SetViewsSemantics(v string) {
-	o.ViewsSemantics.Set(&v)
-}
-// SetViewsSemanticsNil sets the value for ViewsSemantics to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetViewsSemanticsNil() {
-	o.ViewsSemantics.Set(nil)
-}
-
-// UnsetViewsSemantics ensures that no value is present for ViewsSemantics, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetViewsSemantics() {
-	o.ViewsSemantics.Unset()
-}
-
-// GetLastStatsSyncedAt returns the LastStatsSyncedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetLastStatsSyncedAt() time.Time {
-	if o == nil || o.LastStatsSyncedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.LastStatsSyncedAt.Get()
-}
-
-// GetLastStatsSyncedAtOk returns a tuple with the LastStatsSyncedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetLastStatsSyncedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastStatsSyncedAt.Get(), o.LastStatsSyncedAt.IsSet()
-}
-
-// HasLastStatsSyncedAt returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasLastStatsSyncedAt() bool {
-	if o != nil && o.LastStatsSyncedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastStatsSyncedAt gets a reference to the given NullableTime and assigns it to the LastStatsSyncedAt field.
-func (o *GetInventoryResponsePlatformListings) SetLastStatsSyncedAt(v time.Time) {
-	o.LastStatsSyncedAt.Set(&v)
-}
-// SetLastStatsSyncedAtNil sets the value for LastStatsSyncedAt to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetLastStatsSyncedAtNil() {
-	o.LastStatsSyncedAt.Set(nil)
-}
-
-// UnsetLastStatsSyncedAt ensures that no value is present for LastStatsSyncedAt, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetLastStatsSyncedAt() {
-	o.LastStatsSyncedAt.Unset()
-}
-
-// GetErrorMessage returns the ErrorMessage field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetErrorMessage() string {
-	if o == nil || o.ErrorMessage.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ErrorMessage.Get()
-}
-
-// GetErrorMessageOk returns a tuple with the ErrorMessage field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetErrorMessageOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ErrorMessage.Get(), o.ErrorMessage.IsSet()
-}
-
-// HasErrorMessage returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasErrorMessage() bool {
-	if o != nil && o.ErrorMessage.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetErrorMessage gets a reference to the given NullableString and assigns it to the ErrorMessage field.
-func (o *GetInventoryResponsePlatformListings) SetErrorMessage(v string) {
-	o.ErrorMessage.Set(&v)
-}
-// SetErrorMessageNil sets the value for ErrorMessage to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetErrorMessageNil() {
-	o.ErrorMessage.Set(nil)
-}
-
-// UnsetErrorMessage ensures that no value is present for ErrorMessage, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetErrorMessage() {
-	o.ErrorMessage.Unset()
-}
-
-// GetDelistRequestedAt returns the DelistRequestedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetDelistRequestedAt() time.Time {
-	if o == nil || o.DelistRequestedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.DelistRequestedAt.Get()
-}
-
-// GetDelistRequestedAtOk returns a tuple with the DelistRequestedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetDelistRequestedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DelistRequestedAt.Get(), o.DelistRequestedAt.IsSet()
-}
-
-// HasDelistRequestedAt returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasDelistRequestedAt() bool {
-	if o != nil && o.DelistRequestedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDelistRequestedAt gets a reference to the given NullableTime and assigns it to the DelistRequestedAt field.
-func (o *GetInventoryResponsePlatformListings) SetDelistRequestedAt(v time.Time) {
-	o.DelistRequestedAt.Set(&v)
-}
-// SetDelistRequestedAtNil sets the value for DelistRequestedAt to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetDelistRequestedAtNil() {
-	o.DelistRequestedAt.Set(nil)
-}
-
-// UnsetDelistRequestedAt ensures that no value is present for DelistRequestedAt, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetDelistRequestedAt() {
-	o.DelistRequestedAt.Unset()
-}
-
-// GetDelistRequestedReason returns the DelistRequestedReason field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetDelistRequestedReason() string {
-	if o == nil || o.DelistRequestedReason.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DelistRequestedReason.Get()
-}
-
-// GetDelistRequestedReasonOk returns a tuple with the DelistRequestedReason field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetDelistRequestedReasonOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DelistRequestedReason.Get(), o.DelistRequestedReason.IsSet()
-}
-
-// HasDelistRequestedReason returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasDelistRequestedReason() bool {
-	if o != nil && o.DelistRequestedReason.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDelistRequestedReason gets a reference to the given NullableString and assigns it to the DelistRequestedReason field.
-func (o *GetInventoryResponsePlatformListings) SetDelistRequestedReason(v string) {
-	o.DelistRequestedReason.Set(&v)
-}
-// SetDelistRequestedReasonNil sets the value for DelistRequestedReason to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetDelistRequestedReasonNil() {
-	o.DelistRequestedReason.Set(nil)
-}
-
-// UnsetDelistRequestedReason ensures that no value is present for DelistRequestedReason, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetDelistRequestedReason() {
-	o.DelistRequestedReason.Unset()
-}
-
-// GetDelistFailedAt returns the DelistFailedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetDelistFailedAt() time.Time {
-	if o == nil || o.DelistFailedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.DelistFailedAt.Get()
-}
-
-// GetDelistFailedAtOk returns a tuple with the DelistFailedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetDelistFailedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DelistFailedAt.Get(), o.DelistFailedAt.IsSet()
-}
-
-// HasDelistFailedAt returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasDelistFailedAt() bool {
-	if o != nil && o.DelistFailedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDelistFailedAt gets a reference to the given NullableTime and assigns it to the DelistFailedAt field.
-func (o *GetInventoryResponsePlatformListings) SetDelistFailedAt(v time.Time) {
-	o.DelistFailedAt.Set(&v)
-}
-// SetDelistFailedAtNil sets the value for DelistFailedAt to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetDelistFailedAtNil() {
-	o.DelistFailedAt.Set(nil)
-}
-
-// UnsetDelistFailedAt ensures that no value is present for DelistFailedAt, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetDelistFailedAt() {
-	o.DelistFailedAt.Unset()
-}
-
-// GetDelistError returns the DelistError field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetDelistError() string {
-	if o == nil || o.DelistError.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DelistError.Get()
-}
-
-// GetDelistErrorOk returns a tuple with the DelistError field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetDelistErrorOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DelistError.Get(), o.DelistError.IsSet()
-}
-
-// HasDelistError returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasDelistError() bool {
-	if o != nil && o.DelistError.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDelistError gets a reference to the given NullableString and assigns it to the DelistError field.
-func (o *GetInventoryResponsePlatformListings) SetDelistError(v string) {
-	o.DelistError.Set(&v)
-}
-// SetDelistErrorNil sets the value for DelistError to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetDelistErrorNil() {
-	o.DelistError.Set(nil)
-}
-
-// UnsetDelistError ensures that no value is present for DelistError, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetDelistError() {
-	o.DelistError.Unset()
-}
-
-// GetDelistErrorCode returns the DelistErrorCode field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetDelistErrorCode() string {
-	if o == nil || o.DelistErrorCode.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DelistErrorCode.Get()
-}
-
-// GetDelistErrorCodeOk returns a tuple with the DelistErrorCode field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetDelistErrorCodeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DelistErrorCode.Get(), o.DelistErrorCode.IsSet()
-}
-
-// HasDelistErrorCode returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasDelistErrorCode() bool {
-	if o != nil && o.DelistErrorCode.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDelistErrorCode gets a reference to the given NullableString and assigns it to the DelistErrorCode field.
-func (o *GetInventoryResponsePlatformListings) SetDelistErrorCode(v string) {
-	o.DelistErrorCode.Set(&v)
-}
-// SetDelistErrorCodeNil sets the value for DelistErrorCode to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetDelistErrorCodeNil() {
-	o.DelistErrorCode.Set(nil)
-}
-
-// UnsetDelistErrorCode ensures that no value is present for DelistErrorCode, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetDelistErrorCode() {
-	o.DelistErrorCode.Unset()
-}
-
-// GetListedPrice returns the ListedPrice field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetListedPrice() string {
-	if o == nil || o.ListedPrice.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ListedPrice.Get()
-}
-
-// GetListedPriceOk returns a tuple with the ListedPrice field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetListedPriceOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ListedPrice.Get(), o.ListedPrice.IsSet()
-}
-
-// HasListedPrice returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasListedPrice() bool {
-	if o != nil && o.ListedPrice.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetListedPrice gets a reference to the given NullableString and assigns it to the ListedPrice field.
-func (o *GetInventoryResponsePlatformListings) SetListedPrice(v string) {
-	o.ListedPrice.Set(&v)
-}
-// SetListedPriceNil sets the value for ListedPrice to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetListedPriceNil() {
-	o.ListedPrice.Set(nil)
-}
-
-// UnsetListedPrice ensures that no value is present for ListedPrice, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetListedPrice() {
-	o.ListedPrice.Unset()
-}
-
-// GetCrosslyPriceUsdCents returns the CrosslyPriceUsdCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetCrosslyPriceUsdCents() float32 {
-	if o == nil || o.CrosslyPriceUsdCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.CrosslyPriceUsdCents.Get()
-}
-
-// GetCrosslyPriceUsdCentsOk returns a tuple with the CrosslyPriceUsdCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetCrosslyPriceUsdCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CrosslyPriceUsdCents.Get(), o.CrosslyPriceUsdCents.IsSet()
-}
-
-// HasCrosslyPriceUsdCents returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasCrosslyPriceUsdCents() bool {
-	if o != nil && o.CrosslyPriceUsdCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCrosslyPriceUsdCents gets a reference to the given NullableFloat32 and assigns it to the CrosslyPriceUsdCents field.
-func (o *GetInventoryResponsePlatformListings) SetCrosslyPriceUsdCents(v float32) {
-	o.CrosslyPriceUsdCents.Set(&v)
-}
-// SetCrosslyPriceUsdCentsNil sets the value for CrosslyPriceUsdCents to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetCrosslyPriceUsdCentsNil() {
-	o.CrosslyPriceUsdCents.Set(nil)
-}
-
-// UnsetCrosslyPriceUsdCents ensures that no value is present for CrosslyPriceUsdCents, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetCrosslyPriceUsdCents() {
-	o.CrosslyPriceUsdCents.Unset()
-}
-
-// GetCrosslyPriceFxAsOf returns the CrosslyPriceFxAsOf field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetCrosslyPriceFxAsOf() string {
-	if o == nil || o.CrosslyPriceFxAsOf.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.CrosslyPriceFxAsOf.Get()
-}
-
-// GetCrosslyPriceFxAsOfOk returns a tuple with the CrosslyPriceFxAsOf field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetCrosslyPriceFxAsOfOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CrosslyPriceFxAsOf.Get(), o.CrosslyPriceFxAsOf.IsSet()
-}
-
-// HasCrosslyPriceFxAsOf returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasCrosslyPriceFxAsOf() bool {
-	if o != nil && o.CrosslyPriceFxAsOf.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCrosslyPriceFxAsOf gets a reference to the given NullableString and assigns it to the CrosslyPriceFxAsOf field.
-func (o *GetInventoryResponsePlatformListings) SetCrosslyPriceFxAsOf(v string) {
-	o.CrosslyPriceFxAsOf.Set(&v)
-}
-// SetCrosslyPriceFxAsOfNil sets the value for CrosslyPriceFxAsOf to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetCrosslyPriceFxAsOfNil() {
-	o.CrosslyPriceFxAsOf.Set(nil)
-}
-
-// UnsetCrosslyPriceFxAsOf ensures that no value is present for CrosslyPriceFxAsOf, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetCrosslyPriceFxAsOf() {
-	o.CrosslyPriceFxAsOf.Unset()
-}
-
-// GetBundlePromo returns the BundlePromo field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetBundlePromo() GetInventoryResponsePlatformListingsBundlePromo {
-	if o == nil || o.BundlePromo.Get() == nil {
-		var ret GetInventoryResponsePlatformListingsBundlePromo
-		return ret
-	}
-	return *o.BundlePromo.Get()
-}
-
-// GetBundlePromoOk returns a tuple with the BundlePromo field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetBundlePromoOk() (*GetInventoryResponsePlatformListingsBundlePromo, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.BundlePromo.Get(), o.BundlePromo.IsSet()
-}
-
-// HasBundlePromo returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasBundlePromo() bool {
-	if o != nil && o.BundlePromo.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetBundlePromo gets a reference to the given NullableGetInventoryResponsePlatformListingsBundlePromo and assigns it to the BundlePromo field.
-func (o *GetInventoryResponsePlatformListings) SetBundlePromo(v GetInventoryResponsePlatformListingsBundlePromo) {
-	o.BundlePromo.Set(&v)
-}
-// SetBundlePromoNil sets the value for BundlePromo to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetBundlePromoNil() {
-	o.BundlePromo.Set(nil)
-}
-
-// UnsetBundlePromo ensures that no value is present for BundlePromo, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetBundlePromo() {
-	o.BundlePromo.Unset()
-}
-
-// GetHashtags returns the Hashtags field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetHashtags() []string {
-	if o == nil  {
-		var ret []string
-		return ret
-	}
-	return o.Hashtags
-}
-
-// GetHashtagsOk returns a tuple with the Hashtags field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetHashtagsOk() ([]string, bool) {
-	if o == nil || o.Hashtags == nil {
-		return nil, false
-	}
-	return o.Hashtags, true
-}
-
-// HasHashtags returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasHashtags() bool {
-	if o != nil && o.Hashtags != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetHashtags gets a reference to the given []string and assigns it to the Hashtags field.
-func (o *GetInventoryResponsePlatformListings) SetHashtags(v []string) {
-	o.Hashtags = v
-}
-
-// GetIsDraft returns the IsDraft field value
-func (o *GetInventoryResponsePlatformListings) GetIsDraft() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.IsDraft
-}
-
-// GetIsDraftOk returns a tuple with the IsDraft field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetIsDraftOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.IsDraft, true
-}
-
-// SetIsDraft sets field value
-func (o *GetInventoryResponsePlatformListings) SetIsDraft(v bool) {
-	o.IsDraft = v
-}
-
-// GetScheduledPublishAt returns the ScheduledPublishAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetScheduledPublishAt() time.Time {
-	if o == nil || o.ScheduledPublishAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.ScheduledPublishAt.Get()
-}
-
-// GetScheduledPublishAtOk returns a tuple with the ScheduledPublishAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetScheduledPublishAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ScheduledPublishAt.Get(), o.ScheduledPublishAt.IsSet()
-}
-
-// HasScheduledPublishAt returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasScheduledPublishAt() bool {
-	if o != nil && o.ScheduledPublishAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetScheduledPublishAt gets a reference to the given NullableTime and assigns it to the ScheduledPublishAt field.
-func (o *GetInventoryResponsePlatformListings) SetScheduledPublishAt(v time.Time) {
-	o.ScheduledPublishAt.Set(&v)
-}
-// SetScheduledPublishAtNil sets the value for ScheduledPublishAt to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetScheduledPublishAtNil() {
-	o.ScheduledPublishAt.Set(nil)
-}
-
-// UnsetScheduledPublishAt ensures that no value is present for ScheduledPublishAt, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetScheduledPublishAt() {
-	o.ScheduledPublishAt.Unset()
-}
-
-// GetIsDutchAuction returns the IsDutchAuction field value
-func (o *GetInventoryResponsePlatformListings) GetIsDutchAuction() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.IsDutchAuction
-}
-
-// GetIsDutchAuctionOk returns a tuple with the IsDutchAuction field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetIsDutchAuctionOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.IsDutchAuction, true
-}
-
-// SetIsDutchAuction sets field value
-func (o *GetInventoryResponsePlatformListings) SetIsDutchAuction(v bool) {
-	o.IsDutchAuction = v
-}
-
-// GetDutchStartCents returns the DutchStartCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetDutchStartCents() float32 {
-	if o == nil || o.DutchStartCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.DutchStartCents.Get()
-}
-
-// GetDutchStartCentsOk returns a tuple with the DutchStartCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetDutchStartCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DutchStartCents.Get(), o.DutchStartCents.IsSet()
-}
-
-// HasDutchStartCents returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasDutchStartCents() bool {
-	if o != nil && o.DutchStartCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDutchStartCents gets a reference to the given NullableFloat32 and assigns it to the DutchStartCents field.
-func (o *GetInventoryResponsePlatformListings) SetDutchStartCents(v float32) {
-	o.DutchStartCents.Set(&v)
-}
-// SetDutchStartCentsNil sets the value for DutchStartCents to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetDutchStartCentsNil() {
-	o.DutchStartCents.Set(nil)
-}
-
-// UnsetDutchStartCents ensures that no value is present for DutchStartCents, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetDutchStartCents() {
-	o.DutchStartCents.Unset()
-}
-
-// GetDutchFloorCents returns the DutchFloorCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetDutchFloorCents() float32 {
-	if o == nil || o.DutchFloorCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.DutchFloorCents.Get()
-}
-
-// GetDutchFloorCentsOk returns a tuple with the DutchFloorCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetDutchFloorCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DutchFloorCents.Get(), o.DutchFloorCents.IsSet()
-}
-
-// HasDutchFloorCents returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasDutchFloorCents() bool {
-	if o != nil && o.DutchFloorCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDutchFloorCents gets a reference to the given NullableFloat32 and assigns it to the DutchFloorCents field.
-func (o *GetInventoryResponsePlatformListings) SetDutchFloorCents(v float32) {
-	o.DutchFloorCents.Set(&v)
-}
-// SetDutchFloorCentsNil sets the value for DutchFloorCents to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetDutchFloorCentsNil() {
-	o.DutchFloorCents.Set(nil)
-}
-
-// UnsetDutchFloorCents ensures that no value is present for DutchFloorCents, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetDutchFloorCents() {
-	o.DutchFloorCents.Unset()
-}
-
-// GetDutchEndsAt returns the DutchEndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetDutchEndsAt() time.Time {
-	if o == nil || o.DutchEndsAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.DutchEndsAt.Get()
-}
-
-// GetDutchEndsAtOk returns a tuple with the DutchEndsAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetDutchEndsAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DutchEndsAt.Get(), o.DutchEndsAt.IsSet()
-}
-
-// HasDutchEndsAt returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasDutchEndsAt() bool {
-	if o != nil && o.DutchEndsAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDutchEndsAt gets a reference to the given NullableTime and assigns it to the DutchEndsAt field.
-func (o *GetInventoryResponsePlatformListings) SetDutchEndsAt(v time.Time) {
-	o.DutchEndsAt.Set(&v)
-}
-// SetDutchEndsAtNil sets the value for DutchEndsAt to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetDutchEndsAtNil() {
-	o.DutchEndsAt.Set(nil)
-}
-
-// UnsetDutchEndsAt ensures that no value is present for DutchEndsAt, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetDutchEndsAt() {
-	o.DutchEndsAt.Unset()
-}
-
-// GetIsPreOrder returns the IsPreOrder field value
-func (o *GetInventoryResponsePlatformListings) GetIsPreOrder() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.IsPreOrder
-}
-
-// GetIsPreOrderOk returns a tuple with the IsPreOrder field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetIsPreOrderOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.IsPreOrder, true
-}
-
-// SetIsPreOrder sets field value
-func (o *GetInventoryResponsePlatformListings) SetIsPreOrder(v bool) {
-	o.IsPreOrder = v
-}
-
-// GetExpectedShipBy returns the ExpectedShipBy field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetExpectedShipBy() string {
-	if o == nil || o.ExpectedShipBy.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ExpectedShipBy.Get()
-}
-
-// GetExpectedShipByOk returns a tuple with the ExpectedShipBy field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetExpectedShipByOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ExpectedShipBy.Get(), o.ExpectedShipBy.IsSet()
-}
-
-// HasExpectedShipBy returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasExpectedShipBy() bool {
-	if o != nil && o.ExpectedShipBy.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetExpectedShipBy gets a reference to the given NullableString and assigns it to the ExpectedShipBy field.
-func (o *GetInventoryResponsePlatformListings) SetExpectedShipBy(v string) {
-	o.ExpectedShipBy.Set(&v)
-}
-// SetExpectedShipByNil sets the value for ExpectedShipBy to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetExpectedShipByNil() {
-	o.ExpectedShipBy.Set(nil)
-}
-
-// UnsetExpectedShipBy ensures that no value is present for ExpectedShipBy, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetExpectedShipBy() {
-	o.ExpectedShipBy.Unset()
-}
-
-// GetPreorderDepositPercentBps returns the PreorderDepositPercentBps field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetPreorderDepositPercentBps() float32 {
-	if o == nil || o.PreorderDepositPercentBps.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.PreorderDepositPercentBps.Get()
-}
-
-// GetPreorderDepositPercentBpsOk returns a tuple with the PreorderDepositPercentBps field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetPreorderDepositPercentBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PreorderDepositPercentBps.Get(), o.PreorderDepositPercentBps.IsSet()
-}
-
-// HasPreorderDepositPercentBps returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasPreorderDepositPercentBps() bool {
-	if o != nil && o.PreorderDepositPercentBps.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPreorderDepositPercentBps gets a reference to the given NullableFloat32 and assigns it to the PreorderDepositPercentBps field.
-func (o *GetInventoryResponsePlatformListings) SetPreorderDepositPercentBps(v float32) {
-	o.PreorderDepositPercentBps.Set(&v)
-}
-// SetPreorderDepositPercentBpsNil sets the value for PreorderDepositPercentBps to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetPreorderDepositPercentBpsNil() {
-	o.PreorderDepositPercentBps.Set(nil)
-}
-
-// UnsetPreorderDepositPercentBps ensures that no value is present for PreorderDepositPercentBps, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetPreorderDepositPercentBps() {
-	o.PreorderDepositPercentBps.Unset()
-}
-
-// GetBoostedAt returns the BoostedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetBoostedAt() time.Time {
-	if o == nil || o.BoostedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.BoostedAt.Get()
-}
-
-// GetBoostedAtOk returns a tuple with the BoostedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetBoostedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.BoostedAt.Get(), o.BoostedAt.IsSet()
-}
-
-// HasBoostedAt returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasBoostedAt() bool {
-	if o != nil && o.BoostedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetBoostedAt gets a reference to the given NullableTime and assigns it to the BoostedAt field.
-func (o *GetInventoryResponsePlatformListings) SetBoostedAt(v time.Time) {
-	o.BoostedAt.Set(&v)
-}
-// SetBoostedAtNil sets the value for BoostedAt to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetBoostedAtNil() {
-	o.BoostedAt.Set(nil)
-}
-
-// UnsetBoostedAt ensures that no value is present for BoostedAt, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetBoostedAt() {
-	o.BoostedAt.Unset()
-}
-
-// GetImageCaption returns the ImageCaption field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetImageCaption() string {
-	if o == nil || o.ImageCaption.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ImageCaption.Get()
-}
-
-// GetImageCaptionOk returns a tuple with the ImageCaption field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetImageCaptionOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ImageCaption.Get(), o.ImageCaption.IsSet()
-}
-
-// HasImageCaption returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasImageCaption() bool {
-	if o != nil && o.ImageCaption.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetImageCaption gets a reference to the given NullableString and assigns it to the ImageCaption field.
-func (o *GetInventoryResponsePlatformListings) SetImageCaption(v string) {
-	o.ImageCaption.Set(&v)
-}
-// SetImageCaptionNil sets the value for ImageCaption to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetImageCaptionNil() {
-	o.ImageCaption.Set(nil)
-}
-
-// UnsetImageCaption ensures that no value is present for ImageCaption, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetImageCaption() {
-	o.ImageCaption.Unset()
-}
-
-// GetDurationDays returns the DurationDays field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetDurationDays() float32 {
-	if o == nil || o.DurationDays.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.DurationDays.Get()
-}
-
-// GetDurationDaysOk returns a tuple with the DurationDays field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetDurationDaysOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DurationDays.Get(), o.DurationDays.IsSet()
-}
-
-// HasDurationDays returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasDurationDays() bool {
-	if o != nil && o.DurationDays.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDurationDays gets a reference to the given NullableFloat32 and assigns it to the DurationDays field.
-func (o *GetInventoryResponsePlatformListings) SetDurationDays(v float32) {
-	o.DurationDays.Set(&v)
-}
-// SetDurationDaysNil sets the value for DurationDays to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetDurationDaysNil() {
-	o.DurationDays.Set(nil)
-}
-
-// UnsetDurationDays ensures that no value is present for DurationDays, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetDurationDays() {
-	o.DurationDays.Unset()
-}
-
-// GetEndsAt returns the EndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetEndsAt() time.Time {
-	if o == nil || o.EndsAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.EndsAt.Get()
-}
-
-// GetEndsAtOk returns a tuple with the EndsAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetEndsAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.EndsAt.Get(), o.EndsAt.IsSet()
-}
-
-// HasEndsAt returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasEndsAt() bool {
-	if o != nil && o.EndsAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetEndsAt gets a reference to the given NullableTime and assigns it to the EndsAt field.
-func (o *GetInventoryResponsePlatformListings) SetEndsAt(v time.Time) {
-	o.EndsAt.Set(&v)
-}
-// SetEndsAtNil sets the value for EndsAt to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetEndsAtNil() {
-	o.EndsAt.Set(nil)
-}
-
-// UnsetEndsAt ensures that no value is present for EndsAt, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetEndsAt() {
-	o.EndsAt.Unset()
-}
-
-// GetBestOfferEnabled returns the BestOfferEnabled field value
-func (o *GetInventoryResponsePlatformListings) GetBestOfferEnabled() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.BestOfferEnabled
-}
-
-// GetBestOfferEnabledOk returns a tuple with the BestOfferEnabled field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetBestOfferEnabledOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.BestOfferEnabled, true
-}
-
-// SetBestOfferEnabled sets field value
-func (o *GetInventoryResponsePlatformListings) SetBestOfferEnabled(v bool) {
-	o.BestOfferEnabled = v
-}
-
-// GetBestOfferAutoAcceptCents returns the BestOfferAutoAcceptCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetBestOfferAutoAcceptCents() float32 {
-	if o == nil || o.BestOfferAutoAcceptCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.BestOfferAutoAcceptCents.Get()
-}
-
-// GetBestOfferAutoAcceptCentsOk returns a tuple with the BestOfferAutoAcceptCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetBestOfferAutoAcceptCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.BestOfferAutoAcceptCents.Get(), o.BestOfferAutoAcceptCents.IsSet()
-}
-
-// HasBestOfferAutoAcceptCents returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasBestOfferAutoAcceptCents() bool {
-	if o != nil && o.BestOfferAutoAcceptCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetBestOfferAutoAcceptCents gets a reference to the given NullableFloat32 and assigns it to the BestOfferAutoAcceptCents field.
-func (o *GetInventoryResponsePlatformListings) SetBestOfferAutoAcceptCents(v float32) {
-	o.BestOfferAutoAcceptCents.Set(&v)
-}
-// SetBestOfferAutoAcceptCentsNil sets the value for BestOfferAutoAcceptCents to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetBestOfferAutoAcceptCentsNil() {
-	o.BestOfferAutoAcceptCents.Set(nil)
-}
-
-// UnsetBestOfferAutoAcceptCents ensures that no value is present for BestOfferAutoAcceptCents, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetBestOfferAutoAcceptCents() {
-	o.BestOfferAutoAcceptCents.Unset()
-}
-
-// GetBestOfferAutoDeclineCents returns the BestOfferAutoDeclineCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetBestOfferAutoDeclineCents() float32 {
-	if o == nil || o.BestOfferAutoDeclineCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.BestOfferAutoDeclineCents.Get()
-}
-
-// GetBestOfferAutoDeclineCentsOk returns a tuple with the BestOfferAutoDeclineCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetBestOfferAutoDeclineCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.BestOfferAutoDeclineCents.Get(), o.BestOfferAutoDeclineCents.IsSet()
-}
-
-// HasBestOfferAutoDeclineCents returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasBestOfferAutoDeclineCents() bool {
-	if o != nil && o.BestOfferAutoDeclineCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetBestOfferAutoDeclineCents gets a reference to the given NullableFloat32 and assigns it to the BestOfferAutoDeclineCents field.
-func (o *GetInventoryResponsePlatformListings) SetBestOfferAutoDeclineCents(v float32) {
-	o.BestOfferAutoDeclineCents.Set(&v)
-}
-// SetBestOfferAutoDeclineCentsNil sets the value for BestOfferAutoDeclineCents to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetBestOfferAutoDeclineCentsNil() {
-	o.BestOfferAutoDeclineCents.Set(nil)
-}
-
-// UnsetBestOfferAutoDeclineCents ensures that no value is present for BestOfferAutoDeclineCents, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetBestOfferAutoDeclineCents() {
-	o.BestOfferAutoDeclineCents.Unset()
-}
-
-// GetAestheticTags returns the AestheticTags field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetAestheticTags() []string {
-	if o == nil  {
-		var ret []string
-		return ret
-	}
-	return o.AestheticTags
-}
-
-// GetAestheticTagsOk returns a tuple with the AestheticTags field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetAestheticTagsOk() ([]string, bool) {
-	if o == nil || o.AestheticTags == nil {
-		return nil, false
-	}
-	return o.AestheticTags, true
-}
-
-// HasAestheticTags returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasAestheticTags() bool {
-	if o != nil && o.AestheticTags != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetAestheticTags gets a reference to the given []string and assigns it to the AestheticTags field.
-func (o *GetInventoryResponsePlatformListings) SetAestheticTags(v []string) {
-	o.AestheticTags = v
-}
-
-// GetPersonalization returns the Personalization field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetPersonalization() GetInventoryResponsePlatformListingsPersonalization {
-	if o == nil || o.Personalization.Get() == nil {
-		var ret GetInventoryResponsePlatformListingsPersonalization
-		return ret
-	}
-	return *o.Personalization.Get()
-}
-
-// GetPersonalizationOk returns a tuple with the Personalization field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetPersonalizationOk() (*GetInventoryResponsePlatformListingsPersonalization, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Personalization.Get(), o.Personalization.IsSet()
-}
-
-// HasPersonalization returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasPersonalization() bool {
-	if o != nil && o.Personalization.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPersonalization gets a reference to the given NullableGetInventoryResponsePlatformListingsPersonalization and assigns it to the Personalization field.
-func (o *GetInventoryResponsePlatformListings) SetPersonalization(v GetInventoryResponsePlatformListingsPersonalization) {
-	o.Personalization.Set(&v)
-}
-// SetPersonalizationNil sets the value for Personalization to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetPersonalizationNil() {
-	o.Personalization.Set(nil)
-}
-
-// UnsetPersonalization ensures that no value is present for Personalization, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetPersonalization() {
-	o.Personalization.Unset()
-}
-
-// GetTryDays returns the TryDays field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetTryDays() float32 {
-	if o == nil || o.TryDays.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.TryDays.Get()
-}
-
-// GetTryDaysOk returns a tuple with the TryDays field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetTryDaysOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.TryDays.Get(), o.TryDays.IsSet()
-}
-
-// HasTryDays returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasTryDays() bool {
-	if o != nil && o.TryDays.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTryDays gets a reference to the given NullableFloat32 and assigns it to the TryDays field.
-func (o *GetInventoryResponsePlatformListings) SetTryDays(v float32) {
-	o.TryDays.Set(&v)
-}
-// SetTryDaysNil sets the value for TryDays to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetTryDaysNil() {
-	o.TryDays.Set(nil)
-}
-
-// UnsetTryDays ensures that no value is present for TryDays, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetTryDays() {
-	o.TryDays.Unset()
-}
-
-// GetTryFeeCents returns the TryFeeCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetTryFeeCents() float32 {
-	if o == nil || o.TryFeeCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.TryFeeCents.Get()
-}
-
-// GetTryFeeCentsOk returns a tuple with the TryFeeCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetTryFeeCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.TryFeeCents.Get(), o.TryFeeCents.IsSet()
-}
-
-// HasTryFeeCents returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasTryFeeCents() bool {
-	if o != nil && o.TryFeeCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTryFeeCents gets a reference to the given NullableFloat32 and assigns it to the TryFeeCents field.
-func (o *GetInventoryResponsePlatformListings) SetTryFeeCents(v float32) {
-	o.TryFeeCents.Set(&v)
-}
-// SetTryFeeCentsNil sets the value for TryFeeCents to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetTryFeeCentsNil() {
-	o.TryFeeCents.Set(nil)
-}
-
-// UnsetTryFeeCents ensures that no value is present for TryFeeCents, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetTryFeeCents() {
-	o.TryFeeCents.Unset()
-}
-
-// GetSubscribeDiscountBps returns the SubscribeDiscountBps field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetSubscribeDiscountBps() float32 {
-	if o == nil || o.SubscribeDiscountBps.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.SubscribeDiscountBps.Get()
-}
-
-// GetSubscribeDiscountBpsOk returns a tuple with the SubscribeDiscountBps field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetSubscribeDiscountBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SubscribeDiscountBps.Get(), o.SubscribeDiscountBps.IsSet()
-}
-
-// HasSubscribeDiscountBps returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasSubscribeDiscountBps() bool {
-	if o != nil && o.SubscribeDiscountBps.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSubscribeDiscountBps gets a reference to the given NullableFloat32 and assigns it to the SubscribeDiscountBps field.
-func (o *GetInventoryResponsePlatformListings) SetSubscribeDiscountBps(v float32) {
-	o.SubscribeDiscountBps.Set(&v)
-}
-// SetSubscribeDiscountBpsNil sets the value for SubscribeDiscountBps to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetSubscribeDiscountBpsNil() {
-	o.SubscribeDiscountBps.Set(nil)
-}
-
-// UnsetSubscribeDiscountBps ensures that no value is present for SubscribeDiscountBps, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetSubscribeDiscountBps() {
-	o.SubscribeDiscountBps.Unset()
-}
-
-// GetMeasurements returns the Measurements field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetMeasurements() GetInventoryResponsePlatformListingsMeasurements {
-	if o == nil || o.Measurements.Get() == nil {
-		var ret GetInventoryResponsePlatformListingsMeasurements
-		return ret
-	}
-	return *o.Measurements.Get()
-}
-
-// GetMeasurementsOk returns a tuple with the Measurements field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetMeasurementsOk() (*GetInventoryResponsePlatformListingsMeasurements, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Measurements.Get(), o.Measurements.IsSet()
-}
-
-// HasMeasurements returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasMeasurements() bool {
-	if o != nil && o.Measurements.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMeasurements gets a reference to the given NullableGetInventoryResponsePlatformListingsMeasurements and assigns it to the Measurements field.
-func (o *GetInventoryResponsePlatformListings) SetMeasurements(v GetInventoryResponsePlatformListingsMeasurements) {
-	o.Measurements.Set(&v)
-}
-// SetMeasurementsNil sets the value for Measurements to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetMeasurementsNil() {
-	o.Measurements.Set(nil)
-}
-
-// UnsetMeasurements ensures that no value is present for Measurements, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetMeasurements() {
-	o.Measurements.Unset()
-}
-
-// GetAllowsLocalPickup returns the AllowsLocalPickup field value
-func (o *GetInventoryResponsePlatformListings) GetAllowsLocalPickup() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.AllowsLocalPickup
-}
-
-// GetAllowsLocalPickupOk returns a tuple with the AllowsLocalPickup field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetAllowsLocalPickupOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AllowsLocalPickup, true
-}
-
-// SetAllowsLocalPickup sets field value
-func (o *GetInventoryResponsePlatformListings) SetAllowsLocalPickup(v bool) {
-	o.AllowsLocalPickup = v
-}
-
-// GetPickupRadiusMiles returns the PickupRadiusMiles field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetPickupRadiusMiles() float32 {
-	if o == nil || o.PickupRadiusMiles.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.PickupRadiusMiles.Get()
-}
-
-// GetPickupRadiusMilesOk returns a tuple with the PickupRadiusMiles field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetPickupRadiusMilesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PickupRadiusMiles.Get(), o.PickupRadiusMiles.IsSet()
-}
-
-// HasPickupRadiusMiles returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasPickupRadiusMiles() bool {
-	if o != nil && o.PickupRadiusMiles.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPickupRadiusMiles gets a reference to the given NullableFloat32 and assigns it to the PickupRadiusMiles field.
-func (o *GetInventoryResponsePlatformListings) SetPickupRadiusMiles(v float32) {
-	o.PickupRadiusMiles.Set(&v)
-}
-// SetPickupRadiusMilesNil sets the value for PickupRadiusMiles to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetPickupRadiusMilesNil() {
-	o.PickupRadiusMiles.Set(nil)
-}
-
-// UnsetPickupRadiusMiles ensures that no value is present for PickupRadiusMiles, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetPickupRadiusMiles() {
-	o.PickupRadiusMiles.Unset()
-}
-
-// GetPickupLat returns the PickupLat field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetPickupLat() string {
-	if o == nil || o.PickupLat.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.PickupLat.Get()
-}
-
-// GetPickupLatOk returns a tuple with the PickupLat field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetPickupLatOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PickupLat.Get(), o.PickupLat.IsSet()
-}
-
-// HasPickupLat returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasPickupLat() bool {
-	if o != nil && o.PickupLat.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPickupLat gets a reference to the given NullableString and assigns it to the PickupLat field.
-func (o *GetInventoryResponsePlatformListings) SetPickupLat(v string) {
-	o.PickupLat.Set(&v)
-}
-// SetPickupLatNil sets the value for PickupLat to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetPickupLatNil() {
-	o.PickupLat.Set(nil)
-}
-
-// UnsetPickupLat ensures that no value is present for PickupLat, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetPickupLat() {
-	o.PickupLat.Unset()
-}
-
-// GetPickupLng returns the PickupLng field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetPickupLng() string {
-	if o == nil || o.PickupLng.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.PickupLng.Get()
-}
-
-// GetPickupLngOk returns a tuple with the PickupLng field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetPickupLngOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PickupLng.Get(), o.PickupLng.IsSet()
-}
-
-// HasPickupLng returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasPickupLng() bool {
-	if o != nil && o.PickupLng.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPickupLng gets a reference to the given NullableString and assigns it to the PickupLng field.
-func (o *GetInventoryResponsePlatformListings) SetPickupLng(v string) {
-	o.PickupLng.Set(&v)
-}
-// SetPickupLngNil sets the value for PickupLng to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetPickupLngNil() {
-	o.PickupLng.Set(nil)
-}
-
-// UnsetPickupLng ensures that no value is present for PickupLng, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetPickupLng() {
-	o.PickupLng.Unset()
-}
-
-// GetRefurbishedTier returns the RefurbishedTier field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetRefurbishedTier() string {
-	if o == nil || o.RefurbishedTier.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.RefurbishedTier.Get()
-}
-
-// GetRefurbishedTierOk returns a tuple with the RefurbishedTier field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetRefurbishedTierOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RefurbishedTier.Get(), o.RefurbishedTier.IsSet()
-}
-
-// HasRefurbishedTier returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasRefurbishedTier() bool {
-	if o != nil && o.RefurbishedTier.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRefurbishedTier gets a reference to the given NullableString and assigns it to the RefurbishedTier field.
-func (o *GetInventoryResponsePlatformListings) SetRefurbishedTier(v string) {
-	o.RefurbishedTier.Set(&v)
-}
-// SetRefurbishedTierNil sets the value for RefurbishedTier to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetRefurbishedTierNil() {
-	o.RefurbishedTier.Set(nil)
-}
-
-// UnsetRefurbishedTier ensures that no value is present for RefurbishedTier, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetRefurbishedTier() {
-	o.RefurbishedTier.Unset()
-}
-
-// GetRefurbWarrantyMonths returns the RefurbWarrantyMonths field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetRefurbWarrantyMonths() float32 {
-	if o == nil || o.RefurbWarrantyMonths.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.RefurbWarrantyMonths.Get()
-}
-
-// GetRefurbWarrantyMonthsOk returns a tuple with the RefurbWarrantyMonths field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetRefurbWarrantyMonthsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RefurbWarrantyMonths.Get(), o.RefurbWarrantyMonths.IsSet()
-}
-
-// HasRefurbWarrantyMonths returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasRefurbWarrantyMonths() bool {
-	if o != nil && o.RefurbWarrantyMonths.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRefurbWarrantyMonths gets a reference to the given NullableFloat32 and assigns it to the RefurbWarrantyMonths field.
-func (o *GetInventoryResponsePlatformListings) SetRefurbWarrantyMonths(v float32) {
-	o.RefurbWarrantyMonths.Set(&v)
-}
-// SetRefurbWarrantyMonthsNil sets the value for RefurbWarrantyMonths to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetRefurbWarrantyMonthsNil() {
-	o.RefurbWarrantyMonths.Set(nil)
-}
-
-// UnsetRefurbWarrantyMonths ensures that no value is present for RefurbWarrantyMonths, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetRefurbWarrantyMonths() {
-	o.RefurbWarrantyMonths.Unset()
-}
-
-// GetRefurbBatteryPct returns the RefurbBatteryPct field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetRefurbBatteryPct() float32 {
-	if o == nil || o.RefurbBatteryPct.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.RefurbBatteryPct.Get()
-}
-
-// GetRefurbBatteryPctOk returns a tuple with the RefurbBatteryPct field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetRefurbBatteryPctOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RefurbBatteryPct.Get(), o.RefurbBatteryPct.IsSet()
-}
-
-// HasRefurbBatteryPct returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasRefurbBatteryPct() bool {
-	if o != nil && o.RefurbBatteryPct.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRefurbBatteryPct gets a reference to the given NullableFloat32 and assigns it to the RefurbBatteryPct field.
-func (o *GetInventoryResponsePlatformListings) SetRefurbBatteryPct(v float32) {
-	o.RefurbBatteryPct.Set(&v)
-}
-// SetRefurbBatteryPctNil sets the value for RefurbBatteryPct to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetRefurbBatteryPctNil() {
-	o.RefurbBatteryPct.Set(nil)
-}
-
-// UnsetRefurbBatteryPct ensures that no value is present for RefurbBatteryPct, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetRefurbBatteryPct() {
-	o.RefurbBatteryPct.Unset()
-}
-
-// GetCharitySlug returns the CharitySlug field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetCharitySlug() string {
-	if o == nil || o.CharitySlug.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.CharitySlug.Get()
-}
-
-// GetCharitySlugOk returns a tuple with the CharitySlug field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetCharitySlugOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CharitySlug.Get(), o.CharitySlug.IsSet()
-}
-
-// HasCharitySlug returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasCharitySlug() bool {
-	if o != nil && o.CharitySlug.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCharitySlug gets a reference to the given NullableString and assigns it to the CharitySlug field.
-func (o *GetInventoryResponsePlatformListings) SetCharitySlug(v string) {
-	o.CharitySlug.Set(&v)
-}
-// SetCharitySlugNil sets the value for CharitySlug to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetCharitySlugNil() {
-	o.CharitySlug.Set(nil)
-}
-
-// UnsetCharitySlug ensures that no value is present for CharitySlug, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetCharitySlug() {
-	o.CharitySlug.Unset()
-}
-
-// GetCharityPercentBps returns the CharityPercentBps field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetCharityPercentBps() float32 {
-	if o == nil || o.CharityPercentBps.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.CharityPercentBps.Get()
-}
-
-// GetCharityPercentBpsOk returns a tuple with the CharityPercentBps field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetCharityPercentBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CharityPercentBps.Get(), o.CharityPercentBps.IsSet()
-}
-
-// HasCharityPercentBps returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasCharityPercentBps() bool {
-	if o != nil && o.CharityPercentBps.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCharityPercentBps gets a reference to the given NullableFloat32 and assigns it to the CharityPercentBps field.
-func (o *GetInventoryResponsePlatformListings) SetCharityPercentBps(v float32) {
-	o.CharityPercentBps.Set(&v)
-}
-// SetCharityPercentBpsNil sets the value for CharityPercentBps to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetCharityPercentBpsNil() {
-	o.CharityPercentBps.Set(nil)
-}
-
-// UnsetCharityPercentBps ensures that no value is present for CharityPercentBps, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetCharityPercentBps() {
-	o.CharityPercentBps.Unset()
-}
-
-// GetCrosslyReturnPolicyId returns the CrosslyReturnPolicyId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetCrosslyReturnPolicyId() string {
-	if o == nil || o.CrosslyReturnPolicyId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.CrosslyReturnPolicyId.Get()
-}
-
-// GetCrosslyReturnPolicyIdOk returns a tuple with the CrosslyReturnPolicyId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetCrosslyReturnPolicyIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CrosslyReturnPolicyId.Get(), o.CrosslyReturnPolicyId.IsSet()
-}
-
-// HasCrosslyReturnPolicyId returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasCrosslyReturnPolicyId() bool {
-	if o != nil && o.CrosslyReturnPolicyId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCrosslyReturnPolicyId gets a reference to the given NullableString and assigns it to the CrosslyReturnPolicyId field.
-func (o *GetInventoryResponsePlatformListings) SetCrosslyReturnPolicyId(v string) {
-	o.CrosslyReturnPolicyId.Set(&v)
-}
-// SetCrosslyReturnPolicyIdNil sets the value for CrosslyReturnPolicyId to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetCrosslyReturnPolicyIdNil() {
-	o.CrosslyReturnPolicyId.Set(nil)
-}
-
-// UnsetCrosslyReturnPolicyId ensures that no value is present for CrosslyReturnPolicyId, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetCrosslyReturnPolicyId() {
-	o.CrosslyReturnPolicyId.Unset()
-}
-
-// GetCrosslyShippingPolicyId returns the CrosslyShippingPolicyId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetCrosslyShippingPolicyId() string {
-	if o == nil || o.CrosslyShippingPolicyId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.CrosslyShippingPolicyId.Get()
-}
-
-// GetCrosslyShippingPolicyIdOk returns a tuple with the CrosslyShippingPolicyId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetCrosslyShippingPolicyIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CrosslyShippingPolicyId.Get(), o.CrosslyShippingPolicyId.IsSet()
-}
-
-// HasCrosslyShippingPolicyId returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasCrosslyShippingPolicyId() bool {
-	if o != nil && o.CrosslyShippingPolicyId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCrosslyShippingPolicyId gets a reference to the given NullableString and assigns it to the CrosslyShippingPolicyId field.
-func (o *GetInventoryResponsePlatformListings) SetCrosslyShippingPolicyId(v string) {
-	o.CrosslyShippingPolicyId.Set(&v)
-}
-// SetCrosslyShippingPolicyIdNil sets the value for CrosslyShippingPolicyId to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetCrosslyShippingPolicyIdNil() {
-	o.CrosslyShippingPolicyId.Set(nil)
-}
-
-// UnsetCrosslyShippingPolicyId ensures that no value is present for CrosslyShippingPolicyId, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetCrosslyShippingPolicyId() {
-	o.CrosslyShippingPolicyId.Unset()
-}
-
-// GetCrosslyPaymentPolicyId returns the CrosslyPaymentPolicyId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetCrosslyPaymentPolicyId() string {
-	if o == nil || o.CrosslyPaymentPolicyId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.CrosslyPaymentPolicyId.Get()
-}
-
-// GetCrosslyPaymentPolicyIdOk returns a tuple with the CrosslyPaymentPolicyId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetCrosslyPaymentPolicyIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CrosslyPaymentPolicyId.Get(), o.CrosslyPaymentPolicyId.IsSet()
-}
-
-// HasCrosslyPaymentPolicyId returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasCrosslyPaymentPolicyId() bool {
-	if o != nil && o.CrosslyPaymentPolicyId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCrosslyPaymentPolicyId gets a reference to the given NullableString and assigns it to the CrosslyPaymentPolicyId field.
-func (o *GetInventoryResponsePlatformListings) SetCrosslyPaymentPolicyId(v string) {
-	o.CrosslyPaymentPolicyId.Set(&v)
-}
-// SetCrosslyPaymentPolicyIdNil sets the value for CrosslyPaymentPolicyId to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetCrosslyPaymentPolicyIdNil() {
-	o.CrosslyPaymentPolicyId.Set(nil)
-}
-
-// UnsetCrosslyPaymentPolicyId ensures that no value is present for CrosslyPaymentPolicyId, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetCrosslyPaymentPolicyId() {
-	o.CrosslyPaymentPolicyId.Unset()
-}
-
-// GetRetailPriceCents returns the RetailPriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetRetailPriceCents() float32 {
-	if o == nil || o.RetailPriceCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.RetailPriceCents.Get()
-}
-
-// GetRetailPriceCentsOk returns a tuple with the RetailPriceCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetRetailPriceCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RetailPriceCents.Get(), o.RetailPriceCents.IsSet()
-}
-
-// HasRetailPriceCents returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasRetailPriceCents() bool {
-	if o != nil && o.RetailPriceCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRetailPriceCents gets a reference to the given NullableFloat32 and assigns it to the RetailPriceCents field.
-func (o *GetInventoryResponsePlatformListings) SetRetailPriceCents(v float32) {
-	o.RetailPriceCents.Set(&v)
-}
-// SetRetailPriceCentsNil sets the value for RetailPriceCents to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetRetailPriceCentsNil() {
-	o.RetailPriceCents.Set(nil)
-}
-
-// UnsetRetailPriceCents ensures that no value is present for RetailPriceCents, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetRetailPriceCents() {
-	o.RetailPriceCents.Unset()
-}
-
-// GetRestrictedCountries returns the RestrictedCountries field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetRestrictedCountries() []string {
-	if o == nil  {
-		var ret []string
-		return ret
-	}
-	return o.RestrictedCountries
-}
-
-// GetRestrictedCountriesOk returns a tuple with the RestrictedCountries field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetRestrictedCountriesOk() ([]string, bool) {
-	if o == nil || o.RestrictedCountries == nil {
-		return nil, false
-	}
-	return o.RestrictedCountries, true
-}
-
-// HasRestrictedCountries returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasRestrictedCountries() bool {
-	if o != nil && o.RestrictedCountries != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetRestrictedCountries gets a reference to the given []string and assigns it to the RestrictedCountries field.
-func (o *GetInventoryResponsePlatformListings) SetRestrictedCountries(v []string) {
-	o.RestrictedCountries = v
-}
-
-// GetAuctionExtendSeconds returns the AuctionExtendSeconds field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetAuctionExtendSeconds() float32 {
-	if o == nil || o.AuctionExtendSeconds.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.AuctionExtendSeconds.Get()
-}
-
-// GetAuctionExtendSecondsOk returns a tuple with the AuctionExtendSeconds field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetAuctionExtendSecondsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AuctionExtendSeconds.Get(), o.AuctionExtendSeconds.IsSet()
-}
-
-// HasAuctionExtendSeconds returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasAuctionExtendSeconds() bool {
-	if o != nil && o.AuctionExtendSeconds.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAuctionExtendSeconds gets a reference to the given NullableFloat32 and assigns it to the AuctionExtendSeconds field.
-func (o *GetInventoryResponsePlatformListings) SetAuctionExtendSeconds(v float32) {
-	o.AuctionExtendSeconds.Set(&v)
-}
-// SetAuctionExtendSecondsNil sets the value for AuctionExtendSeconds to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetAuctionExtendSecondsNil() {
-	o.AuctionExtendSeconds.Set(nil)
-}
-
-// UnsetAuctionExtendSeconds ensures that no value is present for AuctionExtendSeconds, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetAuctionExtendSeconds() {
-	o.AuctionExtendSeconds.Unset()
-}
-
-// GetAuthenticationProviderSlug returns the AuthenticationProviderSlug field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetAuthenticationProviderSlug() string {
-	if o == nil || o.AuthenticationProviderSlug.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.AuthenticationProviderSlug.Get()
-}
-
-// GetAuthenticationProviderSlugOk returns a tuple with the AuthenticationProviderSlug field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetAuthenticationProviderSlugOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AuthenticationProviderSlug.Get(), o.AuthenticationProviderSlug.IsSet()
-}
-
-// HasAuthenticationProviderSlug returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasAuthenticationProviderSlug() bool {
-	if o != nil && o.AuthenticationProviderSlug.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAuthenticationProviderSlug gets a reference to the given NullableString and assigns it to the AuthenticationProviderSlug field.
-func (o *GetInventoryResponsePlatformListings) SetAuthenticationProviderSlug(v string) {
-	o.AuthenticationProviderSlug.Set(&v)
-}
-// SetAuthenticationProviderSlugNil sets the value for AuthenticationProviderSlug to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetAuthenticationProviderSlugNil() {
-	o.AuthenticationProviderSlug.Set(nil)
-}
-
-// UnsetAuthenticationProviderSlug ensures that no value is present for AuthenticationProviderSlug, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetAuthenticationProviderSlug() {
-	o.AuthenticationProviderSlug.Unset()
-}
-
-// GetAuthenticationRequired returns the AuthenticationRequired field value
-func (o *GetInventoryResponsePlatformListings) GetAuthenticationRequired() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.AuthenticationRequired
-}
-
-// GetAuthenticationRequiredOk returns a tuple with the AuthenticationRequired field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetAuthenticationRequiredOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AuthenticationRequired, true
-}
-
-// SetAuthenticationRequired sets field value
-func (o *GetInventoryResponsePlatformListings) SetAuthenticationRequired(v bool) {
-	o.AuthenticationRequired = v
-}
-
-// GetHasVariants returns the HasVariants field value
-func (o *GetInventoryResponsePlatformListings) GetHasVariants() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.HasVariants
-}
-
-// GetHasVariantsOk returns a tuple with the HasVariants field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetHasVariantsOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.HasVariants, true
-}
-
-// SetHasVariants sets field value
-func (o *GetInventoryResponsePlatformListings) SetHasVariants(v bool) {
-	o.HasVariants = v
-}
-
-// GetCharityId returns the CharityId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetCharityId() string {
-	if o == nil || o.CharityId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.CharityId.Get()
-}
-
-// GetCharityIdOk returns a tuple with the CharityId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetCharityIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CharityId.Get(), o.CharityId.IsSet()
-}
-
-// HasCharityId returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasCharityId() bool {
-	if o != nil && o.CharityId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCharityId gets a reference to the given NullableString and assigns it to the CharityId field.
-func (o *GetInventoryResponsePlatformListings) SetCharityId(v string) {
-	o.CharityId.Set(&v)
-}
-// SetCharityIdNil sets the value for CharityId to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetCharityIdNil() {
-	o.CharityId.Set(nil)
-}
-
-// UnsetCharityId ensures that no value is present for CharityId, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetCharityId() {
-	o.CharityId.Unset()
-}
-
-// GetMinOrderQuantity returns the MinOrderQuantity field value
-func (o *GetInventoryResponsePlatformListings) GetMinOrderQuantity() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.MinOrderQuantity
-}
-
-// GetMinOrderQuantityOk returns a tuple with the MinOrderQuantity field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetMinOrderQuantityOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MinOrderQuantity, true
-}
-
-// SetMinOrderQuantity sets field value
-func (o *GetInventoryResponsePlatformListings) SetMinOrderQuantity(v float32) {
-	o.MinOrderQuantity = v
-}
-
-// GetWholesaleUnitPriceCents returns the WholesaleUnitPriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetWholesaleUnitPriceCents() float32 {
-	if o == nil || o.WholesaleUnitPriceCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.WholesaleUnitPriceCents.Get()
-}
-
-// GetWholesaleUnitPriceCentsOk returns a tuple with the WholesaleUnitPriceCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetWholesaleUnitPriceCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.WholesaleUnitPriceCents.Get(), o.WholesaleUnitPriceCents.IsSet()
-}
-
-// HasWholesaleUnitPriceCents returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasWholesaleUnitPriceCents() bool {
-	if o != nil && o.WholesaleUnitPriceCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetWholesaleUnitPriceCents gets a reference to the given NullableFloat32 and assigns it to the WholesaleUnitPriceCents field.
-func (o *GetInventoryResponsePlatformListings) SetWholesaleUnitPriceCents(v float32) {
-	o.WholesaleUnitPriceCents.Set(&v)
-}
-// SetWholesaleUnitPriceCentsNil sets the value for WholesaleUnitPriceCents to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetWholesaleUnitPriceCentsNil() {
-	o.WholesaleUnitPriceCents.Set(nil)
-}
-
-// UnsetWholesaleUnitPriceCents ensures that no value is present for WholesaleUnitPriceCents, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetWholesaleUnitPriceCents() {
-	o.WholesaleUnitPriceCents.Unset()
-}
-
-// GetWholesaleMinQuantity returns the WholesaleMinQuantity field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetWholesaleMinQuantity() float32 {
-	if o == nil || o.WholesaleMinQuantity.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.WholesaleMinQuantity.Get()
-}
-
-// GetWholesaleMinQuantityOk returns a tuple with the WholesaleMinQuantity field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetWholesaleMinQuantityOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.WholesaleMinQuantity.Get(), o.WholesaleMinQuantity.IsSet()
-}
-
-// HasWholesaleMinQuantity returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasWholesaleMinQuantity() bool {
-	if o != nil && o.WholesaleMinQuantity.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetWholesaleMinQuantity gets a reference to the given NullableFloat32 and assigns it to the WholesaleMinQuantity field.
-func (o *GetInventoryResponsePlatformListings) SetWholesaleMinQuantity(v float32) {
-	o.WholesaleMinQuantity.Set(&v)
-}
-// SetWholesaleMinQuantityNil sets the value for WholesaleMinQuantity to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetWholesaleMinQuantityNil() {
-	o.WholesaleMinQuantity.Set(nil)
-}
-
-// UnsetWholesaleMinQuantity ensures that no value is present for WholesaleMinQuantity, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetWholesaleMinQuantity() {
-	o.WholesaleMinQuantity.Unset()
-}
-
-// GetAuctionReserveCents returns the AuctionReserveCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetAuctionReserveCents() float32 {
-	if o == nil || o.AuctionReserveCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.AuctionReserveCents.Get()
-}
-
-// GetAuctionReserveCentsOk returns a tuple with the AuctionReserveCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetAuctionReserveCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AuctionReserveCents.Get(), o.AuctionReserveCents.IsSet()
-}
-
-// HasAuctionReserveCents returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasAuctionReserveCents() bool {
-	if o != nil && o.AuctionReserveCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAuctionReserveCents gets a reference to the given NullableFloat32 and assigns it to the AuctionReserveCents field.
-func (o *GetInventoryResponsePlatformListings) SetAuctionReserveCents(v float32) {
-	o.AuctionReserveCents.Set(&v)
-}
-// SetAuctionReserveCentsNil sets the value for AuctionReserveCents to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetAuctionReserveCentsNil() {
-	o.AuctionReserveCents.Set(nil)
-}
-
-// UnsetAuctionReserveCents ensures that no value is present for AuctionReserveCents, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetAuctionReserveCents() {
-	o.AuctionReserveCents.Unset()
-}
-
-// GetIsGtc returns the IsGtc field value
-func (o *GetInventoryResponsePlatformListings) GetIsGtc() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.IsGtc
-}
-
-// GetIsGtcOk returns a tuple with the IsGtc field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetIsGtcOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.IsGtc, true
-}
-
-// SetIsGtc sets field value
-func (o *GetInventoryResponsePlatformListings) SetIsGtc(v bool) {
-	o.IsGtc = v
-}
-
-// GetHandlingTimeDays returns the HandlingTimeDays field value
-func (o *GetInventoryResponsePlatformListings) GetHandlingTimeDays() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.HandlingTimeDays
-}
-
-// GetHandlingTimeDaysOk returns a tuple with the HandlingTimeDays field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListings) GetHandlingTimeDaysOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.HandlingTimeDays, true
-}
-
-// SetHandlingTimeDays sets field value
-func (o *GetInventoryResponsePlatformListings) SetHandlingTimeDays(v float32) {
-	o.HandlingTimeDays = v
-}
-
-// GetItemLocation returns the ItemLocation field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetItemLocation() string {
-	if o == nil || o.ItemLocation.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ItemLocation.Get()
-}
-
-// GetItemLocationOk returns a tuple with the ItemLocation field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetItemLocationOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ItemLocation.Get(), o.ItemLocation.IsSet()
-}
-
-// HasItemLocation returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasItemLocation() bool {
-	if o != nil && o.ItemLocation.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetItemLocation gets a reference to the given NullableString and assigns it to the ItemLocation field.
-func (o *GetInventoryResponsePlatformListings) SetItemLocation(v string) {
-	o.ItemLocation.Set(&v)
-}
-// SetItemLocationNil sets the value for ItemLocation to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetItemLocationNil() {
-	o.ItemLocation.Set(nil)
-}
-
-// UnsetItemLocation ensures that no value is present for ItemLocation, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetItemLocation() {
-	o.ItemLocation.Unset()
-}
-
-// GetItemLocationZip returns the ItemLocationZip field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetItemLocationZip() string {
-	if o == nil || o.ItemLocationZip.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ItemLocationZip.Get()
-}
-
-// GetItemLocationZipOk returns a tuple with the ItemLocationZip field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetItemLocationZipOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ItemLocationZip.Get(), o.ItemLocationZip.IsSet()
-}
-
-// HasItemLocationZip returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasItemLocationZip() bool {
-	if o != nil && o.ItemLocationZip.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetItemLocationZip gets a reference to the given NullableString and assigns it to the ItemLocationZip field.
-func (o *GetInventoryResponsePlatformListings) SetItemLocationZip(v string) {
-	o.ItemLocationZip.Set(&v)
-}
-// SetItemLocationZipNil sets the value for ItemLocationZip to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetItemLocationZipNil() {
-	o.ItemLocationZip.Set(nil)
-}
-
-// UnsetItemLocationZip ensures that no value is present for ItemLocationZip, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetItemLocationZip() {
-	o.ItemLocationZip.Unset()
-}
-
-// GetItemLocationCountry returns the ItemLocationCountry field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetItemLocationCountry() string {
-	if o == nil || o.ItemLocationCountry.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ItemLocationCountry.Get()
-}
-
-// GetItemLocationCountryOk returns a tuple with the ItemLocationCountry field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetItemLocationCountryOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ItemLocationCountry.Get(), o.ItemLocationCountry.IsSet()
-}
-
-// HasItemLocationCountry returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasItemLocationCountry() bool {
-	if o != nil && o.ItemLocationCountry.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetItemLocationCountry gets a reference to the given NullableString and assigns it to the ItemLocationCountry field.
-func (o *GetInventoryResponsePlatformListings) SetItemLocationCountry(v string) {
-	o.ItemLocationCountry.Set(&v)
-}
-// SetItemLocationCountryNil sets the value for ItemLocationCountry to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetItemLocationCountryNil() {
-	o.ItemLocationCountry.Set(nil)
-}
-
-// UnsetItemLocationCountry ensures that no value is present for ItemLocationCountry, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetItemLocationCountry() {
-	o.ItemLocationCountry.Unset()
-}
-
-// GetDeclaredShippingCost returns the DeclaredShippingCost field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetDeclaredShippingCost() string {
-	if o == nil || o.DeclaredShippingCost.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DeclaredShippingCost.Get()
-}
-
-// GetDeclaredShippingCostOk returns a tuple with the DeclaredShippingCost field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetDeclaredShippingCostOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DeclaredShippingCost.Get(), o.DeclaredShippingCost.IsSet()
-}
-
-// HasDeclaredShippingCost returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasDeclaredShippingCost() bool {
-	if o != nil && o.DeclaredShippingCost.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDeclaredShippingCost gets a reference to the given NullableString and assigns it to the DeclaredShippingCost field.
-func (o *GetInventoryResponsePlatformListings) SetDeclaredShippingCost(v string) {
-	o.DeclaredShippingCost.Set(&v)
-}
-// SetDeclaredShippingCostNil sets the value for DeclaredShippingCost to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetDeclaredShippingCostNil() {
-	o.DeclaredShippingCost.Set(nil)
-}
-
-// UnsetDeclaredShippingCost ensures that no value is present for DeclaredShippingCost, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetDeclaredShippingCost() {
-	o.DeclaredShippingCost.Unset()
-}
-
-// GetReturnPolicyText returns the ReturnPolicyText field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetReturnPolicyText() string {
-	if o == nil || o.ReturnPolicyText.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ReturnPolicyText.Get()
-}
-
-// GetReturnPolicyTextOk returns a tuple with the ReturnPolicyText field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetReturnPolicyTextOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ReturnPolicyText.Get(), o.ReturnPolicyText.IsSet()
-}
-
-// HasReturnPolicyText returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasReturnPolicyText() bool {
-	if o != nil && o.ReturnPolicyText.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetReturnPolicyText gets a reference to the given NullableString and assigns it to the ReturnPolicyText field.
-func (o *GetInventoryResponsePlatformListings) SetReturnPolicyText(v string) {
-	o.ReturnPolicyText.Set(&v)
-}
-// SetReturnPolicyTextNil sets the value for ReturnPolicyText to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetReturnPolicyTextNil() {
-	o.ReturnPolicyText.Set(nil)
-}
-
-// UnsetReturnPolicyText ensures that no value is present for ReturnPolicyText, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetReturnPolicyText() {
-	o.ReturnPolicyText.Unset()
-}
-
-// GetLastDriftCheckedAt returns the LastDriftCheckedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetLastDriftCheckedAt() time.Time {
-	if o == nil || o.LastDriftCheckedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.LastDriftCheckedAt.Get()
-}
-
-// GetLastDriftCheckedAtOk returns a tuple with the LastDriftCheckedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetLastDriftCheckedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastDriftCheckedAt.Get(), o.LastDriftCheckedAt.IsSet()
-}
-
-// HasLastDriftCheckedAt returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasLastDriftCheckedAt() bool {
-	if o != nil && o.LastDriftCheckedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastDriftCheckedAt gets a reference to the given NullableTime and assigns it to the LastDriftCheckedAt field.
-func (o *GetInventoryResponsePlatformListings) SetLastDriftCheckedAt(v time.Time) {
-	o.LastDriftCheckedAt.Set(&v)
-}
-// SetLastDriftCheckedAtNil sets the value for LastDriftCheckedAt to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetLastDriftCheckedAtNil() {
-	o.LastDriftCheckedAt.Set(nil)
-}
-
-// UnsetLastDriftCheckedAt ensures that no value is present for LastDriftCheckedAt, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetLastDriftCheckedAt() {
-	o.LastDriftCheckedAt.Unset()
-}
-
-// GetWeb3OrderId returns the Web3OrderId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListings) GetWeb3OrderId() string {
-	if o == nil || o.Web3OrderId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Web3OrderId.Get()
-}
-
-// GetWeb3OrderIdOk returns a tuple with the Web3OrderId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListings) GetWeb3OrderIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Web3OrderId.Get(), o.Web3OrderId.IsSet()
-}
-
-// HasWeb3OrderId returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListings) HasWeb3OrderId() bool {
-	if o != nil && o.Web3OrderId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetWeb3OrderId gets a reference to the given NullableString and assigns it to the Web3OrderId field.
-func (o *GetInventoryResponsePlatformListings) SetWeb3OrderId(v string) {
-	o.Web3OrderId.Set(&v)
-}
-// SetWeb3OrderIdNil sets the value for Web3OrderId to be an explicit nil
-func (o *GetInventoryResponsePlatformListings) SetWeb3OrderIdNil() {
-	o.Web3OrderId.Set(nil)
-}
-
-// UnsetWeb3OrderId ensures that no value is present for Web3OrderId, not even an explicit nil
-func (o *GetInventoryResponsePlatformListings) UnsetWeb3OrderId() {
-	o.Web3OrderId.Unset()
-}
-
-func (o GetInventoryResponsePlatformListings) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["userId"] = o.UserId
-	}
-	if true {
-		toSerialize["platform"] = o.Platform
-	}
-	if true {
-		toSerialize["accountSlot"] = o.AccountSlot
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if o.MarketplaceId.IsSet() {
-		toSerialize["marketplaceId"] = o.MarketplaceId.Get()
-	}
-	if o.Currency.IsSet() {
-		toSerialize["currency"] = o.Currency.Get()
-	}
-	if o.StorefrontId.IsSet() {
-		toSerialize["storefrontId"] = o.StorefrontId.Get()
-	}
-	if o.PlatformConnectionId.IsSet() {
-		toSerialize["platformConnectionId"] = o.PlatformConnectionId.Get()
-	}
-	if true {
-		toSerialize["origin"] = o.Origin
-	}
-	if true {
-		toSerialize["views"] = o.Views
-	}
-	if true {
-		toSerialize["favorites"] = o.Favorites
-	}
-	if true {
-		toSerialize["quantity"] = o.Quantity
-	}
-	if o.InventoryItemId.IsSet() {
-		toSerialize["inventoryItemId"] = o.InventoryItemId.Get()
-	}
-	if o.DelistedAt.IsSet() {
-		toSerialize["delistedAt"] = o.DelistedAt.Get()
-	}
-	if o.SoldAt.IsSet() {
-		toSerialize["soldAt"] = o.SoldAt.Get()
-	}
-	if true {
-		toSerialize["listingId"] = o.ListingId
-	}
-	if true {
-		toSerialize["platformListingId"] = o.PlatformListingId
-	}
-	if o.PlatformListingUrl.IsSet() {
-		toSerialize["platformListingUrl"] = o.PlatformListingUrl.Get()
-	}
-	if true {
-		toSerialize["stockLocation"] = o.StockLocation
-	}
-	if o.ListedAt.IsSet() {
-		toSerialize["listedAt"] = o.ListedAt.Get()
-	}
-	if o.SharedAt.IsSet() {
-		toSerialize["sharedAt"] = o.SharedAt.Get()
-	}
-	if o.DelistReason.IsSet() {
-		toSerialize["delistReason"] = o.DelistReason.Get()
-	}
-	if o.LastCheckedAt.IsSet() {
-		toSerialize["lastCheckedAt"] = o.LastCheckedAt.Get()
-	}
-	if true {
-		toSerialize["commentsCount"] = o.CommentsCount
-	}
-	if o.Impressions.IsSet() {
-		toSerialize["impressions"] = o.Impressions.Get()
-	}
-	if o.CtrBps.IsSet() {
-		toSerialize["ctrBps"] = o.CtrBps.Get()
-	}
-	if o.ViewsSemantics.IsSet() {
-		toSerialize["viewsSemantics"] = o.ViewsSemantics.Get()
-	}
-	if o.LastStatsSyncedAt.IsSet() {
-		toSerialize["lastStatsSyncedAt"] = o.LastStatsSyncedAt.Get()
-	}
-	if o.ErrorMessage.IsSet() {
-		toSerialize["errorMessage"] = o.ErrorMessage.Get()
-	}
-	if o.DelistRequestedAt.IsSet() {
-		toSerialize["delistRequestedAt"] = o.DelistRequestedAt.Get()
-	}
-	if o.DelistRequestedReason.IsSet() {
-		toSerialize["delistRequestedReason"] = o.DelistRequestedReason.Get()
-	}
-	if o.DelistFailedAt.IsSet() {
-		toSerialize["delistFailedAt"] = o.DelistFailedAt.Get()
-	}
-	if o.DelistError.IsSet() {
-		toSerialize["delistError"] = o.DelistError.Get()
-	}
-	if o.DelistErrorCode.IsSet() {
-		toSerialize["delistErrorCode"] = o.DelistErrorCode.Get()
-	}
-	if o.ListedPrice.IsSet() {
-		toSerialize["listedPrice"] = o.ListedPrice.Get()
-	}
-	if o.CrosslyPriceUsdCents.IsSet() {
-		toSerialize["crosslyPriceUsdCents"] = o.CrosslyPriceUsdCents.Get()
-	}
-	if o.CrosslyPriceFxAsOf.IsSet() {
-		toSerialize["crosslyPriceFxAsOf"] = o.CrosslyPriceFxAsOf.Get()
-	}
-	if o.BundlePromo.IsSet() {
-		toSerialize["bundlePromo"] = o.BundlePromo.Get()
-	}
-	if o.Hashtags != nil {
-		toSerialize["hashtags"] = o.Hashtags
-	}
-	if true {
-		toSerialize["isDraft"] = o.IsDraft
-	}
-	if o.ScheduledPublishAt.IsSet() {
-		toSerialize["scheduledPublishAt"] = o.ScheduledPublishAt.Get()
-	}
-	if true {
-		toSerialize["isDutchAuction"] = o.IsDutchAuction
-	}
-	if o.DutchStartCents.IsSet() {
-		toSerialize["dutchStartCents"] = o.DutchStartCents.Get()
-	}
-	if o.DutchFloorCents.IsSet() {
-		toSerialize["dutchFloorCents"] = o.DutchFloorCents.Get()
-	}
-	if o.DutchEndsAt.IsSet() {
-		toSerialize["dutchEndsAt"] = o.DutchEndsAt.Get()
-	}
-	if true {
-		toSerialize["isPreOrder"] = o.IsPreOrder
-	}
-	if o.ExpectedShipBy.IsSet() {
-		toSerialize["expectedShipBy"] = o.ExpectedShipBy.Get()
-	}
-	if o.PreorderDepositPercentBps.IsSet() {
-		toSerialize["preorderDepositPercentBps"] = o.PreorderDepositPercentBps.Get()
-	}
-	if o.BoostedAt.IsSet() {
-		toSerialize["boostedAt"] = o.BoostedAt.Get()
-	}
-	if o.ImageCaption.IsSet() {
-		toSerialize["imageCaption"] = o.ImageCaption.Get()
-	}
-	if o.DurationDays.IsSet() {
-		toSerialize["durationDays"] = o.DurationDays.Get()
-	}
-	if o.EndsAt.IsSet() {
-		toSerialize["endsAt"] = o.EndsAt.Get()
-	}
-	if true {
-		toSerialize["bestOfferEnabled"] = o.BestOfferEnabled
-	}
-	if o.BestOfferAutoAcceptCents.IsSet() {
-		toSerialize["bestOfferAutoAcceptCents"] = o.BestOfferAutoAcceptCents.Get()
-	}
-	if o.BestOfferAutoDeclineCents.IsSet() {
-		toSerialize["bestOfferAutoDeclineCents"] = o.BestOfferAutoDeclineCents.Get()
-	}
-	if o.AestheticTags != nil {
-		toSerialize["aestheticTags"] = o.AestheticTags
-	}
-	if o.Personalization.IsSet() {
-		toSerialize["personalization"] = o.Personalization.Get()
-	}
-	if o.TryDays.IsSet() {
-		toSerialize["tryDays"] = o.TryDays.Get()
-	}
-	if o.TryFeeCents.IsSet() {
-		toSerialize["tryFeeCents"] = o.TryFeeCents.Get()
-	}
-	if o.SubscribeDiscountBps.IsSet() {
-		toSerialize["subscribeDiscountBps"] = o.SubscribeDiscountBps.Get()
-	}
-	if o.Measurements.IsSet() {
-		toSerialize["measurements"] = o.Measurements.Get()
-	}
-	if true {
-		toSerialize["allowsLocalPickup"] = o.AllowsLocalPickup
-	}
-	if o.PickupRadiusMiles.IsSet() {
-		toSerialize["pickupRadiusMiles"] = o.PickupRadiusMiles.Get()
-	}
-	if o.PickupLat.IsSet() {
-		toSerialize["pickupLat"] = o.PickupLat.Get()
-	}
-	if o.PickupLng.IsSet() {
-		toSerialize["pickupLng"] = o.PickupLng.Get()
-	}
-	if o.RefurbishedTier.IsSet() {
-		toSerialize["refurbishedTier"] = o.RefurbishedTier.Get()
-	}
-	if o.RefurbWarrantyMonths.IsSet() {
-		toSerialize["refurbWarrantyMonths"] = o.RefurbWarrantyMonths.Get()
-	}
-	if o.RefurbBatteryPct.IsSet() {
-		toSerialize["refurbBatteryPct"] = o.RefurbBatteryPct.Get()
-	}
-	if o.CharitySlug.IsSet() {
-		toSerialize["charitySlug"] = o.CharitySlug.Get()
-	}
-	if o.CharityPercentBps.IsSet() {
-		toSerialize["charityPercentBps"] = o.CharityPercentBps.Get()
-	}
-	if o.CrosslyReturnPolicyId.IsSet() {
-		toSerialize["crosslyReturnPolicyId"] = o.CrosslyReturnPolicyId.Get()
-	}
-	if o.CrosslyShippingPolicyId.IsSet() {
-		toSerialize["crosslyShippingPolicyId"] = o.CrosslyShippingPolicyId.Get()
-	}
-	if o.CrosslyPaymentPolicyId.IsSet() {
-		toSerialize["crosslyPaymentPolicyId"] = o.CrosslyPaymentPolicyId.Get()
-	}
-	if o.RetailPriceCents.IsSet() {
-		toSerialize["retailPriceCents"] = o.RetailPriceCents.Get()
-	}
-	if o.RestrictedCountries != nil {
-		toSerialize["restrictedCountries"] = o.RestrictedCountries
-	}
-	if o.AuctionExtendSeconds.IsSet() {
-		toSerialize["auctionExtendSeconds"] = o.AuctionExtendSeconds.Get()
-	}
-	if o.AuthenticationProviderSlug.IsSet() {
-		toSerialize["authenticationProviderSlug"] = o.AuthenticationProviderSlug.Get()
-	}
-	if true {
-		toSerialize["authenticationRequired"] = o.AuthenticationRequired
-	}
-	if true {
-		toSerialize["hasVariants"] = o.HasVariants
-	}
-	if o.CharityId.IsSet() {
-		toSerialize["charityId"] = o.CharityId.Get()
-	}
-	if true {
-		toSerialize["minOrderQuantity"] = o.MinOrderQuantity
-	}
-	if o.WholesaleUnitPriceCents.IsSet() {
-		toSerialize["wholesaleUnitPriceCents"] = o.WholesaleUnitPriceCents.Get()
-	}
-	if o.WholesaleMinQuantity.IsSet() {
-		toSerialize["wholesaleMinQuantity"] = o.WholesaleMinQuantity.Get()
-	}
-	if o.AuctionReserveCents.IsSet() {
-		toSerialize["auctionReserveCents"] = o.AuctionReserveCents.Get()
-	}
-	if true {
-		toSerialize["isGtc"] = o.IsGtc
-	}
-	if true {
-		toSerialize["handlingTimeDays"] = o.HandlingTimeDays
-	}
-	if o.ItemLocation.IsSet() {
-		toSerialize["itemLocation"] = o.ItemLocation.Get()
-	}
-	if o.ItemLocationZip.IsSet() {
-		toSerialize["itemLocationZip"] = o.ItemLocationZip.Get()
-	}
-	if o.ItemLocationCountry.IsSet() {
-		toSerialize["itemLocationCountry"] = o.ItemLocationCountry.Get()
-	}
-	if o.DeclaredShippingCost.IsSet() {
-		toSerialize["declaredShippingCost"] = o.DeclaredShippingCost.Get()
-	}
-	if o.ReturnPolicyText.IsSet() {
-		toSerialize["returnPolicyText"] = o.ReturnPolicyText.Get()
-	}
-	if o.LastDriftCheckedAt.IsSet() {
-		toSerialize["lastDriftCheckedAt"] = o.LastDriftCheckedAt.Get()
-	}
-	if o.Web3OrderId.IsSet() {
-		toSerialize["web3OrderId"] = o.Web3OrderId.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetInventoryResponsePlatformListings struct {
-	value *GetInventoryResponsePlatformListings
-	isSet bool
-}
-
-func (v NullableGetInventoryResponsePlatformListings) Get() *GetInventoryResponsePlatformListings {
-	return v.value
-}
-
-func (v *NullableGetInventoryResponsePlatformListings) Set(val *GetInventoryResponsePlatformListings) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetInventoryResponsePlatformListings) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetInventoryResponsePlatformListings) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetInventoryResponsePlatformListings(val *GetInventoryResponsePlatformListings) *NullableGetInventoryResponsePlatformListings {
-	return &NullableGetInventoryResponsePlatformListings{value: val, isSet: true}
-}
-
-func (v NullableGetInventoryResponsePlatformListings) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetInventoryResponsePlatformListings) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetInventoryResponsePlatformListingsBundlePromo struct for GetInventoryResponsePlatformListingsBundlePromo
-type GetInventoryResponsePlatformListingsBundlePromo struct {
-	ItemsRequired float32 `json:"itemsRequired"`
-	PercentOff float32 `json:"percentOff"`
-	Mode string `json:"mode"`
-	BasePriceCents NullableFloat32 `json:"basePriceCents,omitempty"`
-	PromoPriceCents NullableFloat32 `json:"promoPriceCents,omitempty"`
-	WorkflowId NullableString `json:"workflowId,omitempty"`
-	WorkflowRunId NullableString `json:"workflowRunId,omitempty"`
-	AppliedAt string `json:"appliedAt"`
-}
-
-// NewGetInventoryResponsePlatformListingsBundlePromo instantiates a new GetInventoryResponsePlatformListingsBundlePromo object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetInventoryResponsePlatformListingsBundlePromo(itemsRequired float32, percentOff float32, mode string, appliedAt string) *GetInventoryResponsePlatformListingsBundlePromo {
-	this := GetInventoryResponsePlatformListingsBundlePromo{}
-	this.ItemsRequired = itemsRequired
-	this.PercentOff = percentOff
-	this.Mode = mode
-	this.AppliedAt = appliedAt
-	return &this
-}
-
-// NewGetInventoryResponsePlatformListingsBundlePromoWithDefaults instantiates a new GetInventoryResponsePlatformListingsBundlePromo object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetInventoryResponsePlatformListingsBundlePromoWithDefaults() *GetInventoryResponsePlatformListingsBundlePromo {
-	this := GetInventoryResponsePlatformListingsBundlePromo{}
-	return &this
-}
-
-// GetItemsRequired returns the ItemsRequired field value
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetItemsRequired() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ItemsRequired
-}
-
-// GetItemsRequiredOk returns a tuple with the ItemsRequired field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetItemsRequiredOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ItemsRequired, true
-}
-
-// SetItemsRequired sets field value
-func (o *GetInventoryResponsePlatformListingsBundlePromo) SetItemsRequired(v float32) {
-	o.ItemsRequired = v
-}
-
-// GetPercentOff returns the PercentOff field value
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetPercentOff() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.PercentOff
-}
-
-// GetPercentOffOk returns a tuple with the PercentOff field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetPercentOffOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PercentOff, true
-}
-
-// SetPercentOff sets field value
-func (o *GetInventoryResponsePlatformListingsBundlePromo) SetPercentOff(v float32) {
-	o.PercentOff = v
-}
-
-// GetMode returns the Mode field value
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetMode() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Mode
-}
-
-// GetModeOk returns a tuple with the Mode field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetModeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Mode, true
-}
-
-// SetMode sets field value
-func (o *GetInventoryResponsePlatformListingsBundlePromo) SetMode(v string) {
-	o.Mode = v
-}
-
-// GetBasePriceCents returns the BasePriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetBasePriceCents() float32 {
-	if o == nil || o.BasePriceCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.BasePriceCents.Get()
-}
-
-// GetBasePriceCentsOk returns a tuple with the BasePriceCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetBasePriceCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.BasePriceCents.Get(), o.BasePriceCents.IsSet()
-}
-
-// HasBasePriceCents returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListingsBundlePromo) HasBasePriceCents() bool {
-	if o != nil && o.BasePriceCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetBasePriceCents gets a reference to the given NullableFloat32 and assigns it to the BasePriceCents field.
-func (o *GetInventoryResponsePlatformListingsBundlePromo) SetBasePriceCents(v float32) {
-	o.BasePriceCents.Set(&v)
-}
-// SetBasePriceCentsNil sets the value for BasePriceCents to be an explicit nil
-func (o *GetInventoryResponsePlatformListingsBundlePromo) SetBasePriceCentsNil() {
-	o.BasePriceCents.Set(nil)
-}
-
-// UnsetBasePriceCents ensures that no value is present for BasePriceCents, not even an explicit nil
-func (o *GetInventoryResponsePlatformListingsBundlePromo) UnsetBasePriceCents() {
-	o.BasePriceCents.Unset()
-}
-
-// GetPromoPriceCents returns the PromoPriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetPromoPriceCents() float32 {
-	if o == nil || o.PromoPriceCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.PromoPriceCents.Get()
-}
-
-// GetPromoPriceCentsOk returns a tuple with the PromoPriceCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetPromoPriceCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PromoPriceCents.Get(), o.PromoPriceCents.IsSet()
-}
-
-// HasPromoPriceCents returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListingsBundlePromo) HasPromoPriceCents() bool {
-	if o != nil && o.PromoPriceCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPromoPriceCents gets a reference to the given NullableFloat32 and assigns it to the PromoPriceCents field.
-func (o *GetInventoryResponsePlatformListingsBundlePromo) SetPromoPriceCents(v float32) {
-	o.PromoPriceCents.Set(&v)
-}
-// SetPromoPriceCentsNil sets the value for PromoPriceCents to be an explicit nil
-func (o *GetInventoryResponsePlatformListingsBundlePromo) SetPromoPriceCentsNil() {
-	o.PromoPriceCents.Set(nil)
-}
-
-// UnsetPromoPriceCents ensures that no value is present for PromoPriceCents, not even an explicit nil
-func (o *GetInventoryResponsePlatformListingsBundlePromo) UnsetPromoPriceCents() {
-	o.PromoPriceCents.Unset()
-}
-
-// GetWorkflowId returns the WorkflowId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetWorkflowId() string {
-	if o == nil || o.WorkflowId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.WorkflowId.Get()
-}
-
-// GetWorkflowIdOk returns a tuple with the WorkflowId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetWorkflowIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.WorkflowId.Get(), o.WorkflowId.IsSet()
-}
-
-// HasWorkflowId returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListingsBundlePromo) HasWorkflowId() bool {
-	if o != nil && o.WorkflowId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetWorkflowId gets a reference to the given NullableString and assigns it to the WorkflowId field.
-func (o *GetInventoryResponsePlatformListingsBundlePromo) SetWorkflowId(v string) {
-	o.WorkflowId.Set(&v)
-}
-// SetWorkflowIdNil sets the value for WorkflowId to be an explicit nil
-func (o *GetInventoryResponsePlatformListingsBundlePromo) SetWorkflowIdNil() {
-	o.WorkflowId.Set(nil)
-}
-
-// UnsetWorkflowId ensures that no value is present for WorkflowId, not even an explicit nil
-func (o *GetInventoryResponsePlatformListingsBundlePromo) UnsetWorkflowId() {
-	o.WorkflowId.Unset()
-}
-
-// GetWorkflowRunId returns the WorkflowRunId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetWorkflowRunId() string {
-	if o == nil || o.WorkflowRunId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.WorkflowRunId.Get()
-}
-
-// GetWorkflowRunIdOk returns a tuple with the WorkflowRunId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetWorkflowRunIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.WorkflowRunId.Get(), o.WorkflowRunId.IsSet()
-}
-
-// HasWorkflowRunId returns a boolean if a field has been set.
-func (o *GetInventoryResponsePlatformListingsBundlePromo) HasWorkflowRunId() bool {
-	if o != nil && o.WorkflowRunId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetWorkflowRunId gets a reference to the given NullableString and assigns it to the WorkflowRunId field.
-func (o *GetInventoryResponsePlatformListingsBundlePromo) SetWorkflowRunId(v string) {
-	o.WorkflowRunId.Set(&v)
-}
-// SetWorkflowRunIdNil sets the value for WorkflowRunId to be an explicit nil
-func (o *GetInventoryResponsePlatformListingsBundlePromo) SetWorkflowRunIdNil() {
-	o.WorkflowRunId.Set(nil)
-}
-
-// UnsetWorkflowRunId ensures that no value is present for WorkflowRunId, not even an explicit nil
-func (o *GetInventoryResponsePlatformListingsBundlePromo) UnsetWorkflowRunId() {
-	o.WorkflowRunId.Unset()
-}
-
-// GetAppliedAt returns the AppliedAt field value
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetAppliedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.AppliedAt
-}
-
-// GetAppliedAtOk returns a tuple with the AppliedAt field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListingsBundlePromo) GetAppliedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AppliedAt, true
-}
-
-// SetAppliedAt sets field value
-func (o *GetInventoryResponsePlatformListingsBundlePromo) SetAppliedAt(v string) {
-	o.AppliedAt = v
-}
-
-func (o GetInventoryResponsePlatformListingsBundlePromo) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["itemsRequired"] = o.ItemsRequired
-	}
-	if true {
-		toSerialize["percentOff"] = o.PercentOff
-	}
-	if true {
-		toSerialize["mode"] = o.Mode
-	}
-	if o.BasePriceCents.IsSet() {
-		toSerialize["basePriceCents"] = o.BasePriceCents.Get()
-	}
-	if o.PromoPriceCents.IsSet() {
-		toSerialize["promoPriceCents"] = o.PromoPriceCents.Get()
-	}
-	if o.WorkflowId.IsSet() {
-		toSerialize["workflowId"] = o.WorkflowId.Get()
-	}
-	if o.WorkflowRunId.IsSet() {
-		toSerialize["workflowRunId"] = o.WorkflowRunId.Get()
-	}
-	if true {
-		toSerialize["appliedAt"] = o.AppliedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetInventoryResponsePlatformListingsBundlePromo struct {
-	value *GetInventoryResponsePlatformListingsBundlePromo
-	isSet bool
-}
-
-func (v NullableGetInventoryResponsePlatformListingsBundlePromo) Get() *GetInventoryResponsePlatformListingsBundlePromo {
-	return v.value
-}
-
-func (v *NullableGetInventoryResponsePlatformListingsBundlePromo) Set(val *GetInventoryResponsePlatformListingsBundlePromo) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetInventoryResponsePlatformListingsBundlePromo) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetInventoryResponsePlatformListingsBundlePromo) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetInventoryResponsePlatformListingsBundlePromo(val *GetInventoryResponsePlatformListingsBundlePromo) *NullableGetInventoryResponsePlatformListingsBundlePromo {
-	return &NullableGetInventoryResponsePlatformListingsBundlePromo{value: val, isSet: true}
-}
-
-func (v NullableGetInventoryResponsePlatformListingsBundlePromo) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetInventoryResponsePlatformListingsBundlePromo) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetInventoryResponsePlatformListingsMeasurements struct for GetInventoryResponsePlatformListingsMeasurements
-type GetInventoryResponsePlatformListingsMeasurements struct {
-	Kind string `json:"kind"`
-	Values map[string]interface{} `json:"values"`
-}
-
-// NewGetInventoryResponsePlatformListingsMeasurements instantiates a new GetInventoryResponsePlatformListingsMeasurements object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetInventoryResponsePlatformListingsMeasurements(kind string, values map[string]interface{}) *GetInventoryResponsePlatformListingsMeasurements {
-	this := GetInventoryResponsePlatformListingsMeasurements{}
-	this.Kind = kind
-	this.Values = values
-	return &this
-}
-
-// NewGetInventoryResponsePlatformListingsMeasurementsWithDefaults instantiates a new GetInventoryResponsePlatformListingsMeasurements object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetInventoryResponsePlatformListingsMeasurementsWithDefaults() *GetInventoryResponsePlatformListingsMeasurements {
-	this := GetInventoryResponsePlatformListingsMeasurements{}
-	return &this
-}
-
-// GetKind returns the Kind field value
-func (o *GetInventoryResponsePlatformListingsMeasurements) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListingsMeasurements) GetKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *GetInventoryResponsePlatformListingsMeasurements) SetKind(v string) {
-	o.Kind = v
-}
-
-// GetValues returns the Values field value
-func (o *GetInventoryResponsePlatformListingsMeasurements) GetValues() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.Values
-}
-
-// GetValuesOk returns a tuple with the Values field value
-// and a boolean to check if the value has been set.
-func (o *GetInventoryResponsePlatformListingsMeasurements) GetValuesOk() (map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Values, true
-}
-
-// SetValues sets field value
-func (o *GetInventoryResponsePlatformListingsMeasurements) SetValues(v map[string]interface{}) {
-	o.Values = v
-}
-
-func (o GetInventoryResponsePlatformListingsMeasurements) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["kind"] = o.Kind
-	}
-	if true {
-		toSerialize["values"] = o.Values
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetInventoryResponsePlatformListingsMeasurements struct {
-	value *GetInventoryResponsePlatformListingsMeasurements
-	isSet bool
-}
-
-func (v NullableGetInventoryResponsePlatformListingsMeasurements) Get() *GetInventoryResponsePlatformListingsMeasurements {
-	return v.value
-}
-
-func (v *NullableGetInventoryResponsePlatformListingsMeasurements) Set(val *GetInventoryResponsePlatformListingsMeasurements) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetInventoryResponsePlatformListingsMeasurements) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetInventoryResponsePlatformListingsMeasurements) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetInventoryResponsePlatformListingsMeasurements(val *GetInventoryResponsePlatformListingsMeasurements) *NullableGetInventoryResponsePlatformListingsMeasurements {
-	return &NullableGetInventoryResponsePlatformListingsMeasurements{value: val, isSet: true}
-}
-
-func (v NullableGetInventoryResponsePlatformListingsMeasurements) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetInventoryResponsePlatformListingsMeasurements) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

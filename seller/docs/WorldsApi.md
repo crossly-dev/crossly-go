@@ -2769,7 +2769,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldParentalChildrenUnlink
 
-> CreateWorldParentalChildrenUnlinkResponse CreateWorldParentalChildrenUnlink(ctx, childId).CreateWorldParentalChildrenUnlinkRequest(createWorldParentalChildrenUnlinkRequest).Execute()
+> DeleteDiscordResponse CreateWorldParentalChildrenUnlink(ctx, childId).CreateWorldParentalChildrenUnlinkRequest(createWorldParentalChildrenUnlinkRequest).Execute()
 
 Remove the parent link (and its limits) with your PIN: { pin }.
 
@@ -2796,7 +2796,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldParentalChildrenUnlink``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `CreateWorldParentalChildrenUnlink`: CreateWorldParentalChildrenUnlinkResponse
+    // response from `CreateWorldParentalChildrenUnlink`: DeleteDiscordResponse
     fmt.Fprintf(os.Stdout, "Response from `WorldsApi.CreateWorldParentalChildrenUnlink`: %v\n", resp)
 }
 ```
@@ -2821,7 +2821,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateWorldParentalChildrenUnlinkResponse**
+**DeleteDiscordResponse**
 
 ### Authorization
 
@@ -4434,7 +4434,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: text/csv, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to README]](../README.md)
@@ -6434,7 +6434,7 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
-    includeEnded := "includeEnded_example" // string |  (optional)
+    includeEnded := true // bool |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -6464,7 +6464,7 @@ Other parameters are passed through a pointer to a apiListWorldExperienceEventsR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **includeEnded** | **string** |  | 
+ **includeEnded** | **bool** |  | 
 
 ### Return type
 

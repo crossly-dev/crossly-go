@@ -202,7 +202,7 @@ Name | Type | Description  | Notes
 
 ## UpdatePriceRule
 
-> ListPriceRulesItem UpdatePriceRule(ctx).Execute()
+> ListPriceRulesItem UpdatePriceRule(ctx).UpdatePriceRuleRequest(updatePriceRuleRequest).Execute()
 
 Create or replace the price rule for a platform (and optional account / category).
 
@@ -219,10 +219,11 @@ import (
 )
 
 func main() {
+    updatePriceRuleRequest := *openapiclient.NewUpdatePriceRuleRequest("Platform_example") // UpdatePriceRuleRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.PriceRulesApi.UpdatePriceRule(context.Background()).Execute()
+    resp, r, err := apiClient.PriceRulesApi.UpdatePriceRule(context.Background()).UpdatePriceRuleRequest(updatePriceRuleRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `PriceRulesApi.UpdatePriceRule``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -234,12 +235,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdatePriceRuleRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updatePriceRuleRequest** | **UpdatePriceRuleRequest** |  | 
 
 ### Return type
 
@@ -251,7 +256,7 @@ Other parameters are passed through a pointer to a apiUpdatePriceRuleRequest str
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -260,7 +265,7 @@ Other parameters are passed through a pointer to a apiUpdatePriceRuleRequest str
 
 ## UpdatePriceRuleById
 
-> ListPriceRulesItem UpdatePriceRuleById(ctx, id).Execute()
+> ListPriceRulesItem UpdatePriceRuleById(ctx, id).UpdatePriceRuleByIdRequest(updatePriceRuleByIdRequest).Execute()
 
 Update a price rule.
 
@@ -278,10 +283,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updatePriceRuleByIdRequest := *openapiclient.NewUpdatePriceRuleByIdRequest() // UpdatePriceRuleByIdRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.PriceRulesApi.UpdatePriceRuleById(context.Background(), id).Execute()
+    resp, r, err := apiClient.PriceRulesApi.UpdatePriceRuleById(context.Background(), id).UpdatePriceRuleByIdRequest(updatePriceRuleByIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `PriceRulesApi.UpdatePriceRuleById``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -307,6 +313,7 @@ Other parameters are passed through a pointer to a apiUpdatePriceRuleByIdRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updatePriceRuleByIdRequest** | **UpdatePriceRuleByIdRequest** |  | 
 
 ### Return type
 
@@ -318,7 +325,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1517,6 +1517,7 @@ type CreateAiEnhanceDescriptionRequest struct {
 	Condition *string `json:"condition,omitempty"`
 	Category *string `json:"category,omitempty"`
 	PlatformStyle *string `json:"platformStyle,omitempty"`
+	TemplateId *string `json:"templateId,omitempty"`
 }
 
 // NewCreateAiEnhanceDescriptionRequest instantiates a new CreateAiEnhanceDescriptionRequest object
@@ -1721,6 +1722,38 @@ func (o *CreateAiEnhanceDescriptionRequest) SetPlatformStyle(v string) {
 	o.PlatformStyle = &v
 }
 
+// GetTemplateId returns the TemplateId field value if set, zero value otherwise.
+func (o *CreateAiEnhanceDescriptionRequest) GetTemplateId() string {
+	if o == nil || o.TemplateId == nil {
+		var ret string
+		return ret
+	}
+	return *o.TemplateId
+}
+
+// GetTemplateIdOk returns a tuple with the TemplateId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAiEnhanceDescriptionRequest) GetTemplateIdOk() (*string, bool) {
+	if o == nil || o.TemplateId == nil {
+		return nil, false
+	}
+	return o.TemplateId, true
+}
+
+// HasTemplateId returns a boolean if a field has been set.
+func (o *CreateAiEnhanceDescriptionRequest) HasTemplateId() bool {
+	if o != nil && o.TemplateId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTemplateId gets a reference to the given string and assigns it to the TemplateId field.
+func (o *CreateAiEnhanceDescriptionRequest) SetTemplateId(v string) {
+	o.TemplateId = &v
+}
+
 func (o CreateAiEnhanceDescriptionRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -1740,6 +1773,9 @@ func (o CreateAiEnhanceDescriptionRequest) MarshalJSON() ([]byte, error) {
 	}
 	if o.PlatformStyle != nil {
 		toSerialize["platformStyle"] = o.PlatformStyle
+	}
+	if o.TemplateId != nil {
+		toSerialize["templateId"] = o.TemplateId
 	}
 	return json.Marshal(toSerialize)
 }
@@ -2289,6 +2325,7 @@ type CreateAiEnhanceTitleRequest struct {
 	Title string `json:"title"`
 	Brand *string `json:"brand,omitempty"`
 	Category *string `json:"category,omitempty"`
+	TemplateId *string `json:"templateId,omitempty"`
 }
 
 // NewCreateAiEnhanceTitleRequest instantiates a new CreateAiEnhanceTitleRequest object
@@ -2397,6 +2434,38 @@ func (o *CreateAiEnhanceTitleRequest) SetCategory(v string) {
 	o.Category = &v
 }
 
+// GetTemplateId returns the TemplateId field value if set, zero value otherwise.
+func (o *CreateAiEnhanceTitleRequest) GetTemplateId() string {
+	if o == nil || o.TemplateId == nil {
+		var ret string
+		return ret
+	}
+	return *o.TemplateId
+}
+
+// GetTemplateIdOk returns a tuple with the TemplateId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAiEnhanceTitleRequest) GetTemplateIdOk() (*string, bool) {
+	if o == nil || o.TemplateId == nil {
+		return nil, false
+	}
+	return o.TemplateId, true
+}
+
+// HasTemplateId returns a boolean if a field has been set.
+func (o *CreateAiEnhanceTitleRequest) HasTemplateId() bool {
+	if o != nil && o.TemplateId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTemplateId gets a reference to the given string and assigns it to the TemplateId field.
+func (o *CreateAiEnhanceTitleRequest) SetTemplateId(v string) {
+	o.TemplateId = &v
+}
+
 func (o CreateAiEnhanceTitleRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -2407,6 +2476,9 @@ func (o CreateAiEnhanceTitleRequest) MarshalJSON() ([]byte, error) {
 	}
 	if o.Category != nil {
 		toSerialize["category"] = o.Category
+	}
+	if o.TemplateId != nil {
+		toSerialize["templateId"] = o.TemplateId
 	}
 	return json.Marshal(toSerialize)
 }
@@ -2865,6 +2937,7 @@ type CreateAiGenerateListingRequest struct {
 	Condition *string `json:"condition,omitempty"`
 	Notes *string `json:"notes,omitempty"`
 	Model *string `json:"model,omitempty"`
+	TemplateId *string `json:"templateId,omitempty"`
 }
 
 // NewCreateAiGenerateListingRequest instantiates a new CreateAiGenerateListingRequest object
@@ -3069,6 +3142,38 @@ func (o *CreateAiGenerateListingRequest) SetModel(v string) {
 	o.Model = &v
 }
 
+// GetTemplateId returns the TemplateId field value if set, zero value otherwise.
+func (o *CreateAiGenerateListingRequest) GetTemplateId() string {
+	if o == nil || o.TemplateId == nil {
+		var ret string
+		return ret
+	}
+	return *o.TemplateId
+}
+
+// GetTemplateIdOk returns a tuple with the TemplateId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAiGenerateListingRequest) GetTemplateIdOk() (*string, bool) {
+	if o == nil || o.TemplateId == nil {
+		return nil, false
+	}
+	return o.TemplateId, true
+}
+
+// HasTemplateId returns a boolean if a field has been set.
+func (o *CreateAiGenerateListingRequest) HasTemplateId() bool {
+	if o != nil && o.TemplateId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTemplateId gets a reference to the given string and assigns it to the TemplateId field.
+func (o *CreateAiGenerateListingRequest) SetTemplateId(v string) {
+	o.TemplateId = &v
+}
+
 func (o CreateAiGenerateListingRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -3088,6 +3193,9 @@ func (o CreateAiGenerateListingRequest) MarshalJSON() ([]byte, error) {
 	}
 	if o.Model != nil {
 		toSerialize["model"] = o.Model
+	}
+	if o.TemplateId != nil {
+		toSerialize["templateId"] = o.TemplateId
 	}
 	return json.Marshal(toSerialize)
 }
@@ -6856,6 +6964,1016 @@ func (v NullableCreateAiTestKeyResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateAiTestKeyResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAiKeyResolutionResponse struct for GetAiKeyResolutionResponse
+type GetAiKeyResolutionResponse struct {
+	StorefrontId NullableString `json:"storefrontId,omitempty"`
+	WindowDays float32 `json:"windowDays"`
+	// True when the caller has a personal key (personal surfaces use it).
+	PersonalKey bool `json:"personalKey"`
+	Groups []GetAiKeyResolutionResponseGroups `json:"groups"`
+	Features []GetAiKeyResolutionResponseFeatures `json:"features"`
+}
+
+// NewGetAiKeyResolutionResponse instantiates a new GetAiKeyResolutionResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAiKeyResolutionResponse(windowDays float32, personalKey bool, groups []GetAiKeyResolutionResponseGroups, features []GetAiKeyResolutionResponseFeatures) *GetAiKeyResolutionResponse {
+	this := GetAiKeyResolutionResponse{}
+	this.WindowDays = windowDays
+	this.PersonalKey = personalKey
+	this.Groups = groups
+	this.Features = features
+	return &this
+}
+
+// NewGetAiKeyResolutionResponseWithDefaults instantiates a new GetAiKeyResolutionResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAiKeyResolutionResponseWithDefaults() *GetAiKeyResolutionResponse {
+	this := GetAiKeyResolutionResponse{}
+	return &this
+}
+
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAiKeyResolutionResponse) GetStorefrontId() string {
+	if o == nil || o.StorefrontId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId.Get()
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAiKeyResolutionResponse) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *GetAiKeyResolutionResponse) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
+func (o *GetAiKeyResolutionResponse) SetStorefrontId(v string) {
+	o.StorefrontId.Set(&v)
+}
+// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
+func (o *GetAiKeyResolutionResponse) SetStorefrontIdNil() {
+	o.StorefrontId.Set(nil)
+}
+
+// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
+func (o *GetAiKeyResolutionResponse) UnsetStorefrontId() {
+	o.StorefrontId.Unset()
+}
+
+// GetWindowDays returns the WindowDays field value
+func (o *GetAiKeyResolutionResponse) GetWindowDays() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.WindowDays
+}
+
+// GetWindowDaysOk returns a tuple with the WindowDays field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponse) GetWindowDaysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.WindowDays, true
+}
+
+// SetWindowDays sets field value
+func (o *GetAiKeyResolutionResponse) SetWindowDays(v float32) {
+	o.WindowDays = v
+}
+
+// GetPersonalKey returns the PersonalKey field value
+func (o *GetAiKeyResolutionResponse) GetPersonalKey() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.PersonalKey
+}
+
+// GetPersonalKeyOk returns a tuple with the PersonalKey field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponse) GetPersonalKeyOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PersonalKey, true
+}
+
+// SetPersonalKey sets field value
+func (o *GetAiKeyResolutionResponse) SetPersonalKey(v bool) {
+	o.PersonalKey = v
+}
+
+// GetGroups returns the Groups field value
+func (o *GetAiKeyResolutionResponse) GetGroups() []GetAiKeyResolutionResponseGroups {
+	if o == nil {
+		var ret []GetAiKeyResolutionResponseGroups
+		return ret
+	}
+
+	return o.Groups
+}
+
+// GetGroupsOk returns a tuple with the Groups field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponse) GetGroupsOk() ([]GetAiKeyResolutionResponseGroups, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Groups, true
+}
+
+// SetGroups sets field value
+func (o *GetAiKeyResolutionResponse) SetGroups(v []GetAiKeyResolutionResponseGroups) {
+	o.Groups = v
+}
+
+// GetFeatures returns the Features field value
+func (o *GetAiKeyResolutionResponse) GetFeatures() []GetAiKeyResolutionResponseFeatures {
+	if o == nil {
+		var ret []GetAiKeyResolutionResponseFeatures
+		return ret
+	}
+
+	return o.Features
+}
+
+// GetFeaturesOk returns a tuple with the Features field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponse) GetFeaturesOk() ([]GetAiKeyResolutionResponseFeatures, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Features, true
+}
+
+// SetFeatures sets field value
+func (o *GetAiKeyResolutionResponse) SetFeatures(v []GetAiKeyResolutionResponseFeatures) {
+	o.Features = v
+}
+
+func (o GetAiKeyResolutionResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.StorefrontId.IsSet() {
+		toSerialize["storefrontId"] = o.StorefrontId.Get()
+	}
+	if true {
+		toSerialize["windowDays"] = o.WindowDays
+	}
+	if true {
+		toSerialize["personalKey"] = o.PersonalKey
+	}
+	if true {
+		toSerialize["groups"] = o.Groups
+	}
+	if true {
+		toSerialize["features"] = o.Features
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAiKeyResolutionResponse struct {
+	value *GetAiKeyResolutionResponse
+	isSet bool
+}
+
+func (v NullableGetAiKeyResolutionResponse) Get() *GetAiKeyResolutionResponse {
+	return v.value
+}
+
+func (v *NullableGetAiKeyResolutionResponse) Set(val *GetAiKeyResolutionResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAiKeyResolutionResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAiKeyResolutionResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAiKeyResolutionResponse(val *GetAiKeyResolutionResponse) *NullableGetAiKeyResolutionResponse {
+	return &NullableGetAiKeyResolutionResponse{value: val, isSet: true}
+}
+
+func (v NullableGetAiKeyResolutionResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAiKeyResolutionResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAiKeyResolutionResponseFeatures struct for GetAiKeyResolutionResponseFeatures
+type GetAiKeyResolutionResponseFeatures struct {
+	// An AI action id or 'image-generate'.
+	Scope string `json:"scope"`
+	Label string `json:"label"`
+	Group string `json:"group"`
+	Capability string `json:"capability"`
+	Enabled bool `json:"enabled"`
+	Source string `json:"source"`
+	// The key that would run it (store or personal); null for Crossly, off, none.
+	KeyId NullableString `json:"keyId,omitempty"`
+	Provider NullableString `json:"provider,omitempty"`
+	Model NullableString `json:"model,omitempty"`
+	Fallback NullableGetAiKeyResolutionResponseFeaturesFallback `json:"fallback,omitempty"`
+	// Calls in the last `windowDays` days, whichever key (or Crossly) ran them.
+	Calls30d float32 `json:"calls30d"`
+	// One line when nothing can run it.
+	Problem NullableString `json:"problem,omitempty"`
+}
+
+// NewGetAiKeyResolutionResponseFeatures instantiates a new GetAiKeyResolutionResponseFeatures object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAiKeyResolutionResponseFeatures(scope string, label string, group string, capability string, enabled bool, source string, calls30d float32) *GetAiKeyResolutionResponseFeatures {
+	this := GetAiKeyResolutionResponseFeatures{}
+	this.Scope = scope
+	this.Label = label
+	this.Group = group
+	this.Capability = capability
+	this.Enabled = enabled
+	this.Source = source
+	this.Calls30d = calls30d
+	return &this
+}
+
+// NewGetAiKeyResolutionResponseFeaturesWithDefaults instantiates a new GetAiKeyResolutionResponseFeatures object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAiKeyResolutionResponseFeaturesWithDefaults() *GetAiKeyResolutionResponseFeatures {
+	this := GetAiKeyResolutionResponseFeatures{}
+	return &this
+}
+
+// GetScope returns the Scope field value
+func (o *GetAiKeyResolutionResponseFeatures) GetScope() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Scope
+}
+
+// GetScopeOk returns a tuple with the Scope field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponseFeatures) GetScopeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Scope, true
+}
+
+// SetScope sets field value
+func (o *GetAiKeyResolutionResponseFeatures) SetScope(v string) {
+	o.Scope = v
+}
+
+// GetLabel returns the Label field value
+func (o *GetAiKeyResolutionResponseFeatures) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponseFeatures) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetAiKeyResolutionResponseFeatures) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetGroup returns the Group field value
+func (o *GetAiKeyResolutionResponseFeatures) GetGroup() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Group
+}
+
+// GetGroupOk returns a tuple with the Group field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponseFeatures) GetGroupOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Group, true
+}
+
+// SetGroup sets field value
+func (o *GetAiKeyResolutionResponseFeatures) SetGroup(v string) {
+	o.Group = v
+}
+
+// GetCapability returns the Capability field value
+func (o *GetAiKeyResolutionResponseFeatures) GetCapability() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Capability
+}
+
+// GetCapabilityOk returns a tuple with the Capability field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponseFeatures) GetCapabilityOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Capability, true
+}
+
+// SetCapability sets field value
+func (o *GetAiKeyResolutionResponseFeatures) SetCapability(v string) {
+	o.Capability = v
+}
+
+// GetEnabled returns the Enabled field value
+func (o *GetAiKeyResolutionResponseFeatures) GetEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponseFeatures) GetEnabledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Enabled, true
+}
+
+// SetEnabled sets field value
+func (o *GetAiKeyResolutionResponseFeatures) SetEnabled(v bool) {
+	o.Enabled = v
+}
+
+// GetSource returns the Source field value
+func (o *GetAiKeyResolutionResponseFeatures) GetSource() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponseFeatures) GetSourceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Source, true
+}
+
+// SetSource sets field value
+func (o *GetAiKeyResolutionResponseFeatures) SetSource(v string) {
+	o.Source = v
+}
+
+// GetKeyId returns the KeyId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAiKeyResolutionResponseFeatures) GetKeyId() string {
+	if o == nil || o.KeyId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.KeyId.Get()
+}
+
+// GetKeyIdOk returns a tuple with the KeyId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAiKeyResolutionResponseFeatures) GetKeyIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.KeyId.Get(), o.KeyId.IsSet()
+}
+
+// HasKeyId returns a boolean if a field has been set.
+func (o *GetAiKeyResolutionResponseFeatures) HasKeyId() bool {
+	if o != nil && o.KeyId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetKeyId gets a reference to the given NullableString and assigns it to the KeyId field.
+func (o *GetAiKeyResolutionResponseFeatures) SetKeyId(v string) {
+	o.KeyId.Set(&v)
+}
+// SetKeyIdNil sets the value for KeyId to be an explicit nil
+func (o *GetAiKeyResolutionResponseFeatures) SetKeyIdNil() {
+	o.KeyId.Set(nil)
+}
+
+// UnsetKeyId ensures that no value is present for KeyId, not even an explicit nil
+func (o *GetAiKeyResolutionResponseFeatures) UnsetKeyId() {
+	o.KeyId.Unset()
+}
+
+// GetProvider returns the Provider field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAiKeyResolutionResponseFeatures) GetProvider() string {
+	if o == nil || o.Provider.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Provider.Get()
+}
+
+// GetProviderOk returns a tuple with the Provider field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAiKeyResolutionResponseFeatures) GetProviderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Provider.Get(), o.Provider.IsSet()
+}
+
+// HasProvider returns a boolean if a field has been set.
+func (o *GetAiKeyResolutionResponseFeatures) HasProvider() bool {
+	if o != nil && o.Provider.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProvider gets a reference to the given NullableString and assigns it to the Provider field.
+func (o *GetAiKeyResolutionResponseFeatures) SetProvider(v string) {
+	o.Provider.Set(&v)
+}
+// SetProviderNil sets the value for Provider to be an explicit nil
+func (o *GetAiKeyResolutionResponseFeatures) SetProviderNil() {
+	o.Provider.Set(nil)
+}
+
+// UnsetProvider ensures that no value is present for Provider, not even an explicit nil
+func (o *GetAiKeyResolutionResponseFeatures) UnsetProvider() {
+	o.Provider.Unset()
+}
+
+// GetModel returns the Model field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAiKeyResolutionResponseFeatures) GetModel() string {
+	if o == nil || o.Model.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Model.Get()
+}
+
+// GetModelOk returns a tuple with the Model field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAiKeyResolutionResponseFeatures) GetModelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Model.Get(), o.Model.IsSet()
+}
+
+// HasModel returns a boolean if a field has been set.
+func (o *GetAiKeyResolutionResponseFeatures) HasModel() bool {
+	if o != nil && o.Model.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetModel gets a reference to the given NullableString and assigns it to the Model field.
+func (o *GetAiKeyResolutionResponseFeatures) SetModel(v string) {
+	o.Model.Set(&v)
+}
+// SetModelNil sets the value for Model to be an explicit nil
+func (o *GetAiKeyResolutionResponseFeatures) SetModelNil() {
+	o.Model.Set(nil)
+}
+
+// UnsetModel ensures that no value is present for Model, not even an explicit nil
+func (o *GetAiKeyResolutionResponseFeatures) UnsetModel() {
+	o.Model.Unset()
+}
+
+// GetFallback returns the Fallback field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAiKeyResolutionResponseFeatures) GetFallback() GetAiKeyResolutionResponseFeaturesFallback {
+	if o == nil || o.Fallback.Get() == nil {
+		var ret GetAiKeyResolutionResponseFeaturesFallback
+		return ret
+	}
+	return *o.Fallback.Get()
+}
+
+// GetFallbackOk returns a tuple with the Fallback field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAiKeyResolutionResponseFeatures) GetFallbackOk() (*GetAiKeyResolutionResponseFeaturesFallback, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Fallback.Get(), o.Fallback.IsSet()
+}
+
+// HasFallback returns a boolean if a field has been set.
+func (o *GetAiKeyResolutionResponseFeatures) HasFallback() bool {
+	if o != nil && o.Fallback.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFallback gets a reference to the given NullableGetAiKeyResolutionResponseFeaturesFallback and assigns it to the Fallback field.
+func (o *GetAiKeyResolutionResponseFeatures) SetFallback(v GetAiKeyResolutionResponseFeaturesFallback) {
+	o.Fallback.Set(&v)
+}
+// SetFallbackNil sets the value for Fallback to be an explicit nil
+func (o *GetAiKeyResolutionResponseFeatures) SetFallbackNil() {
+	o.Fallback.Set(nil)
+}
+
+// UnsetFallback ensures that no value is present for Fallback, not even an explicit nil
+func (o *GetAiKeyResolutionResponseFeatures) UnsetFallback() {
+	o.Fallback.Unset()
+}
+
+// GetCalls30d returns the Calls30d field value
+func (o *GetAiKeyResolutionResponseFeatures) GetCalls30d() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Calls30d
+}
+
+// GetCalls30dOk returns a tuple with the Calls30d field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponseFeatures) GetCalls30dOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Calls30d, true
+}
+
+// SetCalls30d sets field value
+func (o *GetAiKeyResolutionResponseFeatures) SetCalls30d(v float32) {
+	o.Calls30d = v
+}
+
+// GetProblem returns the Problem field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAiKeyResolutionResponseFeatures) GetProblem() string {
+	if o == nil || o.Problem.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Problem.Get()
+}
+
+// GetProblemOk returns a tuple with the Problem field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAiKeyResolutionResponseFeatures) GetProblemOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Problem.Get(), o.Problem.IsSet()
+}
+
+// HasProblem returns a boolean if a field has been set.
+func (o *GetAiKeyResolutionResponseFeatures) HasProblem() bool {
+	if o != nil && o.Problem.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProblem gets a reference to the given NullableString and assigns it to the Problem field.
+func (o *GetAiKeyResolutionResponseFeatures) SetProblem(v string) {
+	o.Problem.Set(&v)
+}
+// SetProblemNil sets the value for Problem to be an explicit nil
+func (o *GetAiKeyResolutionResponseFeatures) SetProblemNil() {
+	o.Problem.Set(nil)
+}
+
+// UnsetProblem ensures that no value is present for Problem, not even an explicit nil
+func (o *GetAiKeyResolutionResponseFeatures) UnsetProblem() {
+	o.Problem.Unset()
+}
+
+func (o GetAiKeyResolutionResponseFeatures) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["scope"] = o.Scope
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["group"] = o.Group
+	}
+	if true {
+		toSerialize["capability"] = o.Capability
+	}
+	if true {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if true {
+		toSerialize["source"] = o.Source
+	}
+	if o.KeyId.IsSet() {
+		toSerialize["keyId"] = o.KeyId.Get()
+	}
+	if o.Provider.IsSet() {
+		toSerialize["provider"] = o.Provider.Get()
+	}
+	if o.Model.IsSet() {
+		toSerialize["model"] = o.Model.Get()
+	}
+	if o.Fallback.IsSet() {
+		toSerialize["fallback"] = o.Fallback.Get()
+	}
+	if true {
+		toSerialize["calls30d"] = o.Calls30d
+	}
+	if o.Problem.IsSet() {
+		toSerialize["problem"] = o.Problem.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAiKeyResolutionResponseFeatures struct {
+	value *GetAiKeyResolutionResponseFeatures
+	isSet bool
+}
+
+func (v NullableGetAiKeyResolutionResponseFeatures) Get() *GetAiKeyResolutionResponseFeatures {
+	return v.value
+}
+
+func (v *NullableGetAiKeyResolutionResponseFeatures) Set(val *GetAiKeyResolutionResponseFeatures) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAiKeyResolutionResponseFeatures) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAiKeyResolutionResponseFeatures) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAiKeyResolutionResponseFeatures(val *GetAiKeyResolutionResponseFeatures) *NullableGetAiKeyResolutionResponseFeatures {
+	return &NullableGetAiKeyResolutionResponseFeatures{value: val, isSet: true}
+}
+
+func (v NullableGetAiKeyResolutionResponseFeatures) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAiKeyResolutionResponseFeatures) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAiKeyResolutionResponseFeaturesFallback Crossly first: the key that takes over when the plan's allowance is used up (null when none can).
+type GetAiKeyResolutionResponseFeaturesFallback struct {
+	Source string `json:"source"`
+	KeyId NullableString `json:"keyId,omitempty"`
+	Provider string `json:"provider"`
+}
+
+// NewGetAiKeyResolutionResponseFeaturesFallback instantiates a new GetAiKeyResolutionResponseFeaturesFallback object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAiKeyResolutionResponseFeaturesFallback(source string, provider string) *GetAiKeyResolutionResponseFeaturesFallback {
+	this := GetAiKeyResolutionResponseFeaturesFallback{}
+	this.Source = source
+	this.Provider = provider
+	return &this
+}
+
+// NewGetAiKeyResolutionResponseFeaturesFallbackWithDefaults instantiates a new GetAiKeyResolutionResponseFeaturesFallback object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAiKeyResolutionResponseFeaturesFallbackWithDefaults() *GetAiKeyResolutionResponseFeaturesFallback {
+	this := GetAiKeyResolutionResponseFeaturesFallback{}
+	return &this
+}
+
+// GetSource returns the Source field value
+func (o *GetAiKeyResolutionResponseFeaturesFallback) GetSource() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponseFeaturesFallback) GetSourceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Source, true
+}
+
+// SetSource sets field value
+func (o *GetAiKeyResolutionResponseFeaturesFallback) SetSource(v string) {
+	o.Source = v
+}
+
+// GetKeyId returns the KeyId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAiKeyResolutionResponseFeaturesFallback) GetKeyId() string {
+	if o == nil || o.KeyId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.KeyId.Get()
+}
+
+// GetKeyIdOk returns a tuple with the KeyId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAiKeyResolutionResponseFeaturesFallback) GetKeyIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.KeyId.Get(), o.KeyId.IsSet()
+}
+
+// HasKeyId returns a boolean if a field has been set.
+func (o *GetAiKeyResolutionResponseFeaturesFallback) HasKeyId() bool {
+	if o != nil && o.KeyId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetKeyId gets a reference to the given NullableString and assigns it to the KeyId field.
+func (o *GetAiKeyResolutionResponseFeaturesFallback) SetKeyId(v string) {
+	o.KeyId.Set(&v)
+}
+// SetKeyIdNil sets the value for KeyId to be an explicit nil
+func (o *GetAiKeyResolutionResponseFeaturesFallback) SetKeyIdNil() {
+	o.KeyId.Set(nil)
+}
+
+// UnsetKeyId ensures that no value is present for KeyId, not even an explicit nil
+func (o *GetAiKeyResolutionResponseFeaturesFallback) UnsetKeyId() {
+	o.KeyId.Unset()
+}
+
+// GetProvider returns the Provider field value
+func (o *GetAiKeyResolutionResponseFeaturesFallback) GetProvider() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Provider
+}
+
+// GetProviderOk returns a tuple with the Provider field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponseFeaturesFallback) GetProviderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Provider, true
+}
+
+// SetProvider sets field value
+func (o *GetAiKeyResolutionResponseFeaturesFallback) SetProvider(v string) {
+	o.Provider = v
+}
+
+func (o GetAiKeyResolutionResponseFeaturesFallback) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["source"] = o.Source
+	}
+	if o.KeyId.IsSet() {
+		toSerialize["keyId"] = o.KeyId.Get()
+	}
+	if true {
+		toSerialize["provider"] = o.Provider
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAiKeyResolutionResponseFeaturesFallback struct {
+	value *GetAiKeyResolutionResponseFeaturesFallback
+	isSet bool
+}
+
+func (v NullableGetAiKeyResolutionResponseFeaturesFallback) Get() *GetAiKeyResolutionResponseFeaturesFallback {
+	return v.value
+}
+
+func (v *NullableGetAiKeyResolutionResponseFeaturesFallback) Set(val *GetAiKeyResolutionResponseFeaturesFallback) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAiKeyResolutionResponseFeaturesFallback) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAiKeyResolutionResponseFeaturesFallback) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAiKeyResolutionResponseFeaturesFallback(val *GetAiKeyResolutionResponseFeaturesFallback) *NullableGetAiKeyResolutionResponseFeaturesFallback {
+	return &NullableGetAiKeyResolutionResponseFeaturesFallback{value: val, isSet: true}
+}
+
+func (v NullableGetAiKeyResolutionResponseFeaturesFallback) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAiKeyResolutionResponseFeaturesFallback) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAiKeyResolutionResponseGroups struct for GetAiKeyResolutionResponseGroups
+type GetAiKeyResolutionResponseGroups struct {
+	Id string `json:"id"`
+	Label string `json:"label"`
+}
+
+// NewGetAiKeyResolutionResponseGroups instantiates a new GetAiKeyResolutionResponseGroups object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAiKeyResolutionResponseGroups(id string, label string) *GetAiKeyResolutionResponseGroups {
+	this := GetAiKeyResolutionResponseGroups{}
+	this.Id = id
+	this.Label = label
+	return &this
+}
+
+// NewGetAiKeyResolutionResponseGroupsWithDefaults instantiates a new GetAiKeyResolutionResponseGroups object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAiKeyResolutionResponseGroupsWithDefaults() *GetAiKeyResolutionResponseGroups {
+	this := GetAiKeyResolutionResponseGroups{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetAiKeyResolutionResponseGroups) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponseGroups) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetAiKeyResolutionResponseGroups) SetId(v string) {
+	o.Id = v
+}
+
+// GetLabel returns the Label field value
+func (o *GetAiKeyResolutionResponseGroups) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetAiKeyResolutionResponseGroups) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetAiKeyResolutionResponseGroups) SetLabel(v string) {
+	o.Label = v
+}
+
+func (o GetAiKeyResolutionResponseGroups) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAiKeyResolutionResponseGroups struct {
+	value *GetAiKeyResolutionResponseGroups
+	isSet bool
+}
+
+func (v NullableGetAiKeyResolutionResponseGroups) Get() *GetAiKeyResolutionResponseGroups {
+	return v.value
+}
+
+func (v *NullableGetAiKeyResolutionResponseGroups) Set(val *GetAiKeyResolutionResponseGroups) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAiKeyResolutionResponseGroups) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAiKeyResolutionResponseGroups) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAiKeyResolutionResponseGroups(val *GetAiKeyResolutionResponseGroups) *NullableGetAiKeyResolutionResponseGroups {
+	return &NullableGetAiKeyResolutionResponseGroups{value: val, isSet: true}
+}
+
+func (v NullableGetAiKeyResolutionResponseGroups) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAiKeyResolutionResponseGroups) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

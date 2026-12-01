@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1634,9 +1634,9 @@ type ListVaultMarketProEventsItem struct {
 	Kind string `json:"kind"`
 	Quantity NullableFloat32 `json:"quantity,omitempty"`
 	OrderId string `json:"orderId"`
+	Detail map[string]interface{} `json:"detail,omitempty"`
 	PriceCents NullableFloat32 `json:"priceCents,omitempty"`
 	TradeId NullableString `json:"tradeId,omitempty"`
-	Detail map[string]interface{} `json:"detail,omitempty"`
 	Seq float32 `json:"seq"`
 }
 
@@ -1800,6 +1800,39 @@ func (o *ListVaultMarketProEventsItem) SetOrderId(v string) {
 	o.OrderId = v
 }
 
+// GetDetail returns the Detail field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProEventsItem) GetDetail() map[string]interface{} {
+	if o == nil  {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Detail
+}
+
+// GetDetailOk returns a tuple with the Detail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProEventsItem) GetDetailOk() (map[string]interface{}, bool) {
+	if o == nil || o.Detail == nil {
+		return nil, false
+	}
+	return o.Detail, true
+}
+
+// HasDetail returns a boolean if a field has been set.
+func (o *ListVaultMarketProEventsItem) HasDetail() bool {
+	if o != nil && o.Detail != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDetail gets a reference to the given map[string]interface{} and assigns it to the Detail field.
+func (o *ListVaultMarketProEventsItem) SetDetail(v map[string]interface{}) {
+	o.Detail = v
+}
+
 // GetPriceCents returns the PriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ListVaultMarketProEventsItem) GetPriceCents() float32 {
 	if o == nil || o.PriceCents.Get() == nil {
@@ -1884,39 +1917,6 @@ func (o *ListVaultMarketProEventsItem) UnsetTradeId() {
 	o.TradeId.Unset()
 }
 
-// GetDetail returns the Detail field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketProEventsItem) GetDetail() map[string]interface{} {
-	if o == nil  {
-		var ret map[string]interface{}
-		return ret
-	}
-	return o.Detail
-}
-
-// GetDetailOk returns a tuple with the Detail field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketProEventsItem) GetDetailOk() (map[string]interface{}, bool) {
-	if o == nil || o.Detail == nil {
-		return nil, false
-	}
-	return o.Detail, true
-}
-
-// HasDetail returns a boolean if a field has been set.
-func (o *ListVaultMarketProEventsItem) HasDetail() bool {
-	if o != nil && o.Detail != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetDetail gets a reference to the given map[string]interface{} and assigns it to the Detail field.
-func (o *ListVaultMarketProEventsItem) SetDetail(v map[string]interface{}) {
-	o.Detail = v
-}
-
 // GetSeq returns the Seq field value
 func (o *ListVaultMarketProEventsItem) GetSeq() float32 {
 	if o == nil {
@@ -1958,14 +1958,14 @@ func (o ListVaultMarketProEventsItem) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["orderId"] = o.OrderId
 	}
+	if o.Detail != nil {
+		toSerialize["detail"] = o.Detail
+	}
 	if o.PriceCents.IsSet() {
 		toSerialize["priceCents"] = o.PriceCents.Get()
 	}
 	if o.TradeId.IsSet() {
 		toSerialize["tradeId"] = o.TradeId.Get()
-	}
-	if o.Detail != nil {
-		toSerialize["detail"] = o.Detail
 	}
 	if true {
 		toSerialize["seq"] = o.Seq

@@ -2980,8 +2980,8 @@ type CreateBuyerCatalogListingVideoRequestResponseData struct {
 	VideoUrl NullableString `json:"videoUrl,omitempty"`
 	PlatformListingId string `json:"platformListingId"`
 	Note NullableString `json:"note,omitempty"`
-	BuyerUserId string `json:"buyerUserId"`
 	SellerUserId string `json:"sellerUserId"`
+	BuyerUserId string `json:"buyerUserId"`
 	AnsweredAt NullableTime `json:"answeredAt,omitempty"`
 	SellerNote NullableString `json:"sellerNote,omitempty"`
 }
@@ -2990,14 +2990,14 @@ type CreateBuyerCatalogListingVideoRequestResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateBuyerCatalogListingVideoRequestResponseData(id string, createdAt time.Time, status string, platformListingId string, buyerUserId string, sellerUserId string) *CreateBuyerCatalogListingVideoRequestResponseData {
+func NewCreateBuyerCatalogListingVideoRequestResponseData(id string, createdAt time.Time, status string, platformListingId string, sellerUserId string, buyerUserId string) *CreateBuyerCatalogListingVideoRequestResponseData {
 	this := CreateBuyerCatalogListingVideoRequestResponseData{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.Status = status
 	this.PlatformListingId = platformListingId
-	this.BuyerUserId = buyerUserId
 	this.SellerUserId = sellerUserId
+	this.BuyerUserId = buyerUserId
 	return &this
 }
 
@@ -3189,30 +3189,6 @@ func (o *CreateBuyerCatalogListingVideoRequestResponseData) UnsetNote() {
 	o.Note.Unset()
 }
 
-// GetBuyerUserId returns the BuyerUserId field value
-func (o *CreateBuyerCatalogListingVideoRequestResponseData) GetBuyerUserId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.BuyerUserId
-}
-
-// GetBuyerUserIdOk returns a tuple with the BuyerUserId field value
-// and a boolean to check if the value has been set.
-func (o *CreateBuyerCatalogListingVideoRequestResponseData) GetBuyerUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.BuyerUserId, true
-}
-
-// SetBuyerUserId sets field value
-func (o *CreateBuyerCatalogListingVideoRequestResponseData) SetBuyerUserId(v string) {
-	o.BuyerUserId = v
-}
-
 // GetSellerUserId returns the SellerUserId field value
 func (o *CreateBuyerCatalogListingVideoRequestResponseData) GetSellerUserId() string {
 	if o == nil {
@@ -3235,6 +3211,30 @@ func (o *CreateBuyerCatalogListingVideoRequestResponseData) GetSellerUserIdOk() 
 // SetSellerUserId sets field value
 func (o *CreateBuyerCatalogListingVideoRequestResponseData) SetSellerUserId(v string) {
 	o.SellerUserId = v
+}
+
+// GetBuyerUserId returns the BuyerUserId field value
+func (o *CreateBuyerCatalogListingVideoRequestResponseData) GetBuyerUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BuyerUserId
+}
+
+// GetBuyerUserIdOk returns a tuple with the BuyerUserId field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerCatalogListingVideoRequestResponseData) GetBuyerUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BuyerUserId, true
+}
+
+// SetBuyerUserId sets field value
+func (o *CreateBuyerCatalogListingVideoRequestResponseData) SetBuyerUserId(v string) {
+	o.BuyerUserId = v
 }
 
 // GetAnsweredAt returns the AnsweredAt field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -3342,10 +3342,10 @@ func (o CreateBuyerCatalogListingVideoRequestResponseData) MarshalJSON() ([]byte
 		toSerialize["note"] = o.Note.Get()
 	}
 	if true {
-		toSerialize["buyerUserId"] = o.BuyerUserId
+		toSerialize["sellerUserId"] = o.SellerUserId
 	}
 	if true {
-		toSerialize["sellerUserId"] = o.SellerUserId
+		toSerialize["buyerUserId"] = o.BuyerUserId
 	}
 	if o.AnsweredAt.IsSet() {
 		toSerialize["answeredAt"] = o.AnsweredAt.Get()

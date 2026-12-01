@@ -5,13 +5,14 @@ All URIs are relative to *https://crossly.net/api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateMeTemplate**](TemplatesApi.md#CreateMeTemplate) | **Post** /v1/me/templates | Create a template.
+[**CreateMeTemplateApplyBulk**](TemplatesApi.md#CreateMeTemplateApplyBulk) | **Post** /v1/me/templates/{id}/apply-bulk | Apply a template to many listings.
 [**CreateMeTemplateImport**](TemplatesApi.md#CreateMeTemplateImport) | **Post** /v1/me/templates/import | Bulk-create templates from an exported payload.
 [**CreateMeTemplateRender**](TemplatesApi.md#CreateMeTemplateRender) | **Post** /v1/me/templates/{id}/render | Render a template&#39;s title + description against a context.
 [**CreateMeTemplateShare**](TemplatesApi.md#CreateMeTemplateShare) | **Post** /v1/me/templates/{id}/share | Mint or return an existing share token for a template.
 [**DeleteMeTemplate**](TemplatesApi.md#DeleteMeTemplate) | **Delete** /v1/me/templates/{id} | Delete a template.
 [**DeleteMeTemplateShare**](TemplatesApi.md#DeleteMeTemplateShare) | **Delete** /v1/me/templates/{id}/share | Revoke a template share link.
 [**GetMeTemplate**](TemplatesApi.md#GetMeTemplate) | **Get** /v1/me/templates/{id} | Fetch one template in full.
-[**GetMeTemplateSuggest**](TemplatesApi.md#GetMeTemplateSuggest) | **Get** /v1/me/templates/suggest | The seller&#39;s default template for a category.
+[**GetMeTemplateSuggest**](TemplatesApi.md#GetMeTemplateSuggest) | **Get** /v1/me/templates/suggest | The seller&#39;s default template for a category (no category: the default for all new listings).
 [**GetPublicTemplate**](TemplatesApi.md#GetPublicTemplate) | **Get** /v1/public/templates/{token} | A shared template by its share token (public, no auth).
 [**ListMeTemplates**](TemplatesApi.md#ListMeTemplates) | **Get** /v1/me/templates | List the seller&#39;s templates.
 [**UpdateMeTemplate**](TemplatesApi.md#UpdateMeTemplate) | **Patch** /v1/me/templates/{id} | Patch a template.
@@ -67,6 +68,77 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListMeTemplatesItem**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateMeTemplateApplyBulk
+
+> CreateMeTemplateApplyBulkResponse CreateMeTemplateApplyBulk(ctx, id).CreateMeTemplateApplyBulkRequest(createMeTemplateApplyBulkRequest).Execute()
+
+Apply a template to many listings.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createMeTemplateApplyBulkRequest := *openapiclient.NewCreateMeTemplateApplyBulkRequest([]string{"Ids_example"}) // CreateMeTemplateApplyBulkRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.TemplatesApi.CreateMeTemplateApplyBulk(context.Background(), id).CreateMeTemplateApplyBulkRequest(createMeTemplateApplyBulkRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `TemplatesApi.CreateMeTemplateApplyBulk``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateMeTemplateApplyBulk`: CreateMeTemplateApplyBulkResponse
+    fmt.Fprintf(os.Stdout, "Response from `TemplatesApi.CreateMeTemplateApplyBulk`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateMeTemplateApplyBulkRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **createMeTemplateApplyBulkRequest** | **CreateMeTemplateApplyBulkRequest** |  | 
+
+### Return type
+
+**CreateMeTemplateApplyBulkResponse**
 
 ### Authorization
 
@@ -484,7 +556,7 @@ Name | Type | Description  | Notes
 
 > GetMeTemplateSuggestResponse GetMeTemplateSuggest(ctx).Execute()
 
-The seller's default template for a category.
+The seller's default template for a category (no category: the default for all new listings).
 
 
 

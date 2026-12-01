@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -201,7 +201,7 @@ type ApiCreateBreakCancelRequest struct {
 }
 
 
-func (r ApiCreateBreakCancelRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
+func (r ApiCreateBreakCancelRequest) Execute() (*DeleteLiveClipResponse, *http.Response, error) {
 	return r.ApiService.CreateBreakCancelExecute(r)
 }
 
@@ -221,13 +221,13 @@ func (a *BreaksApiService) CreateBreakCancel(ctx context.Context, id string) Api
 }
 
 // Execute executes the request
-//  @return UpdateGroupBuyResponse
-func (a *BreaksApiService) CreateBreakCancelExecute(r ApiCreateBreakCancelRequest) (*UpdateGroupBuyResponse, *http.Response, error) {
+//  @return DeleteLiveClipResponse
+func (a *BreaksApiService) CreateBreakCancelExecute(r ApiCreateBreakCancelRequest) (*DeleteLiveClipResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UpdateGroupBuyResponse
+		localVarReturnValue  *DeleteLiveClipResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BreaksApiService.CreateBreakCancel")
@@ -523,7 +523,7 @@ type ApiCreateBreakOpenedRequest struct {
 }
 
 
-func (r ApiCreateBreakOpenedRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
+func (r ApiCreateBreakOpenedRequest) Execute() (*DeleteLiveClipResponse, *http.Response, error) {
 	return r.ApiService.CreateBreakOpenedExecute(r)
 }
 
@@ -543,13 +543,13 @@ func (a *BreaksApiService) CreateBreakOpened(ctx context.Context, id string) Api
 }
 
 // Execute executes the request
-//  @return UpdateGroupBuyResponse
-func (a *BreaksApiService) CreateBreakOpenedExecute(r ApiCreateBreakOpenedRequest) (*UpdateGroupBuyResponse, *http.Response, error) {
+//  @return DeleteLiveClipResponse
+func (a *BreaksApiService) CreateBreakOpenedExecute(r ApiCreateBreakOpenedRequest) (*DeleteLiveClipResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UpdateGroupBuyResponse
+		localVarReturnValue  *DeleteLiveClipResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BreaksApiService.CreateBreakOpened")
@@ -690,7 +690,7 @@ func (r ApiCreateBreakSpotHitRequest) CreateBreakSpotHitRequest(createBreakSpotH
 	return r
 }
 
-func (r ApiCreateBreakSpotHitRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
+func (r ApiCreateBreakSpotHitRequest) Execute() (*DeleteLiveClipResponse, *http.Response, error) {
 	return r.ApiService.CreateBreakSpotHitExecute(r)
 }
 
@@ -712,13 +712,13 @@ func (a *BreaksApiService) CreateBreakSpotHit(ctx context.Context, id string, sp
 }
 
 // Execute executes the request
-//  @return UpdateGroupBuyResponse
-func (a *BreaksApiService) CreateBreakSpotHitExecute(r ApiCreateBreakSpotHitRequest) (*UpdateGroupBuyResponse, *http.Response, error) {
+//  @return DeleteLiveClipResponse
+func (a *BreaksApiService) CreateBreakSpotHitExecute(r ApiCreateBreakSpotHitRequest) (*DeleteLiveClipResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UpdateGroupBuyResponse
+		localVarReturnValue  *DeleteLiveClipResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BreaksApiService.CreateBreakSpotHit")

@@ -35,7 +35,7 @@ import (
 )
 
 func main() {
-    createGroupBuyRequest := *openapiclient.NewCreateGroupBuyRequest("ListingSlug_example", []openapiclient.CreateGroupBuyRequestTiers{*openapiclient.NewCreateGroupBuyRequestTiers(float32(123), float32(123))}, float32(123), float32(123)) // CreateGroupBuyRequest | 
+    createGroupBuyRequest := *openapiclient.NewCreateGroupBuyRequest("ListingSlug_example", []openapiclient.MinQtyPriceCents{*openapiclient.NewMinQtyPriceCents(float32(123), float32(123))}) // CreateGroupBuyRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -545,7 +545,7 @@ Other parameters are passed through a pointer to a apiListGroupBuysRequest struc
 
 ## UpdateGroupBuy
 
-> UpdateGroupBuyResponse UpdateGroupBuy(ctx, id).UpdateGroupBuyRequest(updateGroupBuyRequest).Execute()
+> DeleteLiveClipResponse UpdateGroupBuy(ctx, id).UpdateGroupBuyRequest(updateGroupBuyRequest).Execute()
 
 Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
 
@@ -572,7 +572,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `GroupBuysApi.UpdateGroupBuy``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `UpdateGroupBuy`: UpdateGroupBuyResponse
+    // response from `UpdateGroupBuy`: DeleteLiveClipResponse
     fmt.Fprintf(os.Stdout, "Response from `GroupBuysApi.UpdateGroupBuy`: %v\n", resp)
 }
 ```
@@ -597,7 +597,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 

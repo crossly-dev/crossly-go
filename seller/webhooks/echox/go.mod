@@ -3,7 +3,7 @@ module github.com/crossly-dev/crossly-go/seller/webhooks/echox
 go 1.25.0
 
 require (
-	github.com/crossly-dev/crossly-go/seller v0.3.1
+	github.com/crossly-dev/crossly-go/seller v0.4.0
 	github.com/labstack/echo/v4 v4.16.0
 )
 
@@ -20,5 +20,5 @@ require (
 )
 
 // Builds inside this repository against the seller module next to it. Ignored by
-// consumers (replace only applies in the main module), who get seller v0.3.1.
+// consumers (replace only applies in the main module), who get seller v0.4.0.
 replace github.com/crossly-dev/crossly-go/seller => ../..

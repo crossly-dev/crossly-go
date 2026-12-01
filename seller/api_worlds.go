@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -6385,7 +6385,7 @@ func (r ApiCreateWorldParentalChildrenUnlinkRequest) CreateWorldParentalChildren
 	return r
 }
 
-func (r ApiCreateWorldParentalChildrenUnlinkRequest) Execute() (*CreateWorldParentalChildrenUnlinkResponse, *http.Response, error) {
+func (r ApiCreateWorldParentalChildrenUnlinkRequest) Execute() (*DeleteDiscordResponse, *http.Response, error) {
 	return r.ApiService.CreateWorldParentalChildrenUnlinkExecute(r)
 }
 
@@ -6405,13 +6405,13 @@ func (a *WorldsApiService) CreateWorldParentalChildrenUnlink(ctx context.Context
 }
 
 // Execute executes the request
-//  @return CreateWorldParentalChildrenUnlinkResponse
-func (a *WorldsApiService) CreateWorldParentalChildrenUnlinkExecute(r ApiCreateWorldParentalChildrenUnlinkRequest) (*CreateWorldParentalChildrenUnlinkResponse, *http.Response, error) {
+//  @return DeleteDiscordResponse
+func (a *WorldsApiService) CreateWorldParentalChildrenUnlinkExecute(r ApiCreateWorldParentalChildrenUnlinkRequest) (*DeleteDiscordResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *CreateWorldParentalChildrenUnlinkResponse
+		localVarReturnValue  *DeleteDiscordResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorldsApiService.CreateWorldParentalChildrenUnlink")
@@ -10384,7 +10384,7 @@ func (a *WorldsApiService) GetWorldExperienceLocalizationExportExecute(r ApiGetW
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
+	localVarHTTPHeaderAccepts := []string{"text/csv", "application/json"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -15437,10 +15437,10 @@ type ApiListWorldExperienceEventsRequest struct {
 	ctx context.Context
 	ApiService *WorldsApiService
 	experienceId string
-	includeEnded *string
+	includeEnded *bool
 }
 
-func (r ApiListWorldExperienceEventsRequest) IncludeEnded(includeEnded string) ApiListWorldExperienceEventsRequest {
+func (r ApiListWorldExperienceEventsRequest) IncludeEnded(includeEnded bool) ApiListWorldExperienceEventsRequest {
 	r.includeEnded = &includeEnded
 	return r
 }

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -15,6 +15,328 @@ import (
 	"fmt"
 	"time"
 )
+
+// CreateMeTemplateApplyBulkRequest struct for CreateMeTemplateApplyBulkRequest
+type CreateMeTemplateApplyBulkRequest struct {
+	Ids []string `json:"ids"`
+	Mode *string `json:"mode,omitempty"`
+}
+
+// NewCreateMeTemplateApplyBulkRequest instantiates a new CreateMeTemplateApplyBulkRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMeTemplateApplyBulkRequest(ids []string) *CreateMeTemplateApplyBulkRequest {
+	this := CreateMeTemplateApplyBulkRequest{}
+	this.Ids = ids
+	return &this
+}
+
+// NewCreateMeTemplateApplyBulkRequestWithDefaults instantiates a new CreateMeTemplateApplyBulkRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMeTemplateApplyBulkRequestWithDefaults() *CreateMeTemplateApplyBulkRequest {
+	this := CreateMeTemplateApplyBulkRequest{}
+	return &this
+}
+
+// GetIds returns the Ids field value
+func (o *CreateMeTemplateApplyBulkRequest) GetIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Ids
+}
+
+// GetIdsOk returns a tuple with the Ids field value
+// and a boolean to check if the value has been set.
+func (o *CreateMeTemplateApplyBulkRequest) GetIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Ids, true
+}
+
+// SetIds sets field value
+func (o *CreateMeTemplateApplyBulkRequest) SetIds(v []string) {
+	o.Ids = v
+}
+
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *CreateMeTemplateApplyBulkRequest) GetMode() string {
+	if o == nil || o.Mode == nil {
+		var ret string
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMeTemplateApplyBulkRequest) GetModeOk() (*string, bool) {
+	if o == nil || o.Mode == nil {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *CreateMeTemplateApplyBulkRequest) HasMode() bool {
+	if o != nil && o.Mode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *CreateMeTemplateApplyBulkRequest) SetMode(v string) {
+	o.Mode = &v
+}
+
+func (o CreateMeTemplateApplyBulkRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["ids"] = o.Ids
+	}
+	if o.Mode != nil {
+		toSerialize["mode"] = o.Mode
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMeTemplateApplyBulkRequest struct {
+	value *CreateMeTemplateApplyBulkRequest
+	isSet bool
+}
+
+func (v NullableCreateMeTemplateApplyBulkRequest) Get() *CreateMeTemplateApplyBulkRequest {
+	return v.value
+}
+
+func (v *NullableCreateMeTemplateApplyBulkRequest) Set(val *CreateMeTemplateApplyBulkRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMeTemplateApplyBulkRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMeTemplateApplyBulkRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMeTemplateApplyBulkRequest(val *CreateMeTemplateApplyBulkRequest) *NullableCreateMeTemplateApplyBulkRequest {
+	return &NullableCreateMeTemplateApplyBulkRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateMeTemplateApplyBulkRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMeTemplateApplyBulkRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateMeTemplateApplyBulkResponse struct for CreateMeTemplateApplyBulkResponse
+type CreateMeTemplateApplyBulkResponse struct {
+	Matched float32 `json:"matched"`
+	Updated float32 `json:"updated"`
+	Unchanged float32 `json:"unchanged"`
+	BulkJobId NullableString `json:"bulkJobId,omitempty"`
+}
+
+// NewCreateMeTemplateApplyBulkResponse instantiates a new CreateMeTemplateApplyBulkResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMeTemplateApplyBulkResponse(matched float32, updated float32, unchanged float32) *CreateMeTemplateApplyBulkResponse {
+	this := CreateMeTemplateApplyBulkResponse{}
+	this.Matched = matched
+	this.Updated = updated
+	this.Unchanged = unchanged
+	return &this
+}
+
+// NewCreateMeTemplateApplyBulkResponseWithDefaults instantiates a new CreateMeTemplateApplyBulkResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMeTemplateApplyBulkResponseWithDefaults() *CreateMeTemplateApplyBulkResponse {
+	this := CreateMeTemplateApplyBulkResponse{}
+	return &this
+}
+
+// GetMatched returns the Matched field value
+func (o *CreateMeTemplateApplyBulkResponse) GetMatched() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Matched
+}
+
+// GetMatchedOk returns a tuple with the Matched field value
+// and a boolean to check if the value has been set.
+func (o *CreateMeTemplateApplyBulkResponse) GetMatchedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Matched, true
+}
+
+// SetMatched sets field value
+func (o *CreateMeTemplateApplyBulkResponse) SetMatched(v float32) {
+	o.Matched = v
+}
+
+// GetUpdated returns the Updated field value
+func (o *CreateMeTemplateApplyBulkResponse) GetUpdated() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Updated
+}
+
+// GetUpdatedOk returns a tuple with the Updated field value
+// and a boolean to check if the value has been set.
+func (o *CreateMeTemplateApplyBulkResponse) GetUpdatedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Updated, true
+}
+
+// SetUpdated sets field value
+func (o *CreateMeTemplateApplyBulkResponse) SetUpdated(v float32) {
+	o.Updated = v
+}
+
+// GetUnchanged returns the Unchanged field value
+func (o *CreateMeTemplateApplyBulkResponse) GetUnchanged() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Unchanged
+}
+
+// GetUnchangedOk returns a tuple with the Unchanged field value
+// and a boolean to check if the value has been set.
+func (o *CreateMeTemplateApplyBulkResponse) GetUnchangedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Unchanged, true
+}
+
+// SetUnchanged sets field value
+func (o *CreateMeTemplateApplyBulkResponse) SetUnchanged(v float32) {
+	o.Unchanged = v
+}
+
+// GetBulkJobId returns the BulkJobId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateApplyBulkResponse) GetBulkJobId() string {
+	if o == nil || o.BulkJobId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BulkJobId.Get()
+}
+
+// GetBulkJobIdOk returns a tuple with the BulkJobId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateApplyBulkResponse) GetBulkJobIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BulkJobId.Get(), o.BulkJobId.IsSet()
+}
+
+// HasBulkJobId returns a boolean if a field has been set.
+func (o *CreateMeTemplateApplyBulkResponse) HasBulkJobId() bool {
+	if o != nil && o.BulkJobId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBulkJobId gets a reference to the given NullableString and assigns it to the BulkJobId field.
+func (o *CreateMeTemplateApplyBulkResponse) SetBulkJobId(v string) {
+	o.BulkJobId.Set(&v)
+}
+// SetBulkJobIdNil sets the value for BulkJobId to be an explicit nil
+func (o *CreateMeTemplateApplyBulkResponse) SetBulkJobIdNil() {
+	o.BulkJobId.Set(nil)
+}
+
+// UnsetBulkJobId ensures that no value is present for BulkJobId, not even an explicit nil
+func (o *CreateMeTemplateApplyBulkResponse) UnsetBulkJobId() {
+	o.BulkJobId.Unset()
+}
+
+func (o CreateMeTemplateApplyBulkResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["matched"] = o.Matched
+	}
+	if true {
+		toSerialize["updated"] = o.Updated
+	}
+	if true {
+		toSerialize["unchanged"] = o.Unchanged
+	}
+	if o.BulkJobId.IsSet() {
+		toSerialize["bulkJobId"] = o.BulkJobId.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMeTemplateApplyBulkResponse struct {
+	value *CreateMeTemplateApplyBulkResponse
+	isSet bool
+}
+
+func (v NullableCreateMeTemplateApplyBulkResponse) Get() *CreateMeTemplateApplyBulkResponse {
+	return v.value
+}
+
+func (v *NullableCreateMeTemplateApplyBulkResponse) Set(val *CreateMeTemplateApplyBulkResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMeTemplateApplyBulkResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMeTemplateApplyBulkResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMeTemplateApplyBulkResponse(val *CreateMeTemplateApplyBulkResponse) *NullableCreateMeTemplateApplyBulkResponse {
+	return &NullableCreateMeTemplateApplyBulkResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateMeTemplateApplyBulkResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMeTemplateApplyBulkResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
 
 // CreateMeTemplateImportResponse struct for CreateMeTemplateImportResponse
 type CreateMeTemplateImportResponse struct {
@@ -741,6 +1063,8 @@ type CreateMeTemplateRequest struct {
 	PlatformOverrides map[string]interface{} `json:"platformOverrides,omitempty"`
 	DefaultForCategory NullableString `json:"defaultForCategory,omitempty"`
 	IsDefault *bool `json:"isDefault,omitempty"`
+	// Apply this template to the empty fields of every new listing. Setting it clears the seller's previous one.
+	DefaultForAll *bool `json:"defaultForAll,omitempty"`
 	Extras map[string]interface{} `json:"extras,omitempty"`
 	SortOrder *float32 `json:"sortOrder,omitempty"`
 }
@@ -1746,6 +2070,38 @@ func (o *CreateMeTemplateRequest) SetIsDefault(v bool) {
 	o.IsDefault = &v
 }
 
+// GetDefaultForAll returns the DefaultForAll field value if set, zero value otherwise.
+func (o *CreateMeTemplateRequest) GetDefaultForAll() bool {
+	if o == nil || o.DefaultForAll == nil {
+		var ret bool
+		return ret
+	}
+	return *o.DefaultForAll
+}
+
+// GetDefaultForAllOk returns a tuple with the DefaultForAll field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMeTemplateRequest) GetDefaultForAllOk() (*bool, bool) {
+	if o == nil || o.DefaultForAll == nil {
+		return nil, false
+	}
+	return o.DefaultForAll, true
+}
+
+// HasDefaultForAll returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasDefaultForAll() bool {
+	if o != nil && o.DefaultForAll != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultForAll gets a reference to the given bool and assigns it to the DefaultForAll field.
+func (o *CreateMeTemplateRequest) SetDefaultForAll(v bool) {
+	o.DefaultForAll = &v
+}
+
 // GetExtras returns the Extras field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateMeTemplateRequest) GetExtras() map[string]interface{} {
 	if o == nil  {
@@ -1887,6 +2243,9 @@ func (o CreateMeTemplateRequest) MarshalJSON() ([]byte, error) {
 	}
 	if o.IsDefault != nil {
 		toSerialize["isDefault"] = o.IsDefault
+	}
+	if o.DefaultForAll != nil {
+		toSerialize["defaultForAll"] = o.DefaultForAll
 	}
 	if o.Extras != nil {
 		toSerialize["extras"] = o.Extras
@@ -2669,14 +3028,14 @@ func (v *NullableGetMeResponse) UnmarshalJSON(src []byte) error {
 
 // GetMeTemplateSuggestResponse struct for GetMeTemplateSuggestResponse
 type GetMeTemplateSuggestResponse struct {
-	Template interface{} `json:"template"`
+	Template ListMeTemplatesItem `json:"template"`
 }
 
 // NewGetMeTemplateSuggestResponse instantiates a new GetMeTemplateSuggestResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetMeTemplateSuggestResponse(template interface{}) *GetMeTemplateSuggestResponse {
+func NewGetMeTemplateSuggestResponse(template ListMeTemplatesItem) *GetMeTemplateSuggestResponse {
 	this := GetMeTemplateSuggestResponse{}
 	this.Template = template
 	return &this
@@ -2691,10 +3050,9 @@ func NewGetMeTemplateSuggestResponseWithDefaults() *GetMeTemplateSuggestResponse
 }
 
 // GetTemplate returns the Template field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *GetMeTemplateSuggestResponse) GetTemplate() interface{} {
+func (o *GetMeTemplateSuggestResponse) GetTemplate() ListMeTemplatesItem {
 	if o == nil {
-		var ret interface{}
+		var ret ListMeTemplatesItem
 		return ret
 	}
 
@@ -2703,22 +3061,21 @@ func (o *GetMeTemplateSuggestResponse) GetTemplate() interface{} {
 
 // GetTemplateOk returns a tuple with the Template field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetMeTemplateSuggestResponse) GetTemplateOk() (*interface{}, bool) {
-	if o == nil || o.Template == nil {
+func (o *GetMeTemplateSuggestResponse) GetTemplateOk() (*ListMeTemplatesItem, bool) {
+	if o == nil  {
 		return nil, false
 	}
 	return &o.Template, true
 }
 
 // SetTemplate sets field value
-func (o *GetMeTemplateSuggestResponse) SetTemplate(v interface{}) {
+func (o *GetMeTemplateSuggestResponse) SetTemplate(v ListMeTemplatesItem) {
 	o.Template = v
 }
 
 func (o GetMeTemplateSuggestResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Template != nil {
+	if true {
 		toSerialize["template"] = o.Template
 	}
 	return json.Marshal(toSerialize)
@@ -2782,13 +3139,14 @@ type ListMeTemplatesItem struct {
 	SizeSystem NullableString `json:"sizeSystem,omitempty"`
 	Color NullableString `json:"color,omitempty"`
 	Tags []string `json:"tags,omitempty"`
+	SortOrder float32 `json:"sortOrder"`
 	WeightOz NullableFloat32 `json:"weightOz,omitempty"`
 	Title NullableString `json:"title,omitempty"`
-	SortOrder float32 `json:"sortOrder"`
 	Scope string `json:"scope"`
 	DescriptionVariants []string `json:"descriptionVariants,omitempty"`
 	TitleVariants []string `json:"titleVariants,omitempty"`
 	DefaultForCategory NullableString `json:"defaultForCategory,omitempty"`
+	DefaultForAll bool `json:"defaultForAll"`
 	ShareToken NullableString `json:"shareToken,omitempty"`
 }
 
@@ -2796,7 +3154,7 @@ type ListMeTemplatesItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListMeTemplatesItem(id string, name string, createdAt time.Time, updatedAt time.Time, userId string, isDefault bool, sortOrder float32, scope string) *ListMeTemplatesItem {
+func NewListMeTemplatesItem(id string, name string, createdAt time.Time, updatedAt time.Time, userId string, isDefault bool, sortOrder float32, scope string, defaultForAll bool) *ListMeTemplatesItem {
 	this := ListMeTemplatesItem{}
 	this.Id = id
 	this.Name = name
@@ -2806,6 +3164,7 @@ func NewListMeTemplatesItem(id string, name string, createdAt time.Time, updated
 	this.IsDefault = isDefault
 	this.SortOrder = sortOrder
 	this.Scope = scope
+	this.DefaultForAll = defaultForAll
 	return &this
 }
 
@@ -3540,6 +3899,30 @@ func (o *ListMeTemplatesItem) SetTags(v []string) {
 	o.Tags = v
 }
 
+// GetSortOrder returns the SortOrder field value
+func (o *ListMeTemplatesItem) GetSortOrder() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SortOrder
+}
+
+// GetSortOrderOk returns a tuple with the SortOrder field value
+// and a boolean to check if the value has been set.
+func (o *ListMeTemplatesItem) GetSortOrderOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SortOrder, true
+}
+
+// SetSortOrder sets field value
+func (o *ListMeTemplatesItem) SetSortOrder(v float32) {
+	o.SortOrder = v
+}
+
 // GetWeightOz returns the WeightOz field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ListMeTemplatesItem) GetWeightOz() float32 {
 	if o == nil || o.WeightOz.Get() == nil {
@@ -3622,30 +4005,6 @@ func (o *ListMeTemplatesItem) SetTitleNil() {
 // UnsetTitle ensures that no value is present for Title, not even an explicit nil
 func (o *ListMeTemplatesItem) UnsetTitle() {
 	o.Title.Unset()
-}
-
-// GetSortOrder returns the SortOrder field value
-func (o *ListMeTemplatesItem) GetSortOrder() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.SortOrder
-}
-
-// GetSortOrderOk returns a tuple with the SortOrder field value
-// and a boolean to check if the value has been set.
-func (o *ListMeTemplatesItem) GetSortOrderOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SortOrder, true
-}
-
-// SetSortOrder sets field value
-func (o *ListMeTemplatesItem) SetSortOrder(v float32) {
-	o.SortOrder = v
 }
 
 // GetScope returns the Scope field value
@@ -3780,6 +4139,30 @@ func (o *ListMeTemplatesItem) UnsetDefaultForCategory() {
 	o.DefaultForCategory.Unset()
 }
 
+// GetDefaultForAll returns the DefaultForAll field value
+func (o *ListMeTemplatesItem) GetDefaultForAll() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.DefaultForAll
+}
+
+// GetDefaultForAllOk returns a tuple with the DefaultForAll field value
+// and a boolean to check if the value has been set.
+func (o *ListMeTemplatesItem) GetDefaultForAllOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DefaultForAll, true
+}
+
+// SetDefaultForAll sets field value
+func (o *ListMeTemplatesItem) SetDefaultForAll(v bool) {
+	o.DefaultForAll = v
+}
+
 // GetShareToken returns the ShareToken field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ListMeTemplatesItem) GetShareToken() string {
 	if o == nil || o.ShareToken.Get() == nil {
@@ -3884,14 +4267,14 @@ func (o ListMeTemplatesItem) MarshalJSON() ([]byte, error) {
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
 	}
+	if true {
+		toSerialize["sortOrder"] = o.SortOrder
+	}
 	if o.WeightOz.IsSet() {
 		toSerialize["weightOz"] = o.WeightOz.Get()
 	}
 	if o.Title.IsSet() {
 		toSerialize["title"] = o.Title.Get()
-	}
-	if true {
-		toSerialize["sortOrder"] = o.SortOrder
 	}
 	if true {
 		toSerialize["scope"] = o.Scope
@@ -3904,6 +4287,9 @@ func (o ListMeTemplatesItem) MarshalJSON() ([]byte, error) {
 	}
 	if o.DefaultForCategory.IsSet() {
 		toSerialize["defaultForCategory"] = o.DefaultForCategory.Get()
+	}
+	if true {
+		toSerialize["defaultForAll"] = o.DefaultForAll
 	}
 	if o.ShareToken.IsSet() {
 		toSerialize["shareToken"] = o.ShareToken.Get()

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1300,8 +1300,8 @@ func (v *NullableListWalletDefaultsItemRefKindsItem) UnmarshalJSON(src []byte) e
 type ListWalletDefaultsItemResolved struct {
 	Source string `json:"source"`
 	Label NullableString `json:"label,omitempty"`
-	Family string `json:"family"`
 	Address string `json:"address"`
+	Family string `json:"family"`
 	WalletId string `json:"walletId"`
 	IsCrosslyWallet bool `json:"isCrosslyWallet"`
 }
@@ -1310,11 +1310,11 @@ type ListWalletDefaultsItemResolved struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListWalletDefaultsItemResolved(source string, family string, address string, walletId string, isCrosslyWallet bool) *ListWalletDefaultsItemResolved {
+func NewListWalletDefaultsItemResolved(source string, address string, family string, walletId string, isCrosslyWallet bool) *ListWalletDefaultsItemResolved {
 	this := ListWalletDefaultsItemResolved{}
 	this.Source = source
-	this.Family = family
 	this.Address = address
+	this.Family = family
 	this.WalletId = walletId
 	this.IsCrosslyWallet = isCrosslyWallet
 	return &this
@@ -1394,30 +1394,6 @@ func (o *ListWalletDefaultsItemResolved) UnsetLabel() {
 	o.Label.Unset()
 }
 
-// GetFamily returns the Family field value
-func (o *ListWalletDefaultsItemResolved) GetFamily() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Family
-}
-
-// GetFamilyOk returns a tuple with the Family field value
-// and a boolean to check if the value has been set.
-func (o *ListWalletDefaultsItemResolved) GetFamilyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Family, true
-}
-
-// SetFamily sets field value
-func (o *ListWalletDefaultsItemResolved) SetFamily(v string) {
-	o.Family = v
-}
-
 // GetAddress returns the Address field value
 func (o *ListWalletDefaultsItemResolved) GetAddress() string {
 	if o == nil {
@@ -1440,6 +1416,30 @@ func (o *ListWalletDefaultsItemResolved) GetAddressOk() (*string, bool) {
 // SetAddress sets field value
 func (o *ListWalletDefaultsItemResolved) SetAddress(v string) {
 	o.Address = v
+}
+
+// GetFamily returns the Family field value
+func (o *ListWalletDefaultsItemResolved) GetFamily() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Family
+}
+
+// GetFamilyOk returns a tuple with the Family field value
+// and a boolean to check if the value has been set.
+func (o *ListWalletDefaultsItemResolved) GetFamilyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Family, true
+}
+
+// SetFamily sets field value
+func (o *ListWalletDefaultsItemResolved) SetFamily(v string) {
+	o.Family = v
 }
 
 // GetWalletId returns the WalletId field value
@@ -1499,10 +1499,10 @@ func (o ListWalletDefaultsItemResolved) MarshalJSON() ([]byte, error) {
 		toSerialize["label"] = o.Label.Get()
 	}
 	if true {
-		toSerialize["family"] = o.Family
+		toSerialize["address"] = o.Address
 	}
 	if true {
-		toSerialize["address"] = o.Address
+		toSerialize["family"] = o.Family
 	}
 	if true {
 		toSerialize["walletId"] = o.WalletId

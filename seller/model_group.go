@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -956,21 +956,36 @@ func (v *NullableCreateGroupBuyMessageResponseData) UnmarshalJSON(src []byte) er
 // CreateGroupBuyRequest struct for CreateGroupBuyRequest
 type CreateGroupBuyRequest struct {
 	ListingSlug string `json:"listingSlug"`
-	Tiers []CreateGroupBuyRequestTiers `json:"tiers"`
-	MinBuyers float32 `json:"minBuyers"`
-	Days float32 `json:"days"`
+	Tiers []MinQtyPriceCents `json:"tiers"`
+	Title NullableString `json:"title,omitempty"`
+	Description NullableString `json:"description,omitempty"`
+	// The headline goal (units). Default: the top tier's quantity.
+	GoalQty NullableFloat32 `json:"goalQty,omitempty"`
+	// Fewer units committed than this at the deadline → the goal-miss policy runs.
+	MinQtyToProceed *float32 `json:"minQtyToProceed,omitempty"`
+	PerBuyerMax *float32 `json:"perBuyerMax,omitempty"`
+	// ISO deadline; or `days` from now.
+	EndsAt NullableString `json:"endsAt,omitempty"`
+	Days *float32 `json:"days,omitempty"`
+	PaymentMode *string `json:"paymentMode,omitempty"`
+	GoalMiss *string `json:"goalMiss,omitempty"`
+	// Days added once by `extend_once`.
+	ExtendDays *float32 `json:"extendDays,omitempty"`
+	Visibility *string `json:"visibility,omitempty"`
+	VisibilityTierId NullableString `json:"visibilityTierId,omitempty"`
+	Placement *CreateGroupBuyRequestPlacement `json:"placement,omitempty"`
+	ShareCopy NullableString `json:"shareCopy,omitempty"`
+	ShareImageUrl NullableString `json:"shareImageUrl,omitempty"`
 }
 
 // NewCreateGroupBuyRequest instantiates a new CreateGroupBuyRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateGroupBuyRequest(listingSlug string, tiers []CreateGroupBuyRequestTiers, minBuyers float32, days float32) *CreateGroupBuyRequest {
+func NewCreateGroupBuyRequest(listingSlug string, tiers []MinQtyPriceCents) *CreateGroupBuyRequest {
 	this := CreateGroupBuyRequest{}
 	this.ListingSlug = listingSlug
 	this.Tiers = tiers
-	this.MinBuyers = minBuyers
-	this.Days = days
 	return &this
 }
 
@@ -1007,9 +1022,9 @@ func (o *CreateGroupBuyRequest) SetListingSlug(v string) {
 }
 
 // GetTiers returns the Tiers field value
-func (o *CreateGroupBuyRequest) GetTiers() []CreateGroupBuyRequestTiers {
+func (o *CreateGroupBuyRequest) GetTiers() []MinQtyPriceCents {
 	if o == nil {
-		var ret []CreateGroupBuyRequestTiers
+		var ret []MinQtyPriceCents
 		return ret
 	}
 
@@ -1018,7 +1033,7 @@ func (o *CreateGroupBuyRequest) GetTiers() []CreateGroupBuyRequestTiers {
 
 // GetTiersOk returns a tuple with the Tiers field value
 // and a boolean to check if the value has been set.
-func (o *CreateGroupBuyRequest) GetTiersOk() ([]CreateGroupBuyRequestTiers, bool) {
+func (o *CreateGroupBuyRequest) GetTiersOk() ([]MinQtyPriceCents, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1026,56 +1041,558 @@ func (o *CreateGroupBuyRequest) GetTiersOk() ([]CreateGroupBuyRequestTiers, bool
 }
 
 // SetTiers sets field value
-func (o *CreateGroupBuyRequest) SetTiers(v []CreateGroupBuyRequestTiers) {
+func (o *CreateGroupBuyRequest) SetTiers(v []MinQtyPriceCents) {
 	o.Tiers = v
 }
 
-// GetMinBuyers returns the MinBuyers field value
-func (o *CreateGroupBuyRequest) GetMinBuyers() float32 {
-	if o == nil {
-		var ret float32
+// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateGroupBuyRequest) GetTitle() string {
+	if o == nil || o.Title.Get() == nil {
+		var ret string
 		return ret
 	}
-
-	return o.MinBuyers
+	return *o.Title.Get()
 }
 
-// GetMinBuyersOk returns a tuple with the MinBuyers field value
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateGroupBuyRequest) GetMinBuyersOk() (*float32, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateGroupBuyRequest) GetTitleOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.MinBuyers, true
+	return o.Title.Get(), o.Title.IsSet()
 }
 
-// SetMinBuyers sets field value
-func (o *CreateGroupBuyRequest) SetMinBuyers(v float32) {
-	o.MinBuyers = v
+// HasTitle returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasTitle() bool {
+	if o != nil && o.Title.IsSet() {
+		return true
+	}
+
+	return false
 }
 
-// GetDays returns the Days field value
-func (o *CreateGroupBuyRequest) GetDays() float32 {
-	if o == nil {
+// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
+func (o *CreateGroupBuyRequest) SetTitle(v string) {
+	o.Title.Set(&v)
+}
+// SetTitleNil sets the value for Title to be an explicit nil
+func (o *CreateGroupBuyRequest) SetTitleNil() {
+	o.Title.Set(nil)
+}
+
+// UnsetTitle ensures that no value is present for Title, not even an explicit nil
+func (o *CreateGroupBuyRequest) UnsetTitle() {
+	o.Title.Unset()
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateGroupBuyRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateGroupBuyRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *CreateGroupBuyRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *CreateGroupBuyRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *CreateGroupBuyRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetGoalQty returns the GoalQty field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateGroupBuyRequest) GetGoalQty() float32 {
+	if o == nil || o.GoalQty.Get() == nil {
 		var ret float32
 		return ret
 	}
-
-	return o.Days
+	return *o.GoalQty.Get()
 }
 
-// GetDaysOk returns a tuple with the Days field value
+// GetGoalQtyOk returns a tuple with the GoalQty field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateGroupBuyRequest) GetGoalQtyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.GoalQty.Get(), o.GoalQty.IsSet()
+}
+
+// HasGoalQty returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasGoalQty() bool {
+	if o != nil && o.GoalQty.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGoalQty gets a reference to the given NullableFloat32 and assigns it to the GoalQty field.
+func (o *CreateGroupBuyRequest) SetGoalQty(v float32) {
+	o.GoalQty.Set(&v)
+}
+// SetGoalQtyNil sets the value for GoalQty to be an explicit nil
+func (o *CreateGroupBuyRequest) SetGoalQtyNil() {
+	o.GoalQty.Set(nil)
+}
+
+// UnsetGoalQty ensures that no value is present for GoalQty, not even an explicit nil
+func (o *CreateGroupBuyRequest) UnsetGoalQty() {
+	o.GoalQty.Unset()
+}
+
+// GetMinQtyToProceed returns the MinQtyToProceed field value if set, zero value otherwise.
+func (o *CreateGroupBuyRequest) GetMinQtyToProceed() float32 {
+	if o == nil || o.MinQtyToProceed == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MinQtyToProceed
+}
+
+// GetMinQtyToProceedOk returns a tuple with the MinQtyToProceed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateGroupBuyRequest) GetMinQtyToProceedOk() (*float32, bool) {
+	if o == nil || o.MinQtyToProceed == nil {
+		return nil, false
+	}
+	return o.MinQtyToProceed, true
+}
+
+// HasMinQtyToProceed returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasMinQtyToProceed() bool {
+	if o != nil && o.MinQtyToProceed != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMinQtyToProceed gets a reference to the given float32 and assigns it to the MinQtyToProceed field.
+func (o *CreateGroupBuyRequest) SetMinQtyToProceed(v float32) {
+	o.MinQtyToProceed = &v
+}
+
+// GetPerBuyerMax returns the PerBuyerMax field value if set, zero value otherwise.
+func (o *CreateGroupBuyRequest) GetPerBuyerMax() float32 {
+	if o == nil || o.PerBuyerMax == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PerBuyerMax
+}
+
+// GetPerBuyerMaxOk returns a tuple with the PerBuyerMax field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateGroupBuyRequest) GetPerBuyerMaxOk() (*float32, bool) {
+	if o == nil || o.PerBuyerMax == nil {
+		return nil, false
+	}
+	return o.PerBuyerMax, true
+}
+
+// HasPerBuyerMax returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasPerBuyerMax() bool {
+	if o != nil && o.PerBuyerMax != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPerBuyerMax gets a reference to the given float32 and assigns it to the PerBuyerMax field.
+func (o *CreateGroupBuyRequest) SetPerBuyerMax(v float32) {
+	o.PerBuyerMax = &v
+}
+
+// GetEndsAt returns the EndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateGroupBuyRequest) GetEndsAt() string {
+	if o == nil || o.EndsAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EndsAt.Get()
+}
+
+// GetEndsAtOk returns a tuple with the EndsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateGroupBuyRequest) GetEndsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EndsAt.Get(), o.EndsAt.IsSet()
+}
+
+// HasEndsAt returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasEndsAt() bool {
+	if o != nil && o.EndsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndsAt gets a reference to the given NullableString and assigns it to the EndsAt field.
+func (o *CreateGroupBuyRequest) SetEndsAt(v string) {
+	o.EndsAt.Set(&v)
+}
+// SetEndsAtNil sets the value for EndsAt to be an explicit nil
+func (o *CreateGroupBuyRequest) SetEndsAtNil() {
+	o.EndsAt.Set(nil)
+}
+
+// UnsetEndsAt ensures that no value is present for EndsAt, not even an explicit nil
+func (o *CreateGroupBuyRequest) UnsetEndsAt() {
+	o.EndsAt.Unset()
+}
+
+// GetDays returns the Days field value if set, zero value otherwise.
+func (o *CreateGroupBuyRequest) GetDays() float32 {
+	if o == nil || o.Days == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Days
+}
+
+// GetDaysOk returns a tuple with the Days field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *CreateGroupBuyRequest) GetDaysOk() (*float32, bool) {
+	if o == nil || o.Days == nil {
+		return nil, false
+	}
+	return o.Days, true
+}
+
+// HasDays returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasDays() bool {
+	if o != nil && o.Days != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDays gets a reference to the given float32 and assigns it to the Days field.
+func (o *CreateGroupBuyRequest) SetDays(v float32) {
+	o.Days = &v
+}
+
+// GetPaymentMode returns the PaymentMode field value if set, zero value otherwise.
+func (o *CreateGroupBuyRequest) GetPaymentMode() string {
+	if o == nil || o.PaymentMode == nil {
+		var ret string
+		return ret
+	}
+	return *o.PaymentMode
+}
+
+// GetPaymentModeOk returns a tuple with the PaymentMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateGroupBuyRequest) GetPaymentModeOk() (*string, bool) {
+	if o == nil || o.PaymentMode == nil {
+		return nil, false
+	}
+	return o.PaymentMode, true
+}
+
+// HasPaymentMode returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasPaymentMode() bool {
+	if o != nil && o.PaymentMode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPaymentMode gets a reference to the given string and assigns it to the PaymentMode field.
+func (o *CreateGroupBuyRequest) SetPaymentMode(v string) {
+	o.PaymentMode = &v
+}
+
+// GetGoalMiss returns the GoalMiss field value if set, zero value otherwise.
+func (o *CreateGroupBuyRequest) GetGoalMiss() string {
+	if o == nil || o.GoalMiss == nil {
+		var ret string
+		return ret
+	}
+	return *o.GoalMiss
+}
+
+// GetGoalMissOk returns a tuple with the GoalMiss field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateGroupBuyRequest) GetGoalMissOk() (*string, bool) {
+	if o == nil || o.GoalMiss == nil {
+		return nil, false
+	}
+	return o.GoalMiss, true
+}
+
+// HasGoalMiss returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasGoalMiss() bool {
+	if o != nil && o.GoalMiss != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetGoalMiss gets a reference to the given string and assigns it to the GoalMiss field.
+func (o *CreateGroupBuyRequest) SetGoalMiss(v string) {
+	o.GoalMiss = &v
+}
+
+// GetExtendDays returns the ExtendDays field value if set, zero value otherwise.
+func (o *CreateGroupBuyRequest) GetExtendDays() float32 {
+	if o == nil || o.ExtendDays == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ExtendDays
+}
+
+// GetExtendDaysOk returns a tuple with the ExtendDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateGroupBuyRequest) GetExtendDaysOk() (*float32, bool) {
+	if o == nil || o.ExtendDays == nil {
+		return nil, false
+	}
+	return o.ExtendDays, true
+}
+
+// HasExtendDays returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasExtendDays() bool {
+	if o != nil && o.ExtendDays != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExtendDays gets a reference to the given float32 and assigns it to the ExtendDays field.
+func (o *CreateGroupBuyRequest) SetExtendDays(v float32) {
+	o.ExtendDays = &v
+}
+
+// GetVisibility returns the Visibility field value if set, zero value otherwise.
+func (o *CreateGroupBuyRequest) GetVisibility() string {
+	if o == nil || o.Visibility == nil {
+		var ret string
+		return ret
+	}
+	return *o.Visibility
+}
+
+// GetVisibilityOk returns a tuple with the Visibility field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateGroupBuyRequest) GetVisibilityOk() (*string, bool) {
+	if o == nil || o.Visibility == nil {
+		return nil, false
+	}
+	return o.Visibility, true
+}
+
+// HasVisibility returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasVisibility() bool {
+	if o != nil && o.Visibility != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetVisibility gets a reference to the given string and assigns it to the Visibility field.
+func (o *CreateGroupBuyRequest) SetVisibility(v string) {
+	o.Visibility = &v
+}
+
+// GetVisibilityTierId returns the VisibilityTierId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateGroupBuyRequest) GetVisibilityTierId() string {
+	if o == nil || o.VisibilityTierId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.VisibilityTierId.Get()
+}
+
+// GetVisibilityTierIdOk returns a tuple with the VisibilityTierId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateGroupBuyRequest) GetVisibilityTierIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Days, true
+	return o.VisibilityTierId.Get(), o.VisibilityTierId.IsSet()
 }
 
-// SetDays sets field value
-func (o *CreateGroupBuyRequest) SetDays(v float32) {
-	o.Days = v
+// HasVisibilityTierId returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasVisibilityTierId() bool {
+	if o != nil && o.VisibilityTierId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVisibilityTierId gets a reference to the given NullableString and assigns it to the VisibilityTierId field.
+func (o *CreateGroupBuyRequest) SetVisibilityTierId(v string) {
+	o.VisibilityTierId.Set(&v)
+}
+// SetVisibilityTierIdNil sets the value for VisibilityTierId to be an explicit nil
+func (o *CreateGroupBuyRequest) SetVisibilityTierIdNil() {
+	o.VisibilityTierId.Set(nil)
+}
+
+// UnsetVisibilityTierId ensures that no value is present for VisibilityTierId, not even an explicit nil
+func (o *CreateGroupBuyRequest) UnsetVisibilityTierId() {
+	o.VisibilityTierId.Unset()
+}
+
+// GetPlacement returns the Placement field value if set, zero value otherwise.
+func (o *CreateGroupBuyRequest) GetPlacement() CreateGroupBuyRequestPlacement {
+	if o == nil || o.Placement == nil {
+		var ret CreateGroupBuyRequestPlacement
+		return ret
+	}
+	return *o.Placement
+}
+
+// GetPlacementOk returns a tuple with the Placement field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateGroupBuyRequest) GetPlacementOk() (*CreateGroupBuyRequestPlacement, bool) {
+	if o == nil || o.Placement == nil {
+		return nil, false
+	}
+	return o.Placement, true
+}
+
+// HasPlacement returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasPlacement() bool {
+	if o != nil && o.Placement != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPlacement gets a reference to the given CreateGroupBuyRequestPlacement and assigns it to the Placement field.
+func (o *CreateGroupBuyRequest) SetPlacement(v CreateGroupBuyRequestPlacement) {
+	o.Placement = &v
+}
+
+// GetShareCopy returns the ShareCopy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateGroupBuyRequest) GetShareCopy() string {
+	if o == nil || o.ShareCopy.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ShareCopy.Get()
+}
+
+// GetShareCopyOk returns a tuple with the ShareCopy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateGroupBuyRequest) GetShareCopyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ShareCopy.Get(), o.ShareCopy.IsSet()
+}
+
+// HasShareCopy returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasShareCopy() bool {
+	if o != nil && o.ShareCopy.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetShareCopy gets a reference to the given NullableString and assigns it to the ShareCopy field.
+func (o *CreateGroupBuyRequest) SetShareCopy(v string) {
+	o.ShareCopy.Set(&v)
+}
+// SetShareCopyNil sets the value for ShareCopy to be an explicit nil
+func (o *CreateGroupBuyRequest) SetShareCopyNil() {
+	o.ShareCopy.Set(nil)
+}
+
+// UnsetShareCopy ensures that no value is present for ShareCopy, not even an explicit nil
+func (o *CreateGroupBuyRequest) UnsetShareCopy() {
+	o.ShareCopy.Unset()
+}
+
+// GetShareImageUrl returns the ShareImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateGroupBuyRequest) GetShareImageUrl() string {
+	if o == nil || o.ShareImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ShareImageUrl.Get()
+}
+
+// GetShareImageUrlOk returns a tuple with the ShareImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateGroupBuyRequest) GetShareImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ShareImageUrl.Get(), o.ShareImageUrl.IsSet()
+}
+
+// HasShareImageUrl returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequest) HasShareImageUrl() bool {
+	if o != nil && o.ShareImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetShareImageUrl gets a reference to the given NullableString and assigns it to the ShareImageUrl field.
+func (o *CreateGroupBuyRequest) SetShareImageUrl(v string) {
+	o.ShareImageUrl.Set(&v)
+}
+// SetShareImageUrlNil sets the value for ShareImageUrl to be an explicit nil
+func (o *CreateGroupBuyRequest) SetShareImageUrlNil() {
+	o.ShareImageUrl.Set(nil)
+}
+
+// UnsetShareImageUrl ensures that no value is present for ShareImageUrl, not even an explicit nil
+func (o *CreateGroupBuyRequest) UnsetShareImageUrl() {
+	o.ShareImageUrl.Unset()
 }
 
 func (o CreateGroupBuyRequest) MarshalJSON() ([]byte, error) {
@@ -1086,11 +1603,50 @@ func (o CreateGroupBuyRequest) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["tiers"] = o.Tiers
 	}
-	if true {
-		toSerialize["minBuyers"] = o.MinBuyers
+	if o.Title.IsSet() {
+		toSerialize["title"] = o.Title.Get()
 	}
-	if true {
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if o.GoalQty.IsSet() {
+		toSerialize["goalQty"] = o.GoalQty.Get()
+	}
+	if o.MinQtyToProceed != nil {
+		toSerialize["minQtyToProceed"] = o.MinQtyToProceed
+	}
+	if o.PerBuyerMax != nil {
+		toSerialize["perBuyerMax"] = o.PerBuyerMax
+	}
+	if o.EndsAt.IsSet() {
+		toSerialize["endsAt"] = o.EndsAt.Get()
+	}
+	if o.Days != nil {
 		toSerialize["days"] = o.Days
+	}
+	if o.PaymentMode != nil {
+		toSerialize["paymentMode"] = o.PaymentMode
+	}
+	if o.GoalMiss != nil {
+		toSerialize["goalMiss"] = o.GoalMiss
+	}
+	if o.ExtendDays != nil {
+		toSerialize["extendDays"] = o.ExtendDays
+	}
+	if o.Visibility != nil {
+		toSerialize["visibility"] = o.Visibility
+	}
+	if o.VisibilityTierId.IsSet() {
+		toSerialize["visibilityTierId"] = o.VisibilityTierId.Get()
+	}
+	if o.Placement != nil {
+		toSerialize["placement"] = o.Placement
+	}
+	if o.ShareCopy.IsSet() {
+		toSerialize["shareCopy"] = o.ShareCopy.Get()
+	}
+	if o.ShareImageUrl.IsSet() {
+		toSerialize["shareImageUrl"] = o.ShareImageUrl.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -1131,122 +1687,208 @@ func (v *NullableCreateGroupBuyRequest) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
-// CreateGroupBuyRequestTiers struct for CreateGroupBuyRequestTiers
-type CreateGroupBuyRequestTiers struct {
-	MinBuyers float32 `json:"minBuyers"`
-	PriceCents float32 `json:"priceCents"`
+// CreateGroupBuyRequestPlacement struct for CreateGroupBuyRequestPlacement
+type CreateGroupBuyRequestPlacement struct {
+	Storefront *bool `json:"storefront,omitempty"`
+	Site *bool `json:"site,omitempty"`
+	Marketplace *bool `json:"marketplace,omitempty"`
+	Pinned *bool `json:"pinned,omitempty"`
 }
 
-// NewCreateGroupBuyRequestTiers instantiates a new CreateGroupBuyRequestTiers object
+// NewCreateGroupBuyRequestPlacement instantiates a new CreateGroupBuyRequestPlacement object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateGroupBuyRequestTiers(minBuyers float32, priceCents float32) *CreateGroupBuyRequestTiers {
-	this := CreateGroupBuyRequestTiers{}
-	this.MinBuyers = minBuyers
-	this.PriceCents = priceCents
+func NewCreateGroupBuyRequestPlacement() *CreateGroupBuyRequestPlacement {
+	this := CreateGroupBuyRequestPlacement{}
 	return &this
 }
 
-// NewCreateGroupBuyRequestTiersWithDefaults instantiates a new CreateGroupBuyRequestTiers object
+// NewCreateGroupBuyRequestPlacementWithDefaults instantiates a new CreateGroupBuyRequestPlacement object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewCreateGroupBuyRequestTiersWithDefaults() *CreateGroupBuyRequestTiers {
-	this := CreateGroupBuyRequestTiers{}
+func NewCreateGroupBuyRequestPlacementWithDefaults() *CreateGroupBuyRequestPlacement {
+	this := CreateGroupBuyRequestPlacement{}
 	return &this
 }
 
-// GetMinBuyers returns the MinBuyers field value
-func (o *CreateGroupBuyRequestTiers) GetMinBuyers() float32 {
-	if o == nil {
-		var ret float32
+// GetStorefront returns the Storefront field value if set, zero value otherwise.
+func (o *CreateGroupBuyRequestPlacement) GetStorefront() bool {
+	if o == nil || o.Storefront == nil {
+		var ret bool
 		return ret
 	}
-
-	return o.MinBuyers
+	return *o.Storefront
 }
 
-// GetMinBuyersOk returns a tuple with the MinBuyers field value
+// GetStorefrontOk returns a tuple with the Storefront field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateGroupBuyRequestTiers) GetMinBuyersOk() (*float32, bool) {
-	if o == nil  {
+func (o *CreateGroupBuyRequestPlacement) GetStorefrontOk() (*bool, bool) {
+	if o == nil || o.Storefront == nil {
 		return nil, false
 	}
-	return &o.MinBuyers, true
+	return o.Storefront, true
 }
 
-// SetMinBuyers sets field value
-func (o *CreateGroupBuyRequestTiers) SetMinBuyers(v float32) {
-	o.MinBuyers = v
+// HasStorefront returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequestPlacement) HasStorefront() bool {
+	if o != nil && o.Storefront != nil {
+		return true
+	}
+
+	return false
 }
 
-// GetPriceCents returns the PriceCents field value
-func (o *CreateGroupBuyRequestTiers) GetPriceCents() float32 {
-	if o == nil {
-		var ret float32
+// SetStorefront gets a reference to the given bool and assigns it to the Storefront field.
+func (o *CreateGroupBuyRequestPlacement) SetStorefront(v bool) {
+	o.Storefront = &v
+}
+
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *CreateGroupBuyRequestPlacement) GetSite() bool {
+	if o == nil || o.Site == nil {
+		var ret bool
 		return ret
 	}
-
-	return o.PriceCents
+	return *o.Site
 }
 
-// GetPriceCentsOk returns a tuple with the PriceCents field value
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateGroupBuyRequestTiers) GetPriceCentsOk() (*float32, bool) {
-	if o == nil  {
+func (o *CreateGroupBuyRequestPlacement) GetSiteOk() (*bool, bool) {
+	if o == nil || o.Site == nil {
 		return nil, false
 	}
-	return &o.PriceCents, true
+	return o.Site, true
 }
 
-// SetPriceCents sets field value
-func (o *CreateGroupBuyRequestTiers) SetPriceCents(v float32) {
-	o.PriceCents = v
+// HasSite returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequestPlacement) HasSite() bool {
+	if o != nil && o.Site != nil {
+		return true
+	}
+
+	return false
 }
 
-func (o CreateGroupBuyRequestTiers) MarshalJSON() ([]byte, error) {
+// SetSite gets a reference to the given bool and assigns it to the Site field.
+func (o *CreateGroupBuyRequestPlacement) SetSite(v bool) {
+	o.Site = &v
+}
+
+// GetMarketplace returns the Marketplace field value if set, zero value otherwise.
+func (o *CreateGroupBuyRequestPlacement) GetMarketplace() bool {
+	if o == nil || o.Marketplace == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Marketplace
+}
+
+// GetMarketplaceOk returns a tuple with the Marketplace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateGroupBuyRequestPlacement) GetMarketplaceOk() (*bool, bool) {
+	if o == nil || o.Marketplace == nil {
+		return nil, false
+	}
+	return o.Marketplace, true
+}
+
+// HasMarketplace returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequestPlacement) HasMarketplace() bool {
+	if o != nil && o.Marketplace != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMarketplace gets a reference to the given bool and assigns it to the Marketplace field.
+func (o *CreateGroupBuyRequestPlacement) SetMarketplace(v bool) {
+	o.Marketplace = &v
+}
+
+// GetPinned returns the Pinned field value if set, zero value otherwise.
+func (o *CreateGroupBuyRequestPlacement) GetPinned() bool {
+	if o == nil || o.Pinned == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Pinned
+}
+
+// GetPinnedOk returns a tuple with the Pinned field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateGroupBuyRequestPlacement) GetPinnedOk() (*bool, bool) {
+	if o == nil || o.Pinned == nil {
+		return nil, false
+	}
+	return o.Pinned, true
+}
+
+// HasPinned returns a boolean if a field has been set.
+func (o *CreateGroupBuyRequestPlacement) HasPinned() bool {
+	if o != nil && o.Pinned != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPinned gets a reference to the given bool and assigns it to the Pinned field.
+func (o *CreateGroupBuyRequestPlacement) SetPinned(v bool) {
+	o.Pinned = &v
+}
+
+func (o CreateGroupBuyRequestPlacement) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["minBuyers"] = o.MinBuyers
+	if o.Storefront != nil {
+		toSerialize["storefront"] = o.Storefront
 	}
-	if true {
-		toSerialize["priceCents"] = o.PriceCents
+	if o.Site != nil {
+		toSerialize["site"] = o.Site
+	}
+	if o.Marketplace != nil {
+		toSerialize["marketplace"] = o.Marketplace
+	}
+	if o.Pinned != nil {
+		toSerialize["pinned"] = o.Pinned
 	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableCreateGroupBuyRequestTiers struct {
-	value *CreateGroupBuyRequestTiers
+type NullableCreateGroupBuyRequestPlacement struct {
+	value *CreateGroupBuyRequestPlacement
 	isSet bool
 }
 
-func (v NullableCreateGroupBuyRequestTiers) Get() *CreateGroupBuyRequestTiers {
+func (v NullableCreateGroupBuyRequestPlacement) Get() *CreateGroupBuyRequestPlacement {
 	return v.value
 }
 
-func (v *NullableCreateGroupBuyRequestTiers) Set(val *CreateGroupBuyRequestTiers) {
+func (v *NullableCreateGroupBuyRequestPlacement) Set(val *CreateGroupBuyRequestPlacement) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableCreateGroupBuyRequestTiers) IsSet() bool {
+func (v NullableCreateGroupBuyRequestPlacement) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableCreateGroupBuyRequestTiers) Unset() {
+func (v *NullableCreateGroupBuyRequestPlacement) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableCreateGroupBuyRequestTiers(val *CreateGroupBuyRequestTiers) *NullableCreateGroupBuyRequestTiers {
-	return &NullableCreateGroupBuyRequestTiers{value: val, isSet: true}
+func NewNullableCreateGroupBuyRequestPlacement(val *CreateGroupBuyRequestPlacement) *NullableCreateGroupBuyRequestPlacement {
+	return &NullableCreateGroupBuyRequestPlacement{value: val, isSet: true}
 }
 
-func (v NullableCreateGroupBuyRequestTiers) MarshalJSON() ([]byte, error) {
+func (v NullableCreateGroupBuyRequestPlacement) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableCreateGroupBuyRequestTiers) UnmarshalJSON(src []byte) error {
+func (v *NullableCreateGroupBuyRequestPlacement) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -3724,7 +4366,7 @@ func (v *NullableGetGroupBuyResponseDataProgress) UnmarshalJSON(src []byte) erro
 // ListGroupBuysItem struct for ListGroupBuysItem
 type ListGroupBuysItem struct {
 	QtyTiers []MinQtyPriceCents `json:"qtyTiers"`
-	Tiers []CreateGroupBuyRequestTiers `json:"tiers"`
+	Tiers []ListGroupBuysItemTiers `json:"tiers"`
 	MinBuyers float32 `json:"minBuyers"`
 	MaxBuyers float32 `json:"maxBuyers"`
 	Joined float32 `json:"joined"`
@@ -3767,7 +4409,7 @@ type ListGroupBuysItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListGroupBuysItem(qtyTiers []MinQtyPriceCents, tiers []CreateGroupBuyRequestTiers, minBuyers float32, maxBuyers float32, joined float32, id string, status string, createdAt string, endsAt string, msLeft float32, basePriceCents float32, progress []GetGroupBuyResponseDataProgress, goalQty float32, minQtyToProceed float32, perBuyerMax float32, maxQty float32, paymentMode string, goalMiss string, extendDays float32, extended bool, visibility string, placement GetGroupBuyResponseDataPlacement, committedQty float32, buyers float32, currentPriceCents float32, minimumMet bool) *ListGroupBuysItem {
+func NewListGroupBuysItem(qtyTiers []MinQtyPriceCents, tiers []ListGroupBuysItemTiers, minBuyers float32, maxBuyers float32, joined float32, id string, status string, createdAt string, endsAt string, msLeft float32, basePriceCents float32, progress []GetGroupBuyResponseDataProgress, goalQty float32, minQtyToProceed float32, perBuyerMax float32, maxQty float32, paymentMode string, goalMiss string, extendDays float32, extended bool, visibility string, placement GetGroupBuyResponseDataPlacement, committedQty float32, buyers float32, currentPriceCents float32, minimumMet bool) *ListGroupBuysItem {
 	this := ListGroupBuysItem{}
 	this.QtyTiers = qtyTiers
 	this.Tiers = tiers
@@ -3831,9 +4473,9 @@ func (o *ListGroupBuysItem) SetQtyTiers(v []MinQtyPriceCents) {
 }
 
 // GetTiers returns the Tiers field value
-func (o *ListGroupBuysItem) GetTiers() []CreateGroupBuyRequestTiers {
+func (o *ListGroupBuysItem) GetTiers() []ListGroupBuysItemTiers {
 	if o == nil {
-		var ret []CreateGroupBuyRequestTiers
+		var ret []ListGroupBuysItemTiers
 		return ret
 	}
 
@@ -3842,7 +4484,7 @@ func (o *ListGroupBuysItem) GetTiers() []CreateGroupBuyRequestTiers {
 
 // GetTiersOk returns a tuple with the Tiers field value
 // and a boolean to check if the value has been set.
-func (o *ListGroupBuysItem) GetTiersOk() ([]CreateGroupBuyRequestTiers, bool) {
+func (o *ListGroupBuysItem) GetTiersOk() ([]ListGroupBuysItemTiers, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -3850,7 +4492,7 @@ func (o *ListGroupBuysItem) GetTiersOk() ([]CreateGroupBuyRequestTiers, bool) {
 }
 
 // SetTiers sets field value
-func (o *ListGroupBuysItem) SetTiers(v []CreateGroupBuyRequestTiers) {
+func (o *ListGroupBuysItem) SetTiers(v []ListGroupBuysItemTiers) {
 	o.Tiers = v
 }
 
@@ -5089,6 +5731,126 @@ func (v *NullableListGroupBuysItem) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// ListGroupBuysItemTiers struct for ListGroupBuysItemTiers
+type ListGroupBuysItemTiers struct {
+	MinBuyers float32 `json:"minBuyers"`
+	PriceCents float32 `json:"priceCents"`
+}
+
+// NewListGroupBuysItemTiers instantiates a new ListGroupBuysItemTiers object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListGroupBuysItemTiers(minBuyers float32, priceCents float32) *ListGroupBuysItemTiers {
+	this := ListGroupBuysItemTiers{}
+	this.MinBuyers = minBuyers
+	this.PriceCents = priceCents
+	return &this
+}
+
+// NewListGroupBuysItemTiersWithDefaults instantiates a new ListGroupBuysItemTiers object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListGroupBuysItemTiersWithDefaults() *ListGroupBuysItemTiers {
+	this := ListGroupBuysItemTiers{}
+	return &this
+}
+
+// GetMinBuyers returns the MinBuyers field value
+func (o *ListGroupBuysItemTiers) GetMinBuyers() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MinBuyers
+}
+
+// GetMinBuyersOk returns a tuple with the MinBuyers field value
+// and a boolean to check if the value has been set.
+func (o *ListGroupBuysItemTiers) GetMinBuyersOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MinBuyers, true
+}
+
+// SetMinBuyers sets field value
+func (o *ListGroupBuysItemTiers) SetMinBuyers(v float32) {
+	o.MinBuyers = v
+}
+
+// GetPriceCents returns the PriceCents field value
+func (o *ListGroupBuysItemTiers) GetPriceCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PriceCents
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value
+// and a boolean to check if the value has been set.
+func (o *ListGroupBuysItemTiers) GetPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceCents, true
+}
+
+// SetPriceCents sets field value
+func (o *ListGroupBuysItemTiers) SetPriceCents(v float32) {
+	o.PriceCents = v
+}
+
+func (o ListGroupBuysItemTiers) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["minBuyers"] = o.MinBuyers
+	}
+	if true {
+		toSerialize["priceCents"] = o.PriceCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListGroupBuysItemTiers struct {
+	value *ListGroupBuysItemTiers
+	isSet bool
+}
+
+func (v NullableListGroupBuysItemTiers) Get() *ListGroupBuysItemTiers {
+	return v.value
+}
+
+func (v *NullableListGroupBuysItemTiers) Set(val *ListGroupBuysItemTiers) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListGroupBuysItemTiers) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListGroupBuysItemTiers) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListGroupBuysItemTiers(val *ListGroupBuysItemTiers) *NullableListGroupBuysItemTiers {
+	return &NullableListGroupBuysItemTiers{value: val, isSet: true}
+}
+
+func (v NullableListGroupBuysItemTiers) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListGroupBuysItemTiers) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // ListGroupBuysResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
 type ListGroupBuysResponse struct {
 	// The rows.
@@ -5876,97 +6638,6 @@ func (v NullableUpdateGroupBuyRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableUpdateGroupBuyRequest) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// UpdateGroupBuyResponse struct for UpdateGroupBuyResponse
-type UpdateGroupBuyResponse struct {
-	Data OkResponse `json:"data"`
-}
-
-// NewUpdateGroupBuyResponse instantiates a new UpdateGroupBuyResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewUpdateGroupBuyResponse(data OkResponse) *UpdateGroupBuyResponse {
-	this := UpdateGroupBuyResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewUpdateGroupBuyResponseWithDefaults instantiates a new UpdateGroupBuyResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewUpdateGroupBuyResponseWithDefaults() *UpdateGroupBuyResponse {
-	this := UpdateGroupBuyResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *UpdateGroupBuyResponse) GetData() OkResponse {
-	if o == nil {
-		var ret OkResponse
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *UpdateGroupBuyResponse) GetDataOk() (*OkResponse, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *UpdateGroupBuyResponse) SetData(v OkResponse) {
-	o.Data = v
-}
-
-func (o UpdateGroupBuyResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableUpdateGroupBuyResponse struct {
-	value *UpdateGroupBuyResponse
-	isSet bool
-}
-
-func (v NullableUpdateGroupBuyResponse) Get() *UpdateGroupBuyResponse {
-	return v.value
-}
-
-func (v *NullableUpdateGroupBuyResponse) Set(val *UpdateGroupBuyResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableUpdateGroupBuyResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableUpdateGroupBuyResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableUpdateGroupBuyResponse(val *UpdateGroupBuyResponse) *NullableUpdateGroupBuyResponse {
-	return &NullableUpdateGroupBuyResponse{value: val, isSet: true}
-}
-
-func (v NullableUpdateGroupBuyResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableUpdateGroupBuyResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

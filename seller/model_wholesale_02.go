@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -5203,8 +5203,8 @@ type GetWholesaleOverviewResponseDataProfile struct {
 	StorefrontId NullableString `json:"storefrontId,omitempty"`
 	MinOrderQuantity NullableFloat32 `json:"minOrderQuantity,omitempty"`
 	SellerUserId string `json:"sellerUserId"`
-	MinOrderCents NullableFloat32 `json:"minOrderCents,omitempty"`
 	ContactEmail NullableString `json:"contactEmail,omitempty"`
+	MinOrderCents NullableFloat32 `json:"minOrderCents,omitempty"`
 	Tagline NullableString `json:"tagline,omitempty"`
 	LogoUrl NullableString `json:"logoUrl,omitempty"`
 	BannerUrl NullableString `json:"bannerUrl,omitempty"`
@@ -5450,48 +5450,6 @@ func (o *GetWholesaleOverviewResponseDataProfile) SetSellerUserId(v string) {
 	o.SellerUserId = v
 }
 
-// GetMinOrderCents returns the MinOrderCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWholesaleOverviewResponseDataProfile) GetMinOrderCents() float32 {
-	if o == nil || o.MinOrderCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.MinOrderCents.Get()
-}
-
-// GetMinOrderCentsOk returns a tuple with the MinOrderCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWholesaleOverviewResponseDataProfile) GetMinOrderCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MinOrderCents.Get(), o.MinOrderCents.IsSet()
-}
-
-// HasMinOrderCents returns a boolean if a field has been set.
-func (o *GetWholesaleOverviewResponseDataProfile) HasMinOrderCents() bool {
-	if o != nil && o.MinOrderCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMinOrderCents gets a reference to the given NullableFloat32 and assigns it to the MinOrderCents field.
-func (o *GetWholesaleOverviewResponseDataProfile) SetMinOrderCents(v float32) {
-	o.MinOrderCents.Set(&v)
-}
-// SetMinOrderCentsNil sets the value for MinOrderCents to be an explicit nil
-func (o *GetWholesaleOverviewResponseDataProfile) SetMinOrderCentsNil() {
-	o.MinOrderCents.Set(nil)
-}
-
-// UnsetMinOrderCents ensures that no value is present for MinOrderCents, not even an explicit nil
-func (o *GetWholesaleOverviewResponseDataProfile) UnsetMinOrderCents() {
-	o.MinOrderCents.Unset()
-}
-
 // GetContactEmail returns the ContactEmail field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GetWholesaleOverviewResponseDataProfile) GetContactEmail() string {
 	if o == nil || o.ContactEmail.Get() == nil {
@@ -5532,6 +5490,48 @@ func (o *GetWholesaleOverviewResponseDataProfile) SetContactEmailNil() {
 // UnsetContactEmail ensures that no value is present for ContactEmail, not even an explicit nil
 func (o *GetWholesaleOverviewResponseDataProfile) UnsetContactEmail() {
 	o.ContactEmail.Unset()
+}
+
+// GetMinOrderCents returns the MinOrderCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWholesaleOverviewResponseDataProfile) GetMinOrderCents() float32 {
+	if o == nil || o.MinOrderCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MinOrderCents.Get()
+}
+
+// GetMinOrderCentsOk returns a tuple with the MinOrderCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWholesaleOverviewResponseDataProfile) GetMinOrderCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MinOrderCents.Get(), o.MinOrderCents.IsSet()
+}
+
+// HasMinOrderCents returns a boolean if a field has been set.
+func (o *GetWholesaleOverviewResponseDataProfile) HasMinOrderCents() bool {
+	if o != nil && o.MinOrderCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMinOrderCents gets a reference to the given NullableFloat32 and assigns it to the MinOrderCents field.
+func (o *GetWholesaleOverviewResponseDataProfile) SetMinOrderCents(v float32) {
+	o.MinOrderCents.Set(&v)
+}
+// SetMinOrderCentsNil sets the value for MinOrderCents to be an explicit nil
+func (o *GetWholesaleOverviewResponseDataProfile) SetMinOrderCentsNil() {
+	o.MinOrderCents.Set(nil)
+}
+
+// UnsetMinOrderCents ensures that no value is present for MinOrderCents, not even an explicit nil
+func (o *GetWholesaleOverviewResponseDataProfile) UnsetMinOrderCents() {
+	o.MinOrderCents.Unset()
 }
 
 // GetTagline returns the Tagline field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -6718,11 +6718,11 @@ func (o GetWholesaleOverviewResponseDataProfile) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["sellerUserId"] = o.SellerUserId
 	}
-	if o.MinOrderCents.IsSet() {
-		toSerialize["minOrderCents"] = o.MinOrderCents.Get()
-	}
 	if o.ContactEmail.IsSet() {
 		toSerialize["contactEmail"] = o.ContactEmail.Get()
+	}
+	if o.MinOrderCents.IsSet() {
+		toSerialize["minOrderCents"] = o.MinOrderCents.Get()
 	}
 	if o.Tagline.IsSet() {
 		toSerialize["tagline"] = o.Tagline.Get()
@@ -8246,8 +8246,8 @@ type GetWholesaleProfileResponseData struct {
 	StorefrontId NullableString `json:"storefrontId,omitempty"`
 	MinOrderQuantity NullableFloat32 `json:"minOrderQuantity,omitempty"`
 	SellerUserId string `json:"sellerUserId"`
-	MinOrderCents NullableFloat32 `json:"minOrderCents,omitempty"`
 	ContactEmail NullableString `json:"contactEmail,omitempty"`
+	MinOrderCents NullableFloat32 `json:"minOrderCents,omitempty"`
 	Tagline NullableString `json:"tagline,omitempty"`
 	LogoUrl NullableString `json:"logoUrl,omitempty"`
 	BannerUrl NullableString `json:"bannerUrl,omitempty"`
@@ -8493,48 +8493,6 @@ func (o *GetWholesaleProfileResponseData) SetSellerUserId(v string) {
 	o.SellerUserId = v
 }
 
-// GetMinOrderCents returns the MinOrderCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWholesaleProfileResponseData) GetMinOrderCents() float32 {
-	if o == nil || o.MinOrderCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.MinOrderCents.Get()
-}
-
-// GetMinOrderCentsOk returns a tuple with the MinOrderCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWholesaleProfileResponseData) GetMinOrderCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MinOrderCents.Get(), o.MinOrderCents.IsSet()
-}
-
-// HasMinOrderCents returns a boolean if a field has been set.
-func (o *GetWholesaleProfileResponseData) HasMinOrderCents() bool {
-	if o != nil && o.MinOrderCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMinOrderCents gets a reference to the given NullableFloat32 and assigns it to the MinOrderCents field.
-func (o *GetWholesaleProfileResponseData) SetMinOrderCents(v float32) {
-	o.MinOrderCents.Set(&v)
-}
-// SetMinOrderCentsNil sets the value for MinOrderCents to be an explicit nil
-func (o *GetWholesaleProfileResponseData) SetMinOrderCentsNil() {
-	o.MinOrderCents.Set(nil)
-}
-
-// UnsetMinOrderCents ensures that no value is present for MinOrderCents, not even an explicit nil
-func (o *GetWholesaleProfileResponseData) UnsetMinOrderCents() {
-	o.MinOrderCents.Unset()
-}
-
 // GetContactEmail returns the ContactEmail field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GetWholesaleProfileResponseData) GetContactEmail() string {
 	if o == nil || o.ContactEmail.Get() == nil {
@@ -8575,6 +8533,48 @@ func (o *GetWholesaleProfileResponseData) SetContactEmailNil() {
 // UnsetContactEmail ensures that no value is present for ContactEmail, not even an explicit nil
 func (o *GetWholesaleProfileResponseData) UnsetContactEmail() {
 	o.ContactEmail.Unset()
+}
+
+// GetMinOrderCents returns the MinOrderCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWholesaleProfileResponseData) GetMinOrderCents() float32 {
+	if o == nil || o.MinOrderCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MinOrderCents.Get()
+}
+
+// GetMinOrderCentsOk returns a tuple with the MinOrderCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWholesaleProfileResponseData) GetMinOrderCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MinOrderCents.Get(), o.MinOrderCents.IsSet()
+}
+
+// HasMinOrderCents returns a boolean if a field has been set.
+func (o *GetWholesaleProfileResponseData) HasMinOrderCents() bool {
+	if o != nil && o.MinOrderCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMinOrderCents gets a reference to the given NullableFloat32 and assigns it to the MinOrderCents field.
+func (o *GetWholesaleProfileResponseData) SetMinOrderCents(v float32) {
+	o.MinOrderCents.Set(&v)
+}
+// SetMinOrderCentsNil sets the value for MinOrderCents to be an explicit nil
+func (o *GetWholesaleProfileResponseData) SetMinOrderCentsNil() {
+	o.MinOrderCents.Set(nil)
+}
+
+// UnsetMinOrderCents ensures that no value is present for MinOrderCents, not even an explicit nil
+func (o *GetWholesaleProfileResponseData) UnsetMinOrderCents() {
+	o.MinOrderCents.Unset()
 }
 
 // GetTagline returns the Tagline field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -9761,11 +9761,11 @@ func (o GetWholesaleProfileResponseData) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["sellerUserId"] = o.SellerUserId
 	}
-	if o.MinOrderCents.IsSet() {
-		toSerialize["minOrderCents"] = o.MinOrderCents.Get()
-	}
 	if o.ContactEmail.IsSet() {
 		toSerialize["contactEmail"] = o.ContactEmail.Get()
+	}
+	if o.MinOrderCents.IsSet() {
+		toSerialize["minOrderCents"] = o.MinOrderCents.Get()
 	}
 	if o.Tagline.IsSet() {
 		toSerialize["tagline"] = o.Tagline.Get()

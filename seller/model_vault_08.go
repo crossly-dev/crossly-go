@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -6443,32 +6443,33 @@ func (v *NullableGetVaultMarketExecutionQualityResponseTotal) UnmarshalJSON(src 
 
 // GetVaultMarketFeeQuoteResponse struct for GetVaultMarketFeeQuoteResponse
 type GetVaultMarketFeeQuoteResponse struct {
-	PaidOnTop bool `json:"paidOnTop"`
-	Programs GetVaultMarketFeeQuoteResponsePrograms `json:"programs"`
+	BookKey string `json:"bookKey"`
 	Side string `json:"side"`
 	PriceCents float32 `json:"priceCents"`
 	Quantity float32 `json:"quantity"`
 	Maker GetVaultMarketFeeQuoteResponseMaker `json:"maker"`
 	Taker GetVaultMarketFeeQuoteResponseMaker `json:"taker"`
 	FloorBps float32 `json:"floorBps"`
-	BookKey string `json:"bookKey"`
+	// True for a buyer: the fee is added to the price. A seller's comes out of the proceeds.
+	PaidOnTop bool `json:"paidOnTop"`
+	Programs GetVaultMarketFeeQuoteResponsePrograms `json:"programs"`
 }
 
 // NewGetVaultMarketFeeQuoteResponse instantiates a new GetVaultMarketFeeQuoteResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetVaultMarketFeeQuoteResponse(paidOnTop bool, programs GetVaultMarketFeeQuoteResponsePrograms, side string, priceCents float32, quantity float32, maker GetVaultMarketFeeQuoteResponseMaker, taker GetVaultMarketFeeQuoteResponseMaker, floorBps float32, bookKey string) *GetVaultMarketFeeQuoteResponse {
+func NewGetVaultMarketFeeQuoteResponse(bookKey string, side string, priceCents float32, quantity float32, maker GetVaultMarketFeeQuoteResponseMaker, taker GetVaultMarketFeeQuoteResponseMaker, floorBps float32, paidOnTop bool, programs GetVaultMarketFeeQuoteResponsePrograms) *GetVaultMarketFeeQuoteResponse {
 	this := GetVaultMarketFeeQuoteResponse{}
-	this.PaidOnTop = paidOnTop
-	this.Programs = programs
+	this.BookKey = bookKey
 	this.Side = side
 	this.PriceCents = priceCents
 	this.Quantity = quantity
 	this.Maker = maker
 	this.Taker = taker
 	this.FloorBps = floorBps
-	this.BookKey = bookKey
+	this.PaidOnTop = paidOnTop
+	this.Programs = programs
 	return &this
 }
 
@@ -6480,52 +6481,28 @@ func NewGetVaultMarketFeeQuoteResponseWithDefaults() *GetVaultMarketFeeQuoteResp
 	return &this
 }
 
-// GetPaidOnTop returns the PaidOnTop field value
-func (o *GetVaultMarketFeeQuoteResponse) GetPaidOnTop() bool {
+// GetBookKey returns the BookKey field value
+func (o *GetVaultMarketFeeQuoteResponse) GetBookKey() string {
 	if o == nil {
-		var ret bool
+		var ret string
 		return ret
 	}
 
-	return o.PaidOnTop
+	return o.BookKey
 }
 
-// GetPaidOnTopOk returns a tuple with the PaidOnTop field value
+// GetBookKeyOk returns a tuple with the BookKey field value
 // and a boolean to check if the value has been set.
-func (o *GetVaultMarketFeeQuoteResponse) GetPaidOnTopOk() (*bool, bool) {
+func (o *GetVaultMarketFeeQuoteResponse) GetBookKeyOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.PaidOnTop, true
+	return &o.BookKey, true
 }
 
-// SetPaidOnTop sets field value
-func (o *GetVaultMarketFeeQuoteResponse) SetPaidOnTop(v bool) {
-	o.PaidOnTop = v
-}
-
-// GetPrograms returns the Programs field value
-func (o *GetVaultMarketFeeQuoteResponse) GetPrograms() GetVaultMarketFeeQuoteResponsePrograms {
-	if o == nil {
-		var ret GetVaultMarketFeeQuoteResponsePrograms
-		return ret
-	}
-
-	return o.Programs
-}
-
-// GetProgramsOk returns a tuple with the Programs field value
-// and a boolean to check if the value has been set.
-func (o *GetVaultMarketFeeQuoteResponse) GetProgramsOk() (*GetVaultMarketFeeQuoteResponsePrograms, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Programs, true
-}
-
-// SetPrograms sets field value
-func (o *GetVaultMarketFeeQuoteResponse) SetPrograms(v GetVaultMarketFeeQuoteResponsePrograms) {
-	o.Programs = v
+// SetBookKey sets field value
+func (o *GetVaultMarketFeeQuoteResponse) SetBookKey(v string) {
+	o.BookKey = v
 }
 
 // GetSide returns the Side field value
@@ -6672,37 +6649,58 @@ func (o *GetVaultMarketFeeQuoteResponse) SetFloorBps(v float32) {
 	o.FloorBps = v
 }
 
-// GetBookKey returns the BookKey field value
-func (o *GetVaultMarketFeeQuoteResponse) GetBookKey() string {
+// GetPaidOnTop returns the PaidOnTop field value
+func (o *GetVaultMarketFeeQuoteResponse) GetPaidOnTop() bool {
 	if o == nil {
-		var ret string
+		var ret bool
 		return ret
 	}
 
-	return o.BookKey
+	return o.PaidOnTop
 }
 
-// GetBookKeyOk returns a tuple with the BookKey field value
+// GetPaidOnTopOk returns a tuple with the PaidOnTop field value
 // and a boolean to check if the value has been set.
-func (o *GetVaultMarketFeeQuoteResponse) GetBookKeyOk() (*string, bool) {
+func (o *GetVaultMarketFeeQuoteResponse) GetPaidOnTopOk() (*bool, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.BookKey, true
+	return &o.PaidOnTop, true
 }
 
-// SetBookKey sets field value
-func (o *GetVaultMarketFeeQuoteResponse) SetBookKey(v string) {
-	o.BookKey = v
+// SetPaidOnTop sets field value
+func (o *GetVaultMarketFeeQuoteResponse) SetPaidOnTop(v bool) {
+	o.PaidOnTop = v
+}
+
+// GetPrograms returns the Programs field value
+func (o *GetVaultMarketFeeQuoteResponse) GetPrograms() GetVaultMarketFeeQuoteResponsePrograms {
+	if o == nil {
+		var ret GetVaultMarketFeeQuoteResponsePrograms
+		return ret
+	}
+
+	return o.Programs
+}
+
+// GetProgramsOk returns a tuple with the Programs field value
+// and a boolean to check if the value has been set.
+func (o *GetVaultMarketFeeQuoteResponse) GetProgramsOk() (*GetVaultMarketFeeQuoteResponsePrograms, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Programs, true
+}
+
+// SetPrograms sets field value
+func (o *GetVaultMarketFeeQuoteResponse) SetPrograms(v GetVaultMarketFeeQuoteResponsePrograms) {
+	o.Programs = v
 }
 
 func (o GetVaultMarketFeeQuoteResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
-		toSerialize["paidOnTop"] = o.PaidOnTop
-	}
-	if true {
-		toSerialize["programs"] = o.Programs
+		toSerialize["bookKey"] = o.BookKey
 	}
 	if true {
 		toSerialize["side"] = o.Side
@@ -6723,7 +6721,10 @@ func (o GetVaultMarketFeeQuoteResponse) MarshalJSON() ([]byte, error) {
 		toSerialize["floorBps"] = o.FloorBps
 	}
 	if true {
-		toSerialize["bookKey"] = o.BookKey
+		toSerialize["paidOnTop"] = o.PaidOnTop
+	}
+	if true {
+		toSerialize["programs"] = o.Programs
 	}
 	return json.Marshal(toSerialize)
 }
@@ -6769,6 +6770,7 @@ type GetVaultMarketFeeQuoteResponseMaker struct {
 	Role string `json:"role"`
 	Program string `json:"program"`
 	RateBps float32 `json:"rateBps"`
+	// Crossly One trim, per unit, already taken off.
 	TrimCents float32 `json:"trimCents"`
 	PerUnitCents float32 `json:"perUnitCents"`
 	TotalCents float32 `json:"totalCents"`
@@ -7997,8 +7999,8 @@ func (v *NullableGetVaultMarketFollowSharingResponse) UnmarshalJSON(src []byte) 
 
 // GetVaultMarketFollowSharingResponseExplain struct for GetVaultMarketFollowSharingResponseExplain
 type GetVaultMarketFollowSharingResponseExplain struct {
-	Orders string `json:"orders"`
 	Sales string `json:"sales"`
+	Orders string `json:"orders"`
 	Leaderboard string `json:"leaderboard"`
 	Deposits string `json:"deposits"`
 	HallLoans string `json:"hallLoans"`
@@ -8008,10 +8010,10 @@ type GetVaultMarketFollowSharingResponseExplain struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetVaultMarketFollowSharingResponseExplain(orders string, sales string, leaderboard string, deposits string, hallLoans string) *GetVaultMarketFollowSharingResponseExplain {
+func NewGetVaultMarketFollowSharingResponseExplain(sales string, orders string, leaderboard string, deposits string, hallLoans string) *GetVaultMarketFollowSharingResponseExplain {
 	this := GetVaultMarketFollowSharingResponseExplain{}
-	this.Orders = orders
 	this.Sales = sales
+	this.Orders = orders
 	this.Leaderboard = leaderboard
 	this.Deposits = deposits
 	this.HallLoans = hallLoans
@@ -8024,30 +8026,6 @@ func NewGetVaultMarketFollowSharingResponseExplain(orders string, sales string, 
 func NewGetVaultMarketFollowSharingResponseExplainWithDefaults() *GetVaultMarketFollowSharingResponseExplain {
 	this := GetVaultMarketFollowSharingResponseExplain{}
 	return &this
-}
-
-// GetOrders returns the Orders field value
-func (o *GetVaultMarketFollowSharingResponseExplain) GetOrders() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Orders
-}
-
-// GetOrdersOk returns a tuple with the Orders field value
-// and a boolean to check if the value has been set.
-func (o *GetVaultMarketFollowSharingResponseExplain) GetOrdersOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Orders, true
-}
-
-// SetOrders sets field value
-func (o *GetVaultMarketFollowSharingResponseExplain) SetOrders(v string) {
-	o.Orders = v
 }
 
 // GetSales returns the Sales field value
@@ -8072,6 +8050,30 @@ func (o *GetVaultMarketFollowSharingResponseExplain) GetSalesOk() (*string, bool
 // SetSales sets field value
 func (o *GetVaultMarketFollowSharingResponseExplain) SetSales(v string) {
 	o.Sales = v
+}
+
+// GetOrders returns the Orders field value
+func (o *GetVaultMarketFollowSharingResponseExplain) GetOrders() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Orders
+}
+
+// GetOrdersOk returns a tuple with the Orders field value
+// and a boolean to check if the value has been set.
+func (o *GetVaultMarketFollowSharingResponseExplain) GetOrdersOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Orders, true
+}
+
+// SetOrders sets field value
+func (o *GetVaultMarketFollowSharingResponseExplain) SetOrders(v string) {
+	o.Orders = v
 }
 
 // GetLeaderboard returns the Leaderboard field value
@@ -8149,10 +8151,10 @@ func (o *GetVaultMarketFollowSharingResponseExplain) SetHallLoans(v string) {
 func (o GetVaultMarketFollowSharingResponseExplain) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
-		toSerialize["orders"] = o.Orders
+		toSerialize["sales"] = o.Sales
 	}
 	if true {
-		toSerialize["sales"] = o.Sales
+		toSerialize["orders"] = o.Orders
 	}
 	if true {
 		toSerialize["leaderboard"] = o.Leaderboard
@@ -8204,8 +8206,8 @@ func (v *NullableGetVaultMarketFollowSharingResponseExplain) UnmarshalJSON(src [
 
 // GetVaultMarketFollowSharingResponseSharing struct for GetVaultMarketFollowSharingResponseSharing
 type GetVaultMarketFollowSharingResponseSharing struct {
-	Orders bool `json:"orders"`
 	Sales bool `json:"sales"`
+	Orders bool `json:"orders"`
 	Leaderboard bool `json:"leaderboard"`
 	Deposits bool `json:"deposits"`
 	HallLoans bool `json:"hallLoans"`
@@ -8215,10 +8217,10 @@ type GetVaultMarketFollowSharingResponseSharing struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetVaultMarketFollowSharingResponseSharing(orders bool, sales bool, leaderboard bool, deposits bool, hallLoans bool) *GetVaultMarketFollowSharingResponseSharing {
+func NewGetVaultMarketFollowSharingResponseSharing(sales bool, orders bool, leaderboard bool, deposits bool, hallLoans bool) *GetVaultMarketFollowSharingResponseSharing {
 	this := GetVaultMarketFollowSharingResponseSharing{}
-	this.Orders = orders
 	this.Sales = sales
+	this.Orders = orders
 	this.Leaderboard = leaderboard
 	this.Deposits = deposits
 	this.HallLoans = hallLoans
@@ -8231,30 +8233,6 @@ func NewGetVaultMarketFollowSharingResponseSharing(orders bool, sales bool, lead
 func NewGetVaultMarketFollowSharingResponseSharingWithDefaults() *GetVaultMarketFollowSharingResponseSharing {
 	this := GetVaultMarketFollowSharingResponseSharing{}
 	return &this
-}
-
-// GetOrders returns the Orders field value
-func (o *GetVaultMarketFollowSharingResponseSharing) GetOrders() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Orders
-}
-
-// GetOrdersOk returns a tuple with the Orders field value
-// and a boolean to check if the value has been set.
-func (o *GetVaultMarketFollowSharingResponseSharing) GetOrdersOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Orders, true
-}
-
-// SetOrders sets field value
-func (o *GetVaultMarketFollowSharingResponseSharing) SetOrders(v bool) {
-	o.Orders = v
 }
 
 // GetSales returns the Sales field value
@@ -8279,6 +8257,30 @@ func (o *GetVaultMarketFollowSharingResponseSharing) GetSalesOk() (*bool, bool) 
 // SetSales sets field value
 func (o *GetVaultMarketFollowSharingResponseSharing) SetSales(v bool) {
 	o.Sales = v
+}
+
+// GetOrders returns the Orders field value
+func (o *GetVaultMarketFollowSharingResponseSharing) GetOrders() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Orders
+}
+
+// GetOrdersOk returns a tuple with the Orders field value
+// and a boolean to check if the value has been set.
+func (o *GetVaultMarketFollowSharingResponseSharing) GetOrdersOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Orders, true
+}
+
+// SetOrders sets field value
+func (o *GetVaultMarketFollowSharingResponseSharing) SetOrders(v bool) {
+	o.Orders = v
 }
 
 // GetLeaderboard returns the Leaderboard field value
@@ -8356,10 +8358,10 @@ func (o *GetVaultMarketFollowSharingResponseSharing) SetHallLoans(v bool) {
 func (o GetVaultMarketFollowSharingResponseSharing) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
-		toSerialize["orders"] = o.Orders
+		toSerialize["sales"] = o.Sales
 	}
 	if true {
-		toSerialize["sales"] = o.Sales
+		toSerialize["orders"] = o.Orders
 	}
 	if true {
 		toSerialize["leaderboard"] = o.Leaderboard

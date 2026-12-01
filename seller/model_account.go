@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -2800,6 +2800,7 @@ func (v *NullableGetAccountIdentityVerificationResponseDataLastError) UnmarshalJ
 type GetAccountNotificationPreferenceResponse struct {
 	Channels []GetAccountNotificationPreferenceResponseChannelsItem `json:"channels"`
 	Groups []GetAccountNotificationPreferenceResponseGroups `json:"groups"`
+	Schedule NullableGetAccountNotificationPreferenceResponseSchedule `json:"schedule,omitempty"`
 }
 
 // NewGetAccountNotificationPreferenceResponse instantiates a new GetAccountNotificationPreferenceResponse object
@@ -2869,6 +2870,48 @@ func (o *GetAccountNotificationPreferenceResponse) SetGroups(v []GetAccountNotif
 	o.Groups = v
 }
 
+// GetSchedule returns the Schedule field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAccountNotificationPreferenceResponse) GetSchedule() GetAccountNotificationPreferenceResponseSchedule {
+	if o == nil || o.Schedule.Get() == nil {
+		var ret GetAccountNotificationPreferenceResponseSchedule
+		return ret
+	}
+	return *o.Schedule.Get()
+}
+
+// GetScheduleOk returns a tuple with the Schedule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAccountNotificationPreferenceResponse) GetScheduleOk() (*GetAccountNotificationPreferenceResponseSchedule, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Schedule.Get(), o.Schedule.IsSet()
+}
+
+// HasSchedule returns a boolean if a field has been set.
+func (o *GetAccountNotificationPreferenceResponse) HasSchedule() bool {
+	if o != nil && o.Schedule.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSchedule gets a reference to the given NullableGetAccountNotificationPreferenceResponseSchedule and assigns it to the Schedule field.
+func (o *GetAccountNotificationPreferenceResponse) SetSchedule(v GetAccountNotificationPreferenceResponseSchedule) {
+	o.Schedule.Set(&v)
+}
+// SetScheduleNil sets the value for Schedule to be an explicit nil
+func (o *GetAccountNotificationPreferenceResponse) SetScheduleNil() {
+	o.Schedule.Set(nil)
+}
+
+// UnsetSchedule ensures that no value is present for Schedule, not even an explicit nil
+func (o *GetAccountNotificationPreferenceResponse) UnsetSchedule() {
+	o.Schedule.Unset()
+}
+
 func (o GetAccountNotificationPreferenceResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -2876,6 +2919,9 @@ func (o GetAccountNotificationPreferenceResponse) MarshalJSON() ([]byte, error) 
 	}
 	if true {
 		toSerialize["groups"] = o.Groups
+	}
+	if o.Schedule.IsSet() {
+		toSerialize["schedule"] = o.Schedule.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -3186,6 +3232,755 @@ func (v NullableGetAccountNotificationPreferenceResponseGroups) MarshalJSON() ([
 }
 
 func (v *NullableGetAccountNotificationPreferenceResponseGroups) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAccountNotificationPreferenceResponseSchedule When alerts reach you: quiet hours, the digest, per-store overrides (./notification-schedule.ts).
+type GetAccountNotificationPreferenceResponseSchedule struct {
+	// Per-store overrides, by storefront id.
+	Stores map[string]interface{} `json:"stores"`
+	QuietHours NullableGetAccountNotificationPreferenceResponseScheduleQuietHours `json:"quietHours,omitempty"`
+	Digest GetAccountNotificationPreferenceResponseScheduleDigest `json:"digest"`
+}
+
+// NewGetAccountNotificationPreferenceResponseSchedule instantiates a new GetAccountNotificationPreferenceResponseSchedule object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAccountNotificationPreferenceResponseSchedule(stores map[string]interface{}, digest GetAccountNotificationPreferenceResponseScheduleDigest) *GetAccountNotificationPreferenceResponseSchedule {
+	this := GetAccountNotificationPreferenceResponseSchedule{}
+	this.Stores = stores
+	this.Digest = digest
+	return &this
+}
+
+// NewGetAccountNotificationPreferenceResponseScheduleWithDefaults instantiates a new GetAccountNotificationPreferenceResponseSchedule object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAccountNotificationPreferenceResponseScheduleWithDefaults() *GetAccountNotificationPreferenceResponseSchedule {
+	this := GetAccountNotificationPreferenceResponseSchedule{}
+	return &this
+}
+
+// GetStores returns the Stores field value
+func (o *GetAccountNotificationPreferenceResponseSchedule) GetStores() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Stores
+}
+
+// GetStoresOk returns a tuple with the Stores field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponseSchedule) GetStoresOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Stores, true
+}
+
+// SetStores sets field value
+func (o *GetAccountNotificationPreferenceResponseSchedule) SetStores(v map[string]interface{}) {
+	o.Stores = v
+}
+
+// GetQuietHours returns the QuietHours field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAccountNotificationPreferenceResponseSchedule) GetQuietHours() GetAccountNotificationPreferenceResponseScheduleQuietHours {
+	if o == nil || o.QuietHours.Get() == nil {
+		var ret GetAccountNotificationPreferenceResponseScheduleQuietHours
+		return ret
+	}
+	return *o.QuietHours.Get()
+}
+
+// GetQuietHoursOk returns a tuple with the QuietHours field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAccountNotificationPreferenceResponseSchedule) GetQuietHoursOk() (*GetAccountNotificationPreferenceResponseScheduleQuietHours, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.QuietHours.Get(), o.QuietHours.IsSet()
+}
+
+// HasQuietHours returns a boolean if a field has been set.
+func (o *GetAccountNotificationPreferenceResponseSchedule) HasQuietHours() bool {
+	if o != nil && o.QuietHours.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetQuietHours gets a reference to the given NullableGetAccountNotificationPreferenceResponseScheduleQuietHours and assigns it to the QuietHours field.
+func (o *GetAccountNotificationPreferenceResponseSchedule) SetQuietHours(v GetAccountNotificationPreferenceResponseScheduleQuietHours) {
+	o.QuietHours.Set(&v)
+}
+// SetQuietHoursNil sets the value for QuietHours to be an explicit nil
+func (o *GetAccountNotificationPreferenceResponseSchedule) SetQuietHoursNil() {
+	o.QuietHours.Set(nil)
+}
+
+// UnsetQuietHours ensures that no value is present for QuietHours, not even an explicit nil
+func (o *GetAccountNotificationPreferenceResponseSchedule) UnsetQuietHours() {
+	o.QuietHours.Unset()
+}
+
+// GetDigest returns the Digest field value
+func (o *GetAccountNotificationPreferenceResponseSchedule) GetDigest() GetAccountNotificationPreferenceResponseScheduleDigest {
+	if o == nil {
+		var ret GetAccountNotificationPreferenceResponseScheduleDigest
+		return ret
+	}
+
+	return o.Digest
+}
+
+// GetDigestOk returns a tuple with the Digest field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponseSchedule) GetDigestOk() (*GetAccountNotificationPreferenceResponseScheduleDigest, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Digest, true
+}
+
+// SetDigest sets field value
+func (o *GetAccountNotificationPreferenceResponseSchedule) SetDigest(v GetAccountNotificationPreferenceResponseScheduleDigest) {
+	o.Digest = v
+}
+
+func (o GetAccountNotificationPreferenceResponseSchedule) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["stores"] = o.Stores
+	}
+	if o.QuietHours.IsSet() {
+		toSerialize["quietHours"] = o.QuietHours.Get()
+	}
+	if true {
+		toSerialize["digest"] = o.Digest
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAccountNotificationPreferenceResponseSchedule struct {
+	value *GetAccountNotificationPreferenceResponseSchedule
+	isSet bool
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseSchedule) Get() *GetAccountNotificationPreferenceResponseSchedule {
+	return v.value
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseSchedule) Set(val *GetAccountNotificationPreferenceResponseSchedule) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseSchedule) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseSchedule) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAccountNotificationPreferenceResponseSchedule(val *GetAccountNotificationPreferenceResponseSchedule) *NullableGetAccountNotificationPreferenceResponseSchedule {
+	return &NullableGetAccountNotificationPreferenceResponseSchedule{value: val, isSet: true}
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseSchedule) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseSchedule) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAccountNotificationPreferenceResponseScheduleDigest struct for GetAccountNotificationPreferenceResponseScheduleDigest
+type GetAccountNotificationPreferenceResponseScheduleDigest struct {
+	Mode string `json:"mode"`
+	// 0–23, local hour in `tz` the digest goes out.
+	Hour float32 `json:"hour"`
+	Tz string `json:"tz"`
+	// The groups that wait for the digest instead of pinging one by one.
+	Groups []GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem `json:"groups"`
+}
+
+// NewGetAccountNotificationPreferenceResponseScheduleDigest instantiates a new GetAccountNotificationPreferenceResponseScheduleDigest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAccountNotificationPreferenceResponseScheduleDigest(mode string, hour float32, tz string, groups []GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) *GetAccountNotificationPreferenceResponseScheduleDigest {
+	this := GetAccountNotificationPreferenceResponseScheduleDigest{}
+	this.Mode = mode
+	this.Hour = hour
+	this.Tz = tz
+	this.Groups = groups
+	return &this
+}
+
+// NewGetAccountNotificationPreferenceResponseScheduleDigestWithDefaults instantiates a new GetAccountNotificationPreferenceResponseScheduleDigest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAccountNotificationPreferenceResponseScheduleDigestWithDefaults() *GetAccountNotificationPreferenceResponseScheduleDigest {
+	this := GetAccountNotificationPreferenceResponseScheduleDigest{}
+	return &this
+}
+
+// GetMode returns the Mode field value
+func (o *GetAccountNotificationPreferenceResponseScheduleDigest) GetMode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponseScheduleDigest) GetModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mode, true
+}
+
+// SetMode sets field value
+func (o *GetAccountNotificationPreferenceResponseScheduleDigest) SetMode(v string) {
+	o.Mode = v
+}
+
+// GetHour returns the Hour field value
+func (o *GetAccountNotificationPreferenceResponseScheduleDigest) GetHour() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Hour
+}
+
+// GetHourOk returns a tuple with the Hour field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponseScheduleDigest) GetHourOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Hour, true
+}
+
+// SetHour sets field value
+func (o *GetAccountNotificationPreferenceResponseScheduleDigest) SetHour(v float32) {
+	o.Hour = v
+}
+
+// GetTz returns the Tz field value
+func (o *GetAccountNotificationPreferenceResponseScheduleDigest) GetTz() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Tz
+}
+
+// GetTzOk returns a tuple with the Tz field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponseScheduleDigest) GetTzOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Tz, true
+}
+
+// SetTz sets field value
+func (o *GetAccountNotificationPreferenceResponseScheduleDigest) SetTz(v string) {
+	o.Tz = v
+}
+
+// GetGroups returns the Groups field value
+func (o *GetAccountNotificationPreferenceResponseScheduleDigest) GetGroups() []GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem {
+	if o == nil {
+		var ret []GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem
+		return ret
+	}
+
+	return o.Groups
+}
+
+// GetGroupsOk returns a tuple with the Groups field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponseScheduleDigest) GetGroupsOk() ([]GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Groups, true
+}
+
+// SetGroups sets field value
+func (o *GetAccountNotificationPreferenceResponseScheduleDigest) SetGroups(v []GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) {
+	o.Groups = v
+}
+
+func (o GetAccountNotificationPreferenceResponseScheduleDigest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["mode"] = o.Mode
+	}
+	if true {
+		toSerialize["hour"] = o.Hour
+	}
+	if true {
+		toSerialize["tz"] = o.Tz
+	}
+	if true {
+		toSerialize["groups"] = o.Groups
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAccountNotificationPreferenceResponseScheduleDigest struct {
+	value *GetAccountNotificationPreferenceResponseScheduleDigest
+	isSet bool
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseScheduleDigest) Get() *GetAccountNotificationPreferenceResponseScheduleDigest {
+	return v.value
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseScheduleDigest) Set(val *GetAccountNotificationPreferenceResponseScheduleDigest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseScheduleDigest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseScheduleDigest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAccountNotificationPreferenceResponseScheduleDigest(val *GetAccountNotificationPreferenceResponseScheduleDigest) *NullableGetAccountNotificationPreferenceResponseScheduleDigest {
+	return &NullableGetAccountNotificationPreferenceResponseScheduleDigest{value: val, isSet: true}
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseScheduleDigest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseScheduleDigest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem the model 'GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem'
+type GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem string
+
+// List of GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem
+const (
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEDIGESTGROUPSITEM_SALES GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem = "sales"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEDIGESTGROUPSITEM_LISTINGS GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem = "listings"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEDIGESTGROUPSITEM_ACCOUNTS GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem = "accounts"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEDIGESTGROUPSITEM_AUTOMATIONS GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem = "automations"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEDIGESTGROUPSITEM_BILLING GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem = "billing"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEDIGESTGROUPSITEM_VAULT GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem = "vault"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEDIGESTGROUPSITEM_BUSINESS GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem = "business"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEDIGESTGROUPSITEM_RENTALS GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem = "rentals"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEDIGESTGROUPSITEM_TAX GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem = "tax"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEDIGESTGROUPSITEM_GROWTH GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem = "growth"
+)
+
+// All allowed values of GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem enum
+var AllowedGetAccountNotificationPreferenceResponseScheduleDigestGroupsItemEnumValues = []GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem{
+	"sales",
+	"listings",
+	"accounts",
+	"automations",
+	"billing",
+	"vault",
+	"business",
+	"rentals",
+	"tax",
+	"growth",
+}
+
+func (v *GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem(value)
+	for _, existing := range AllowedGetAccountNotificationPreferenceResponseScheduleDigestGroupsItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem", value)
+}
+
+// NewGetAccountNotificationPreferenceResponseScheduleDigestGroupsItemFromValue returns a pointer to a valid GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewGetAccountNotificationPreferenceResponseScheduleDigestGroupsItemFromValue(v string) (*GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem, error) {
+	ev := GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem: valid values are %v", v, AllowedGetAccountNotificationPreferenceResponseScheduleDigestGroupsItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) IsValid() bool {
+	for _, existing := range AllowedGetAccountNotificationPreferenceResponseScheduleDigestGroupsItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem value
+func (v GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) Ptr() *GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem {
+	return &v
+}
+
+type NullableGetAccountNotificationPreferenceResponseScheduleDigestGroupsItem struct {
+	value *GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem
+	isSet bool
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) Get() *GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem {
+	return v.value
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) Set(val *GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAccountNotificationPreferenceResponseScheduleDigestGroupsItem(val *GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) *NullableGetAccountNotificationPreferenceResponseScheduleDigestGroupsItem {
+	return &NullableGetAccountNotificationPreferenceResponseScheduleDigestGroupsItem{value: val, isSet: true}
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAccountNotificationPreferenceResponseScheduleQuietHours struct for GetAccountNotificationPreferenceResponseScheduleQuietHours
+type GetAccountNotificationPreferenceResponseScheduleQuietHours struct {
+	// \"HH:MM\", 24-hour.
+	Start string `json:"start"`
+	// \"HH:MM\", 24-hour; before `start` = the quiet hours run past midnight. Never equal to `start`.
+	End string `json:"end"`
+	// IANA time zone the hours are in.
+	Tz string `json:"tz"`
+	// Groups that still reach you during quiet hours (a lost marketplace connection, say).
+	AllowUrgent []GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem `json:"allowUrgent"`
+}
+
+// NewGetAccountNotificationPreferenceResponseScheduleQuietHours instantiates a new GetAccountNotificationPreferenceResponseScheduleQuietHours object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAccountNotificationPreferenceResponseScheduleQuietHours(start string, end string, tz string, allowUrgent []GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) *GetAccountNotificationPreferenceResponseScheduleQuietHours {
+	this := GetAccountNotificationPreferenceResponseScheduleQuietHours{}
+	this.Start = start
+	this.End = end
+	this.Tz = tz
+	this.AllowUrgent = allowUrgent
+	return &this
+}
+
+// NewGetAccountNotificationPreferenceResponseScheduleQuietHoursWithDefaults instantiates a new GetAccountNotificationPreferenceResponseScheduleQuietHours object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAccountNotificationPreferenceResponseScheduleQuietHoursWithDefaults() *GetAccountNotificationPreferenceResponseScheduleQuietHours {
+	this := GetAccountNotificationPreferenceResponseScheduleQuietHours{}
+	return &this
+}
+
+// GetStart returns the Start field value
+func (o *GetAccountNotificationPreferenceResponseScheduleQuietHours) GetStart() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Start
+}
+
+// GetStartOk returns a tuple with the Start field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponseScheduleQuietHours) GetStartOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Start, true
+}
+
+// SetStart sets field value
+func (o *GetAccountNotificationPreferenceResponseScheduleQuietHours) SetStart(v string) {
+	o.Start = v
+}
+
+// GetEnd returns the End field value
+func (o *GetAccountNotificationPreferenceResponseScheduleQuietHours) GetEnd() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.End
+}
+
+// GetEndOk returns a tuple with the End field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponseScheduleQuietHours) GetEndOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.End, true
+}
+
+// SetEnd sets field value
+func (o *GetAccountNotificationPreferenceResponseScheduleQuietHours) SetEnd(v string) {
+	o.End = v
+}
+
+// GetTz returns the Tz field value
+func (o *GetAccountNotificationPreferenceResponseScheduleQuietHours) GetTz() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Tz
+}
+
+// GetTzOk returns a tuple with the Tz field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponseScheduleQuietHours) GetTzOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Tz, true
+}
+
+// SetTz sets field value
+func (o *GetAccountNotificationPreferenceResponseScheduleQuietHours) SetTz(v string) {
+	o.Tz = v
+}
+
+// GetAllowUrgent returns the AllowUrgent field value
+func (o *GetAccountNotificationPreferenceResponseScheduleQuietHours) GetAllowUrgent() []GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem {
+	if o == nil {
+		var ret []GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem
+		return ret
+	}
+
+	return o.AllowUrgent
+}
+
+// GetAllowUrgentOk returns a tuple with the AllowUrgent field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponseScheduleQuietHours) GetAllowUrgentOk() ([]GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AllowUrgent, true
+}
+
+// SetAllowUrgent sets field value
+func (o *GetAccountNotificationPreferenceResponseScheduleQuietHours) SetAllowUrgent(v []GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) {
+	o.AllowUrgent = v
+}
+
+func (o GetAccountNotificationPreferenceResponseScheduleQuietHours) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["start"] = o.Start
+	}
+	if true {
+		toSerialize["end"] = o.End
+	}
+	if true {
+		toSerialize["tz"] = o.Tz
+	}
+	if true {
+		toSerialize["allowUrgent"] = o.AllowUrgent
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAccountNotificationPreferenceResponseScheduleQuietHours struct {
+	value *GetAccountNotificationPreferenceResponseScheduleQuietHours
+	isSet bool
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseScheduleQuietHours) Get() *GetAccountNotificationPreferenceResponseScheduleQuietHours {
+	return v.value
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseScheduleQuietHours) Set(val *GetAccountNotificationPreferenceResponseScheduleQuietHours) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseScheduleQuietHours) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseScheduleQuietHours) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAccountNotificationPreferenceResponseScheduleQuietHours(val *GetAccountNotificationPreferenceResponseScheduleQuietHours) *NullableGetAccountNotificationPreferenceResponseScheduleQuietHours {
+	return &NullableGetAccountNotificationPreferenceResponseScheduleQuietHours{value: val, isSet: true}
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseScheduleQuietHours) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseScheduleQuietHours) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem the model 'GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem'
+type GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem string
+
+// List of GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem
+const (
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEQUIETHOURSALLOWURGENTITEM_SALES GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem = "sales"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEQUIETHOURSALLOWURGENTITEM_LISTINGS GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem = "listings"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEQUIETHOURSALLOWURGENTITEM_ACCOUNTS GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem = "accounts"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEQUIETHOURSALLOWURGENTITEM_AUTOMATIONS GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem = "automations"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEQUIETHOURSALLOWURGENTITEM_BILLING GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem = "billing"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEQUIETHOURSALLOWURGENTITEM_VAULT GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem = "vault"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEQUIETHOURSALLOWURGENTITEM_BUSINESS GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem = "business"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEQUIETHOURSALLOWURGENTITEM_RENTALS GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem = "rentals"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEQUIETHOURSALLOWURGENTITEM_TAX GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem = "tax"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSESCHEDULEQUIETHOURSALLOWURGENTITEM_GROWTH GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem = "growth"
+)
+
+// All allowed values of GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem enum
+var AllowedGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemEnumValues = []GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem{
+	"sales",
+	"listings",
+	"accounts",
+	"automations",
+	"billing",
+	"vault",
+	"business",
+	"rentals",
+	"tax",
+	"growth",
+}
+
+func (v *GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem(value)
+	for _, existing := range AllowedGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem", value)
+}
+
+// NewGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemFromValue returns a pointer to a valid GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemFromValue(v string) (*GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem, error) {
+	ev := GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem: valid values are %v", v, AllowedGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) IsValid() bool {
+	for _, existing := range AllowedGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem value
+func (v GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) Ptr() *GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem {
+	return &v
+}
+
+type NullableGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem struct {
+	value *GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem
+	isSet bool
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) Get() *GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem {
+	return v.value
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) Set(val *GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem(val *GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) *NullableGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem {
+	return &NullableGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem{value: val, isSet: true}
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -3933,6 +4728,734 @@ func (v NullableListAccountsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListAccountsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateAccountNotificationPreference2Request struct for UpdateAccountNotificationPreference2Request
+type UpdateAccountNotificationPreference2Request struct {
+	// The store whose override this edits; absent / null = your own schedule.
+	StorefrontId NullableString `json:"storefrontId,omitempty"`
+	QuietHours NullableUpdateAccountNotificationPreference2RequestQuietHours `json:"quietHours,omitempty"`
+	Digest *UpdateAccountNotificationPreference2RequestDigest `json:"digest,omitempty"`
+	// A store only: these parts follow your own schedule again.
+	Inherit []UpdateAccountNotificationPreference2RequestInheritItem `json:"inherit,omitempty"`
+}
+
+// NewUpdateAccountNotificationPreference2Request instantiates a new UpdateAccountNotificationPreference2Request object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateAccountNotificationPreference2Request() *UpdateAccountNotificationPreference2Request {
+	this := UpdateAccountNotificationPreference2Request{}
+	return &this
+}
+
+// NewUpdateAccountNotificationPreference2RequestWithDefaults instantiates a new UpdateAccountNotificationPreference2Request object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateAccountNotificationPreference2RequestWithDefaults() *UpdateAccountNotificationPreference2Request {
+	this := UpdateAccountNotificationPreference2Request{}
+	return &this
+}
+
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateAccountNotificationPreference2Request) GetStorefrontId() string {
+	if o == nil || o.StorefrontId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId.Get()
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateAccountNotificationPreference2Request) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *UpdateAccountNotificationPreference2Request) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
+func (o *UpdateAccountNotificationPreference2Request) SetStorefrontId(v string) {
+	o.StorefrontId.Set(&v)
+}
+// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
+func (o *UpdateAccountNotificationPreference2Request) SetStorefrontIdNil() {
+	o.StorefrontId.Set(nil)
+}
+
+// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
+func (o *UpdateAccountNotificationPreference2Request) UnsetStorefrontId() {
+	o.StorefrontId.Unset()
+}
+
+// GetQuietHours returns the QuietHours field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateAccountNotificationPreference2Request) GetQuietHours() UpdateAccountNotificationPreference2RequestQuietHours {
+	if o == nil || o.QuietHours.Get() == nil {
+		var ret UpdateAccountNotificationPreference2RequestQuietHours
+		return ret
+	}
+	return *o.QuietHours.Get()
+}
+
+// GetQuietHoursOk returns a tuple with the QuietHours field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateAccountNotificationPreference2Request) GetQuietHoursOk() (*UpdateAccountNotificationPreference2RequestQuietHours, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.QuietHours.Get(), o.QuietHours.IsSet()
+}
+
+// HasQuietHours returns a boolean if a field has been set.
+func (o *UpdateAccountNotificationPreference2Request) HasQuietHours() bool {
+	if o != nil && o.QuietHours.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetQuietHours gets a reference to the given NullableUpdateAccountNotificationPreference2RequestQuietHours and assigns it to the QuietHours field.
+func (o *UpdateAccountNotificationPreference2Request) SetQuietHours(v UpdateAccountNotificationPreference2RequestQuietHours) {
+	o.QuietHours.Set(&v)
+}
+// SetQuietHoursNil sets the value for QuietHours to be an explicit nil
+func (o *UpdateAccountNotificationPreference2Request) SetQuietHoursNil() {
+	o.QuietHours.Set(nil)
+}
+
+// UnsetQuietHours ensures that no value is present for QuietHours, not even an explicit nil
+func (o *UpdateAccountNotificationPreference2Request) UnsetQuietHours() {
+	o.QuietHours.Unset()
+}
+
+// GetDigest returns the Digest field value if set, zero value otherwise.
+func (o *UpdateAccountNotificationPreference2Request) GetDigest() UpdateAccountNotificationPreference2RequestDigest {
+	if o == nil || o.Digest == nil {
+		var ret UpdateAccountNotificationPreference2RequestDigest
+		return ret
+	}
+	return *o.Digest
+}
+
+// GetDigestOk returns a tuple with the Digest field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreference2Request) GetDigestOk() (*UpdateAccountNotificationPreference2RequestDigest, bool) {
+	if o == nil || o.Digest == nil {
+		return nil, false
+	}
+	return o.Digest, true
+}
+
+// HasDigest returns a boolean if a field has been set.
+func (o *UpdateAccountNotificationPreference2Request) HasDigest() bool {
+	if o != nil && o.Digest != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDigest gets a reference to the given UpdateAccountNotificationPreference2RequestDigest and assigns it to the Digest field.
+func (o *UpdateAccountNotificationPreference2Request) SetDigest(v UpdateAccountNotificationPreference2RequestDigest) {
+	o.Digest = &v
+}
+
+// GetInherit returns the Inherit field value if set, zero value otherwise.
+func (o *UpdateAccountNotificationPreference2Request) GetInherit() []UpdateAccountNotificationPreference2RequestInheritItem {
+	if o == nil || o.Inherit == nil {
+		var ret []UpdateAccountNotificationPreference2RequestInheritItem
+		return ret
+	}
+	return o.Inherit
+}
+
+// GetInheritOk returns a tuple with the Inherit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreference2Request) GetInheritOk() ([]UpdateAccountNotificationPreference2RequestInheritItem, bool) {
+	if o == nil || o.Inherit == nil {
+		return nil, false
+	}
+	return o.Inherit, true
+}
+
+// HasInherit returns a boolean if a field has been set.
+func (o *UpdateAccountNotificationPreference2Request) HasInherit() bool {
+	if o != nil && o.Inherit != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetInherit gets a reference to the given []UpdateAccountNotificationPreference2RequestInheritItem and assigns it to the Inherit field.
+func (o *UpdateAccountNotificationPreference2Request) SetInherit(v []UpdateAccountNotificationPreference2RequestInheritItem) {
+	o.Inherit = v
+}
+
+func (o UpdateAccountNotificationPreference2Request) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.StorefrontId.IsSet() {
+		toSerialize["storefrontId"] = o.StorefrontId.Get()
+	}
+	if o.QuietHours.IsSet() {
+		toSerialize["quietHours"] = o.QuietHours.Get()
+	}
+	if o.Digest != nil {
+		toSerialize["digest"] = o.Digest
+	}
+	if o.Inherit != nil {
+		toSerialize["inherit"] = o.Inherit
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateAccountNotificationPreference2Request struct {
+	value *UpdateAccountNotificationPreference2Request
+	isSet bool
+}
+
+func (v NullableUpdateAccountNotificationPreference2Request) Get() *UpdateAccountNotificationPreference2Request {
+	return v.value
+}
+
+func (v *NullableUpdateAccountNotificationPreference2Request) Set(val *UpdateAccountNotificationPreference2Request) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateAccountNotificationPreference2Request) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateAccountNotificationPreference2Request) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateAccountNotificationPreference2Request(val *UpdateAccountNotificationPreference2Request) *NullableUpdateAccountNotificationPreference2Request {
+	return &NullableUpdateAccountNotificationPreference2Request{value: val, isSet: true}
+}
+
+func (v NullableUpdateAccountNotificationPreference2Request) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateAccountNotificationPreference2Request) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateAccountNotificationPreference2RequestDigest struct for UpdateAccountNotificationPreference2RequestDigest
+type UpdateAccountNotificationPreference2RequestDigest struct {
+	Mode string `json:"mode"`
+	// 0–23, the local hour it goes out.
+	Hour float32 `json:"hour"`
+	Tz string `json:"tz"`
+	// The groups that wait for the digest.
+	Groups []string `json:"groups"`
+	// 0 = Sunday … 6 = Saturday: the day a weekly digest goes out.
+	Weekday *float32 `json:"weekday,omitempty"`
+}
+
+// NewUpdateAccountNotificationPreference2RequestDigest instantiates a new UpdateAccountNotificationPreference2RequestDigest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateAccountNotificationPreference2RequestDigest(mode string, hour float32, tz string, groups []string) *UpdateAccountNotificationPreference2RequestDigest {
+	this := UpdateAccountNotificationPreference2RequestDigest{}
+	this.Mode = mode
+	this.Hour = hour
+	this.Tz = tz
+	this.Groups = groups
+	return &this
+}
+
+// NewUpdateAccountNotificationPreference2RequestDigestWithDefaults instantiates a new UpdateAccountNotificationPreference2RequestDigest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateAccountNotificationPreference2RequestDigestWithDefaults() *UpdateAccountNotificationPreference2RequestDigest {
+	this := UpdateAccountNotificationPreference2RequestDigest{}
+	return &this
+}
+
+// GetMode returns the Mode field value
+func (o *UpdateAccountNotificationPreference2RequestDigest) GetMode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreference2RequestDigest) GetModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mode, true
+}
+
+// SetMode sets field value
+func (o *UpdateAccountNotificationPreference2RequestDigest) SetMode(v string) {
+	o.Mode = v
+}
+
+// GetHour returns the Hour field value
+func (o *UpdateAccountNotificationPreference2RequestDigest) GetHour() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Hour
+}
+
+// GetHourOk returns a tuple with the Hour field value
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreference2RequestDigest) GetHourOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Hour, true
+}
+
+// SetHour sets field value
+func (o *UpdateAccountNotificationPreference2RequestDigest) SetHour(v float32) {
+	o.Hour = v
+}
+
+// GetTz returns the Tz field value
+func (o *UpdateAccountNotificationPreference2RequestDigest) GetTz() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Tz
+}
+
+// GetTzOk returns a tuple with the Tz field value
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreference2RequestDigest) GetTzOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Tz, true
+}
+
+// SetTz sets field value
+func (o *UpdateAccountNotificationPreference2RequestDigest) SetTz(v string) {
+	o.Tz = v
+}
+
+// GetGroups returns the Groups field value
+func (o *UpdateAccountNotificationPreference2RequestDigest) GetGroups() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Groups
+}
+
+// GetGroupsOk returns a tuple with the Groups field value
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreference2RequestDigest) GetGroupsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Groups, true
+}
+
+// SetGroups sets field value
+func (o *UpdateAccountNotificationPreference2RequestDigest) SetGroups(v []string) {
+	o.Groups = v
+}
+
+// GetWeekday returns the Weekday field value if set, zero value otherwise.
+func (o *UpdateAccountNotificationPreference2RequestDigest) GetWeekday() float32 {
+	if o == nil || o.Weekday == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Weekday
+}
+
+// GetWeekdayOk returns a tuple with the Weekday field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreference2RequestDigest) GetWeekdayOk() (*float32, bool) {
+	if o == nil || o.Weekday == nil {
+		return nil, false
+	}
+	return o.Weekday, true
+}
+
+// HasWeekday returns a boolean if a field has been set.
+func (o *UpdateAccountNotificationPreference2RequestDigest) HasWeekday() bool {
+	if o != nil && o.Weekday != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetWeekday gets a reference to the given float32 and assigns it to the Weekday field.
+func (o *UpdateAccountNotificationPreference2RequestDigest) SetWeekday(v float32) {
+	o.Weekday = &v
+}
+
+func (o UpdateAccountNotificationPreference2RequestDigest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["mode"] = o.Mode
+	}
+	if true {
+		toSerialize["hour"] = o.Hour
+	}
+	if true {
+		toSerialize["tz"] = o.Tz
+	}
+	if true {
+		toSerialize["groups"] = o.Groups
+	}
+	if o.Weekday != nil {
+		toSerialize["weekday"] = o.Weekday
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateAccountNotificationPreference2RequestDigest struct {
+	value *UpdateAccountNotificationPreference2RequestDigest
+	isSet bool
+}
+
+func (v NullableUpdateAccountNotificationPreference2RequestDigest) Get() *UpdateAccountNotificationPreference2RequestDigest {
+	return v.value
+}
+
+func (v *NullableUpdateAccountNotificationPreference2RequestDigest) Set(val *UpdateAccountNotificationPreference2RequestDigest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateAccountNotificationPreference2RequestDigest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateAccountNotificationPreference2RequestDigest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateAccountNotificationPreference2RequestDigest(val *UpdateAccountNotificationPreference2RequestDigest) *NullableUpdateAccountNotificationPreference2RequestDigest {
+	return &NullableUpdateAccountNotificationPreference2RequestDigest{value: val, isSet: true}
+}
+
+func (v NullableUpdateAccountNotificationPreference2RequestDigest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateAccountNotificationPreference2RequestDigest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateAccountNotificationPreference2RequestInheritItem the model 'UpdateAccountNotificationPreference2RequestInheritItem'
+type UpdateAccountNotificationPreference2RequestInheritItem string
+
+// List of UpdateAccountNotificationPreference2RequestInheritItem
+const (
+	UPDATEACCOUNTNOTIFICATIONPREFERENCE2REQUESTINHERITITEM_QUIET_HOURS UpdateAccountNotificationPreference2RequestInheritItem = "quietHours"
+	UPDATEACCOUNTNOTIFICATIONPREFERENCE2REQUESTINHERITITEM_DIGEST UpdateAccountNotificationPreference2RequestInheritItem = "digest"
+)
+
+// All allowed values of UpdateAccountNotificationPreference2RequestInheritItem enum
+var AllowedUpdateAccountNotificationPreference2RequestInheritItemEnumValues = []UpdateAccountNotificationPreference2RequestInheritItem{
+	"quietHours",
+	"digest",
+}
+
+func (v *UpdateAccountNotificationPreference2RequestInheritItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := UpdateAccountNotificationPreference2RequestInheritItem(value)
+	for _, existing := range AllowedUpdateAccountNotificationPreference2RequestInheritItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid UpdateAccountNotificationPreference2RequestInheritItem", value)
+}
+
+// NewUpdateAccountNotificationPreference2RequestInheritItemFromValue returns a pointer to a valid UpdateAccountNotificationPreference2RequestInheritItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewUpdateAccountNotificationPreference2RequestInheritItemFromValue(v string) (*UpdateAccountNotificationPreference2RequestInheritItem, error) {
+	ev := UpdateAccountNotificationPreference2RequestInheritItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for UpdateAccountNotificationPreference2RequestInheritItem: valid values are %v", v, AllowedUpdateAccountNotificationPreference2RequestInheritItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v UpdateAccountNotificationPreference2RequestInheritItem) IsValid() bool {
+	for _, existing := range AllowedUpdateAccountNotificationPreference2RequestInheritItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to UpdateAccountNotificationPreference2RequestInheritItem value
+func (v UpdateAccountNotificationPreference2RequestInheritItem) Ptr() *UpdateAccountNotificationPreference2RequestInheritItem {
+	return &v
+}
+
+type NullableUpdateAccountNotificationPreference2RequestInheritItem struct {
+	value *UpdateAccountNotificationPreference2RequestInheritItem
+	isSet bool
+}
+
+func (v NullableUpdateAccountNotificationPreference2RequestInheritItem) Get() *UpdateAccountNotificationPreference2RequestInheritItem {
+	return v.value
+}
+
+func (v *NullableUpdateAccountNotificationPreference2RequestInheritItem) Set(val *UpdateAccountNotificationPreference2RequestInheritItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateAccountNotificationPreference2RequestInheritItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateAccountNotificationPreference2RequestInheritItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateAccountNotificationPreference2RequestInheritItem(val *UpdateAccountNotificationPreference2RequestInheritItem) *NullableUpdateAccountNotificationPreference2RequestInheritItem {
+	return &NullableUpdateAccountNotificationPreference2RequestInheritItem{value: val, isSet: true}
+}
+
+func (v NullableUpdateAccountNotificationPreference2RequestInheritItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateAccountNotificationPreference2RequestInheritItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateAccountNotificationPreference2RequestQuietHours null = no quiet hours.
+type UpdateAccountNotificationPreference2RequestQuietHours struct {
+	// \"HH:MM\", 24-hour.
+	Start string `json:"start"`
+	// \"HH:MM\", 24-hour; before `start` = the quiet hours run past midnight.
+	End string `json:"end"`
+	// IANA time zone (\"America/New_York\").
+	Tz string `json:"tz"`
+	// Groups that still reach you during quiet hours.
+	AllowUrgent []string `json:"allowUrgent,omitempty"`
+}
+
+// NewUpdateAccountNotificationPreference2RequestQuietHours instantiates a new UpdateAccountNotificationPreference2RequestQuietHours object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateAccountNotificationPreference2RequestQuietHours(start string, end string, tz string) *UpdateAccountNotificationPreference2RequestQuietHours {
+	this := UpdateAccountNotificationPreference2RequestQuietHours{}
+	this.Start = start
+	this.End = end
+	this.Tz = tz
+	return &this
+}
+
+// NewUpdateAccountNotificationPreference2RequestQuietHoursWithDefaults instantiates a new UpdateAccountNotificationPreference2RequestQuietHours object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateAccountNotificationPreference2RequestQuietHoursWithDefaults() *UpdateAccountNotificationPreference2RequestQuietHours {
+	this := UpdateAccountNotificationPreference2RequestQuietHours{}
+	return &this
+}
+
+// GetStart returns the Start field value
+func (o *UpdateAccountNotificationPreference2RequestQuietHours) GetStart() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Start
+}
+
+// GetStartOk returns a tuple with the Start field value
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreference2RequestQuietHours) GetStartOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Start, true
+}
+
+// SetStart sets field value
+func (o *UpdateAccountNotificationPreference2RequestQuietHours) SetStart(v string) {
+	o.Start = v
+}
+
+// GetEnd returns the End field value
+func (o *UpdateAccountNotificationPreference2RequestQuietHours) GetEnd() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.End
+}
+
+// GetEndOk returns a tuple with the End field value
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreference2RequestQuietHours) GetEndOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.End, true
+}
+
+// SetEnd sets field value
+func (o *UpdateAccountNotificationPreference2RequestQuietHours) SetEnd(v string) {
+	o.End = v
+}
+
+// GetTz returns the Tz field value
+func (o *UpdateAccountNotificationPreference2RequestQuietHours) GetTz() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Tz
+}
+
+// GetTzOk returns a tuple with the Tz field value
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreference2RequestQuietHours) GetTzOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Tz, true
+}
+
+// SetTz sets field value
+func (o *UpdateAccountNotificationPreference2RequestQuietHours) SetTz(v string) {
+	o.Tz = v
+}
+
+// GetAllowUrgent returns the AllowUrgent field value if set, zero value otherwise.
+func (o *UpdateAccountNotificationPreference2RequestQuietHours) GetAllowUrgent() []string {
+	if o == nil || o.AllowUrgent == nil {
+		var ret []string
+		return ret
+	}
+	return o.AllowUrgent
+}
+
+// GetAllowUrgentOk returns a tuple with the AllowUrgent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreference2RequestQuietHours) GetAllowUrgentOk() ([]string, bool) {
+	if o == nil || o.AllowUrgent == nil {
+		return nil, false
+	}
+	return o.AllowUrgent, true
+}
+
+// HasAllowUrgent returns a boolean if a field has been set.
+func (o *UpdateAccountNotificationPreference2RequestQuietHours) HasAllowUrgent() bool {
+	if o != nil && o.AllowUrgent != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowUrgent gets a reference to the given []string and assigns it to the AllowUrgent field.
+func (o *UpdateAccountNotificationPreference2RequestQuietHours) SetAllowUrgent(v []string) {
+	o.AllowUrgent = v
+}
+
+func (o UpdateAccountNotificationPreference2RequestQuietHours) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["start"] = o.Start
+	}
+	if true {
+		toSerialize["end"] = o.End
+	}
+	if true {
+		toSerialize["tz"] = o.Tz
+	}
+	if o.AllowUrgent != nil {
+		toSerialize["allowUrgent"] = o.AllowUrgent
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateAccountNotificationPreference2RequestQuietHours struct {
+	value *UpdateAccountNotificationPreference2RequestQuietHours
+	isSet bool
+}
+
+func (v NullableUpdateAccountNotificationPreference2RequestQuietHours) Get() *UpdateAccountNotificationPreference2RequestQuietHours {
+	return v.value
+}
+
+func (v *NullableUpdateAccountNotificationPreference2RequestQuietHours) Set(val *UpdateAccountNotificationPreference2RequestQuietHours) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateAccountNotificationPreference2RequestQuietHours) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateAccountNotificationPreference2RequestQuietHours) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateAccountNotificationPreference2RequestQuietHours(val *UpdateAccountNotificationPreference2RequestQuietHours) *NullableUpdateAccountNotificationPreference2RequestQuietHours {
+	return &NullableUpdateAccountNotificationPreference2RequestQuietHours{value: val, isSet: true}
+}
+
+func (v NullableUpdateAccountNotificationPreference2RequestQuietHours) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateAccountNotificationPreference2RequestQuietHours) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

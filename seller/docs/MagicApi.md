@@ -672,7 +672,7 @@ Other parameters are passed through a pointer to a apiListMagicRecentRequest str
 
 ## UpdateMagicAutoSetting
 
-> GetMagicAutoSettingResponse UpdateMagicAutoSetting(ctx).UpdateMagicAutoSettingRequest(updateMagicAutoSettingRequest).Execute()
+> GetMagicAutoSettingResponse UpdateMagicAutoSetting(ctx).GetMagicAutoSettingResponse(getMagicAutoSettingResponse).Execute()
 
 Set the Magic List automated-matching mode (off | auto | review_all).
 
@@ -689,11 +689,11 @@ import (
 )
 
 func main() {
-    updateMagicAutoSettingRequest := *openapiclient.NewUpdateMagicAutoSettingRequest("Mode_example") // UpdateMagicAutoSettingRequest | 
+    getMagicAutoSettingResponse := *openapiclient.NewGetMagicAutoSettingResponse("Mode_example") // GetMagicAutoSettingResponse | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.MagicApi.UpdateMagicAutoSetting(context.Background()).UpdateMagicAutoSettingRequest(updateMagicAutoSettingRequest).Execute()
+    resp, r, err := apiClient.MagicApi.UpdateMagicAutoSetting(context.Background()).GetMagicAutoSettingResponse(getMagicAutoSettingResponse).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `MagicApi.UpdateMagicAutoSetting``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -714,7 +714,7 @@ Other parameters are passed through a pointer to a apiUpdateMagicAutoSettingRequ
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **updateMagicAutoSettingRequest** | **UpdateMagicAutoSettingRequest** |  | 
+ **getMagicAutoSettingResponse** | **GetMagicAutoSettingResponse** |  | 
 
 ### Return type
 

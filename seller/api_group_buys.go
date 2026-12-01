@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1343,7 +1343,7 @@ func (r ApiUpdateGroupBuyRequest) UpdateGroupBuyRequest(updateGroupBuyRequest Up
 	return r
 }
 
-func (r ApiUpdateGroupBuyRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
+func (r ApiUpdateGroupBuyRequest) Execute() (*DeleteLiveClipResponse, *http.Response, error) {
 	return r.ApiService.UpdateGroupBuyExecute(r)
 }
 
@@ -1363,13 +1363,13 @@ func (a *GroupBuysApiService) UpdateGroupBuy(ctx context.Context, id string) Api
 }
 
 // Execute executes the request
-//  @return UpdateGroupBuyResponse
-func (a *GroupBuysApiService) UpdateGroupBuyExecute(r ApiUpdateGroupBuyRequest) (*UpdateGroupBuyResponse, *http.Response, error) {
+//  @return DeleteLiveClipResponse
+func (a *GroupBuysApiService) UpdateGroupBuyExecute(r ApiUpdateGroupBuyRequest) (*DeleteLiveClipResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UpdateGroupBuyResponse
+		localVarReturnValue  *DeleteLiveClipResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GroupBuysApiService.UpdateGroupBuy")

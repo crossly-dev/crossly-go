@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -2094,7 +2094,7 @@ type GetSellerProfileResponseDataResolvedDocument struct {
 	Contact GetSellerProfileResponseDataResolvedDocumentContact `json:"contact"`
 	Sources GetProfileResponseDataDraftSources `json:"sources"`
 	Share GetProfileResponseDataDraftShare `json:"share"`
-	Seo TitleDescription `json:"seo"`
+	Seo TitleDescription2 `json:"seo"`
 	Privacy GetProfileResponseDataDraftPrivacy `json:"privacy"`
 }
 
@@ -2102,7 +2102,7 @@ type GetSellerProfileResponseDataResolvedDocument struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetSellerProfileResponseDataResolvedDocument(version float32, theme GetSellerProfileResponseDataResolvedDocumentTheme, hero GetSellerProfileResponseDataResolvedDocumentHero, sections []interface{}, socials []map[string]interface{}, contact GetSellerProfileResponseDataResolvedDocumentContact, sources GetProfileResponseDataDraftSources, share GetProfileResponseDataDraftShare, seo TitleDescription, privacy GetProfileResponseDataDraftPrivacy) *GetSellerProfileResponseDataResolvedDocument {
+func NewGetSellerProfileResponseDataResolvedDocument(version float32, theme GetSellerProfileResponseDataResolvedDocumentTheme, hero GetSellerProfileResponseDataResolvedDocumentHero, sections []interface{}, socials []map[string]interface{}, contact GetSellerProfileResponseDataResolvedDocumentContact, sources GetProfileResponseDataDraftSources, share GetProfileResponseDataDraftShare, seo TitleDescription2, privacy GetProfileResponseDataDraftPrivacy) *GetSellerProfileResponseDataResolvedDocument {
 	this := GetSellerProfileResponseDataResolvedDocument{}
 	this.Version = version
 	this.Theme = theme
@@ -2318,9 +2318,9 @@ func (o *GetSellerProfileResponseDataResolvedDocument) SetShare(v GetProfileResp
 }
 
 // GetSeo returns the Seo field value
-func (o *GetSellerProfileResponseDataResolvedDocument) GetSeo() TitleDescription {
+func (o *GetSellerProfileResponseDataResolvedDocument) GetSeo() TitleDescription2 {
 	if o == nil {
-		var ret TitleDescription
+		var ret TitleDescription2
 		return ret
 	}
 
@@ -2329,7 +2329,7 @@ func (o *GetSellerProfileResponseDataResolvedDocument) GetSeo() TitleDescription
 
 // GetSeoOk returns a tuple with the Seo field value
 // and a boolean to check if the value has been set.
-func (o *GetSellerProfileResponseDataResolvedDocument) GetSeoOk() (*TitleDescription, bool) {
+func (o *GetSellerProfileResponseDataResolvedDocument) GetSeoOk() (*TitleDescription2, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -2337,7 +2337,7 @@ func (o *GetSellerProfileResponseDataResolvedDocument) GetSeoOk() (*TitleDescrip
 }
 
 // SetSeo sets field value
-func (o *GetSellerProfileResponseDataResolvedDocument) SetSeo(v TitleDescription) {
+func (o *GetSellerProfileResponseDataResolvedDocument) SetSeo(v TitleDescription2) {
 	o.Seo = v
 }
 

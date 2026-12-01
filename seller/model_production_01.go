@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -644,14 +644,14 @@ type CreateProductionCandidateAcceptResponseCandidate struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 	Status string `json:"status"`
 	RetailPriceCents NullableFloat32 `json:"retailPriceCents,omitempty"`
+	MerchantId string `json:"merchantId"`
+	UnitCostCents NullableFloat32 `json:"unitCostCents,omitempty"`
 	AcceptedAt NullableTime `json:"acceptedAt,omitempty"`
 	CompletedAt NullableTime `json:"completedAt,omitempty"`
 	CreatorUserId NullableString `json:"creatorUserId,omitempty"`
 	CosmeticId string `json:"cosmeticId"`
-	MerchantId string `json:"merchantId"`
 	CreatorSubjectId string `json:"creatorSubjectId"`
 	EditionSize NullableFloat32 `json:"editionSize,omitempty"`
-	UnitCostCents NullableFloat32 `json:"unitCostCents,omitempty"`
 	RunCostCents NullableFloat32 `json:"runCostCents,omitempty"`
 	DesignerRoyaltyBps float32 `json:"designerRoyaltyBps"`
 	FundingAtEligibleCents float32 `json:"fundingAtEligibleCents"`
@@ -669,14 +669,14 @@ type CreateProductionCandidateAcceptResponseCandidate struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateProductionCandidateAcceptResponseCandidate(id string, createdAt time.Time, updatedAt time.Time, status string, cosmeticId string, merchantId string, creatorSubjectId string, designerRoyaltyBps float32, fundingAtEligibleCents float32, distinctHoldersAtEligible float32, holderPriority bool) *CreateProductionCandidateAcceptResponseCandidate {
+func NewCreateProductionCandidateAcceptResponseCandidate(id string, createdAt time.Time, updatedAt time.Time, status string, merchantId string, cosmeticId string, creatorSubjectId string, designerRoyaltyBps float32, fundingAtEligibleCents float32, distinctHoldersAtEligible float32, holderPriority bool) *CreateProductionCandidateAcceptResponseCandidate {
 	this := CreateProductionCandidateAcceptResponseCandidate{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	this.Status = status
-	this.CosmeticId = cosmeticId
 	this.MerchantId = merchantId
+	this.CosmeticId = cosmeticId
 	this.CreatorSubjectId = creatorSubjectId
 	this.DesignerRoyaltyBps = designerRoyaltyBps
 	this.FundingAtEligibleCents = fundingAtEligibleCents
@@ -831,6 +831,72 @@ func (o *CreateProductionCandidateAcceptResponseCandidate) UnsetRetailPriceCents
 	o.RetailPriceCents.Unset()
 }
 
+// GetMerchantId returns the MerchantId field value
+func (o *CreateProductionCandidateAcceptResponseCandidate) GetMerchantId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MerchantId
+}
+
+// GetMerchantIdOk returns a tuple with the MerchantId field value
+// and a boolean to check if the value has been set.
+func (o *CreateProductionCandidateAcceptResponseCandidate) GetMerchantIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MerchantId, true
+}
+
+// SetMerchantId sets field value
+func (o *CreateProductionCandidateAcceptResponseCandidate) SetMerchantId(v string) {
+	o.MerchantId = v
+}
+
+// GetUnitCostCents returns the UnitCostCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateProductionCandidateAcceptResponseCandidate) GetUnitCostCents() float32 {
+	if o == nil || o.UnitCostCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.UnitCostCents.Get()
+}
+
+// GetUnitCostCentsOk returns a tuple with the UnitCostCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateProductionCandidateAcceptResponseCandidate) GetUnitCostCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UnitCostCents.Get(), o.UnitCostCents.IsSet()
+}
+
+// HasUnitCostCents returns a boolean if a field has been set.
+func (o *CreateProductionCandidateAcceptResponseCandidate) HasUnitCostCents() bool {
+	if o != nil && o.UnitCostCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUnitCostCents gets a reference to the given NullableFloat32 and assigns it to the UnitCostCents field.
+func (o *CreateProductionCandidateAcceptResponseCandidate) SetUnitCostCents(v float32) {
+	o.UnitCostCents.Set(&v)
+}
+// SetUnitCostCentsNil sets the value for UnitCostCents to be an explicit nil
+func (o *CreateProductionCandidateAcceptResponseCandidate) SetUnitCostCentsNil() {
+	o.UnitCostCents.Set(nil)
+}
+
+// UnsetUnitCostCents ensures that no value is present for UnitCostCents, not even an explicit nil
+func (o *CreateProductionCandidateAcceptResponseCandidate) UnsetUnitCostCents() {
+	o.UnitCostCents.Unset()
+}
+
 // GetAcceptedAt returns the AcceptedAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateProductionCandidateAcceptResponseCandidate) GetAcceptedAt() time.Time {
 	if o == nil || o.AcceptedAt.Get() == nil {
@@ -981,30 +1047,6 @@ func (o *CreateProductionCandidateAcceptResponseCandidate) SetCosmeticId(v strin
 	o.CosmeticId = v
 }
 
-// GetMerchantId returns the MerchantId field value
-func (o *CreateProductionCandidateAcceptResponseCandidate) GetMerchantId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.MerchantId
-}
-
-// GetMerchantIdOk returns a tuple with the MerchantId field value
-// and a boolean to check if the value has been set.
-func (o *CreateProductionCandidateAcceptResponseCandidate) GetMerchantIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MerchantId, true
-}
-
-// SetMerchantId sets field value
-func (o *CreateProductionCandidateAcceptResponseCandidate) SetMerchantId(v string) {
-	o.MerchantId = v
-}
-
 // GetCreatorSubjectId returns the CreatorSubjectId field value
 func (o *CreateProductionCandidateAcceptResponseCandidate) GetCreatorSubjectId() string {
 	if o == nil {
@@ -1069,48 +1111,6 @@ func (o *CreateProductionCandidateAcceptResponseCandidate) SetEditionSizeNil() {
 // UnsetEditionSize ensures that no value is present for EditionSize, not even an explicit nil
 func (o *CreateProductionCandidateAcceptResponseCandidate) UnsetEditionSize() {
 	o.EditionSize.Unset()
-}
-
-// GetUnitCostCents returns the UnitCostCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateProductionCandidateAcceptResponseCandidate) GetUnitCostCents() float32 {
-	if o == nil || o.UnitCostCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.UnitCostCents.Get()
-}
-
-// GetUnitCostCentsOk returns a tuple with the UnitCostCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateProductionCandidateAcceptResponseCandidate) GetUnitCostCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.UnitCostCents.Get(), o.UnitCostCents.IsSet()
-}
-
-// HasUnitCostCents returns a boolean if a field has been set.
-func (o *CreateProductionCandidateAcceptResponseCandidate) HasUnitCostCents() bool {
-	if o != nil && o.UnitCostCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetUnitCostCents gets a reference to the given NullableFloat32 and assigns it to the UnitCostCents field.
-func (o *CreateProductionCandidateAcceptResponseCandidate) SetUnitCostCents(v float32) {
-	o.UnitCostCents.Set(&v)
-}
-// SetUnitCostCentsNil sets the value for UnitCostCents to be an explicit nil
-func (o *CreateProductionCandidateAcceptResponseCandidate) SetUnitCostCentsNil() {
-	o.UnitCostCents.Set(nil)
-}
-
-// UnsetUnitCostCents ensures that no value is present for UnitCostCents, not even an explicit nil
-func (o *CreateProductionCandidateAcceptResponseCandidate) UnsetUnitCostCents() {
-	o.UnitCostCents.Unset()
 }
 
 // GetRunCostCents returns the RunCostCents field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1520,6 +1520,12 @@ func (o CreateProductionCandidateAcceptResponseCandidate) MarshalJSON() ([]byte,
 	if o.RetailPriceCents.IsSet() {
 		toSerialize["retailPriceCents"] = o.RetailPriceCents.Get()
 	}
+	if true {
+		toSerialize["merchantId"] = o.MerchantId
+	}
+	if o.UnitCostCents.IsSet() {
+		toSerialize["unitCostCents"] = o.UnitCostCents.Get()
+	}
 	if o.AcceptedAt.IsSet() {
 		toSerialize["acceptedAt"] = o.AcceptedAt.Get()
 	}
@@ -1533,16 +1539,10 @@ func (o CreateProductionCandidateAcceptResponseCandidate) MarshalJSON() ([]byte,
 		toSerialize["cosmeticId"] = o.CosmeticId
 	}
 	if true {
-		toSerialize["merchantId"] = o.MerchantId
-	}
-	if true {
 		toSerialize["creatorSubjectId"] = o.CreatorSubjectId
 	}
 	if o.EditionSize.IsSet() {
 		toSerialize["editionSize"] = o.EditionSize.Get()
-	}
-	if o.UnitCostCents.IsSet() {
-		toSerialize["unitCostCents"] = o.UnitCostCents.Get()
 	}
 	if o.RunCostCents.IsSet() {
 		toSerialize["runCostCents"] = o.RunCostCents.Get()
@@ -3196,8 +3196,8 @@ type CreateProductionDesignSpecResponsePrefs struct {
 	Id string `json:"id"`
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
-	CosmeticId string `json:"cosmeticId"`
 	MerchantId string `json:"merchantId"`
+	CosmeticId string `json:"cosmeticId"`
 	CreatorSubjectId string `json:"creatorSubjectId"`
 	Spec NullableCreateProductionDesignSpecResponsePrefsSpec `json:"spec,omitempty"`
 	PhysicalOptOut bool `json:"physicalOptOut"`
@@ -3209,13 +3209,13 @@ type CreateProductionDesignSpecResponsePrefs struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateProductionDesignSpecResponsePrefs(id string, createdAt time.Time, updatedAt time.Time, cosmeticId string, merchantId string, creatorSubjectId string, physicalOptOut bool) *CreateProductionDesignSpecResponsePrefs {
+func NewCreateProductionDesignSpecResponsePrefs(id string, createdAt time.Time, updatedAt time.Time, merchantId string, cosmeticId string, creatorSubjectId string, physicalOptOut bool) *CreateProductionDesignSpecResponsePrefs {
 	this := CreateProductionDesignSpecResponsePrefs{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
-	this.CosmeticId = cosmeticId
 	this.MerchantId = merchantId
+	this.CosmeticId = cosmeticId
 	this.CreatorSubjectId = creatorSubjectId
 	this.PhysicalOptOut = physicalOptOut
 	return &this
@@ -3301,30 +3301,6 @@ func (o *CreateProductionDesignSpecResponsePrefs) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = v
 }
 
-// GetCosmeticId returns the CosmeticId field value
-func (o *CreateProductionDesignSpecResponsePrefs) GetCosmeticId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CosmeticId
-}
-
-// GetCosmeticIdOk returns a tuple with the CosmeticId field value
-// and a boolean to check if the value has been set.
-func (o *CreateProductionDesignSpecResponsePrefs) GetCosmeticIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CosmeticId, true
-}
-
-// SetCosmeticId sets field value
-func (o *CreateProductionDesignSpecResponsePrefs) SetCosmeticId(v string) {
-	o.CosmeticId = v
-}
-
 // GetMerchantId returns the MerchantId field value
 func (o *CreateProductionDesignSpecResponsePrefs) GetMerchantId() string {
 	if o == nil {
@@ -3347,6 +3323,30 @@ func (o *CreateProductionDesignSpecResponsePrefs) GetMerchantIdOk() (*string, bo
 // SetMerchantId sets field value
 func (o *CreateProductionDesignSpecResponsePrefs) SetMerchantId(v string) {
 	o.MerchantId = v
+}
+
+// GetCosmeticId returns the CosmeticId field value
+func (o *CreateProductionDesignSpecResponsePrefs) GetCosmeticId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CosmeticId
+}
+
+// GetCosmeticIdOk returns a tuple with the CosmeticId field value
+// and a boolean to check if the value has been set.
+func (o *CreateProductionDesignSpecResponsePrefs) GetCosmeticIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CosmeticId, true
+}
+
+// SetCosmeticId sets field value
+func (o *CreateProductionDesignSpecResponsePrefs) SetCosmeticId(v string) {
+	o.CosmeticId = v
 }
 
 // GetCreatorSubjectId returns the CreatorSubjectId field value
@@ -3535,10 +3535,10 @@ func (o CreateProductionDesignSpecResponsePrefs) MarshalJSON() ([]byte, error) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
 	if true {
-		toSerialize["cosmeticId"] = o.CosmeticId
+		toSerialize["merchantId"] = o.MerchantId
 	}
 	if true {
-		toSerialize["merchantId"] = o.MerchantId
+		toSerialize["cosmeticId"] = o.CosmeticId
 	}
 	if true {
 		toSerialize["creatorSubjectId"] = o.CreatorSubjectId
@@ -6318,14 +6318,14 @@ type GetProductionCandidateResponseCandidates struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 	Status string `json:"status"`
 	RetailPriceCents NullableFloat32 `json:"retailPriceCents,omitempty"`
+	MerchantId string `json:"merchantId"`
+	UnitCostCents NullableFloat32 `json:"unitCostCents,omitempty"`
 	AcceptedAt NullableTime `json:"acceptedAt,omitempty"`
 	CompletedAt NullableTime `json:"completedAt,omitempty"`
 	CreatorUserId NullableString `json:"creatorUserId,omitempty"`
 	CosmeticId string `json:"cosmeticId"`
-	MerchantId string `json:"merchantId"`
 	CreatorSubjectId string `json:"creatorSubjectId"`
 	EditionSize NullableFloat32 `json:"editionSize,omitempty"`
-	UnitCostCents NullableFloat32 `json:"unitCostCents,omitempty"`
 	RunCostCents NullableFloat32 `json:"runCostCents,omitempty"`
 	DesignerRoyaltyBps float32 `json:"designerRoyaltyBps"`
 	FundingAtEligibleCents float32 `json:"fundingAtEligibleCents"`
@@ -6343,14 +6343,14 @@ type GetProductionCandidateResponseCandidates struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetProductionCandidateResponseCandidates(id string, createdAt time.Time, updatedAt time.Time, status string, cosmeticId string, merchantId string, creatorSubjectId string, designerRoyaltyBps float32, fundingAtEligibleCents float32, distinctHoldersAtEligible float32, holderPriority bool) *GetProductionCandidateResponseCandidates {
+func NewGetProductionCandidateResponseCandidates(id string, createdAt time.Time, updatedAt time.Time, status string, merchantId string, cosmeticId string, creatorSubjectId string, designerRoyaltyBps float32, fundingAtEligibleCents float32, distinctHoldersAtEligible float32, holderPriority bool) *GetProductionCandidateResponseCandidates {
 	this := GetProductionCandidateResponseCandidates{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	this.Status = status
-	this.CosmeticId = cosmeticId
 	this.MerchantId = merchantId
+	this.CosmeticId = cosmeticId
 	this.CreatorSubjectId = creatorSubjectId
 	this.DesignerRoyaltyBps = designerRoyaltyBps
 	this.FundingAtEligibleCents = fundingAtEligibleCents
@@ -6505,6 +6505,72 @@ func (o *GetProductionCandidateResponseCandidates) UnsetRetailPriceCents() {
 	o.RetailPriceCents.Unset()
 }
 
+// GetMerchantId returns the MerchantId field value
+func (o *GetProductionCandidateResponseCandidates) GetMerchantId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MerchantId
+}
+
+// GetMerchantIdOk returns a tuple with the MerchantId field value
+// and a boolean to check if the value has been set.
+func (o *GetProductionCandidateResponseCandidates) GetMerchantIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MerchantId, true
+}
+
+// SetMerchantId sets field value
+func (o *GetProductionCandidateResponseCandidates) SetMerchantId(v string) {
+	o.MerchantId = v
+}
+
+// GetUnitCostCents returns the UnitCostCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetProductionCandidateResponseCandidates) GetUnitCostCents() float32 {
+	if o == nil || o.UnitCostCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.UnitCostCents.Get()
+}
+
+// GetUnitCostCentsOk returns a tuple with the UnitCostCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetProductionCandidateResponseCandidates) GetUnitCostCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UnitCostCents.Get(), o.UnitCostCents.IsSet()
+}
+
+// HasUnitCostCents returns a boolean if a field has been set.
+func (o *GetProductionCandidateResponseCandidates) HasUnitCostCents() bool {
+	if o != nil && o.UnitCostCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUnitCostCents gets a reference to the given NullableFloat32 and assigns it to the UnitCostCents field.
+func (o *GetProductionCandidateResponseCandidates) SetUnitCostCents(v float32) {
+	o.UnitCostCents.Set(&v)
+}
+// SetUnitCostCentsNil sets the value for UnitCostCents to be an explicit nil
+func (o *GetProductionCandidateResponseCandidates) SetUnitCostCentsNil() {
+	o.UnitCostCents.Set(nil)
+}
+
+// UnsetUnitCostCents ensures that no value is present for UnitCostCents, not even an explicit nil
+func (o *GetProductionCandidateResponseCandidates) UnsetUnitCostCents() {
+	o.UnitCostCents.Unset()
+}
+
 // GetAcceptedAt returns the AcceptedAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GetProductionCandidateResponseCandidates) GetAcceptedAt() time.Time {
 	if o == nil || o.AcceptedAt.Get() == nil {
@@ -6655,30 +6721,6 @@ func (o *GetProductionCandidateResponseCandidates) SetCosmeticId(v string) {
 	o.CosmeticId = v
 }
 
-// GetMerchantId returns the MerchantId field value
-func (o *GetProductionCandidateResponseCandidates) GetMerchantId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.MerchantId
-}
-
-// GetMerchantIdOk returns a tuple with the MerchantId field value
-// and a boolean to check if the value has been set.
-func (o *GetProductionCandidateResponseCandidates) GetMerchantIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MerchantId, true
-}
-
-// SetMerchantId sets field value
-func (o *GetProductionCandidateResponseCandidates) SetMerchantId(v string) {
-	o.MerchantId = v
-}
-
 // GetCreatorSubjectId returns the CreatorSubjectId field value
 func (o *GetProductionCandidateResponseCandidates) GetCreatorSubjectId() string {
 	if o == nil {
@@ -6743,48 +6785,6 @@ func (o *GetProductionCandidateResponseCandidates) SetEditionSizeNil() {
 // UnsetEditionSize ensures that no value is present for EditionSize, not even an explicit nil
 func (o *GetProductionCandidateResponseCandidates) UnsetEditionSize() {
 	o.EditionSize.Unset()
-}
-
-// GetUnitCostCents returns the UnitCostCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetProductionCandidateResponseCandidates) GetUnitCostCents() float32 {
-	if o == nil || o.UnitCostCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.UnitCostCents.Get()
-}
-
-// GetUnitCostCentsOk returns a tuple with the UnitCostCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetProductionCandidateResponseCandidates) GetUnitCostCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.UnitCostCents.Get(), o.UnitCostCents.IsSet()
-}
-
-// HasUnitCostCents returns a boolean if a field has been set.
-func (o *GetProductionCandidateResponseCandidates) HasUnitCostCents() bool {
-	if o != nil && o.UnitCostCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetUnitCostCents gets a reference to the given NullableFloat32 and assigns it to the UnitCostCents field.
-func (o *GetProductionCandidateResponseCandidates) SetUnitCostCents(v float32) {
-	o.UnitCostCents.Set(&v)
-}
-// SetUnitCostCentsNil sets the value for UnitCostCents to be an explicit nil
-func (o *GetProductionCandidateResponseCandidates) SetUnitCostCentsNil() {
-	o.UnitCostCents.Set(nil)
-}
-
-// UnsetUnitCostCents ensures that no value is present for UnitCostCents, not even an explicit nil
-func (o *GetProductionCandidateResponseCandidates) UnsetUnitCostCents() {
-	o.UnitCostCents.Unset()
 }
 
 // GetRunCostCents returns the RunCostCents field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -7194,6 +7194,12 @@ func (o GetProductionCandidateResponseCandidates) MarshalJSON() ([]byte, error) 
 	if o.RetailPriceCents.IsSet() {
 		toSerialize["retailPriceCents"] = o.RetailPriceCents.Get()
 	}
+	if true {
+		toSerialize["merchantId"] = o.MerchantId
+	}
+	if o.UnitCostCents.IsSet() {
+		toSerialize["unitCostCents"] = o.UnitCostCents.Get()
+	}
 	if o.AcceptedAt.IsSet() {
 		toSerialize["acceptedAt"] = o.AcceptedAt.Get()
 	}
@@ -7207,16 +7213,10 @@ func (o GetProductionCandidateResponseCandidates) MarshalJSON() ([]byte, error) 
 		toSerialize["cosmeticId"] = o.CosmeticId
 	}
 	if true {
-		toSerialize["merchantId"] = o.MerchantId
-	}
-	if true {
 		toSerialize["creatorSubjectId"] = o.CreatorSubjectId
 	}
 	if o.EditionSize.IsSet() {
 		toSerialize["editionSize"] = o.EditionSize.Get()
-	}
-	if o.UnitCostCents.IsSet() {
-		toSerialize["unitCostCents"] = o.UnitCostCents.Get()
 	}
 	if o.RunCostCents.IsSet() {
 		toSerialize["runCostCents"] = o.RunCostCents.Get()
@@ -7817,8 +7817,8 @@ type GetProductionDesignPrefResponsePrefs struct {
 	Id string `json:"id"`
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
-	CosmeticId string `json:"cosmeticId"`
 	MerchantId string `json:"merchantId"`
+	CosmeticId string `json:"cosmeticId"`
 	CreatorSubjectId string `json:"creatorSubjectId"`
 	Spec NullableCreateProductionDesignSpecResponsePrefsSpec `json:"spec,omitempty"`
 	PhysicalOptOut bool `json:"physicalOptOut"`
@@ -7830,13 +7830,13 @@ type GetProductionDesignPrefResponsePrefs struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetProductionDesignPrefResponsePrefs(id string, createdAt time.Time, updatedAt time.Time, cosmeticId string, merchantId string, creatorSubjectId string, physicalOptOut bool) *GetProductionDesignPrefResponsePrefs {
+func NewGetProductionDesignPrefResponsePrefs(id string, createdAt time.Time, updatedAt time.Time, merchantId string, cosmeticId string, creatorSubjectId string, physicalOptOut bool) *GetProductionDesignPrefResponsePrefs {
 	this := GetProductionDesignPrefResponsePrefs{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
-	this.CosmeticId = cosmeticId
 	this.MerchantId = merchantId
+	this.CosmeticId = cosmeticId
 	this.CreatorSubjectId = creatorSubjectId
 	this.PhysicalOptOut = physicalOptOut
 	return &this
@@ -7922,30 +7922,6 @@ func (o *GetProductionDesignPrefResponsePrefs) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = v
 }
 
-// GetCosmeticId returns the CosmeticId field value
-func (o *GetProductionDesignPrefResponsePrefs) GetCosmeticId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CosmeticId
-}
-
-// GetCosmeticIdOk returns a tuple with the CosmeticId field value
-// and a boolean to check if the value has been set.
-func (o *GetProductionDesignPrefResponsePrefs) GetCosmeticIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CosmeticId, true
-}
-
-// SetCosmeticId sets field value
-func (o *GetProductionDesignPrefResponsePrefs) SetCosmeticId(v string) {
-	o.CosmeticId = v
-}
-
 // GetMerchantId returns the MerchantId field value
 func (o *GetProductionDesignPrefResponsePrefs) GetMerchantId() string {
 	if o == nil {
@@ -7968,6 +7944,30 @@ func (o *GetProductionDesignPrefResponsePrefs) GetMerchantIdOk() (*string, bool)
 // SetMerchantId sets field value
 func (o *GetProductionDesignPrefResponsePrefs) SetMerchantId(v string) {
 	o.MerchantId = v
+}
+
+// GetCosmeticId returns the CosmeticId field value
+func (o *GetProductionDesignPrefResponsePrefs) GetCosmeticId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CosmeticId
+}
+
+// GetCosmeticIdOk returns a tuple with the CosmeticId field value
+// and a boolean to check if the value has been set.
+func (o *GetProductionDesignPrefResponsePrefs) GetCosmeticIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CosmeticId, true
+}
+
+// SetCosmeticId sets field value
+func (o *GetProductionDesignPrefResponsePrefs) SetCosmeticId(v string) {
+	o.CosmeticId = v
 }
 
 // GetCreatorSubjectId returns the CreatorSubjectId field value
@@ -8156,10 +8156,10 @@ func (o GetProductionDesignPrefResponsePrefs) MarshalJSON() ([]byte, error) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
 	if true {
-		toSerialize["cosmeticId"] = o.CosmeticId
+		toSerialize["merchantId"] = o.MerchantId
 	}
 	if true {
-		toSerialize["merchantId"] = o.MerchantId
+		toSerialize["cosmeticId"] = o.CosmeticId
 	}
 	if true {
 		toSerialize["creatorSubjectId"] = o.CreatorSubjectId

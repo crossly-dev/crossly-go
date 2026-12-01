@@ -6,9 +6,11 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateBillingUpgrade**](BillingApi.md#CreateBillingUpgrade) | **Post** /v1/billing/upgrade | Start an upgrade of a store&#39;s plan.
 [**GetBillingUsage**](BillingApi.md#GetBillingUsage) | **Get** /v1/billing/usage | A store&#39;s plan and its usage against the plan&#39;s limits (used of limit, per metered limit).
+[**GetBillingUsagePolicy**](BillingApi.md#GetBillingUsagePolicy) | **Get** /v1/billing/usage-policy | A store&#39;s usage policy: what happens at 100% of a monthly plan limit.
 [**ListBillingAppAllowances**](BillingApi.md#ListBillingAppAllowances) | **Get** /v1/billing/app-allowances | Your listing allowances through OAuth apps (used of limit, per app, with its platform scope).
 [**ListBillingInvoices**](BillingApi.md#ListBillingInvoices) | **Get** /v1/billing/invoices | List a store&#39;s plan invoices, newest first, with search and filters.
 [**ListBillingPlans**](BillingApi.md#ListBillingPlans) | **Get** /v1/billing/plans | List the plans with their prices, limits and features.
+[**UpdateBillingUsagePolicy**](BillingApi.md#UpdateBillingUsagePolicy) | **Put** /v1/billing/usage-policy | Set a store&#39;s usage policy: what happens at 100% of a monthly plan limit.
 
 
 
@@ -123,6 +125,66 @@ Other parameters are passed through a pointer to a apiGetBillingUsageRequest str
 ### Return type
 
 **GetBillingUsageResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetBillingUsagePolicy
+
+> GetBillingUsagePolicyResponse GetBillingUsagePolicy(ctx).Execute()
+
+A store's usage policy: what happens at 100% of a monthly plan limit.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BillingApi.GetBillingUsagePolicy(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BillingApi.GetBillingUsagePolicy``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetBillingUsagePolicy`: GetBillingUsagePolicyResponse
+    fmt.Fprintf(os.Stdout, "Response from `BillingApi.GetBillingUsagePolicy`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetBillingUsagePolicyRequest struct via the builder pattern
+
+
+### Return type
+
+**GetBillingUsagePolicyResponse**
 
 ### Authorization
 
@@ -330,6 +392,71 @@ Other parameters are passed through a pointer to a apiListBillingPlansRequest st
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateBillingUsagePolicy
+
+> GetBillingUsagePolicyResponse UpdateBillingUsagePolicy(ctx).UpdateBillingUsagePolicyRequest(updateBillingUsagePolicyRequest).Execute()
+
+Set a store's usage policy: what happens at 100% of a monthly plan limit.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    updateBillingUsagePolicyRequest := *openapiclient.NewUpdateBillingUsagePolicyRequest("AtLimit_example") // UpdateBillingUsagePolicyRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BillingApi.UpdateBillingUsagePolicy(context.Background()).UpdateBillingUsagePolicyRequest(updateBillingUsagePolicyRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BillingApi.UpdateBillingUsagePolicy``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateBillingUsagePolicy`: GetBillingUsagePolicyResponse
+    fmt.Fprintf(os.Stdout, "Response from `BillingApi.UpdateBillingUsagePolicy`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateBillingUsagePolicyRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBillingUsagePolicyRequest** | **UpdateBillingUsagePolicyRequest** |  | 
+
+### Return type
+
+**GetBillingUsagePolicyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -6187,7 +6187,7 @@ func (r ApiCreateWorldConventionPaidRequest) CreateWorldConventionPaidRequest(cr
 	return r
 }
 
-func (r ApiCreateWorldConventionPaidRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
+func (r ApiCreateWorldConventionPaidRequest) Execute() (*DeleteLiveClipResponse, *http.Response, error) {
 	return r.ApiService.CreateWorldConventionPaidExecute(r)
 }
 
@@ -6207,13 +6207,13 @@ func (a *WorldApiService) CreateWorldConventionPaid(ctx context.Context, id stri
 }
 
 // Execute executes the request
-//  @return UpdateGroupBuyResponse
-func (a *WorldApiService) CreateWorldConventionPaidExecute(r ApiCreateWorldConventionPaidRequest) (*UpdateGroupBuyResponse, *http.Response, error) {
+//  @return DeleteLiveClipResponse
+func (a *WorldApiService) CreateWorldConventionPaidExecute(r ApiCreateWorldConventionPaidRequest) (*DeleteLiveClipResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UpdateGroupBuyResponse
+		localVarReturnValue  *DeleteLiveClipResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorldApiService.CreateWorldConventionPaid")
@@ -6691,7 +6691,7 @@ func (r ApiCreateWorldConventionWithdrawRequest) CreateWorldConventionWithdrawRe
 	return r
 }
 
-func (r ApiCreateWorldConventionWithdrawRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
+func (r ApiCreateWorldConventionWithdrawRequest) Execute() (*DeleteLiveClipResponse, *http.Response, error) {
 	return r.ApiService.CreateWorldConventionWithdrawExecute(r)
 }
 
@@ -6711,13 +6711,13 @@ func (a *WorldApiService) CreateWorldConventionWithdraw(ctx context.Context, id 
 }
 
 // Execute executes the request
-//  @return UpdateGroupBuyResponse
-func (a *WorldApiService) CreateWorldConventionWithdrawExecute(r ApiCreateWorldConventionWithdrawRequest) (*UpdateGroupBuyResponse, *http.Response, error) {
+//  @return DeleteLiveClipResponse
+func (a *WorldApiService) CreateWorldConventionWithdrawExecute(r ApiCreateWorldConventionWithdrawRequest) (*DeleteLiveClipResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UpdateGroupBuyResponse
+		localVarReturnValue  *DeleteLiveClipResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorldApiService.CreateWorldConventionWithdraw")

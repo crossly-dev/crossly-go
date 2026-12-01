@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -4615,7 +4615,7 @@ type CreateProductSetBulkResponse struct {
 	BulkJobId NullableString `json:"bulkJobId,omitempty"`
 	ListingCount float32 `json:"listingCount"`
 	Message string `json:"message"`
-	Refused NullableCreateProductSetBulkResponseRefused `json:"refused,omitempty"`
+	Refused NullableCreateListingBulkCrosspostResponseRefused `json:"refused,omitempty"`
 }
 
 // NewCreateProductSetBulkResponse instantiates a new CreateProductSetBulkResponse object
@@ -4728,9 +4728,9 @@ func (o *CreateProductSetBulkResponse) SetMessage(v string) {
 }
 
 // GetRefused returns the Refused field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateProductSetBulkResponse) GetRefused() CreateProductSetBulkResponseRefused {
+func (o *CreateProductSetBulkResponse) GetRefused() CreateListingBulkCrosspostResponseRefused {
 	if o == nil || o.Refused.Get() == nil {
-		var ret CreateProductSetBulkResponseRefused
+		var ret CreateListingBulkCrosspostResponseRefused
 		return ret
 	}
 	return *o.Refused.Get()
@@ -4739,7 +4739,7 @@ func (o *CreateProductSetBulkResponse) GetRefused() CreateProductSetBulkResponse
 // GetRefusedOk returns a tuple with the Refused field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateProductSetBulkResponse) GetRefusedOk() (*CreateProductSetBulkResponseRefused, bool) {
+func (o *CreateProductSetBulkResponse) GetRefusedOk() (*CreateListingBulkCrosspostResponseRefused, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -4755,8 +4755,8 @@ func (o *CreateProductSetBulkResponse) HasRefused() bool {
 	return false
 }
 
-// SetRefused gets a reference to the given NullableCreateProductSetBulkResponseRefused and assigns it to the Refused field.
-func (o *CreateProductSetBulkResponse) SetRefused(v CreateProductSetBulkResponseRefused) {
+// SetRefused gets a reference to the given NullableCreateListingBulkCrosspostResponseRefused and assigns it to the Refused field.
+func (o *CreateProductSetBulkResponse) SetRefused(v CreateListingBulkCrosspostResponseRefused) {
 	o.Refused.Set(&v)
 }
 // SetRefusedNil sets the value for Refused to be an explicit nil
@@ -4818,155 +4818,6 @@ func (v NullableCreateProductSetBulkResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateProductSetBulkResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateProductSetBulkResponseRefused struct for CreateProductSetBulkResponseRefused
-type CreateProductSetBulkResponseRefused struct {
-	Count float32 `json:"count"`
-	ListingIds []string `json:"listingIds"`
-	Error GetCreatorCollectionPerkResponseDataNotices `json:"error"`
-}
-
-// NewCreateProductSetBulkResponseRefused instantiates a new CreateProductSetBulkResponseRefused object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateProductSetBulkResponseRefused(count float32, listingIds []string, error_ GetCreatorCollectionPerkResponseDataNotices) *CreateProductSetBulkResponseRefused {
-	this := CreateProductSetBulkResponseRefused{}
-	this.Count = count
-	this.ListingIds = listingIds
-	this.Error = error_
-	return &this
-}
-
-// NewCreateProductSetBulkResponseRefusedWithDefaults instantiates a new CreateProductSetBulkResponseRefused object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateProductSetBulkResponseRefusedWithDefaults() *CreateProductSetBulkResponseRefused {
-	this := CreateProductSetBulkResponseRefused{}
-	return &this
-}
-
-// GetCount returns the Count field value
-func (o *CreateProductSetBulkResponseRefused) GetCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Count
-}
-
-// GetCountOk returns a tuple with the Count field value
-// and a boolean to check if the value has been set.
-func (o *CreateProductSetBulkResponseRefused) GetCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Count, true
-}
-
-// SetCount sets field value
-func (o *CreateProductSetBulkResponseRefused) SetCount(v float32) {
-	o.Count = v
-}
-
-// GetListingIds returns the ListingIds field value
-func (o *CreateProductSetBulkResponseRefused) GetListingIds() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.ListingIds
-}
-
-// GetListingIdsOk returns a tuple with the ListingIds field value
-// and a boolean to check if the value has been set.
-func (o *CreateProductSetBulkResponseRefused) GetListingIdsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ListingIds, true
-}
-
-// SetListingIds sets field value
-func (o *CreateProductSetBulkResponseRefused) SetListingIds(v []string) {
-	o.ListingIds = v
-}
-
-// GetError returns the Error field value
-func (o *CreateProductSetBulkResponseRefused) GetError() GetCreatorCollectionPerkResponseDataNotices {
-	if o == nil {
-		var ret GetCreatorCollectionPerkResponseDataNotices
-		return ret
-	}
-
-	return o.Error
-}
-
-// GetErrorOk returns a tuple with the Error field value
-// and a boolean to check if the value has been set.
-func (o *CreateProductSetBulkResponseRefused) GetErrorOk() (*GetCreatorCollectionPerkResponseDataNotices, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Error, true
-}
-
-// SetError sets field value
-func (o *CreateProductSetBulkResponseRefused) SetError(v GetCreatorCollectionPerkResponseDataNotices) {
-	o.Error = v
-}
-
-func (o CreateProductSetBulkResponseRefused) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["count"] = o.Count
-	}
-	if true {
-		toSerialize["listingIds"] = o.ListingIds
-	}
-	if true {
-		toSerialize["error"] = o.Error
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateProductSetBulkResponseRefused struct {
-	value *CreateProductSetBulkResponseRefused
-	isSet bool
-}
-
-func (v NullableCreateProductSetBulkResponseRefused) Get() *CreateProductSetBulkResponseRefused {
-	return v.value
-}
-
-func (v *NullableCreateProductSetBulkResponseRefused) Set(val *CreateProductSetBulkResponseRefused) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateProductSetBulkResponseRefused) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateProductSetBulkResponseRefused) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateProductSetBulkResponseRefused(val *CreateProductSetBulkResponseRefused) *NullableCreateProductSetBulkResponseRefused {
-	return &NullableCreateProductSetBulkResponseRefused{value: val, isSet: true}
-}
-
-func (v NullableCreateProductSetBulkResponseRefused) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateProductSetBulkResponseRefused) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

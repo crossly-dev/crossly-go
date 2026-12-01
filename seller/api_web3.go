@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -16802,13 +16802,21 @@ func (a *Web3ApiService) ListWeb3LaunchesExecute(r ApiListWeb3LaunchesRequest) (
 type ApiListWeb3ListingsRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	page *float32
+	limit *float32
 	chain *string
 	contract *string
 	sort *string
-	page *float32
-	limit *float32
 }
 
+func (r ApiListWeb3ListingsRequest) Page(page float32) ApiListWeb3ListingsRequest {
+	r.page = &page
+	return r
+}
+func (r ApiListWeb3ListingsRequest) Limit(limit float32) ApiListWeb3ListingsRequest {
+	r.limit = &limit
+	return r
+}
 func (r ApiListWeb3ListingsRequest) Chain(chain string) ApiListWeb3ListingsRequest {
 	r.chain = &chain
 	return r
@@ -16819,14 +16827,6 @@ func (r ApiListWeb3ListingsRequest) Contract(contract string) ApiListWeb3Listing
 }
 func (r ApiListWeb3ListingsRequest) Sort(sort string) ApiListWeb3ListingsRequest {
 	r.sort = &sort
-	return r
-}
-func (r ApiListWeb3ListingsRequest) Page(page float32) ApiListWeb3ListingsRequest {
-	r.page = &page
-	return r
-}
-func (r ApiListWeb3ListingsRequest) Limit(limit float32) ApiListWeb3ListingsRequest {
-	r.limit = &limit
 	return r
 }
 
@@ -16868,6 +16868,12 @@ func (a *Web3ApiService) ListWeb3ListingsExecute(r ApiListWeb3ListingsRequest) (
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		localVarQueryParams.Add("page", parameterToString(*r.page, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	if r.chain != nil {
 		localVarQueryParams.Add("chain", parameterToString(*r.chain, ""))
 	}
@@ -16876,12 +16882,6 @@ func (a *Web3ApiService) ListWeb3ListingsExecute(r ApiListWeb3ListingsRequest) (
 	}
 	if r.sort != nil {
 		localVarQueryParams.Add("sort", parameterToString(*r.sort, ""))
-	}
-	if r.page != nil {
-		localVarQueryParams.Add("page", parameterToString(*r.page, ""))
-	}
-	if r.limit != nil {
-		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -196,6 +196,8 @@ type CreateSkuPresetPreviewRequestFields struct {
 	Size NullableString `json:"size,omitempty"`
 	Price interface{} `json:"price,omitempty"`
 	Source NullableString `json:"source,omitempty"`
+	// The item's location code, for `{location.code}`.
+	LocationCode NullableString `json:"location_code,omitempty"`
 }
 
 // NewCreateSkuPresetPreviewRequestFields instantiates a new CreateSkuPresetPreviewRequestFields object
@@ -542,6 +544,48 @@ func (o *CreateSkuPresetPreviewRequestFields) UnsetSource() {
 	o.Source.Unset()
 }
 
+// GetLocationCode returns the LocationCode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateSkuPresetPreviewRequestFields) GetLocationCode() string {
+	if o == nil || o.LocationCode.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LocationCode.Get()
+}
+
+// GetLocationCodeOk returns a tuple with the LocationCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateSkuPresetPreviewRequestFields) GetLocationCodeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LocationCode.Get(), o.LocationCode.IsSet()
+}
+
+// HasLocationCode returns a boolean if a field has been set.
+func (o *CreateSkuPresetPreviewRequestFields) HasLocationCode() bool {
+	if o != nil && o.LocationCode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationCode gets a reference to the given NullableString and assigns it to the LocationCode field.
+func (o *CreateSkuPresetPreviewRequestFields) SetLocationCode(v string) {
+	o.LocationCode.Set(&v)
+}
+// SetLocationCodeNil sets the value for LocationCode to be an explicit nil
+func (o *CreateSkuPresetPreviewRequestFields) SetLocationCodeNil() {
+	o.LocationCode.Set(nil)
+}
+
+// UnsetLocationCode ensures that no value is present for LocationCode, not even an explicit nil
+func (o *CreateSkuPresetPreviewRequestFields) UnsetLocationCode() {
+	o.LocationCode.Unset()
+}
+
 func (o CreateSkuPresetPreviewRequestFields) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.ItemName.IsSet() {
@@ -567,6 +611,9 @@ func (o CreateSkuPresetPreviewRequestFields) MarshalJSON() ([]byte, error) {
 	}
 	if o.Source.IsSet() {
 		toSerialize["source"] = o.Source.Get()
+	}
+	if o.LocationCode.IsSet() {
+		toSerialize["location_code"] = o.LocationCode.Get()
 	}
 	return json.Marshal(toSerialize)
 }

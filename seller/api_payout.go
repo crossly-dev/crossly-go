@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -695,8 +695,37 @@ func (a *PayoutApiService) GetPayoutConnectExecute(r ApiGetPayoutConnectRequest)
 type ApiGetPayoutEstimateRequest struct {
 	ctx context.Context
 	ApiService *PayoutApiService
+	platform *string
+	priceCents *float32
+	shippingCents *float32
+	shippingPaidBy *string
+	weightOz *float32
 }
 
+// The platform id (e.g. ebay, poshmark).
+func (r ApiGetPayoutEstimateRequest) Platform(platform string) ApiGetPayoutEstimateRequest {
+	r.platform = &platform
+	return r
+}
+// The sale price, in cents.
+func (r ApiGetPayoutEstimateRequest) PriceCents(priceCents float32) ApiGetPayoutEstimateRequest {
+	r.priceCents = &priceCents
+	return r
+}
+// Shipping charged or paid, in cents.
+func (r ApiGetPayoutEstimateRequest) ShippingCents(shippingCents float32) ApiGetPayoutEstimateRequest {
+	r.shippingCents = &shippingCents
+	return r
+}
+func (r ApiGetPayoutEstimateRequest) ShippingPaidBy(shippingPaidBy string) ApiGetPayoutEstimateRequest {
+	r.shippingPaidBy = &shippingPaidBy
+	return r
+}
+// Package weight in ounces, for platforms whose label cost depends on it.
+func (r ApiGetPayoutEstimateRequest) WeightOz(weightOz float32) ApiGetPayoutEstimateRequest {
+	r.weightOz = &weightOz
+	return r
+}
 
 func (r ApiGetPayoutEstimateRequest) Execute() (*GetPayoutEstimateResponse, *http.Response, error) {
 	return r.ApiService.GetPayoutEstimateExecute(r)
@@ -735,7 +764,27 @@ func (a *PayoutApiService) GetPayoutEstimateExecute(r ApiGetPayoutEstimateReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.platform == nil {
+		return localVarReturnValue, nil, reportError("platform is required and must be specified")
+	}
+	if r.priceCents == nil {
+		return localVarReturnValue, nil, reportError("priceCents is required and must be specified")
+	}
+	if *r.priceCents < 0 {
+		return localVarReturnValue, nil, reportError("priceCents must be greater than 0")
+	}
 
+	localVarQueryParams.Add("platform", parameterToString(*r.platform, ""))
+	localVarQueryParams.Add("priceCents", parameterToString(*r.priceCents, ""))
+	if r.shippingCents != nil {
+		localVarQueryParams.Add("shippingCents", parameterToString(*r.shippingCents, ""))
+	}
+	if r.shippingPaidBy != nil {
+		localVarQueryParams.Add("shippingPaidBy", parameterToString(*r.shippingPaidBy, ""))
+	}
+	if r.weightOz != nil {
+		localVarQueryParams.Add("weightOz", parameterToString(*r.weightOz, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

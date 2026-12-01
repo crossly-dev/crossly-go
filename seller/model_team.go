@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1267,18 +1267,20 @@ func (v *NullableCreateTeamLeaveResponse) UnmarshalJSON(src []byte) error {
 
 // CreateTeamMemberStoreRequest struct for CreateTeamMemberStoreRequest
 type CreateTeamMemberStoreRequest struct {
-	Permissions []string `json:"permissions"`
 	Store string `json:"store"`
+	// The permissions they hold here. Following a role: the role's are always held, these add to them (overrides).
+	Permissions []string `json:"permissions,omitempty"`
 	Limits *TeamMemberStoreResponseDataAccessLimits `json:"limits,omitempty"`
+	// A saved team role to follow (team-custom-roles): its later edits reach this grant. null/absent = custom.
+	RoleId NullableString `json:"roleId,omitempty"`
 }
 
 // NewCreateTeamMemberStoreRequest instantiates a new CreateTeamMemberStoreRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateTeamMemberStoreRequest(permissions []string, store string) *CreateTeamMemberStoreRequest {
+func NewCreateTeamMemberStoreRequest(store string) *CreateTeamMemberStoreRequest {
 	this := CreateTeamMemberStoreRequest{}
-	this.Permissions = permissions
 	this.Store = store
 	return &this
 }
@@ -1289,30 +1291,6 @@ func NewCreateTeamMemberStoreRequest(permissions []string, store string) *Create
 func NewCreateTeamMemberStoreRequestWithDefaults() *CreateTeamMemberStoreRequest {
 	this := CreateTeamMemberStoreRequest{}
 	return &this
-}
-
-// GetPermissions returns the Permissions field value
-func (o *CreateTeamMemberStoreRequest) GetPermissions() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Permissions
-}
-
-// GetPermissionsOk returns a tuple with the Permissions field value
-// and a boolean to check if the value has been set.
-func (o *CreateTeamMemberStoreRequest) GetPermissionsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Permissions, true
-}
-
-// SetPermissions sets field value
-func (o *CreateTeamMemberStoreRequest) SetPermissions(v []string) {
-	o.Permissions = v
 }
 
 // GetStore returns the Store field value
@@ -1337,6 +1315,38 @@ func (o *CreateTeamMemberStoreRequest) GetStoreOk() (*string, bool) {
 // SetStore sets field value
 func (o *CreateTeamMemberStoreRequest) SetStore(v string) {
 	o.Store = v
+}
+
+// GetPermissions returns the Permissions field value if set, zero value otherwise.
+func (o *CreateTeamMemberStoreRequest) GetPermissions() []string {
+	if o == nil || o.Permissions == nil {
+		var ret []string
+		return ret
+	}
+	return o.Permissions
+}
+
+// GetPermissionsOk returns a tuple with the Permissions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTeamMemberStoreRequest) GetPermissionsOk() ([]string, bool) {
+	if o == nil || o.Permissions == nil {
+		return nil, false
+	}
+	return o.Permissions, true
+}
+
+// HasPermissions returns a boolean if a field has been set.
+func (o *CreateTeamMemberStoreRequest) HasPermissions() bool {
+	if o != nil && o.Permissions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPermissions gets a reference to the given []string and assigns it to the Permissions field.
+func (o *CreateTeamMemberStoreRequest) SetPermissions(v []string) {
+	o.Permissions = v
 }
 
 // GetLimits returns the Limits field value if set, zero value otherwise.
@@ -1371,16 +1381,61 @@ func (o *CreateTeamMemberStoreRequest) SetLimits(v TeamMemberStoreResponseDataAc
 	o.Limits = &v
 }
 
+// GetRoleId returns the RoleId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTeamMemberStoreRequest) GetRoleId() string {
+	if o == nil || o.RoleId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RoleId.Get()
+}
+
+// GetRoleIdOk returns a tuple with the RoleId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTeamMemberStoreRequest) GetRoleIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RoleId.Get(), o.RoleId.IsSet()
+}
+
+// HasRoleId returns a boolean if a field has been set.
+func (o *CreateTeamMemberStoreRequest) HasRoleId() bool {
+	if o != nil && o.RoleId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRoleId gets a reference to the given NullableString and assigns it to the RoleId field.
+func (o *CreateTeamMemberStoreRequest) SetRoleId(v string) {
+	o.RoleId.Set(&v)
+}
+// SetRoleIdNil sets the value for RoleId to be an explicit nil
+func (o *CreateTeamMemberStoreRequest) SetRoleIdNil() {
+	o.RoleId.Set(nil)
+}
+
+// UnsetRoleId ensures that no value is present for RoleId, not even an explicit nil
+func (o *CreateTeamMemberStoreRequest) UnsetRoleId() {
+	o.RoleId.Unset()
+}
+
 func (o CreateTeamMemberStoreRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
-		toSerialize["permissions"] = o.Permissions
-	}
-	if true {
 		toSerialize["store"] = o.Store
+	}
+	if o.Permissions != nil {
+		toSerialize["permissions"] = o.Permissions
 	}
 	if o.Limits != nil {
 		toSerialize["limits"] = o.Limits
+	}
+	if o.RoleId.IsSet() {
+		toSerialize["roleId"] = o.RoleId.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -1675,6 +1730,2773 @@ func (v *NullableCreateTeamRevokeResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateTeamRoleRequest struct for CreateTeamRoleRequest
+type CreateTeamRoleRequest struct {
+	Name string `json:"name"`
+	Permissions []string `json:"permissions"`
+	Description NullableString `json:"description,omitempty"`
+}
+
+// NewCreateTeamRoleRequest instantiates a new CreateTeamRoleRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTeamRoleRequest(name string, permissions []string) *CreateTeamRoleRequest {
+	this := CreateTeamRoleRequest{}
+	this.Name = name
+	this.Permissions = permissions
+	return &this
+}
+
+// NewCreateTeamRoleRequestWithDefaults instantiates a new CreateTeamRoleRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTeamRoleRequestWithDefaults() *CreateTeamRoleRequest {
+	this := CreateTeamRoleRequest{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateTeamRoleRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateTeamRoleRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetPermissions returns the Permissions field value
+func (o *CreateTeamRoleRequest) GetPermissions() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Permissions
+}
+
+// GetPermissionsOk returns a tuple with the Permissions field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleRequest) GetPermissionsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Permissions, true
+}
+
+// SetPermissions sets field value
+func (o *CreateTeamRoleRequest) SetPermissions(v []string) {
+	o.Permissions = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTeamRoleRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTeamRoleRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateTeamRoleRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *CreateTeamRoleRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *CreateTeamRoleRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *CreateTeamRoleRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+func (o CreateTeamRoleRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["permissions"] = o.Permissions
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTeamRoleRequest struct {
+	value *CreateTeamRoleRequest
+	isSet bool
+}
+
+func (v NullableCreateTeamRoleRequest) Get() *CreateTeamRoleRequest {
+	return v.value
+}
+
+func (v *NullableCreateTeamRoleRequest) Set(val *CreateTeamRoleRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTeamRoleRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTeamRoleRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTeamRoleRequest(val *CreateTeamRoleRequest) *NullableCreateTeamRoleRequest {
+	return &NullableCreateTeamRoleRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateTeamRoleRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTeamRoleRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateTeamRoleResponse struct for CreateTeamRoleResponse
+type CreateTeamRoleResponse struct {
+	Data CreateTeamRoleResponseData `json:"data"`
+}
+
+// NewCreateTeamRoleResponse instantiates a new CreateTeamRoleResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTeamRoleResponse(data CreateTeamRoleResponseData) *CreateTeamRoleResponse {
+	this := CreateTeamRoleResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateTeamRoleResponseWithDefaults instantiates a new CreateTeamRoleResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTeamRoleResponseWithDefaults() *CreateTeamRoleResponse {
+	this := CreateTeamRoleResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateTeamRoleResponse) GetData() CreateTeamRoleResponseData {
+	if o == nil {
+		var ret CreateTeamRoleResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponse) GetDataOk() (*CreateTeamRoleResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateTeamRoleResponse) SetData(v CreateTeamRoleResponseData) {
+	o.Data = v
+}
+
+func (o CreateTeamRoleResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTeamRoleResponse struct {
+	value *CreateTeamRoleResponse
+	isSet bool
+}
+
+func (v NullableCreateTeamRoleResponse) Get() *CreateTeamRoleResponse {
+	return v.value
+}
+
+func (v *NullableCreateTeamRoleResponse) Set(val *CreateTeamRoleResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTeamRoleResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTeamRoleResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTeamRoleResponse(val *CreateTeamRoleResponse) *NullableCreateTeamRoleResponse {
+	return &NullableCreateTeamRoleResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateTeamRoleResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTeamRoleResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateTeamRoleResponseData struct for CreateTeamRoleResponseData
+type CreateTeamRoleResponseData struct {
+	// Followers the edit rewrote, and any it could not (Atlas refused): those keep their old permissions.
+	Propagated float32 `json:"propagated"`
+	Failed []CreateTeamRoleResponseDataFailed `json:"failed"`
+	// The grants following it that the caller may see (every one for the owner).
+	Following []CreateTeamRoleResponseDataFollowing `json:"following"`
+	CanEdit bool `json:"canEdit"`
+	Id string `json:"id"`
+	Name string `json:"name"`
+	Description NullableString `json:"description,omitempty"`
+	Permissions []string `json:"permissions"`
+	// Live store grants following it.
+	Followers float32 `json:"followers"`
+	Summary string `json:"summary"`
+	CreatedAt string `json:"createdAt"`
+	UpdatedAt string `json:"updatedAt"`
+}
+
+// NewCreateTeamRoleResponseData instantiates a new CreateTeamRoleResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTeamRoleResponseData(propagated float32, failed []CreateTeamRoleResponseDataFailed, following []CreateTeamRoleResponseDataFollowing, canEdit bool, id string, name string, permissions []string, followers float32, summary string, createdAt string, updatedAt string) *CreateTeamRoleResponseData {
+	this := CreateTeamRoleResponseData{}
+	this.Propagated = propagated
+	this.Failed = failed
+	this.Following = following
+	this.CanEdit = canEdit
+	this.Id = id
+	this.Name = name
+	this.Permissions = permissions
+	this.Followers = followers
+	this.Summary = summary
+	this.CreatedAt = createdAt
+	this.UpdatedAt = updatedAt
+	return &this
+}
+
+// NewCreateTeamRoleResponseDataWithDefaults instantiates a new CreateTeamRoleResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTeamRoleResponseDataWithDefaults() *CreateTeamRoleResponseData {
+	this := CreateTeamRoleResponseData{}
+	return &this
+}
+
+// GetPropagated returns the Propagated field value
+func (o *CreateTeamRoleResponseData) GetPropagated() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Propagated
+}
+
+// GetPropagatedOk returns a tuple with the Propagated field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseData) GetPropagatedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Propagated, true
+}
+
+// SetPropagated sets field value
+func (o *CreateTeamRoleResponseData) SetPropagated(v float32) {
+	o.Propagated = v
+}
+
+// GetFailed returns the Failed field value
+func (o *CreateTeamRoleResponseData) GetFailed() []CreateTeamRoleResponseDataFailed {
+	if o == nil {
+		var ret []CreateTeamRoleResponseDataFailed
+		return ret
+	}
+
+	return o.Failed
+}
+
+// GetFailedOk returns a tuple with the Failed field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseData) GetFailedOk() ([]CreateTeamRoleResponseDataFailed, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Failed, true
+}
+
+// SetFailed sets field value
+func (o *CreateTeamRoleResponseData) SetFailed(v []CreateTeamRoleResponseDataFailed) {
+	o.Failed = v
+}
+
+// GetFollowing returns the Following field value
+func (o *CreateTeamRoleResponseData) GetFollowing() []CreateTeamRoleResponseDataFollowing {
+	if o == nil {
+		var ret []CreateTeamRoleResponseDataFollowing
+		return ret
+	}
+
+	return o.Following
+}
+
+// GetFollowingOk returns a tuple with the Following field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseData) GetFollowingOk() ([]CreateTeamRoleResponseDataFollowing, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Following, true
+}
+
+// SetFollowing sets field value
+func (o *CreateTeamRoleResponseData) SetFollowing(v []CreateTeamRoleResponseDataFollowing) {
+	o.Following = v
+}
+
+// GetCanEdit returns the CanEdit field value
+func (o *CreateTeamRoleResponseData) GetCanEdit() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CanEdit
+}
+
+// GetCanEditOk returns a tuple with the CanEdit field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseData) GetCanEditOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CanEdit, true
+}
+
+// SetCanEdit sets field value
+func (o *CreateTeamRoleResponseData) SetCanEdit(v bool) {
+	o.CanEdit = v
+}
+
+// GetId returns the Id field value
+func (o *CreateTeamRoleResponseData) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseData) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *CreateTeamRoleResponseData) SetId(v string) {
+	o.Id = v
+}
+
+// GetName returns the Name field value
+func (o *CreateTeamRoleResponseData) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseData) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateTeamRoleResponseData) SetName(v string) {
+	o.Name = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTeamRoleResponseData) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTeamRoleResponseData) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateTeamRoleResponseData) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *CreateTeamRoleResponseData) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *CreateTeamRoleResponseData) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *CreateTeamRoleResponseData) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetPermissions returns the Permissions field value
+func (o *CreateTeamRoleResponseData) GetPermissions() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Permissions
+}
+
+// GetPermissionsOk returns a tuple with the Permissions field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseData) GetPermissionsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Permissions, true
+}
+
+// SetPermissions sets field value
+func (o *CreateTeamRoleResponseData) SetPermissions(v []string) {
+	o.Permissions = v
+}
+
+// GetFollowers returns the Followers field value
+func (o *CreateTeamRoleResponseData) GetFollowers() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Followers
+}
+
+// GetFollowersOk returns a tuple with the Followers field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseData) GetFollowersOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Followers, true
+}
+
+// SetFollowers sets field value
+func (o *CreateTeamRoleResponseData) SetFollowers(v float32) {
+	o.Followers = v
+}
+
+// GetSummary returns the Summary field value
+func (o *CreateTeamRoleResponseData) GetSummary() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Summary
+}
+
+// GetSummaryOk returns a tuple with the Summary field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseData) GetSummaryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Summary, true
+}
+
+// SetSummary sets field value
+func (o *CreateTeamRoleResponseData) SetSummary(v string) {
+	o.Summary = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *CreateTeamRoleResponseData) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseData) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *CreateTeamRoleResponseData) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+// GetUpdatedAt returns the UpdatedAt field value
+func (o *CreateTeamRoleResponseData) GetUpdatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UpdatedAt
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseData) GetUpdatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UpdatedAt, true
+}
+
+// SetUpdatedAt sets field value
+func (o *CreateTeamRoleResponseData) SetUpdatedAt(v string) {
+	o.UpdatedAt = v
+}
+
+func (o CreateTeamRoleResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["propagated"] = o.Propagated
+	}
+	if true {
+		toSerialize["failed"] = o.Failed
+	}
+	if true {
+		toSerialize["following"] = o.Following
+	}
+	if true {
+		toSerialize["canEdit"] = o.CanEdit
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if true {
+		toSerialize["permissions"] = o.Permissions
+	}
+	if true {
+		toSerialize["followers"] = o.Followers
+	}
+	if true {
+		toSerialize["summary"] = o.Summary
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["updatedAt"] = o.UpdatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTeamRoleResponseData struct {
+	value *CreateTeamRoleResponseData
+	isSet bool
+}
+
+func (v NullableCreateTeamRoleResponseData) Get() *CreateTeamRoleResponseData {
+	return v.value
+}
+
+func (v *NullableCreateTeamRoleResponseData) Set(val *CreateTeamRoleResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTeamRoleResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTeamRoleResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTeamRoleResponseData(val *CreateTeamRoleResponseData) *NullableCreateTeamRoleResponseData {
+	return &NullableCreateTeamRoleResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateTeamRoleResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTeamRoleResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateTeamRoleResponseDataFailed struct for CreateTeamRoleResponseDataFailed
+type CreateTeamRoleResponseDataFailed struct {
+	MemberId string `json:"memberId"`
+	StorefrontId NullableString `json:"storefrontId,omitempty"`
+	Message string `json:"message"`
+}
+
+// NewCreateTeamRoleResponseDataFailed instantiates a new CreateTeamRoleResponseDataFailed object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTeamRoleResponseDataFailed(memberId string, message string) *CreateTeamRoleResponseDataFailed {
+	this := CreateTeamRoleResponseDataFailed{}
+	this.MemberId = memberId
+	this.Message = message
+	return &this
+}
+
+// NewCreateTeamRoleResponseDataFailedWithDefaults instantiates a new CreateTeamRoleResponseDataFailed object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTeamRoleResponseDataFailedWithDefaults() *CreateTeamRoleResponseDataFailed {
+	this := CreateTeamRoleResponseDataFailed{}
+	return &this
+}
+
+// GetMemberId returns the MemberId field value
+func (o *CreateTeamRoleResponseDataFailed) GetMemberId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MemberId
+}
+
+// GetMemberIdOk returns a tuple with the MemberId field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseDataFailed) GetMemberIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MemberId, true
+}
+
+// SetMemberId sets field value
+func (o *CreateTeamRoleResponseDataFailed) SetMemberId(v string) {
+	o.MemberId = v
+}
+
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTeamRoleResponseDataFailed) GetStorefrontId() string {
+	if o == nil || o.StorefrontId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId.Get()
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTeamRoleResponseDataFailed) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *CreateTeamRoleResponseDataFailed) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
+func (o *CreateTeamRoleResponseDataFailed) SetStorefrontId(v string) {
+	o.StorefrontId.Set(&v)
+}
+// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
+func (o *CreateTeamRoleResponseDataFailed) SetStorefrontIdNil() {
+	o.StorefrontId.Set(nil)
+}
+
+// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
+func (o *CreateTeamRoleResponseDataFailed) UnsetStorefrontId() {
+	o.StorefrontId.Unset()
+}
+
+// GetMessage returns the Message field value
+func (o *CreateTeamRoleResponseDataFailed) GetMessage() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Message
+}
+
+// GetMessageOk returns a tuple with the Message field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseDataFailed) GetMessageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Message, true
+}
+
+// SetMessage sets field value
+func (o *CreateTeamRoleResponseDataFailed) SetMessage(v string) {
+	o.Message = v
+}
+
+func (o CreateTeamRoleResponseDataFailed) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["memberId"] = o.MemberId
+	}
+	if o.StorefrontId.IsSet() {
+		toSerialize["storefrontId"] = o.StorefrontId.Get()
+	}
+	if true {
+		toSerialize["message"] = o.Message
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTeamRoleResponseDataFailed struct {
+	value *CreateTeamRoleResponseDataFailed
+	isSet bool
+}
+
+func (v NullableCreateTeamRoleResponseDataFailed) Get() *CreateTeamRoleResponseDataFailed {
+	return v.value
+}
+
+func (v *NullableCreateTeamRoleResponseDataFailed) Set(val *CreateTeamRoleResponseDataFailed) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTeamRoleResponseDataFailed) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTeamRoleResponseDataFailed) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTeamRoleResponseDataFailed(val *CreateTeamRoleResponseDataFailed) *NullableCreateTeamRoleResponseDataFailed {
+	return &NullableCreateTeamRoleResponseDataFailed{value: val, isSet: true}
+}
+
+func (v NullableCreateTeamRoleResponseDataFailed) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTeamRoleResponseDataFailed) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateTeamRoleResponseDataFollowing struct for CreateTeamRoleResponseDataFollowing
+type CreateTeamRoleResponseDataFollowing struct {
+	// The team member row id (the member page's id).
+	MemberId string `json:"memberId"`
+	MemberUserId string `json:"memberUserId"`
+	Name string `json:"name"`
+	StorefrontId NullableString `json:"storefrontId,omitempty"`
+	Key string `json:"key"`
+	StoreName string `json:"storeName"`
+	// What this grant holds on top of the role.
+	Overrides []string `json:"overrides"`
+}
+
+// NewCreateTeamRoleResponseDataFollowing instantiates a new CreateTeamRoleResponseDataFollowing object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTeamRoleResponseDataFollowing(memberId string, memberUserId string, name string, key string, storeName string, overrides []string) *CreateTeamRoleResponseDataFollowing {
+	this := CreateTeamRoleResponseDataFollowing{}
+	this.MemberId = memberId
+	this.MemberUserId = memberUserId
+	this.Name = name
+	this.Key = key
+	this.StoreName = storeName
+	this.Overrides = overrides
+	return &this
+}
+
+// NewCreateTeamRoleResponseDataFollowingWithDefaults instantiates a new CreateTeamRoleResponseDataFollowing object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTeamRoleResponseDataFollowingWithDefaults() *CreateTeamRoleResponseDataFollowing {
+	this := CreateTeamRoleResponseDataFollowing{}
+	return &this
+}
+
+// GetMemberId returns the MemberId field value
+func (o *CreateTeamRoleResponseDataFollowing) GetMemberId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MemberId
+}
+
+// GetMemberIdOk returns a tuple with the MemberId field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseDataFollowing) GetMemberIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MemberId, true
+}
+
+// SetMemberId sets field value
+func (o *CreateTeamRoleResponseDataFollowing) SetMemberId(v string) {
+	o.MemberId = v
+}
+
+// GetMemberUserId returns the MemberUserId field value
+func (o *CreateTeamRoleResponseDataFollowing) GetMemberUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MemberUserId
+}
+
+// GetMemberUserIdOk returns a tuple with the MemberUserId field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseDataFollowing) GetMemberUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MemberUserId, true
+}
+
+// SetMemberUserId sets field value
+func (o *CreateTeamRoleResponseDataFollowing) SetMemberUserId(v string) {
+	o.MemberUserId = v
+}
+
+// GetName returns the Name field value
+func (o *CreateTeamRoleResponseDataFollowing) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseDataFollowing) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateTeamRoleResponseDataFollowing) SetName(v string) {
+	o.Name = v
+}
+
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTeamRoleResponseDataFollowing) GetStorefrontId() string {
+	if o == nil || o.StorefrontId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId.Get()
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTeamRoleResponseDataFollowing) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *CreateTeamRoleResponseDataFollowing) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
+func (o *CreateTeamRoleResponseDataFollowing) SetStorefrontId(v string) {
+	o.StorefrontId.Set(&v)
+}
+// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
+func (o *CreateTeamRoleResponseDataFollowing) SetStorefrontIdNil() {
+	o.StorefrontId.Set(nil)
+}
+
+// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
+func (o *CreateTeamRoleResponseDataFollowing) UnsetStorefrontId() {
+	o.StorefrontId.Unset()
+}
+
+// GetKey returns the Key field value
+func (o *CreateTeamRoleResponseDataFollowing) GetKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Key
+}
+
+// GetKeyOk returns a tuple with the Key field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseDataFollowing) GetKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Key, true
+}
+
+// SetKey sets field value
+func (o *CreateTeamRoleResponseDataFollowing) SetKey(v string) {
+	o.Key = v
+}
+
+// GetStoreName returns the StoreName field value
+func (o *CreateTeamRoleResponseDataFollowing) GetStoreName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StoreName
+}
+
+// GetStoreNameOk returns a tuple with the StoreName field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseDataFollowing) GetStoreNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StoreName, true
+}
+
+// SetStoreName sets field value
+func (o *CreateTeamRoleResponseDataFollowing) SetStoreName(v string) {
+	o.StoreName = v
+}
+
+// GetOverrides returns the Overrides field value
+func (o *CreateTeamRoleResponseDataFollowing) GetOverrides() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Overrides
+}
+
+// GetOverridesOk returns a tuple with the Overrides field value
+// and a boolean to check if the value has been set.
+func (o *CreateTeamRoleResponseDataFollowing) GetOverridesOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Overrides, true
+}
+
+// SetOverrides sets field value
+func (o *CreateTeamRoleResponseDataFollowing) SetOverrides(v []string) {
+	o.Overrides = v
+}
+
+func (o CreateTeamRoleResponseDataFollowing) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["memberId"] = o.MemberId
+	}
+	if true {
+		toSerialize["memberUserId"] = o.MemberUserId
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.StorefrontId.IsSet() {
+		toSerialize["storefrontId"] = o.StorefrontId.Get()
+	}
+	if true {
+		toSerialize["key"] = o.Key
+	}
+	if true {
+		toSerialize["storeName"] = o.StoreName
+	}
+	if true {
+		toSerialize["overrides"] = o.Overrides
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTeamRoleResponseDataFollowing struct {
+	value *CreateTeamRoleResponseDataFollowing
+	isSet bool
+}
+
+func (v NullableCreateTeamRoleResponseDataFollowing) Get() *CreateTeamRoleResponseDataFollowing {
+	return v.value
+}
+
+func (v *NullableCreateTeamRoleResponseDataFollowing) Set(val *CreateTeamRoleResponseDataFollowing) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTeamRoleResponseDataFollowing) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTeamRoleResponseDataFollowing) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTeamRoleResponseDataFollowing(val *CreateTeamRoleResponseDataFollowing) *NullableCreateTeamRoleResponseDataFollowing {
+	return &NullableCreateTeamRoleResponseDataFollowing{value: val, isSet: true}
+}
+
+func (v NullableCreateTeamRoleResponseDataFollowing) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTeamRoleResponseDataFollowing) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// DeleteTeamRoleResponse struct for DeleteTeamRoleResponse
+type DeleteTeamRoleResponse struct {
+	Data DeleteTeamRoleResponseData `json:"data"`
+}
+
+// NewDeleteTeamRoleResponse instantiates a new DeleteTeamRoleResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewDeleteTeamRoleResponse(data DeleteTeamRoleResponseData) *DeleteTeamRoleResponse {
+	this := DeleteTeamRoleResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewDeleteTeamRoleResponseWithDefaults instantiates a new DeleteTeamRoleResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewDeleteTeamRoleResponseWithDefaults() *DeleteTeamRoleResponse {
+	this := DeleteTeamRoleResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *DeleteTeamRoleResponse) GetData() DeleteTeamRoleResponseData {
+	if o == nil {
+		var ret DeleteTeamRoleResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *DeleteTeamRoleResponse) GetDataOk() (*DeleteTeamRoleResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *DeleteTeamRoleResponse) SetData(v DeleteTeamRoleResponseData) {
+	o.Data = v
+}
+
+func (o DeleteTeamRoleResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableDeleteTeamRoleResponse struct {
+	value *DeleteTeamRoleResponse
+	isSet bool
+}
+
+func (v NullableDeleteTeamRoleResponse) Get() *DeleteTeamRoleResponse {
+	return v.value
+}
+
+func (v *NullableDeleteTeamRoleResponse) Set(val *DeleteTeamRoleResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableDeleteTeamRoleResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableDeleteTeamRoleResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableDeleteTeamRoleResponse(val *DeleteTeamRoleResponse) *NullableDeleteTeamRoleResponse {
+	return &NullableDeleteTeamRoleResponse{value: val, isSet: true}
+}
+
+func (v NullableDeleteTeamRoleResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableDeleteTeamRoleResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// DeleteTeamRoleResponseData struct for DeleteTeamRoleResponseData
+type DeleteTeamRoleResponseData struct {
+	Ok bool `json:"ok"`
+	Detached float32 `json:"detached"`
+}
+
+// NewDeleteTeamRoleResponseData instantiates a new DeleteTeamRoleResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewDeleteTeamRoleResponseData(ok bool, detached float32) *DeleteTeamRoleResponseData {
+	this := DeleteTeamRoleResponseData{}
+	this.Ok = ok
+	this.Detached = detached
+	return &this
+}
+
+// NewDeleteTeamRoleResponseDataWithDefaults instantiates a new DeleteTeamRoleResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewDeleteTeamRoleResponseDataWithDefaults() *DeleteTeamRoleResponseData {
+	this := DeleteTeamRoleResponseData{}
+	return &this
+}
+
+// GetOk returns the Ok field value
+func (o *DeleteTeamRoleResponseData) GetOk() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Ok
+}
+
+// GetOkOk returns a tuple with the Ok field value
+// and a boolean to check if the value has been set.
+func (o *DeleteTeamRoleResponseData) GetOkOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Ok, true
+}
+
+// SetOk sets field value
+func (o *DeleteTeamRoleResponseData) SetOk(v bool) {
+	o.Ok = v
+}
+
+// GetDetached returns the Detached field value
+func (o *DeleteTeamRoleResponseData) GetDetached() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Detached
+}
+
+// GetDetachedOk returns a tuple with the Detached field value
+// and a boolean to check if the value has been set.
+func (o *DeleteTeamRoleResponseData) GetDetachedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Detached, true
+}
+
+// SetDetached sets field value
+func (o *DeleteTeamRoleResponseData) SetDetached(v float32) {
+	o.Detached = v
+}
+
+func (o DeleteTeamRoleResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["ok"] = o.Ok
+	}
+	if true {
+		toSerialize["detached"] = o.Detached
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableDeleteTeamRoleResponseData struct {
+	value *DeleteTeamRoleResponseData
+	isSet bool
+}
+
+func (v NullableDeleteTeamRoleResponseData) Get() *DeleteTeamRoleResponseData {
+	return v.value
+}
+
+func (v *NullableDeleteTeamRoleResponseData) Set(val *DeleteTeamRoleResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableDeleteTeamRoleResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableDeleteTeamRoleResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableDeleteTeamRoleResponseData(val *DeleteTeamRoleResponseData) *NullableDeleteTeamRoleResponseData {
+	return &NullableDeleteTeamRoleResponseData{value: val, isSet: true}
+}
+
+func (v NullableDeleteTeamRoleResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableDeleteTeamRoleResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetTeamAlertRoutingResponse struct for GetTeamAlertRoutingResponse
+type GetTeamAlertRoutingResponse struct {
+	Data GetTeamAlertRoutingResponseData `json:"data"`
+}
+
+// NewGetTeamAlertRoutingResponse instantiates a new GetTeamAlertRoutingResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetTeamAlertRoutingResponse(data GetTeamAlertRoutingResponseData) *GetTeamAlertRoutingResponse {
+	this := GetTeamAlertRoutingResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetTeamAlertRoutingResponseWithDefaults instantiates a new GetTeamAlertRoutingResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetTeamAlertRoutingResponseWithDefaults() *GetTeamAlertRoutingResponse {
+	this := GetTeamAlertRoutingResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetTeamAlertRoutingResponse) GetData() GetTeamAlertRoutingResponseData {
+	if o == nil {
+		var ret GetTeamAlertRoutingResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponse) GetDataOk() (*GetTeamAlertRoutingResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetTeamAlertRoutingResponse) SetData(v GetTeamAlertRoutingResponseData) {
+	o.Data = v
+}
+
+func (o GetTeamAlertRoutingResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetTeamAlertRoutingResponse struct {
+	value *GetTeamAlertRoutingResponse
+	isSet bool
+}
+
+func (v NullableGetTeamAlertRoutingResponse) Get() *GetTeamAlertRoutingResponse {
+	return v.value
+}
+
+func (v *NullableGetTeamAlertRoutingResponse) Set(val *GetTeamAlertRoutingResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetTeamAlertRoutingResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetTeamAlertRoutingResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetTeamAlertRoutingResponse(val *GetTeamAlertRoutingResponse) *NullableGetTeamAlertRoutingResponse {
+	return &NullableGetTeamAlertRoutingResponse{value: val, isSet: true}
+}
+
+func (v NullableGetTeamAlertRoutingResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetTeamAlertRoutingResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetTeamAlertRoutingResponseData struct for GetTeamAlertRoutingResponseData
+type GetTeamAlertRoutingResponseData struct {
+	StorefrontId string `json:"storefrontId"`
+	StoreName string `json:"storeName"`
+	// The owner, or a teammate with team.manage in this store.
+	CanManage bool `json:"canManage"`
+	// The teammates who work in this store (who may be picked).
+	Members []GetTeamAlertRoutingResponseDataMembers `json:"members"`
+	Groups []GetTeamAlertRoutingResponseDataGroups `json:"groups"`
+}
+
+// NewGetTeamAlertRoutingResponseData instantiates a new GetTeamAlertRoutingResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetTeamAlertRoutingResponseData(storefrontId string, storeName string, canManage bool, members []GetTeamAlertRoutingResponseDataMembers, groups []GetTeamAlertRoutingResponseDataGroups) *GetTeamAlertRoutingResponseData {
+	this := GetTeamAlertRoutingResponseData{}
+	this.StorefrontId = storefrontId
+	this.StoreName = storeName
+	this.CanManage = canManage
+	this.Members = members
+	this.Groups = groups
+	return &this
+}
+
+// NewGetTeamAlertRoutingResponseDataWithDefaults instantiates a new GetTeamAlertRoutingResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetTeamAlertRoutingResponseDataWithDefaults() *GetTeamAlertRoutingResponseData {
+	this := GetTeamAlertRoutingResponseData{}
+	return &this
+}
+
+// GetStorefrontId returns the StorefrontId field value
+func (o *GetTeamAlertRoutingResponseData) GetStorefrontId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StorefrontId
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseData) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StorefrontId, true
+}
+
+// SetStorefrontId sets field value
+func (o *GetTeamAlertRoutingResponseData) SetStorefrontId(v string) {
+	o.StorefrontId = v
+}
+
+// GetStoreName returns the StoreName field value
+func (o *GetTeamAlertRoutingResponseData) GetStoreName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StoreName
+}
+
+// GetStoreNameOk returns a tuple with the StoreName field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseData) GetStoreNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StoreName, true
+}
+
+// SetStoreName sets field value
+func (o *GetTeamAlertRoutingResponseData) SetStoreName(v string) {
+	o.StoreName = v
+}
+
+// GetCanManage returns the CanManage field value
+func (o *GetTeamAlertRoutingResponseData) GetCanManage() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CanManage
+}
+
+// GetCanManageOk returns a tuple with the CanManage field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseData) GetCanManageOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CanManage, true
+}
+
+// SetCanManage sets field value
+func (o *GetTeamAlertRoutingResponseData) SetCanManage(v bool) {
+	o.CanManage = v
+}
+
+// GetMembers returns the Members field value
+func (o *GetTeamAlertRoutingResponseData) GetMembers() []GetTeamAlertRoutingResponseDataMembers {
+	if o == nil {
+		var ret []GetTeamAlertRoutingResponseDataMembers
+		return ret
+	}
+
+	return o.Members
+}
+
+// GetMembersOk returns a tuple with the Members field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseData) GetMembersOk() ([]GetTeamAlertRoutingResponseDataMembers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Members, true
+}
+
+// SetMembers sets field value
+func (o *GetTeamAlertRoutingResponseData) SetMembers(v []GetTeamAlertRoutingResponseDataMembers) {
+	o.Members = v
+}
+
+// GetGroups returns the Groups field value
+func (o *GetTeamAlertRoutingResponseData) GetGroups() []GetTeamAlertRoutingResponseDataGroups {
+	if o == nil {
+		var ret []GetTeamAlertRoutingResponseDataGroups
+		return ret
+	}
+
+	return o.Groups
+}
+
+// GetGroupsOk returns a tuple with the Groups field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseData) GetGroupsOk() ([]GetTeamAlertRoutingResponseDataGroups, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Groups, true
+}
+
+// SetGroups sets field value
+func (o *GetTeamAlertRoutingResponseData) SetGroups(v []GetTeamAlertRoutingResponseDataGroups) {
+	o.Groups = v
+}
+
+func (o GetTeamAlertRoutingResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["storefrontId"] = o.StorefrontId
+	}
+	if true {
+		toSerialize["storeName"] = o.StoreName
+	}
+	if true {
+		toSerialize["canManage"] = o.CanManage
+	}
+	if true {
+		toSerialize["members"] = o.Members
+	}
+	if true {
+		toSerialize["groups"] = o.Groups
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetTeamAlertRoutingResponseData struct {
+	value *GetTeamAlertRoutingResponseData
+	isSet bool
+}
+
+func (v NullableGetTeamAlertRoutingResponseData) Get() *GetTeamAlertRoutingResponseData {
+	return v.value
+}
+
+func (v *NullableGetTeamAlertRoutingResponseData) Set(val *GetTeamAlertRoutingResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetTeamAlertRoutingResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetTeamAlertRoutingResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetTeamAlertRoutingResponseData(val *GetTeamAlertRoutingResponseData) *NullableGetTeamAlertRoutingResponseData {
+	return &NullableGetTeamAlertRoutingResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetTeamAlertRoutingResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetTeamAlertRoutingResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetTeamAlertRoutingResponseDataGroups struct for GetTeamAlertRoutingResponseDataGroups
+type GetTeamAlertRoutingResponseDataGroups struct {
+	Rule GetTeamAlertRoutingResponseDataGroupsRule `json:"rule"`
+	Id string `json:"id"`
+	Label string `json:"label"`
+	Description string `json:"description"`
+}
+
+// NewGetTeamAlertRoutingResponseDataGroups instantiates a new GetTeamAlertRoutingResponseDataGroups object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetTeamAlertRoutingResponseDataGroups(rule GetTeamAlertRoutingResponseDataGroupsRule, id string, label string, description string) *GetTeamAlertRoutingResponseDataGroups {
+	this := GetTeamAlertRoutingResponseDataGroups{}
+	this.Rule = rule
+	this.Id = id
+	this.Label = label
+	this.Description = description
+	return &this
+}
+
+// NewGetTeamAlertRoutingResponseDataGroupsWithDefaults instantiates a new GetTeamAlertRoutingResponseDataGroups object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetTeamAlertRoutingResponseDataGroupsWithDefaults() *GetTeamAlertRoutingResponseDataGroups {
+	this := GetTeamAlertRoutingResponseDataGroups{}
+	return &this
+}
+
+// GetRule returns the Rule field value
+func (o *GetTeamAlertRoutingResponseDataGroups) GetRule() GetTeamAlertRoutingResponseDataGroupsRule {
+	if o == nil {
+		var ret GetTeamAlertRoutingResponseDataGroupsRule
+		return ret
+	}
+
+	return o.Rule
+}
+
+// GetRuleOk returns a tuple with the Rule field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseDataGroups) GetRuleOk() (*GetTeamAlertRoutingResponseDataGroupsRule, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Rule, true
+}
+
+// SetRule sets field value
+func (o *GetTeamAlertRoutingResponseDataGroups) SetRule(v GetTeamAlertRoutingResponseDataGroupsRule) {
+	o.Rule = v
+}
+
+// GetId returns the Id field value
+func (o *GetTeamAlertRoutingResponseDataGroups) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseDataGroups) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetTeamAlertRoutingResponseDataGroups) SetId(v string) {
+	o.Id = v
+}
+
+// GetLabel returns the Label field value
+func (o *GetTeamAlertRoutingResponseDataGroups) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseDataGroups) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetTeamAlertRoutingResponseDataGroups) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetDescription returns the Description field value
+func (o *GetTeamAlertRoutingResponseDataGroups) GetDescription() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseDataGroups) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Description, true
+}
+
+// SetDescription sets field value
+func (o *GetTeamAlertRoutingResponseDataGroups) SetDescription(v string) {
+	o.Description = v
+}
+
+func (o GetTeamAlertRoutingResponseDataGroups) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["rule"] = o.Rule
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["description"] = o.Description
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetTeamAlertRoutingResponseDataGroups struct {
+	value *GetTeamAlertRoutingResponseDataGroups
+	isSet bool
+}
+
+func (v NullableGetTeamAlertRoutingResponseDataGroups) Get() *GetTeamAlertRoutingResponseDataGroups {
+	return v.value
+}
+
+func (v *NullableGetTeamAlertRoutingResponseDataGroups) Set(val *GetTeamAlertRoutingResponseDataGroups) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetTeamAlertRoutingResponseDataGroups) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetTeamAlertRoutingResponseDataGroups) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetTeamAlertRoutingResponseDataGroups(val *GetTeamAlertRoutingResponseDataGroups) *NullableGetTeamAlertRoutingResponseDataGroups {
+	return &NullableGetTeamAlertRoutingResponseDataGroups{value: val, isSet: true}
+}
+
+func (v NullableGetTeamAlertRoutingResponseDataGroups) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetTeamAlertRoutingResponseDataGroups) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetTeamAlertRoutingResponseDataGroupsRule struct for GetTeamAlertRoutingResponseDataGroupsRule
+type GetTeamAlertRoutingResponseDataGroupsRule struct {
+	Group string `json:"group"`
+	// The teammates (their user ids) who get this group's alerts in this store.
+	MemberUserIds []string `json:"memberUserIds"`
+	// Whether the owner still gets them too.
+	IncludeOwner bool `json:"includeOwner"`
+	Channels map[string]interface{} `json:"channels"`
+	// Null = no row: the default (the owner only).
+	UpdatedAt NullableString `json:"updatedAt,omitempty"`
+}
+
+// NewGetTeamAlertRoutingResponseDataGroupsRule instantiates a new GetTeamAlertRoutingResponseDataGroupsRule object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetTeamAlertRoutingResponseDataGroupsRule(group string, memberUserIds []string, includeOwner bool, channels map[string]interface{}) *GetTeamAlertRoutingResponseDataGroupsRule {
+	this := GetTeamAlertRoutingResponseDataGroupsRule{}
+	this.Group = group
+	this.MemberUserIds = memberUserIds
+	this.IncludeOwner = includeOwner
+	this.Channels = channels
+	return &this
+}
+
+// NewGetTeamAlertRoutingResponseDataGroupsRuleWithDefaults instantiates a new GetTeamAlertRoutingResponseDataGroupsRule object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetTeamAlertRoutingResponseDataGroupsRuleWithDefaults() *GetTeamAlertRoutingResponseDataGroupsRule {
+	this := GetTeamAlertRoutingResponseDataGroupsRule{}
+	return &this
+}
+
+// GetGroup returns the Group field value
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) GetGroup() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Group
+}
+
+// GetGroupOk returns a tuple with the Group field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) GetGroupOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Group, true
+}
+
+// SetGroup sets field value
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) SetGroup(v string) {
+	o.Group = v
+}
+
+// GetMemberUserIds returns the MemberUserIds field value
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) GetMemberUserIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.MemberUserIds
+}
+
+// GetMemberUserIdsOk returns a tuple with the MemberUserIds field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) GetMemberUserIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MemberUserIds, true
+}
+
+// SetMemberUserIds sets field value
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) SetMemberUserIds(v []string) {
+	o.MemberUserIds = v
+}
+
+// GetIncludeOwner returns the IncludeOwner field value
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) GetIncludeOwner() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IncludeOwner
+}
+
+// GetIncludeOwnerOk returns a tuple with the IncludeOwner field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) GetIncludeOwnerOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.IncludeOwner, true
+}
+
+// SetIncludeOwner sets field value
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) SetIncludeOwner(v bool) {
+	o.IncludeOwner = v
+}
+
+// GetChannels returns the Channels field value
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) GetChannels() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Channels
+}
+
+// GetChannelsOk returns a tuple with the Channels field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) GetChannelsOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Channels, true
+}
+
+// SetChannels sets field value
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) SetChannels(v map[string]interface{}) {
+	o.Channels = v
+}
+
+// GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) GetUpdatedAt() string {
+	if o == nil || o.UpdatedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.UpdatedAt.Get()
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) GetUpdatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UpdatedAt.Get(), o.UpdatedAt.IsSet()
+}
+
+// HasUpdatedAt returns a boolean if a field has been set.
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) HasUpdatedAt() bool {
+	if o != nil && o.UpdatedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUpdatedAt gets a reference to the given NullableString and assigns it to the UpdatedAt field.
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) SetUpdatedAt(v string) {
+	o.UpdatedAt.Set(&v)
+}
+// SetUpdatedAtNil sets the value for UpdatedAt to be an explicit nil
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) SetUpdatedAtNil() {
+	o.UpdatedAt.Set(nil)
+}
+
+// UnsetUpdatedAt ensures that no value is present for UpdatedAt, not even an explicit nil
+func (o *GetTeamAlertRoutingResponseDataGroupsRule) UnsetUpdatedAt() {
+	o.UpdatedAt.Unset()
+}
+
+func (o GetTeamAlertRoutingResponseDataGroupsRule) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["group"] = o.Group
+	}
+	if true {
+		toSerialize["memberUserIds"] = o.MemberUserIds
+	}
+	if true {
+		toSerialize["includeOwner"] = o.IncludeOwner
+	}
+	if true {
+		toSerialize["channels"] = o.Channels
+	}
+	if o.UpdatedAt.IsSet() {
+		toSerialize["updatedAt"] = o.UpdatedAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetTeamAlertRoutingResponseDataGroupsRule struct {
+	value *GetTeamAlertRoutingResponseDataGroupsRule
+	isSet bool
+}
+
+func (v NullableGetTeamAlertRoutingResponseDataGroupsRule) Get() *GetTeamAlertRoutingResponseDataGroupsRule {
+	return v.value
+}
+
+func (v *NullableGetTeamAlertRoutingResponseDataGroupsRule) Set(val *GetTeamAlertRoutingResponseDataGroupsRule) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetTeamAlertRoutingResponseDataGroupsRule) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetTeamAlertRoutingResponseDataGroupsRule) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetTeamAlertRoutingResponseDataGroupsRule(val *GetTeamAlertRoutingResponseDataGroupsRule) *NullableGetTeamAlertRoutingResponseDataGroupsRule {
+	return &NullableGetTeamAlertRoutingResponseDataGroupsRule{value: val, isSet: true}
+}
+
+func (v NullableGetTeamAlertRoutingResponseDataGroupsRule) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetTeamAlertRoutingResponseDataGroupsRule) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetTeamAlertRoutingResponseDataMembers struct for GetTeamAlertRoutingResponseDataMembers
+type GetTeamAlertRoutingResponseDataMembers struct {
+	UserId string `json:"userId"`
+	Name string `json:"name"`
+	Email NullableString `json:"email,omitempty"`
+}
+
+// NewGetTeamAlertRoutingResponseDataMembers instantiates a new GetTeamAlertRoutingResponseDataMembers object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetTeamAlertRoutingResponseDataMembers(userId string, name string) *GetTeamAlertRoutingResponseDataMembers {
+	this := GetTeamAlertRoutingResponseDataMembers{}
+	this.UserId = userId
+	this.Name = name
+	return &this
+}
+
+// NewGetTeamAlertRoutingResponseDataMembersWithDefaults instantiates a new GetTeamAlertRoutingResponseDataMembers object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetTeamAlertRoutingResponseDataMembersWithDefaults() *GetTeamAlertRoutingResponseDataMembers {
+	this := GetTeamAlertRoutingResponseDataMembers{}
+	return &this
+}
+
+// GetUserId returns the UserId field value
+func (o *GetTeamAlertRoutingResponseDataMembers) GetUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UserId
+}
+
+// GetUserIdOk returns a tuple with the UserId field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseDataMembers) GetUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UserId, true
+}
+
+// SetUserId sets field value
+func (o *GetTeamAlertRoutingResponseDataMembers) SetUserId(v string) {
+	o.UserId = v
+}
+
+// GetName returns the Name field value
+func (o *GetTeamAlertRoutingResponseDataMembers) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamAlertRoutingResponseDataMembers) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *GetTeamAlertRoutingResponseDataMembers) SetName(v string) {
+	o.Name = v
+}
+
+// GetEmail returns the Email field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetTeamAlertRoutingResponseDataMembers) GetEmail() string {
+	if o == nil || o.Email.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Email.Get()
+}
+
+// GetEmailOk returns a tuple with the Email field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetTeamAlertRoutingResponseDataMembers) GetEmailOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Email.Get(), o.Email.IsSet()
+}
+
+// HasEmail returns a boolean if a field has been set.
+func (o *GetTeamAlertRoutingResponseDataMembers) HasEmail() bool {
+	if o != nil && o.Email.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEmail gets a reference to the given NullableString and assigns it to the Email field.
+func (o *GetTeamAlertRoutingResponseDataMembers) SetEmail(v string) {
+	o.Email.Set(&v)
+}
+// SetEmailNil sets the value for Email to be an explicit nil
+func (o *GetTeamAlertRoutingResponseDataMembers) SetEmailNil() {
+	o.Email.Set(nil)
+}
+
+// UnsetEmail ensures that no value is present for Email, not even an explicit nil
+func (o *GetTeamAlertRoutingResponseDataMembers) UnsetEmail() {
+	o.Email.Unset()
+}
+
+func (o GetTeamAlertRoutingResponseDataMembers) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["userId"] = o.UserId
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.Email.IsSet() {
+		toSerialize["email"] = o.Email.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetTeamAlertRoutingResponseDataMembers struct {
+	value *GetTeamAlertRoutingResponseDataMembers
+	isSet bool
+}
+
+func (v NullableGetTeamAlertRoutingResponseDataMembers) Get() *GetTeamAlertRoutingResponseDataMembers {
+	return v.value
+}
+
+func (v *NullableGetTeamAlertRoutingResponseDataMembers) Set(val *GetTeamAlertRoutingResponseDataMembers) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetTeamAlertRoutingResponseDataMembers) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetTeamAlertRoutingResponseDataMembers) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetTeamAlertRoutingResponseDataMembers(val *GetTeamAlertRoutingResponseDataMembers) *NullableGetTeamAlertRoutingResponseDataMembers {
+	return &NullableGetTeamAlertRoutingResponseDataMembers{value: val, isSet: true}
+}
+
+func (v NullableGetTeamAlertRoutingResponseDataMembers) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetTeamAlertRoutingResponseDataMembers) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetTeamMemberGovernanceResponse struct for GetTeamMemberGovernanceResponse
+type GetTeamMemberGovernanceResponse struct {
+	Data GetTeamMemberGovernanceResponseData `json:"data"`
+}
+
+// NewGetTeamMemberGovernanceResponse instantiates a new GetTeamMemberGovernanceResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetTeamMemberGovernanceResponse(data GetTeamMemberGovernanceResponseData) *GetTeamMemberGovernanceResponse {
+	this := GetTeamMemberGovernanceResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetTeamMemberGovernanceResponseWithDefaults instantiates a new GetTeamMemberGovernanceResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetTeamMemberGovernanceResponseWithDefaults() *GetTeamMemberGovernanceResponse {
+	this := GetTeamMemberGovernanceResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetTeamMemberGovernanceResponse) GetData() GetTeamMemberGovernanceResponseData {
+	if o == nil {
+		var ret GetTeamMemberGovernanceResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamMemberGovernanceResponse) GetDataOk() (*GetTeamMemberGovernanceResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetTeamMemberGovernanceResponse) SetData(v GetTeamMemberGovernanceResponseData) {
+	o.Data = v
+}
+
+func (o GetTeamMemberGovernanceResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetTeamMemberGovernanceResponse struct {
+	value *GetTeamMemberGovernanceResponse
+	isSet bool
+}
+
+func (v NullableGetTeamMemberGovernanceResponse) Get() *GetTeamMemberGovernanceResponse {
+	return v.value
+}
+
+func (v *NullableGetTeamMemberGovernanceResponse) Set(val *GetTeamMemberGovernanceResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetTeamMemberGovernanceResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetTeamMemberGovernanceResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetTeamMemberGovernanceResponse(val *GetTeamMemberGovernanceResponse) *NullableGetTeamMemberGovernanceResponse {
+	return &NullableGetTeamMemberGovernanceResponse{value: val, isSet: true}
+}
+
+func (v NullableGetTeamMemberGovernanceResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetTeamMemberGovernanceResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetTeamMemberGovernanceResponseData struct for GetTeamMemberGovernanceResponseData
+type GetTeamMemberGovernanceResponseData struct {
+	// ISO; null = no end date.
+	AccessExpiresAt NullableString `json:"accessExpiresAt,omitempty"`
+	WorkingHours NullableGetTeamMemberGovernanceResponseDataWorkingHours `json:"workingHours,omitempty"`
+	// \"Ends Dec 3, 2026\" / \"No end date\".
+	AccessSummary string `json:"accessSummary"`
+	// \"Mon–Fri, 09:00–17:00 (America/New_York)\" / \"Any time\".
+	HoursSummary string `json:"hoursSummary"`
+	// Right now, by the seat's own rules (the business's two-step rule is on the security page).
+	State string `json:"state"`
+	// Only the owner changes them.
+	CanManage bool `json:"canManage"`
+}
+
+// NewGetTeamMemberGovernanceResponseData instantiates a new GetTeamMemberGovernanceResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetTeamMemberGovernanceResponseData(accessSummary string, hoursSummary string, state string, canManage bool) *GetTeamMemberGovernanceResponseData {
+	this := GetTeamMemberGovernanceResponseData{}
+	this.AccessSummary = accessSummary
+	this.HoursSummary = hoursSummary
+	this.State = state
+	this.CanManage = canManage
+	return &this
+}
+
+// NewGetTeamMemberGovernanceResponseDataWithDefaults instantiates a new GetTeamMemberGovernanceResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetTeamMemberGovernanceResponseDataWithDefaults() *GetTeamMemberGovernanceResponseData {
+	this := GetTeamMemberGovernanceResponseData{}
+	return &this
+}
+
+// GetAccessExpiresAt returns the AccessExpiresAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetTeamMemberGovernanceResponseData) GetAccessExpiresAt() string {
+	if o == nil || o.AccessExpiresAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AccessExpiresAt.Get()
+}
+
+// GetAccessExpiresAtOk returns a tuple with the AccessExpiresAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetTeamMemberGovernanceResponseData) GetAccessExpiresAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AccessExpiresAt.Get(), o.AccessExpiresAt.IsSet()
+}
+
+// HasAccessExpiresAt returns a boolean if a field has been set.
+func (o *GetTeamMemberGovernanceResponseData) HasAccessExpiresAt() bool {
+	if o != nil && o.AccessExpiresAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccessExpiresAt gets a reference to the given NullableString and assigns it to the AccessExpiresAt field.
+func (o *GetTeamMemberGovernanceResponseData) SetAccessExpiresAt(v string) {
+	o.AccessExpiresAt.Set(&v)
+}
+// SetAccessExpiresAtNil sets the value for AccessExpiresAt to be an explicit nil
+func (o *GetTeamMemberGovernanceResponseData) SetAccessExpiresAtNil() {
+	o.AccessExpiresAt.Set(nil)
+}
+
+// UnsetAccessExpiresAt ensures that no value is present for AccessExpiresAt, not even an explicit nil
+func (o *GetTeamMemberGovernanceResponseData) UnsetAccessExpiresAt() {
+	o.AccessExpiresAt.Unset()
+}
+
+// GetWorkingHours returns the WorkingHours field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetTeamMemberGovernanceResponseData) GetWorkingHours() GetTeamMemberGovernanceResponseDataWorkingHours {
+	if o == nil || o.WorkingHours.Get() == nil {
+		var ret GetTeamMemberGovernanceResponseDataWorkingHours
+		return ret
+	}
+	return *o.WorkingHours.Get()
+}
+
+// GetWorkingHoursOk returns a tuple with the WorkingHours field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetTeamMemberGovernanceResponseData) GetWorkingHoursOk() (*GetTeamMemberGovernanceResponseDataWorkingHours, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.WorkingHours.Get(), o.WorkingHours.IsSet()
+}
+
+// HasWorkingHours returns a boolean if a field has been set.
+func (o *GetTeamMemberGovernanceResponseData) HasWorkingHours() bool {
+	if o != nil && o.WorkingHours.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkingHours gets a reference to the given NullableGetTeamMemberGovernanceResponseDataWorkingHours and assigns it to the WorkingHours field.
+func (o *GetTeamMemberGovernanceResponseData) SetWorkingHours(v GetTeamMemberGovernanceResponseDataWorkingHours) {
+	o.WorkingHours.Set(&v)
+}
+// SetWorkingHoursNil sets the value for WorkingHours to be an explicit nil
+func (o *GetTeamMemberGovernanceResponseData) SetWorkingHoursNil() {
+	o.WorkingHours.Set(nil)
+}
+
+// UnsetWorkingHours ensures that no value is present for WorkingHours, not even an explicit nil
+func (o *GetTeamMemberGovernanceResponseData) UnsetWorkingHours() {
+	o.WorkingHours.Unset()
+}
+
+// GetAccessSummary returns the AccessSummary field value
+func (o *GetTeamMemberGovernanceResponseData) GetAccessSummary() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AccessSummary
+}
+
+// GetAccessSummaryOk returns a tuple with the AccessSummary field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamMemberGovernanceResponseData) GetAccessSummaryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AccessSummary, true
+}
+
+// SetAccessSummary sets field value
+func (o *GetTeamMemberGovernanceResponseData) SetAccessSummary(v string) {
+	o.AccessSummary = v
+}
+
+// GetHoursSummary returns the HoursSummary field value
+func (o *GetTeamMemberGovernanceResponseData) GetHoursSummary() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.HoursSummary
+}
+
+// GetHoursSummaryOk returns a tuple with the HoursSummary field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamMemberGovernanceResponseData) GetHoursSummaryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.HoursSummary, true
+}
+
+// SetHoursSummary sets field value
+func (o *GetTeamMemberGovernanceResponseData) SetHoursSummary(v string) {
+	o.HoursSummary = v
+}
+
+// GetState returns the State field value
+func (o *GetTeamMemberGovernanceResponseData) GetState() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.State
+}
+
+// GetStateOk returns a tuple with the State field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamMemberGovernanceResponseData) GetStateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.State, true
+}
+
+// SetState sets field value
+func (o *GetTeamMemberGovernanceResponseData) SetState(v string) {
+	o.State = v
+}
+
+// GetCanManage returns the CanManage field value
+func (o *GetTeamMemberGovernanceResponseData) GetCanManage() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CanManage
+}
+
+// GetCanManageOk returns a tuple with the CanManage field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamMemberGovernanceResponseData) GetCanManageOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CanManage, true
+}
+
+// SetCanManage sets field value
+func (o *GetTeamMemberGovernanceResponseData) SetCanManage(v bool) {
+	o.CanManage = v
+}
+
+func (o GetTeamMemberGovernanceResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.AccessExpiresAt.IsSet() {
+		toSerialize["accessExpiresAt"] = o.AccessExpiresAt.Get()
+	}
+	if o.WorkingHours.IsSet() {
+		toSerialize["workingHours"] = o.WorkingHours.Get()
+	}
+	if true {
+		toSerialize["accessSummary"] = o.AccessSummary
+	}
+	if true {
+		toSerialize["hoursSummary"] = o.HoursSummary
+	}
+	if true {
+		toSerialize["state"] = o.State
+	}
+	if true {
+		toSerialize["canManage"] = o.CanManage
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetTeamMemberGovernanceResponseData struct {
+	value *GetTeamMemberGovernanceResponseData
+	isSet bool
+}
+
+func (v NullableGetTeamMemberGovernanceResponseData) Get() *GetTeamMemberGovernanceResponseData {
+	return v.value
+}
+
+func (v *NullableGetTeamMemberGovernanceResponseData) Set(val *GetTeamMemberGovernanceResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetTeamMemberGovernanceResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetTeamMemberGovernanceResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetTeamMemberGovernanceResponseData(val *GetTeamMemberGovernanceResponseData) *NullableGetTeamMemberGovernanceResponseData {
+	return &NullableGetTeamMemberGovernanceResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetTeamMemberGovernanceResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetTeamMemberGovernanceResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetTeamMemberGovernanceResponseDataWorkingHours struct for GetTeamMemberGovernanceResponseDataWorkingHours
+type GetTeamMemberGovernanceResponseDataWorkingHours struct {
+	// IANA time zone the hours are in (\"America/New_York\").
+	Tz string `json:"tz"`
+	// The days a window STARTS on, sorted, at least one.
+	Days []interface{} `json:"days"`
+	// \"HH:MM\", 24-hour.
+	Start string `json:"start"`
+	// \"HH:MM\", 24-hour; before `start` = the window ends the next day. Never equal to `start`.
+	End string `json:"end"`
+}
+
+// NewGetTeamMemberGovernanceResponseDataWorkingHours instantiates a new GetTeamMemberGovernanceResponseDataWorkingHours object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetTeamMemberGovernanceResponseDataWorkingHours(tz string, days []interface{}, start string, end string) *GetTeamMemberGovernanceResponseDataWorkingHours {
+	this := GetTeamMemberGovernanceResponseDataWorkingHours{}
+	this.Tz = tz
+	this.Days = days
+	this.Start = start
+	this.End = end
+	return &this
+}
+
+// NewGetTeamMemberGovernanceResponseDataWorkingHoursWithDefaults instantiates a new GetTeamMemberGovernanceResponseDataWorkingHours object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetTeamMemberGovernanceResponseDataWorkingHoursWithDefaults() *GetTeamMemberGovernanceResponseDataWorkingHours {
+	this := GetTeamMemberGovernanceResponseDataWorkingHours{}
+	return &this
+}
+
+// GetTz returns the Tz field value
+func (o *GetTeamMemberGovernanceResponseDataWorkingHours) GetTz() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Tz
+}
+
+// GetTzOk returns a tuple with the Tz field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamMemberGovernanceResponseDataWorkingHours) GetTzOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Tz, true
+}
+
+// SetTz sets field value
+func (o *GetTeamMemberGovernanceResponseDataWorkingHours) SetTz(v string) {
+	o.Tz = v
+}
+
+// GetDays returns the Days field value
+func (o *GetTeamMemberGovernanceResponseDataWorkingHours) GetDays() []interface{} {
+	if o == nil {
+		var ret []interface{}
+		return ret
+	}
+
+	return o.Days
+}
+
+// GetDaysOk returns a tuple with the Days field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamMemberGovernanceResponseDataWorkingHours) GetDaysOk() ([]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Days, true
+}
+
+// SetDays sets field value
+func (o *GetTeamMemberGovernanceResponseDataWorkingHours) SetDays(v []interface{}) {
+	o.Days = v
+}
+
+// GetStart returns the Start field value
+func (o *GetTeamMemberGovernanceResponseDataWorkingHours) GetStart() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Start
+}
+
+// GetStartOk returns a tuple with the Start field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamMemberGovernanceResponseDataWorkingHours) GetStartOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Start, true
+}
+
+// SetStart sets field value
+func (o *GetTeamMemberGovernanceResponseDataWorkingHours) SetStart(v string) {
+	o.Start = v
+}
+
+// GetEnd returns the End field value
+func (o *GetTeamMemberGovernanceResponseDataWorkingHours) GetEnd() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.End
+}
+
+// GetEndOk returns a tuple with the End field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamMemberGovernanceResponseDataWorkingHours) GetEndOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.End, true
+}
+
+// SetEnd sets field value
+func (o *GetTeamMemberGovernanceResponseDataWorkingHours) SetEnd(v string) {
+	o.End = v
+}
+
+func (o GetTeamMemberGovernanceResponseDataWorkingHours) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["tz"] = o.Tz
+	}
+	if true {
+		toSerialize["days"] = o.Days
+	}
+	if true {
+		toSerialize["start"] = o.Start
+	}
+	if true {
+		toSerialize["end"] = o.End
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetTeamMemberGovernanceResponseDataWorkingHours struct {
+	value *GetTeamMemberGovernanceResponseDataWorkingHours
+	isSet bool
+}
+
+func (v NullableGetTeamMemberGovernanceResponseDataWorkingHours) Get() *GetTeamMemberGovernanceResponseDataWorkingHours {
+	return v.value
+}
+
+func (v *NullableGetTeamMemberGovernanceResponseDataWorkingHours) Set(val *GetTeamMemberGovernanceResponseDataWorkingHours) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetTeamMemberGovernanceResponseDataWorkingHours) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetTeamMemberGovernanceResponseDataWorkingHours) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetTeamMemberGovernanceResponseDataWorkingHours(val *GetTeamMemberGovernanceResponseDataWorkingHours) *NullableGetTeamMemberGovernanceResponseDataWorkingHours {
+	return &NullableGetTeamMemberGovernanceResponseDataWorkingHours{value: val, isSet: true}
+}
+
+func (v NullableGetTeamMemberGovernanceResponseDataWorkingHours) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetTeamMemberGovernanceResponseDataWorkingHours) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // GetTeamMemberResponse struct for GetTeamMemberResponse
 type GetTeamMemberResponse struct {
 	Data GetTeamMemberResponseData `json:"data"`
@@ -1777,6 +4599,7 @@ type GetTeamMemberResponseData struct {
 	// Per store key: whether the caller may change or remove that store's access.
 	Manageable map[string]interface{} `json:"manageable"`
 	IsSelf bool `json:"isSelf"`
+	Governance GetTeamMemberGovernanceResponseData `json:"governance"`
 	Id string `json:"id"`
 	MemberUserId string `json:"memberUserId"`
 	Email NullableString `json:"email,omitempty"`
@@ -1792,13 +4615,14 @@ type GetTeamMemberResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetTeamMemberResponseData(addableStores []GetTeamMemberResponseDataAddableStores, canAddAllStores bool, canRemove bool, manageable map[string]interface{}, isSelf bool, id string, memberUserId string, role string, addedAt string, stores []GetTeamMemberResponseDataStores) *GetTeamMemberResponseData {
+func NewGetTeamMemberResponseData(addableStores []GetTeamMemberResponseDataAddableStores, canAddAllStores bool, canRemove bool, manageable map[string]interface{}, isSelf bool, governance GetTeamMemberGovernanceResponseData, id string, memberUserId string, role string, addedAt string, stores []GetTeamMemberResponseDataStores) *GetTeamMemberResponseData {
 	this := GetTeamMemberResponseData{}
 	this.AddableStores = addableStores
 	this.CanAddAllStores = canAddAllStores
 	this.CanRemove = canRemove
 	this.Manageable = manageable
 	this.IsSelf = isSelf
+	this.Governance = governance
 	this.Id = id
 	this.MemberUserId = memberUserId
 	this.Role = role
@@ -1933,6 +4757,30 @@ func (o *GetTeamMemberResponseData) GetIsSelfOk() (*bool, bool) {
 // SetIsSelf sets field value
 func (o *GetTeamMemberResponseData) SetIsSelf(v bool) {
 	o.IsSelf = v
+}
+
+// GetGovernance returns the Governance field value
+func (o *GetTeamMemberResponseData) GetGovernance() GetTeamMemberGovernanceResponseData {
+	if o == nil {
+		var ret GetTeamMemberGovernanceResponseData
+		return ret
+	}
+
+	return o.Governance
+}
+
+// GetGovernanceOk returns a tuple with the Governance field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamMemberResponseData) GetGovernanceOk() (*GetTeamMemberGovernanceResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Governance, true
+}
+
+// SetGovernance sets field value
+func (o *GetTeamMemberResponseData) SetGovernance(v GetTeamMemberGovernanceResponseData) {
+	o.Governance = v
 }
 
 // GetId returns the Id field value
@@ -2241,6 +5089,9 @@ func (o GetTeamMemberResponseData) MarshalJSON() ([]byte, error) {
 		toSerialize["isSelf"] = o.IsSelf
 	}
 	if true {
+		toSerialize["governance"] = o.Governance
+	}
+	if true {
 		toSerialize["id"] = o.Id
 	}
 	if true {
@@ -2500,6 +5351,11 @@ type GetTeamMemberResponseDataStores struct {
 	Legacy bool `json:"legacy"`
 	Summary string `json:"summary"`
 	UpdatedAt string `json:"updatedAt"`
+	// The saved team role it follows (team-custom-roles), with its name; null = not following one.
+	RoleId NullableString `json:"roleId,omitempty"`
+	RoleName NullableString `json:"roleName,omitempty"`
+	// What it holds on top of the role (empty when not following one).
+	Overrides []string `json:"overrides,omitempty"`
 }
 
 // NewGetTeamMemberResponseDataStores instantiates a new GetTeamMemberResponseDataStores object
@@ -2820,6 +5676,123 @@ func (o *GetTeamMemberResponseDataStores) SetUpdatedAt(v string) {
 	o.UpdatedAt = v
 }
 
+// GetRoleId returns the RoleId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetTeamMemberResponseDataStores) GetRoleId() string {
+	if o == nil || o.RoleId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RoleId.Get()
+}
+
+// GetRoleIdOk returns a tuple with the RoleId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetTeamMemberResponseDataStores) GetRoleIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RoleId.Get(), o.RoleId.IsSet()
+}
+
+// HasRoleId returns a boolean if a field has been set.
+func (o *GetTeamMemberResponseDataStores) HasRoleId() bool {
+	if o != nil && o.RoleId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRoleId gets a reference to the given NullableString and assigns it to the RoleId field.
+func (o *GetTeamMemberResponseDataStores) SetRoleId(v string) {
+	o.RoleId.Set(&v)
+}
+// SetRoleIdNil sets the value for RoleId to be an explicit nil
+func (o *GetTeamMemberResponseDataStores) SetRoleIdNil() {
+	o.RoleId.Set(nil)
+}
+
+// UnsetRoleId ensures that no value is present for RoleId, not even an explicit nil
+func (o *GetTeamMemberResponseDataStores) UnsetRoleId() {
+	o.RoleId.Unset()
+}
+
+// GetRoleName returns the RoleName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetTeamMemberResponseDataStores) GetRoleName() string {
+	if o == nil || o.RoleName.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RoleName.Get()
+}
+
+// GetRoleNameOk returns a tuple with the RoleName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetTeamMemberResponseDataStores) GetRoleNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RoleName.Get(), o.RoleName.IsSet()
+}
+
+// HasRoleName returns a boolean if a field has been set.
+func (o *GetTeamMemberResponseDataStores) HasRoleName() bool {
+	if o != nil && o.RoleName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRoleName gets a reference to the given NullableString and assigns it to the RoleName field.
+func (o *GetTeamMemberResponseDataStores) SetRoleName(v string) {
+	o.RoleName.Set(&v)
+}
+// SetRoleNameNil sets the value for RoleName to be an explicit nil
+func (o *GetTeamMemberResponseDataStores) SetRoleNameNil() {
+	o.RoleName.Set(nil)
+}
+
+// UnsetRoleName ensures that no value is present for RoleName, not even an explicit nil
+func (o *GetTeamMemberResponseDataStores) UnsetRoleName() {
+	o.RoleName.Unset()
+}
+
+// GetOverrides returns the Overrides field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetTeamMemberResponseDataStores) GetOverrides() []string {
+	if o == nil  {
+		var ret []string
+		return ret
+	}
+	return o.Overrides
+}
+
+// GetOverridesOk returns a tuple with the Overrides field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetTeamMemberResponseDataStores) GetOverridesOk() ([]string, bool) {
+	if o == nil || o.Overrides == nil {
+		return nil, false
+	}
+	return o.Overrides, true
+}
+
+// HasOverrides returns a boolean if a field has been set.
+func (o *GetTeamMemberResponseDataStores) HasOverrides() bool {
+	if o != nil && o.Overrides != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetOverrides gets a reference to the given []string and assigns it to the Overrides field.
+func (o *GetTeamMemberResponseDataStores) SetOverrides(v []string) {
+	o.Overrides = v
+}
+
 func (o GetTeamMemberResponseDataStores) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.StorefrontId.IsSet() {
@@ -2851,6 +5824,15 @@ func (o GetTeamMemberResponseDataStores) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["updatedAt"] = o.UpdatedAt
+	}
+	if o.RoleId.IsSet() {
+		toSerialize["roleId"] = o.RoleId.Get()
+	}
+	if o.RoleName.IsSet() {
+		toSerialize["roleName"] = o.RoleName.Get()
+	}
+	if o.Overrides != nil {
+		toSerialize["overrides"] = o.Overrides
 	}
 	return json.Marshal(toSerialize)
 }
@@ -3667,6 +6649,952 @@ func (v *NullableGetTeamResponseMembers) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// GetTeamRoleResponse struct for GetTeamRoleResponse
+type GetTeamRoleResponse struct {
+	Data GetTeamRoleResponseData `json:"data"`
+}
+
+// NewGetTeamRoleResponse instantiates a new GetTeamRoleResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetTeamRoleResponse(data GetTeamRoleResponseData) *GetTeamRoleResponse {
+	this := GetTeamRoleResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetTeamRoleResponseWithDefaults instantiates a new GetTeamRoleResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetTeamRoleResponseWithDefaults() *GetTeamRoleResponse {
+	this := GetTeamRoleResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetTeamRoleResponse) GetData() GetTeamRoleResponseData {
+	if o == nil {
+		var ret GetTeamRoleResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamRoleResponse) GetDataOk() (*GetTeamRoleResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetTeamRoleResponse) SetData(v GetTeamRoleResponseData) {
+	o.Data = v
+}
+
+func (o GetTeamRoleResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetTeamRoleResponse struct {
+	value *GetTeamRoleResponse
+	isSet bool
+}
+
+func (v NullableGetTeamRoleResponse) Get() *GetTeamRoleResponse {
+	return v.value
+}
+
+func (v *NullableGetTeamRoleResponse) Set(val *GetTeamRoleResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetTeamRoleResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetTeamRoleResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetTeamRoleResponse(val *GetTeamRoleResponse) *NullableGetTeamRoleResponse {
+	return &NullableGetTeamRoleResponse{value: val, isSet: true}
+}
+
+func (v NullableGetTeamRoleResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetTeamRoleResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetTeamRoleResponseData struct for GetTeamRoleResponseData
+type GetTeamRoleResponseData struct {
+	// The grants following it that the caller may see (every one for the owner).
+	Following []CreateTeamRoleResponseDataFollowing `json:"following"`
+	CanEdit bool `json:"canEdit"`
+	Id string `json:"id"`
+	Name string `json:"name"`
+	Description NullableString `json:"description,omitempty"`
+	Permissions []string `json:"permissions"`
+	// Live store grants following it.
+	Followers float32 `json:"followers"`
+	Summary string `json:"summary"`
+	CreatedAt string `json:"createdAt"`
+	UpdatedAt string `json:"updatedAt"`
+}
+
+// NewGetTeamRoleResponseData instantiates a new GetTeamRoleResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetTeamRoleResponseData(following []CreateTeamRoleResponseDataFollowing, canEdit bool, id string, name string, permissions []string, followers float32, summary string, createdAt string, updatedAt string) *GetTeamRoleResponseData {
+	this := GetTeamRoleResponseData{}
+	this.Following = following
+	this.CanEdit = canEdit
+	this.Id = id
+	this.Name = name
+	this.Permissions = permissions
+	this.Followers = followers
+	this.Summary = summary
+	this.CreatedAt = createdAt
+	this.UpdatedAt = updatedAt
+	return &this
+}
+
+// NewGetTeamRoleResponseDataWithDefaults instantiates a new GetTeamRoleResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetTeamRoleResponseDataWithDefaults() *GetTeamRoleResponseData {
+	this := GetTeamRoleResponseData{}
+	return &this
+}
+
+// GetFollowing returns the Following field value
+func (o *GetTeamRoleResponseData) GetFollowing() []CreateTeamRoleResponseDataFollowing {
+	if o == nil {
+		var ret []CreateTeamRoleResponseDataFollowing
+		return ret
+	}
+
+	return o.Following
+}
+
+// GetFollowingOk returns a tuple with the Following field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamRoleResponseData) GetFollowingOk() ([]CreateTeamRoleResponseDataFollowing, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Following, true
+}
+
+// SetFollowing sets field value
+func (o *GetTeamRoleResponseData) SetFollowing(v []CreateTeamRoleResponseDataFollowing) {
+	o.Following = v
+}
+
+// GetCanEdit returns the CanEdit field value
+func (o *GetTeamRoleResponseData) GetCanEdit() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CanEdit
+}
+
+// GetCanEditOk returns a tuple with the CanEdit field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamRoleResponseData) GetCanEditOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CanEdit, true
+}
+
+// SetCanEdit sets field value
+func (o *GetTeamRoleResponseData) SetCanEdit(v bool) {
+	o.CanEdit = v
+}
+
+// GetId returns the Id field value
+func (o *GetTeamRoleResponseData) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamRoleResponseData) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetTeamRoleResponseData) SetId(v string) {
+	o.Id = v
+}
+
+// GetName returns the Name field value
+func (o *GetTeamRoleResponseData) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamRoleResponseData) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *GetTeamRoleResponseData) SetName(v string) {
+	o.Name = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetTeamRoleResponseData) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetTeamRoleResponseData) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *GetTeamRoleResponseData) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *GetTeamRoleResponseData) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *GetTeamRoleResponseData) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *GetTeamRoleResponseData) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetPermissions returns the Permissions field value
+func (o *GetTeamRoleResponseData) GetPermissions() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Permissions
+}
+
+// GetPermissionsOk returns a tuple with the Permissions field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamRoleResponseData) GetPermissionsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Permissions, true
+}
+
+// SetPermissions sets field value
+func (o *GetTeamRoleResponseData) SetPermissions(v []string) {
+	o.Permissions = v
+}
+
+// GetFollowers returns the Followers field value
+func (o *GetTeamRoleResponseData) GetFollowers() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Followers
+}
+
+// GetFollowersOk returns a tuple with the Followers field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamRoleResponseData) GetFollowersOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Followers, true
+}
+
+// SetFollowers sets field value
+func (o *GetTeamRoleResponseData) SetFollowers(v float32) {
+	o.Followers = v
+}
+
+// GetSummary returns the Summary field value
+func (o *GetTeamRoleResponseData) GetSummary() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Summary
+}
+
+// GetSummaryOk returns a tuple with the Summary field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamRoleResponseData) GetSummaryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Summary, true
+}
+
+// SetSummary sets field value
+func (o *GetTeamRoleResponseData) SetSummary(v string) {
+	o.Summary = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *GetTeamRoleResponseData) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamRoleResponseData) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *GetTeamRoleResponseData) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+// GetUpdatedAt returns the UpdatedAt field value
+func (o *GetTeamRoleResponseData) GetUpdatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UpdatedAt
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamRoleResponseData) GetUpdatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UpdatedAt, true
+}
+
+// SetUpdatedAt sets field value
+func (o *GetTeamRoleResponseData) SetUpdatedAt(v string) {
+	o.UpdatedAt = v
+}
+
+func (o GetTeamRoleResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["following"] = o.Following
+	}
+	if true {
+		toSerialize["canEdit"] = o.CanEdit
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if true {
+		toSerialize["permissions"] = o.Permissions
+	}
+	if true {
+		toSerialize["followers"] = o.Followers
+	}
+	if true {
+		toSerialize["summary"] = o.Summary
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["updatedAt"] = o.UpdatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetTeamRoleResponseData struct {
+	value *GetTeamRoleResponseData
+	isSet bool
+}
+
+func (v NullableGetTeamRoleResponseData) Get() *GetTeamRoleResponseData {
+	return v.value
+}
+
+func (v *NullableGetTeamRoleResponseData) Set(val *GetTeamRoleResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetTeamRoleResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetTeamRoleResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetTeamRoleResponseData(val *GetTeamRoleResponseData) *NullableGetTeamRoleResponseData {
+	return &NullableGetTeamRoleResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetTeamRoleResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetTeamRoleResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetTeamSecurityResponse struct for GetTeamSecurityResponse
+type GetTeamSecurityResponse struct {
+	Data GetTeamSecurityResponseData `json:"data"`
+}
+
+// NewGetTeamSecurityResponse instantiates a new GetTeamSecurityResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetTeamSecurityResponse(data GetTeamSecurityResponseData) *GetTeamSecurityResponse {
+	this := GetTeamSecurityResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetTeamSecurityResponseWithDefaults instantiates a new GetTeamSecurityResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetTeamSecurityResponseWithDefaults() *GetTeamSecurityResponse {
+	this := GetTeamSecurityResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetTeamSecurityResponse) GetData() GetTeamSecurityResponseData {
+	if o == nil {
+		var ret GetTeamSecurityResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamSecurityResponse) GetDataOk() (*GetTeamSecurityResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetTeamSecurityResponse) SetData(v GetTeamSecurityResponseData) {
+	o.Data = v
+}
+
+func (o GetTeamSecurityResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetTeamSecurityResponse struct {
+	value *GetTeamSecurityResponse
+	isSet bool
+}
+
+func (v NullableGetTeamSecurityResponse) Get() *GetTeamSecurityResponse {
+	return v.value
+}
+
+func (v *NullableGetTeamSecurityResponse) Set(val *GetTeamSecurityResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetTeamSecurityResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetTeamSecurityResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetTeamSecurityResponse(val *GetTeamSecurityResponse) *NullableGetTeamSecurityResponse {
+	return &NullableGetTeamSecurityResponse{value: val, isSet: true}
+}
+
+func (v NullableGetTeamSecurityResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetTeamSecurityResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetTeamSecurityResponseData struct for GetTeamSecurityResponseData
+type GetTeamSecurityResponseData struct {
+	RequireTwoFactor bool `json:"requireTwoFactor"`
+	// Teammates and whether each has a second factor (who the rule stops).
+	Members []GetTeamSecurityResponseDataMembers `json:"members"`
+	// How many of them it stops now (no second factor).
+	MembersWithoutSecondFactor float32 `json:"membersWithoutSecondFactor"`
+}
+
+// NewGetTeamSecurityResponseData instantiates a new GetTeamSecurityResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetTeamSecurityResponseData(requireTwoFactor bool, members []GetTeamSecurityResponseDataMembers, membersWithoutSecondFactor float32) *GetTeamSecurityResponseData {
+	this := GetTeamSecurityResponseData{}
+	this.RequireTwoFactor = requireTwoFactor
+	this.Members = members
+	this.MembersWithoutSecondFactor = membersWithoutSecondFactor
+	return &this
+}
+
+// NewGetTeamSecurityResponseDataWithDefaults instantiates a new GetTeamSecurityResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetTeamSecurityResponseDataWithDefaults() *GetTeamSecurityResponseData {
+	this := GetTeamSecurityResponseData{}
+	return &this
+}
+
+// GetRequireTwoFactor returns the RequireTwoFactor field value
+func (o *GetTeamSecurityResponseData) GetRequireTwoFactor() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.RequireTwoFactor
+}
+
+// GetRequireTwoFactorOk returns a tuple with the RequireTwoFactor field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamSecurityResponseData) GetRequireTwoFactorOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RequireTwoFactor, true
+}
+
+// SetRequireTwoFactor sets field value
+func (o *GetTeamSecurityResponseData) SetRequireTwoFactor(v bool) {
+	o.RequireTwoFactor = v
+}
+
+// GetMembers returns the Members field value
+func (o *GetTeamSecurityResponseData) GetMembers() []GetTeamSecurityResponseDataMembers {
+	if o == nil {
+		var ret []GetTeamSecurityResponseDataMembers
+		return ret
+	}
+
+	return o.Members
+}
+
+// GetMembersOk returns a tuple with the Members field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamSecurityResponseData) GetMembersOk() ([]GetTeamSecurityResponseDataMembers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Members, true
+}
+
+// SetMembers sets field value
+func (o *GetTeamSecurityResponseData) SetMembers(v []GetTeamSecurityResponseDataMembers) {
+	o.Members = v
+}
+
+// GetMembersWithoutSecondFactor returns the MembersWithoutSecondFactor field value
+func (o *GetTeamSecurityResponseData) GetMembersWithoutSecondFactor() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MembersWithoutSecondFactor
+}
+
+// GetMembersWithoutSecondFactorOk returns a tuple with the MembersWithoutSecondFactor field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamSecurityResponseData) GetMembersWithoutSecondFactorOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MembersWithoutSecondFactor, true
+}
+
+// SetMembersWithoutSecondFactor sets field value
+func (o *GetTeamSecurityResponseData) SetMembersWithoutSecondFactor(v float32) {
+	o.MembersWithoutSecondFactor = v
+}
+
+func (o GetTeamSecurityResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["requireTwoFactor"] = o.RequireTwoFactor
+	}
+	if true {
+		toSerialize["members"] = o.Members
+	}
+	if true {
+		toSerialize["membersWithoutSecondFactor"] = o.MembersWithoutSecondFactor
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetTeamSecurityResponseData struct {
+	value *GetTeamSecurityResponseData
+	isSet bool
+}
+
+func (v NullableGetTeamSecurityResponseData) Get() *GetTeamSecurityResponseData {
+	return v.value
+}
+
+func (v *NullableGetTeamSecurityResponseData) Set(val *GetTeamSecurityResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetTeamSecurityResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetTeamSecurityResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetTeamSecurityResponseData(val *GetTeamSecurityResponseData) *NullableGetTeamSecurityResponseData {
+	return &NullableGetTeamSecurityResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetTeamSecurityResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetTeamSecurityResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetTeamSecurityResponseDataMembers struct for GetTeamSecurityResponseDataMembers
+type GetTeamSecurityResponseDataMembers struct {
+	Id string `json:"id"`
+	MemberUserId string `json:"memberUserId"`
+	Name string `json:"name"`
+	Email NullableString `json:"email,omitempty"`
+	// Null = Atlas could not be asked just now.
+	HasSecondFactor NullableBool `json:"hasSecondFactor,omitempty"`
+}
+
+// NewGetTeamSecurityResponseDataMembers instantiates a new GetTeamSecurityResponseDataMembers object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetTeamSecurityResponseDataMembers(id string, memberUserId string, name string) *GetTeamSecurityResponseDataMembers {
+	this := GetTeamSecurityResponseDataMembers{}
+	this.Id = id
+	this.MemberUserId = memberUserId
+	this.Name = name
+	return &this
+}
+
+// NewGetTeamSecurityResponseDataMembersWithDefaults instantiates a new GetTeamSecurityResponseDataMembers object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetTeamSecurityResponseDataMembersWithDefaults() *GetTeamSecurityResponseDataMembers {
+	this := GetTeamSecurityResponseDataMembers{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetTeamSecurityResponseDataMembers) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamSecurityResponseDataMembers) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetTeamSecurityResponseDataMembers) SetId(v string) {
+	o.Id = v
+}
+
+// GetMemberUserId returns the MemberUserId field value
+func (o *GetTeamSecurityResponseDataMembers) GetMemberUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MemberUserId
+}
+
+// GetMemberUserIdOk returns a tuple with the MemberUserId field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamSecurityResponseDataMembers) GetMemberUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MemberUserId, true
+}
+
+// SetMemberUserId sets field value
+func (o *GetTeamSecurityResponseDataMembers) SetMemberUserId(v string) {
+	o.MemberUserId = v
+}
+
+// GetName returns the Name field value
+func (o *GetTeamSecurityResponseDataMembers) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *GetTeamSecurityResponseDataMembers) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *GetTeamSecurityResponseDataMembers) SetName(v string) {
+	o.Name = v
+}
+
+// GetEmail returns the Email field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetTeamSecurityResponseDataMembers) GetEmail() string {
+	if o == nil || o.Email.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Email.Get()
+}
+
+// GetEmailOk returns a tuple with the Email field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetTeamSecurityResponseDataMembers) GetEmailOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Email.Get(), o.Email.IsSet()
+}
+
+// HasEmail returns a boolean if a field has been set.
+func (o *GetTeamSecurityResponseDataMembers) HasEmail() bool {
+	if o != nil && o.Email.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEmail gets a reference to the given NullableString and assigns it to the Email field.
+func (o *GetTeamSecurityResponseDataMembers) SetEmail(v string) {
+	o.Email.Set(&v)
+}
+// SetEmailNil sets the value for Email to be an explicit nil
+func (o *GetTeamSecurityResponseDataMembers) SetEmailNil() {
+	o.Email.Set(nil)
+}
+
+// UnsetEmail ensures that no value is present for Email, not even an explicit nil
+func (o *GetTeamSecurityResponseDataMembers) UnsetEmail() {
+	o.Email.Unset()
+}
+
+// GetHasSecondFactor returns the HasSecondFactor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetTeamSecurityResponseDataMembers) GetHasSecondFactor() bool {
+	if o == nil || o.HasSecondFactor.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.HasSecondFactor.Get()
+}
+
+// GetHasSecondFactorOk returns a tuple with the HasSecondFactor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetTeamSecurityResponseDataMembers) GetHasSecondFactorOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.HasSecondFactor.Get(), o.HasSecondFactor.IsSet()
+}
+
+// HasHasSecondFactor returns a boolean if a field has been set.
+func (o *GetTeamSecurityResponseDataMembers) HasHasSecondFactor() bool {
+	if o != nil && o.HasSecondFactor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHasSecondFactor gets a reference to the given NullableBool and assigns it to the HasSecondFactor field.
+func (o *GetTeamSecurityResponseDataMembers) SetHasSecondFactor(v bool) {
+	o.HasSecondFactor.Set(&v)
+}
+// SetHasSecondFactorNil sets the value for HasSecondFactor to be an explicit nil
+func (o *GetTeamSecurityResponseDataMembers) SetHasSecondFactorNil() {
+	o.HasSecondFactor.Set(nil)
+}
+
+// UnsetHasSecondFactor ensures that no value is present for HasSecondFactor, not even an explicit nil
+func (o *GetTeamSecurityResponseDataMembers) UnsetHasSecondFactor() {
+	o.HasSecondFactor.Unset()
+}
+
+func (o GetTeamSecurityResponseDataMembers) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["memberUserId"] = o.MemberUserId
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.Email.IsSet() {
+		toSerialize["email"] = o.Email.Get()
+	}
+	if o.HasSecondFactor.IsSet() {
+		toSerialize["hasSecondFactor"] = o.HasSecondFactor.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetTeamSecurityResponseDataMembers struct {
+	value *GetTeamSecurityResponseDataMembers
+	isSet bool
+}
+
+func (v NullableGetTeamSecurityResponseDataMembers) Get() *GetTeamSecurityResponseDataMembers {
+	return v.value
+}
+
+func (v *NullableGetTeamSecurityResponseDataMembers) Set(val *GetTeamSecurityResponseDataMembers) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetTeamSecurityResponseDataMembers) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetTeamSecurityResponseDataMembers) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetTeamSecurityResponseDataMembers(val *GetTeamSecurityResponseDataMembers) *NullableGetTeamSecurityResponseDataMembers {
+	return &NullableGetTeamSecurityResponseDataMembers{value: val, isSet: true}
+}
+
+func (v NullableGetTeamSecurityResponseDataMembers) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetTeamSecurityResponseDataMembers) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // ListTeamInvitesItem struct for ListTeamInvitesItem
 type ListTeamInvitesItem struct {
 	Id string `json:"id"`
@@ -4108,6 +8036,8 @@ type ListTeamInvitesItemStores struct {
 	Permissions []string `json:"permissions"`
 	Limits TeamMemberStoreResponseDataAccessLimits `json:"limits"`
 	Summary string `json:"summary"`
+	// The saved team role this store's access will follow (null = custom), kept when the invite is sent again.
+	RoleId NullableString `json:"roleId,omitempty"`
 }
 
 // NewListTeamInvitesItemStores instantiates a new ListTeamInvitesItemStores object
@@ -4294,6 +8224,48 @@ func (o *ListTeamInvitesItemStores) SetSummary(v string) {
 	o.Summary = v
 }
 
+// GetRoleId returns the RoleId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListTeamInvitesItemStores) GetRoleId() string {
+	if o == nil || o.RoleId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RoleId.Get()
+}
+
+// GetRoleIdOk returns a tuple with the RoleId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListTeamInvitesItemStores) GetRoleIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RoleId.Get(), o.RoleId.IsSet()
+}
+
+// HasRoleId returns a boolean if a field has been set.
+func (o *ListTeamInvitesItemStores) HasRoleId() bool {
+	if o != nil && o.RoleId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRoleId gets a reference to the given NullableString and assigns it to the RoleId field.
+func (o *ListTeamInvitesItemStores) SetRoleId(v string) {
+	o.RoleId.Set(&v)
+}
+// SetRoleIdNil sets the value for RoleId to be an explicit nil
+func (o *ListTeamInvitesItemStores) SetRoleIdNil() {
+	o.RoleId.Set(nil)
+}
+
+// UnsetRoleId ensures that no value is present for RoleId, not even an explicit nil
+func (o *ListTeamInvitesItemStores) UnsetRoleId() {
+	o.RoleId.Unset()
+}
+
 func (o ListTeamInvitesItemStores) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.StorefrontId.IsSet() {
@@ -4313,6 +8285,9 @@ func (o ListTeamInvitesItemStores) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["summary"] = o.Summary
+	}
+	if o.RoleId.IsSet() {
+		toSerialize["roleId"] = o.RoleId.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -5074,6 +9049,483 @@ func (v *NullableListTeamMembersResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// ListTeamRolesItem struct for ListTeamRolesItem
+type ListTeamRolesItem struct {
+	Id string `json:"id"`
+	Name string `json:"name"`
+	Description NullableString `json:"description,omitempty"`
+	Permissions []string `json:"permissions"`
+	// Live store grants following it.
+	Followers float32 `json:"followers"`
+	Summary string `json:"summary"`
+	CreatedAt string `json:"createdAt"`
+	UpdatedAt string `json:"updatedAt"`
+}
+
+// NewListTeamRolesItem instantiates a new ListTeamRolesItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListTeamRolesItem(id string, name string, permissions []string, followers float32, summary string, createdAt string, updatedAt string) *ListTeamRolesItem {
+	this := ListTeamRolesItem{}
+	this.Id = id
+	this.Name = name
+	this.Permissions = permissions
+	this.Followers = followers
+	this.Summary = summary
+	this.CreatedAt = createdAt
+	this.UpdatedAt = updatedAt
+	return &this
+}
+
+// NewListTeamRolesItemWithDefaults instantiates a new ListTeamRolesItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListTeamRolesItemWithDefaults() *ListTeamRolesItem {
+	this := ListTeamRolesItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListTeamRolesItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListTeamRolesItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListTeamRolesItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetName returns the Name field value
+func (o *ListTeamRolesItem) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *ListTeamRolesItem) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *ListTeamRolesItem) SetName(v string) {
+	o.Name = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListTeamRolesItem) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListTeamRolesItem) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *ListTeamRolesItem) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *ListTeamRolesItem) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *ListTeamRolesItem) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *ListTeamRolesItem) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetPermissions returns the Permissions field value
+func (o *ListTeamRolesItem) GetPermissions() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Permissions
+}
+
+// GetPermissionsOk returns a tuple with the Permissions field value
+// and a boolean to check if the value has been set.
+func (o *ListTeamRolesItem) GetPermissionsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Permissions, true
+}
+
+// SetPermissions sets field value
+func (o *ListTeamRolesItem) SetPermissions(v []string) {
+	o.Permissions = v
+}
+
+// GetFollowers returns the Followers field value
+func (o *ListTeamRolesItem) GetFollowers() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Followers
+}
+
+// GetFollowersOk returns a tuple with the Followers field value
+// and a boolean to check if the value has been set.
+func (o *ListTeamRolesItem) GetFollowersOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Followers, true
+}
+
+// SetFollowers sets field value
+func (o *ListTeamRolesItem) SetFollowers(v float32) {
+	o.Followers = v
+}
+
+// GetSummary returns the Summary field value
+func (o *ListTeamRolesItem) GetSummary() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Summary
+}
+
+// GetSummaryOk returns a tuple with the Summary field value
+// and a boolean to check if the value has been set.
+func (o *ListTeamRolesItem) GetSummaryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Summary, true
+}
+
+// SetSummary sets field value
+func (o *ListTeamRolesItem) SetSummary(v string) {
+	o.Summary = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListTeamRolesItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListTeamRolesItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListTeamRolesItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+// GetUpdatedAt returns the UpdatedAt field value
+func (o *ListTeamRolesItem) GetUpdatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UpdatedAt
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListTeamRolesItem) GetUpdatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UpdatedAt, true
+}
+
+// SetUpdatedAt sets field value
+func (o *ListTeamRolesItem) SetUpdatedAt(v string) {
+	o.UpdatedAt = v
+}
+
+func (o ListTeamRolesItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if true {
+		toSerialize["permissions"] = o.Permissions
+	}
+	if true {
+		toSerialize["followers"] = o.Followers
+	}
+	if true {
+		toSerialize["summary"] = o.Summary
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["updatedAt"] = o.UpdatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListTeamRolesItem struct {
+	value *ListTeamRolesItem
+	isSet bool
+}
+
+func (v NullableListTeamRolesItem) Get() *ListTeamRolesItem {
+	return v.value
+}
+
+func (v *NullableListTeamRolesItem) Set(val *ListTeamRolesItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListTeamRolesItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListTeamRolesItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListTeamRolesItem(val *ListTeamRolesItem) *NullableListTeamRolesItem {
+	return &NullableListTeamRolesItem{value: val, isSet: true}
+}
+
+func (v NullableListTeamRolesItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListTeamRolesItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListTeamRolesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListTeamRolesResponse struct {
+	// The rows.
+	Data []ListTeamRolesItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListTeamRolesResponse instantiates a new ListTeamRolesResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListTeamRolesResponse(data []ListTeamRolesItem) *ListTeamRolesResponse {
+	this := ListTeamRolesResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListTeamRolesResponseWithDefaults instantiates a new ListTeamRolesResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListTeamRolesResponseWithDefaults() *ListTeamRolesResponse {
+	this := ListTeamRolesResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListTeamRolesResponse) GetData() []ListTeamRolesItem {
+	if o == nil {
+		var ret []ListTeamRolesItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListTeamRolesResponse) GetDataOk() ([]ListTeamRolesItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListTeamRolesResponse) SetData(v []ListTeamRolesItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListTeamRolesResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListTeamRolesResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListTeamRolesResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListTeamRolesResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListTeamRolesResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListTeamRolesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListTeamRolesResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListTeamRolesResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListTeamRolesResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListTeamRolesResponse struct {
+	value *ListTeamRolesResponse
+	isSet bool
+}
+
+func (v NullableListTeamRolesResponse) Get() *ListTeamRolesResponse {
+	return v.value
+}
+
+func (v *NullableListTeamRolesResponse) Set(val *ListTeamRolesResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListTeamRolesResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListTeamRolesResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListTeamRolesResponse(val *ListTeamRolesResponse) *NullableListTeamRolesResponse {
+	return &NullableListTeamRolesResponse{value: val, isSet: true}
+}
+
+func (v NullableListTeamRolesResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListTeamRolesResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // ListTeamStoresItem struct for ListTeamStoresItem
 type ListTeamStoresItem struct {
 	CanInvite bool `json:"canInvite"`
@@ -5446,19 +9898,1238 @@ func (v *NullableListTeamStoresResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// UpdateTeamAlertRoutingRequest struct for UpdateTeamAlertRoutingRequest
+type UpdateTeamAlertRoutingRequest struct {
+	// The alert group (sales, listings, accounts, automations, vault, business, rentals, growth).
+	Group string `json:"group"`
+	// The teammates (user ids) who get this group's alerts in the store; [] = nobody but the owner.
+	MemberUserIds []string `json:"memberUserIds"`
+	// The store; absent = the store this request works in (X-Storefront-Id), else the default store.
+	StorefrontId *string `json:"storefrontId,omitempty"`
+	// Whether the owner still gets them too (default true).
+	IncludeOwner *bool `json:"includeOwner,omitempty"`
+	Channels *UpdateTeamAlertRoutingRequestChannels `json:"channels,omitempty"`
+}
+
+// NewUpdateTeamAlertRoutingRequest instantiates a new UpdateTeamAlertRoutingRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateTeamAlertRoutingRequest(group string, memberUserIds []string) *UpdateTeamAlertRoutingRequest {
+	this := UpdateTeamAlertRoutingRequest{}
+	this.Group = group
+	this.MemberUserIds = memberUserIds
+	return &this
+}
+
+// NewUpdateTeamAlertRoutingRequestWithDefaults instantiates a new UpdateTeamAlertRoutingRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateTeamAlertRoutingRequestWithDefaults() *UpdateTeamAlertRoutingRequest {
+	this := UpdateTeamAlertRoutingRequest{}
+	return &this
+}
+
+// GetGroup returns the Group field value
+func (o *UpdateTeamAlertRoutingRequest) GetGroup() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Group
+}
+
+// GetGroupOk returns a tuple with the Group field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingRequest) GetGroupOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Group, true
+}
+
+// SetGroup sets field value
+func (o *UpdateTeamAlertRoutingRequest) SetGroup(v string) {
+	o.Group = v
+}
+
+// GetMemberUserIds returns the MemberUserIds field value
+func (o *UpdateTeamAlertRoutingRequest) GetMemberUserIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.MemberUserIds
+}
+
+// GetMemberUserIdsOk returns a tuple with the MemberUserIds field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingRequest) GetMemberUserIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MemberUserIds, true
+}
+
+// SetMemberUserIds sets field value
+func (o *UpdateTeamAlertRoutingRequest) SetMemberUserIds(v []string) {
+	o.MemberUserIds = v
+}
+
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise.
+func (o *UpdateTeamAlertRoutingRequest) GetStorefrontId() string {
+	if o == nil || o.StorefrontId == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingRequest) GetStorefrontIdOk() (*string, bool) {
+	if o == nil || o.StorefrontId == nil {
+		return nil, false
+	}
+	return o.StorefrontId, true
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *UpdateTeamAlertRoutingRequest) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given string and assigns it to the StorefrontId field.
+func (o *UpdateTeamAlertRoutingRequest) SetStorefrontId(v string) {
+	o.StorefrontId = &v
+}
+
+// GetIncludeOwner returns the IncludeOwner field value if set, zero value otherwise.
+func (o *UpdateTeamAlertRoutingRequest) GetIncludeOwner() bool {
+	if o == nil || o.IncludeOwner == nil {
+		var ret bool
+		return ret
+	}
+	return *o.IncludeOwner
+}
+
+// GetIncludeOwnerOk returns a tuple with the IncludeOwner field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingRequest) GetIncludeOwnerOk() (*bool, bool) {
+	if o == nil || o.IncludeOwner == nil {
+		return nil, false
+	}
+	return o.IncludeOwner, true
+}
+
+// HasIncludeOwner returns a boolean if a field has been set.
+func (o *UpdateTeamAlertRoutingRequest) HasIncludeOwner() bool {
+	if o != nil && o.IncludeOwner != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIncludeOwner gets a reference to the given bool and assigns it to the IncludeOwner field.
+func (o *UpdateTeamAlertRoutingRequest) SetIncludeOwner(v bool) {
+	o.IncludeOwner = &v
+}
+
+// GetChannels returns the Channels field value if set, zero value otherwise.
+func (o *UpdateTeamAlertRoutingRequest) GetChannels() UpdateTeamAlertRoutingRequestChannels {
+	if o == nil || o.Channels == nil {
+		var ret UpdateTeamAlertRoutingRequestChannels
+		return ret
+	}
+	return *o.Channels
+}
+
+// GetChannelsOk returns a tuple with the Channels field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingRequest) GetChannelsOk() (*UpdateTeamAlertRoutingRequestChannels, bool) {
+	if o == nil || o.Channels == nil {
+		return nil, false
+	}
+	return o.Channels, true
+}
+
+// HasChannels returns a boolean if a field has been set.
+func (o *UpdateTeamAlertRoutingRequest) HasChannels() bool {
+	if o != nil && o.Channels != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetChannels gets a reference to the given UpdateTeamAlertRoutingRequestChannels and assigns it to the Channels field.
+func (o *UpdateTeamAlertRoutingRequest) SetChannels(v UpdateTeamAlertRoutingRequestChannels) {
+	o.Channels = &v
+}
+
+func (o UpdateTeamAlertRoutingRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["group"] = o.Group
+	}
+	if true {
+		toSerialize["memberUserIds"] = o.MemberUserIds
+	}
+	if o.StorefrontId != nil {
+		toSerialize["storefrontId"] = o.StorefrontId
+	}
+	if o.IncludeOwner != nil {
+		toSerialize["includeOwner"] = o.IncludeOwner
+	}
+	if o.Channels != nil {
+		toSerialize["channels"] = o.Channels
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateTeamAlertRoutingRequest struct {
+	value *UpdateTeamAlertRoutingRequest
+	isSet bool
+}
+
+func (v NullableUpdateTeamAlertRoutingRequest) Get() *UpdateTeamAlertRoutingRequest {
+	return v.value
+}
+
+func (v *NullableUpdateTeamAlertRoutingRequest) Set(val *UpdateTeamAlertRoutingRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateTeamAlertRoutingRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateTeamAlertRoutingRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateTeamAlertRoutingRequest(val *UpdateTeamAlertRoutingRequest) *NullableUpdateTeamAlertRoutingRequest {
+	return &NullableUpdateTeamAlertRoutingRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateTeamAlertRoutingRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateTeamAlertRoutingRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateTeamAlertRoutingRequestChannels false on a channel = the routed teammates never get this group on it.
+type UpdateTeamAlertRoutingRequestChannels struct {
+	Email *bool `json:"email,omitempty"`
+	Push *bool `json:"push,omitempty"`
+	InApp *bool `json:"inApp,omitempty"`
+}
+
+// NewUpdateTeamAlertRoutingRequestChannels instantiates a new UpdateTeamAlertRoutingRequestChannels object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateTeamAlertRoutingRequestChannels() *UpdateTeamAlertRoutingRequestChannels {
+	this := UpdateTeamAlertRoutingRequestChannels{}
+	return &this
+}
+
+// NewUpdateTeamAlertRoutingRequestChannelsWithDefaults instantiates a new UpdateTeamAlertRoutingRequestChannels object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateTeamAlertRoutingRequestChannelsWithDefaults() *UpdateTeamAlertRoutingRequestChannels {
+	this := UpdateTeamAlertRoutingRequestChannels{}
+	return &this
+}
+
+// GetEmail returns the Email field value if set, zero value otherwise.
+func (o *UpdateTeamAlertRoutingRequestChannels) GetEmail() bool {
+	if o == nil || o.Email == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Email
+}
+
+// GetEmailOk returns a tuple with the Email field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingRequestChannels) GetEmailOk() (*bool, bool) {
+	if o == nil || o.Email == nil {
+		return nil, false
+	}
+	return o.Email, true
+}
+
+// HasEmail returns a boolean if a field has been set.
+func (o *UpdateTeamAlertRoutingRequestChannels) HasEmail() bool {
+	if o != nil && o.Email != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetEmail gets a reference to the given bool and assigns it to the Email field.
+func (o *UpdateTeamAlertRoutingRequestChannels) SetEmail(v bool) {
+	o.Email = &v
+}
+
+// GetPush returns the Push field value if set, zero value otherwise.
+func (o *UpdateTeamAlertRoutingRequestChannels) GetPush() bool {
+	if o == nil || o.Push == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Push
+}
+
+// GetPushOk returns a tuple with the Push field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingRequestChannels) GetPushOk() (*bool, bool) {
+	if o == nil || o.Push == nil {
+		return nil, false
+	}
+	return o.Push, true
+}
+
+// HasPush returns a boolean if a field has been set.
+func (o *UpdateTeamAlertRoutingRequestChannels) HasPush() bool {
+	if o != nil && o.Push != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPush gets a reference to the given bool and assigns it to the Push field.
+func (o *UpdateTeamAlertRoutingRequestChannels) SetPush(v bool) {
+	o.Push = &v
+}
+
+// GetInApp returns the InApp field value if set, zero value otherwise.
+func (o *UpdateTeamAlertRoutingRequestChannels) GetInApp() bool {
+	if o == nil || o.InApp == nil {
+		var ret bool
+		return ret
+	}
+	return *o.InApp
+}
+
+// GetInAppOk returns a tuple with the InApp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingRequestChannels) GetInAppOk() (*bool, bool) {
+	if o == nil || o.InApp == nil {
+		return nil, false
+	}
+	return o.InApp, true
+}
+
+// HasInApp returns a boolean if a field has been set.
+func (o *UpdateTeamAlertRoutingRequestChannels) HasInApp() bool {
+	if o != nil && o.InApp != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetInApp gets a reference to the given bool and assigns it to the InApp field.
+func (o *UpdateTeamAlertRoutingRequestChannels) SetInApp(v bool) {
+	o.InApp = &v
+}
+
+func (o UpdateTeamAlertRoutingRequestChannels) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Email != nil {
+		toSerialize["email"] = o.Email
+	}
+	if o.Push != nil {
+		toSerialize["push"] = o.Push
+	}
+	if o.InApp != nil {
+		toSerialize["inApp"] = o.InApp
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateTeamAlertRoutingRequestChannels struct {
+	value *UpdateTeamAlertRoutingRequestChannels
+	isSet bool
+}
+
+func (v NullableUpdateTeamAlertRoutingRequestChannels) Get() *UpdateTeamAlertRoutingRequestChannels {
+	return v.value
+}
+
+func (v *NullableUpdateTeamAlertRoutingRequestChannels) Set(val *UpdateTeamAlertRoutingRequestChannels) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateTeamAlertRoutingRequestChannels) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateTeamAlertRoutingRequestChannels) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateTeamAlertRoutingRequestChannels(val *UpdateTeamAlertRoutingRequestChannels) *NullableUpdateTeamAlertRoutingRequestChannels {
+	return &NullableUpdateTeamAlertRoutingRequestChannels{value: val, isSet: true}
+}
+
+func (v NullableUpdateTeamAlertRoutingRequestChannels) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateTeamAlertRoutingRequestChannels) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateTeamAlertRoutingResponse struct for UpdateTeamAlertRoutingResponse
+type UpdateTeamAlertRoutingResponse struct {
+	Data UpdateTeamAlertRoutingResponseData `json:"data"`
+}
+
+// NewUpdateTeamAlertRoutingResponse instantiates a new UpdateTeamAlertRoutingResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateTeamAlertRoutingResponse(data UpdateTeamAlertRoutingResponseData) *UpdateTeamAlertRoutingResponse {
+	this := UpdateTeamAlertRoutingResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewUpdateTeamAlertRoutingResponseWithDefaults instantiates a new UpdateTeamAlertRoutingResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateTeamAlertRoutingResponseWithDefaults() *UpdateTeamAlertRoutingResponse {
+	this := UpdateTeamAlertRoutingResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *UpdateTeamAlertRoutingResponse) GetData() UpdateTeamAlertRoutingResponseData {
+	if o == nil {
+		var ret UpdateTeamAlertRoutingResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingResponse) GetDataOk() (*UpdateTeamAlertRoutingResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *UpdateTeamAlertRoutingResponse) SetData(v UpdateTeamAlertRoutingResponseData) {
+	o.Data = v
+}
+
+func (o UpdateTeamAlertRoutingResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateTeamAlertRoutingResponse struct {
+	value *UpdateTeamAlertRoutingResponse
+	isSet bool
+}
+
+func (v NullableUpdateTeamAlertRoutingResponse) Get() *UpdateTeamAlertRoutingResponse {
+	return v.value
+}
+
+func (v *NullableUpdateTeamAlertRoutingResponse) Set(val *UpdateTeamAlertRoutingResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateTeamAlertRoutingResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateTeamAlertRoutingResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateTeamAlertRoutingResponse(val *UpdateTeamAlertRoutingResponse) *NullableUpdateTeamAlertRoutingResponse {
+	return &NullableUpdateTeamAlertRoutingResponse{value: val, isSet: true}
+}
+
+func (v NullableUpdateTeamAlertRoutingResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateTeamAlertRoutingResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateTeamAlertRoutingResponseData struct for UpdateTeamAlertRoutingResponseData
+type UpdateTeamAlertRoutingResponseData struct {
+	StorefrontId string `json:"storefrontId"`
+	StoreName string `json:"storeName"`
+	// The owner, or a teammate with team.manage in this store.
+	CanManage bool `json:"canManage"`
+	// The teammates who work in this store (who may be picked).
+	Members []GetTeamAlertRoutingResponseDataMembers `json:"members"`
+	Groups []UpdateTeamAlertRoutingResponseDataGroups `json:"groups"`
+}
+
+// NewUpdateTeamAlertRoutingResponseData instantiates a new UpdateTeamAlertRoutingResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateTeamAlertRoutingResponseData(storefrontId string, storeName string, canManage bool, members []GetTeamAlertRoutingResponseDataMembers, groups []UpdateTeamAlertRoutingResponseDataGroups) *UpdateTeamAlertRoutingResponseData {
+	this := UpdateTeamAlertRoutingResponseData{}
+	this.StorefrontId = storefrontId
+	this.StoreName = storeName
+	this.CanManage = canManage
+	this.Members = members
+	this.Groups = groups
+	return &this
+}
+
+// NewUpdateTeamAlertRoutingResponseDataWithDefaults instantiates a new UpdateTeamAlertRoutingResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateTeamAlertRoutingResponseDataWithDefaults() *UpdateTeamAlertRoutingResponseData {
+	this := UpdateTeamAlertRoutingResponseData{}
+	return &this
+}
+
+// GetStorefrontId returns the StorefrontId field value
+func (o *UpdateTeamAlertRoutingResponseData) GetStorefrontId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StorefrontId
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingResponseData) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StorefrontId, true
+}
+
+// SetStorefrontId sets field value
+func (o *UpdateTeamAlertRoutingResponseData) SetStorefrontId(v string) {
+	o.StorefrontId = v
+}
+
+// GetStoreName returns the StoreName field value
+func (o *UpdateTeamAlertRoutingResponseData) GetStoreName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StoreName
+}
+
+// GetStoreNameOk returns a tuple with the StoreName field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingResponseData) GetStoreNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StoreName, true
+}
+
+// SetStoreName sets field value
+func (o *UpdateTeamAlertRoutingResponseData) SetStoreName(v string) {
+	o.StoreName = v
+}
+
+// GetCanManage returns the CanManage field value
+func (o *UpdateTeamAlertRoutingResponseData) GetCanManage() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CanManage
+}
+
+// GetCanManageOk returns a tuple with the CanManage field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingResponseData) GetCanManageOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CanManage, true
+}
+
+// SetCanManage sets field value
+func (o *UpdateTeamAlertRoutingResponseData) SetCanManage(v bool) {
+	o.CanManage = v
+}
+
+// GetMembers returns the Members field value
+func (o *UpdateTeamAlertRoutingResponseData) GetMembers() []GetTeamAlertRoutingResponseDataMembers {
+	if o == nil {
+		var ret []GetTeamAlertRoutingResponseDataMembers
+		return ret
+	}
+
+	return o.Members
+}
+
+// GetMembersOk returns a tuple with the Members field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingResponseData) GetMembersOk() ([]GetTeamAlertRoutingResponseDataMembers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Members, true
+}
+
+// SetMembers sets field value
+func (o *UpdateTeamAlertRoutingResponseData) SetMembers(v []GetTeamAlertRoutingResponseDataMembers) {
+	o.Members = v
+}
+
+// GetGroups returns the Groups field value
+func (o *UpdateTeamAlertRoutingResponseData) GetGroups() []UpdateTeamAlertRoutingResponseDataGroups {
+	if o == nil {
+		var ret []UpdateTeamAlertRoutingResponseDataGroups
+		return ret
+	}
+
+	return o.Groups
+}
+
+// GetGroupsOk returns a tuple with the Groups field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingResponseData) GetGroupsOk() ([]UpdateTeamAlertRoutingResponseDataGroups, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Groups, true
+}
+
+// SetGroups sets field value
+func (o *UpdateTeamAlertRoutingResponseData) SetGroups(v []UpdateTeamAlertRoutingResponseDataGroups) {
+	o.Groups = v
+}
+
+func (o UpdateTeamAlertRoutingResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["storefrontId"] = o.StorefrontId
+	}
+	if true {
+		toSerialize["storeName"] = o.StoreName
+	}
+	if true {
+		toSerialize["canManage"] = o.CanManage
+	}
+	if true {
+		toSerialize["members"] = o.Members
+	}
+	if true {
+		toSerialize["groups"] = o.Groups
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateTeamAlertRoutingResponseData struct {
+	value *UpdateTeamAlertRoutingResponseData
+	isSet bool
+}
+
+func (v NullableUpdateTeamAlertRoutingResponseData) Get() *UpdateTeamAlertRoutingResponseData {
+	return v.value
+}
+
+func (v *NullableUpdateTeamAlertRoutingResponseData) Set(val *UpdateTeamAlertRoutingResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateTeamAlertRoutingResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateTeamAlertRoutingResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateTeamAlertRoutingResponseData(val *UpdateTeamAlertRoutingResponseData) *NullableUpdateTeamAlertRoutingResponseData {
+	return &NullableUpdateTeamAlertRoutingResponseData{value: val, isSet: true}
+}
+
+func (v NullableUpdateTeamAlertRoutingResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateTeamAlertRoutingResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateTeamAlertRoutingResponseDataGroups struct for UpdateTeamAlertRoutingResponseDataGroups
+type UpdateTeamAlertRoutingResponseDataGroups struct {
+	Rule map[string]interface{} `json:"rule"`
+	Id string `json:"id"`
+	Label string `json:"label"`
+	Description string `json:"description"`
+}
+
+// NewUpdateTeamAlertRoutingResponseDataGroups instantiates a new UpdateTeamAlertRoutingResponseDataGroups object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateTeamAlertRoutingResponseDataGroups(rule map[string]interface{}, id string, label string, description string) *UpdateTeamAlertRoutingResponseDataGroups {
+	this := UpdateTeamAlertRoutingResponseDataGroups{}
+	this.Rule = rule
+	this.Id = id
+	this.Label = label
+	this.Description = description
+	return &this
+}
+
+// NewUpdateTeamAlertRoutingResponseDataGroupsWithDefaults instantiates a new UpdateTeamAlertRoutingResponseDataGroups object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateTeamAlertRoutingResponseDataGroupsWithDefaults() *UpdateTeamAlertRoutingResponseDataGroups {
+	this := UpdateTeamAlertRoutingResponseDataGroups{}
+	return &this
+}
+
+// GetRule returns the Rule field value
+func (o *UpdateTeamAlertRoutingResponseDataGroups) GetRule() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Rule
+}
+
+// GetRuleOk returns a tuple with the Rule field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingResponseDataGroups) GetRuleOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Rule, true
+}
+
+// SetRule sets field value
+func (o *UpdateTeamAlertRoutingResponseDataGroups) SetRule(v map[string]interface{}) {
+	o.Rule = v
+}
+
+// GetId returns the Id field value
+func (o *UpdateTeamAlertRoutingResponseDataGroups) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingResponseDataGroups) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *UpdateTeamAlertRoutingResponseDataGroups) SetId(v string) {
+	o.Id = v
+}
+
+// GetLabel returns the Label field value
+func (o *UpdateTeamAlertRoutingResponseDataGroups) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingResponseDataGroups) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *UpdateTeamAlertRoutingResponseDataGroups) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetDescription returns the Description field value
+func (o *UpdateTeamAlertRoutingResponseDataGroups) GetDescription() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamAlertRoutingResponseDataGroups) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Description, true
+}
+
+// SetDescription sets field value
+func (o *UpdateTeamAlertRoutingResponseDataGroups) SetDescription(v string) {
+	o.Description = v
+}
+
+func (o UpdateTeamAlertRoutingResponseDataGroups) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["rule"] = o.Rule
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["description"] = o.Description
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateTeamAlertRoutingResponseDataGroups struct {
+	value *UpdateTeamAlertRoutingResponseDataGroups
+	isSet bool
+}
+
+func (v NullableUpdateTeamAlertRoutingResponseDataGroups) Get() *UpdateTeamAlertRoutingResponseDataGroups {
+	return v.value
+}
+
+func (v *NullableUpdateTeamAlertRoutingResponseDataGroups) Set(val *UpdateTeamAlertRoutingResponseDataGroups) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateTeamAlertRoutingResponseDataGroups) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateTeamAlertRoutingResponseDataGroups) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateTeamAlertRoutingResponseDataGroups(val *UpdateTeamAlertRoutingResponseDataGroups) *NullableUpdateTeamAlertRoutingResponseDataGroups {
+	return &NullableUpdateTeamAlertRoutingResponseDataGroups{value: val, isSet: true}
+}
+
+func (v NullableUpdateTeamAlertRoutingResponseDataGroups) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateTeamAlertRoutingResponseDataGroups) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateTeamMemberGovernanceRequest struct for UpdateTeamMemberGovernanceRequest
+type UpdateTeamMemberGovernanceRequest struct {
+	// When their access ends (ISO 8601, in the future); null = no end date.
+	AccessExpiresAt NullableString `json:"accessExpiresAt,omitempty"`
+	WorkingHours NullableUpdateTeamMemberGovernanceRequestWorkingHours `json:"workingHours,omitempty"`
+}
+
+// NewUpdateTeamMemberGovernanceRequest instantiates a new UpdateTeamMemberGovernanceRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateTeamMemberGovernanceRequest() *UpdateTeamMemberGovernanceRequest {
+	this := UpdateTeamMemberGovernanceRequest{}
+	return &this
+}
+
+// NewUpdateTeamMemberGovernanceRequestWithDefaults instantiates a new UpdateTeamMemberGovernanceRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateTeamMemberGovernanceRequestWithDefaults() *UpdateTeamMemberGovernanceRequest {
+	this := UpdateTeamMemberGovernanceRequest{}
+	return &this
+}
+
+// GetAccessExpiresAt returns the AccessExpiresAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateTeamMemberGovernanceRequest) GetAccessExpiresAt() string {
+	if o == nil || o.AccessExpiresAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AccessExpiresAt.Get()
+}
+
+// GetAccessExpiresAtOk returns a tuple with the AccessExpiresAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateTeamMemberGovernanceRequest) GetAccessExpiresAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AccessExpiresAt.Get(), o.AccessExpiresAt.IsSet()
+}
+
+// HasAccessExpiresAt returns a boolean if a field has been set.
+func (o *UpdateTeamMemberGovernanceRequest) HasAccessExpiresAt() bool {
+	if o != nil && o.AccessExpiresAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccessExpiresAt gets a reference to the given NullableString and assigns it to the AccessExpiresAt field.
+func (o *UpdateTeamMemberGovernanceRequest) SetAccessExpiresAt(v string) {
+	o.AccessExpiresAt.Set(&v)
+}
+// SetAccessExpiresAtNil sets the value for AccessExpiresAt to be an explicit nil
+func (o *UpdateTeamMemberGovernanceRequest) SetAccessExpiresAtNil() {
+	o.AccessExpiresAt.Set(nil)
+}
+
+// UnsetAccessExpiresAt ensures that no value is present for AccessExpiresAt, not even an explicit nil
+func (o *UpdateTeamMemberGovernanceRequest) UnsetAccessExpiresAt() {
+	o.AccessExpiresAt.Unset()
+}
+
+// GetWorkingHours returns the WorkingHours field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateTeamMemberGovernanceRequest) GetWorkingHours() UpdateTeamMemberGovernanceRequestWorkingHours {
+	if o == nil || o.WorkingHours.Get() == nil {
+		var ret UpdateTeamMemberGovernanceRequestWorkingHours
+		return ret
+	}
+	return *o.WorkingHours.Get()
+}
+
+// GetWorkingHoursOk returns a tuple with the WorkingHours field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateTeamMemberGovernanceRequest) GetWorkingHoursOk() (*UpdateTeamMemberGovernanceRequestWorkingHours, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.WorkingHours.Get(), o.WorkingHours.IsSet()
+}
+
+// HasWorkingHours returns a boolean if a field has been set.
+func (o *UpdateTeamMemberGovernanceRequest) HasWorkingHours() bool {
+	if o != nil && o.WorkingHours.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkingHours gets a reference to the given NullableUpdateTeamMemberGovernanceRequestWorkingHours and assigns it to the WorkingHours field.
+func (o *UpdateTeamMemberGovernanceRequest) SetWorkingHours(v UpdateTeamMemberGovernanceRequestWorkingHours) {
+	o.WorkingHours.Set(&v)
+}
+// SetWorkingHoursNil sets the value for WorkingHours to be an explicit nil
+func (o *UpdateTeamMemberGovernanceRequest) SetWorkingHoursNil() {
+	o.WorkingHours.Set(nil)
+}
+
+// UnsetWorkingHours ensures that no value is present for WorkingHours, not even an explicit nil
+func (o *UpdateTeamMemberGovernanceRequest) UnsetWorkingHours() {
+	o.WorkingHours.Unset()
+}
+
+func (o UpdateTeamMemberGovernanceRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.AccessExpiresAt.IsSet() {
+		toSerialize["accessExpiresAt"] = o.AccessExpiresAt.Get()
+	}
+	if o.WorkingHours.IsSet() {
+		toSerialize["workingHours"] = o.WorkingHours.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateTeamMemberGovernanceRequest struct {
+	value *UpdateTeamMemberGovernanceRequest
+	isSet bool
+}
+
+func (v NullableUpdateTeamMemberGovernanceRequest) Get() *UpdateTeamMemberGovernanceRequest {
+	return v.value
+}
+
+func (v *NullableUpdateTeamMemberGovernanceRequest) Set(val *UpdateTeamMemberGovernanceRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateTeamMemberGovernanceRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateTeamMemberGovernanceRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateTeamMemberGovernanceRequest(val *UpdateTeamMemberGovernanceRequest) *NullableUpdateTeamMemberGovernanceRequest {
+	return &NullableUpdateTeamMemberGovernanceRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateTeamMemberGovernanceRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateTeamMemberGovernanceRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateTeamMemberGovernanceRequestWorkingHours When they may work; null = any time.
+type UpdateTeamMemberGovernanceRequestWorkingHours struct {
+	// IANA time zone (\"America/New_York\").
+	Tz string `json:"tz"`
+	// 0 = Sunday … 6 = Saturday: the days a window starts on.
+	Days []float32 `json:"days"`
+	// \"HH:MM\", 24-hour.
+	Start string `json:"start"`
+	// \"HH:MM\", 24-hour; before `start` = an overnight window.
+	End string `json:"end"`
+}
+
+// NewUpdateTeamMemberGovernanceRequestWorkingHours instantiates a new UpdateTeamMemberGovernanceRequestWorkingHours object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateTeamMemberGovernanceRequestWorkingHours(tz string, days []float32, start string, end string) *UpdateTeamMemberGovernanceRequestWorkingHours {
+	this := UpdateTeamMemberGovernanceRequestWorkingHours{}
+	this.Tz = tz
+	this.Days = days
+	this.Start = start
+	this.End = end
+	return &this
+}
+
+// NewUpdateTeamMemberGovernanceRequestWorkingHoursWithDefaults instantiates a new UpdateTeamMemberGovernanceRequestWorkingHours object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateTeamMemberGovernanceRequestWorkingHoursWithDefaults() *UpdateTeamMemberGovernanceRequestWorkingHours {
+	this := UpdateTeamMemberGovernanceRequestWorkingHours{}
+	return &this
+}
+
+// GetTz returns the Tz field value
+func (o *UpdateTeamMemberGovernanceRequestWorkingHours) GetTz() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Tz
+}
+
+// GetTzOk returns a tuple with the Tz field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamMemberGovernanceRequestWorkingHours) GetTzOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Tz, true
+}
+
+// SetTz sets field value
+func (o *UpdateTeamMemberGovernanceRequestWorkingHours) SetTz(v string) {
+	o.Tz = v
+}
+
+// GetDays returns the Days field value
+func (o *UpdateTeamMemberGovernanceRequestWorkingHours) GetDays() []float32 {
+	if o == nil {
+		var ret []float32
+		return ret
+	}
+
+	return o.Days
+}
+
+// GetDaysOk returns a tuple with the Days field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamMemberGovernanceRequestWorkingHours) GetDaysOk() ([]float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Days, true
+}
+
+// SetDays sets field value
+func (o *UpdateTeamMemberGovernanceRequestWorkingHours) SetDays(v []float32) {
+	o.Days = v
+}
+
+// GetStart returns the Start field value
+func (o *UpdateTeamMemberGovernanceRequestWorkingHours) GetStart() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Start
+}
+
+// GetStartOk returns a tuple with the Start field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamMemberGovernanceRequestWorkingHours) GetStartOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Start, true
+}
+
+// SetStart sets field value
+func (o *UpdateTeamMemberGovernanceRequestWorkingHours) SetStart(v string) {
+	o.Start = v
+}
+
+// GetEnd returns the End field value
+func (o *UpdateTeamMemberGovernanceRequestWorkingHours) GetEnd() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.End
+}
+
+// GetEndOk returns a tuple with the End field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamMemberGovernanceRequestWorkingHours) GetEndOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.End, true
+}
+
+// SetEnd sets field value
+func (o *UpdateTeamMemberGovernanceRequestWorkingHours) SetEnd(v string) {
+	o.End = v
+}
+
+func (o UpdateTeamMemberGovernanceRequestWorkingHours) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["tz"] = o.Tz
+	}
+	if true {
+		toSerialize["days"] = o.Days
+	}
+	if true {
+		toSerialize["start"] = o.Start
+	}
+	if true {
+		toSerialize["end"] = o.End
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateTeamMemberGovernanceRequestWorkingHours struct {
+	value *UpdateTeamMemberGovernanceRequestWorkingHours
+	isSet bool
+}
+
+func (v NullableUpdateTeamMemberGovernanceRequestWorkingHours) Get() *UpdateTeamMemberGovernanceRequestWorkingHours {
+	return v.value
+}
+
+func (v *NullableUpdateTeamMemberGovernanceRequestWorkingHours) Set(val *UpdateTeamMemberGovernanceRequestWorkingHours) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateTeamMemberGovernanceRequestWorkingHours) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateTeamMemberGovernanceRequestWorkingHours) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateTeamMemberGovernanceRequestWorkingHours(val *UpdateTeamMemberGovernanceRequestWorkingHours) *NullableUpdateTeamMemberGovernanceRequestWorkingHours {
+	return &NullableUpdateTeamMemberGovernanceRequestWorkingHours{value: val, isSet: true}
+}
+
+func (v NullableUpdateTeamMemberGovernanceRequestWorkingHours) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateTeamMemberGovernanceRequestWorkingHours) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // UpdateTeamMemberStoreRequest struct for UpdateTeamMemberStoreRequest
 type UpdateTeamMemberStoreRequest struct {
-	Permissions []string `json:"permissions"`
+	// The permissions they hold here. Following a role: the role's are always held, these add to them (overrides).
+	Permissions []string `json:"permissions,omitempty"`
 	Limits *TeamMemberStoreResponseDataAccessLimits `json:"limits,omitempty"`
+	// A saved team role to follow (team-custom-roles): its later edits reach this grant. null/absent = custom.
+	RoleId NullableString `json:"roleId,omitempty"`
 }
 
 // NewUpdateTeamMemberStoreRequest instantiates a new UpdateTeamMemberStoreRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateTeamMemberStoreRequest(permissions []string) *UpdateTeamMemberStoreRequest {
+func NewUpdateTeamMemberStoreRequest() *UpdateTeamMemberStoreRequest {
 	this := UpdateTeamMemberStoreRequest{}
-	this.Permissions = permissions
 	return &this
 }
 
@@ -5470,26 +11141,34 @@ func NewUpdateTeamMemberStoreRequestWithDefaults() *UpdateTeamMemberStoreRequest
 	return &this
 }
 
-// GetPermissions returns the Permissions field value
+// GetPermissions returns the Permissions field value if set, zero value otherwise.
 func (o *UpdateTeamMemberStoreRequest) GetPermissions() []string {
-	if o == nil {
+	if o == nil || o.Permissions == nil {
 		var ret []string
 		return ret
 	}
-
 	return o.Permissions
 }
 
-// GetPermissionsOk returns a tuple with the Permissions field value
+// GetPermissionsOk returns a tuple with the Permissions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *UpdateTeamMemberStoreRequest) GetPermissionsOk() ([]string, bool) {
-	if o == nil  {
+	if o == nil || o.Permissions == nil {
 		return nil, false
 	}
 	return o.Permissions, true
 }
 
-// SetPermissions sets field value
+// HasPermissions returns a boolean if a field has been set.
+func (o *UpdateTeamMemberStoreRequest) HasPermissions() bool {
+	if o != nil && o.Permissions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPermissions gets a reference to the given []string and assigns it to the Permissions field.
 func (o *UpdateTeamMemberStoreRequest) SetPermissions(v []string) {
 	o.Permissions = v
 }
@@ -5526,13 +11205,58 @@ func (o *UpdateTeamMemberStoreRequest) SetLimits(v TeamMemberStoreResponseDataAc
 	o.Limits = &v
 }
 
+// GetRoleId returns the RoleId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateTeamMemberStoreRequest) GetRoleId() string {
+	if o == nil || o.RoleId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RoleId.Get()
+}
+
+// GetRoleIdOk returns a tuple with the RoleId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateTeamMemberStoreRequest) GetRoleIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RoleId.Get(), o.RoleId.IsSet()
+}
+
+// HasRoleId returns a boolean if a field has been set.
+func (o *UpdateTeamMemberStoreRequest) HasRoleId() bool {
+	if o != nil && o.RoleId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRoleId gets a reference to the given NullableString and assigns it to the RoleId field.
+func (o *UpdateTeamMemberStoreRequest) SetRoleId(v string) {
+	o.RoleId.Set(&v)
+}
+// SetRoleIdNil sets the value for RoleId to be an explicit nil
+func (o *UpdateTeamMemberStoreRequest) SetRoleIdNil() {
+	o.RoleId.Set(nil)
+}
+
+// UnsetRoleId ensures that no value is present for RoleId, not even an explicit nil
+func (o *UpdateTeamMemberStoreRequest) UnsetRoleId() {
+	o.RoleId.Unset()
+}
+
 func (o UpdateTeamMemberStoreRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
-	if true {
+	if o.Permissions != nil {
 		toSerialize["permissions"] = o.Permissions
 	}
 	if o.Limits != nil {
 		toSerialize["limits"] = o.Limits
+	}
+	if o.RoleId.IsSet() {
+		toSerialize["roleId"] = o.RoleId.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -5660,6 +11384,278 @@ func (v NullableUpdateTeamRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableUpdateTeamRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateTeamRoleRequest struct for UpdateTeamRoleRequest
+type UpdateTeamRoleRequest struct {
+	Name *string `json:"name,omitempty"`
+	Description NullableString `json:"description,omitempty"`
+	Permissions []string `json:"permissions,omitempty"`
+}
+
+// NewUpdateTeamRoleRequest instantiates a new UpdateTeamRoleRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateTeamRoleRequest() *UpdateTeamRoleRequest {
+	this := UpdateTeamRoleRequest{}
+	return &this
+}
+
+// NewUpdateTeamRoleRequestWithDefaults instantiates a new UpdateTeamRoleRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateTeamRoleRequestWithDefaults() *UpdateTeamRoleRequest {
+	this := UpdateTeamRoleRequest{}
+	return &this
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *UpdateTeamRoleRequest) GetName() string {
+	if o == nil || o.Name == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamRoleRequest) GetNameOk() (*string, bool) {
+	if o == nil || o.Name == nil {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *UpdateTeamRoleRequest) HasName() bool {
+	if o != nil && o.Name != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *UpdateTeamRoleRequest) SetName(v string) {
+	o.Name = &v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateTeamRoleRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateTeamRoleRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *UpdateTeamRoleRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *UpdateTeamRoleRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *UpdateTeamRoleRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *UpdateTeamRoleRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetPermissions returns the Permissions field value if set, zero value otherwise.
+func (o *UpdateTeamRoleRequest) GetPermissions() []string {
+	if o == nil || o.Permissions == nil {
+		var ret []string
+		return ret
+	}
+	return o.Permissions
+}
+
+// GetPermissionsOk returns a tuple with the Permissions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamRoleRequest) GetPermissionsOk() ([]string, bool) {
+	if o == nil || o.Permissions == nil {
+		return nil, false
+	}
+	return o.Permissions, true
+}
+
+// HasPermissions returns a boolean if a field has been set.
+func (o *UpdateTeamRoleRequest) HasPermissions() bool {
+	if o != nil && o.Permissions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPermissions gets a reference to the given []string and assigns it to the Permissions field.
+func (o *UpdateTeamRoleRequest) SetPermissions(v []string) {
+	o.Permissions = v
+}
+
+func (o UpdateTeamRoleRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Name != nil {
+		toSerialize["name"] = o.Name
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if o.Permissions != nil {
+		toSerialize["permissions"] = o.Permissions
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateTeamRoleRequest struct {
+	value *UpdateTeamRoleRequest
+	isSet bool
+}
+
+func (v NullableUpdateTeamRoleRequest) Get() *UpdateTeamRoleRequest {
+	return v.value
+}
+
+func (v *NullableUpdateTeamRoleRequest) Set(val *UpdateTeamRoleRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateTeamRoleRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateTeamRoleRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateTeamRoleRequest(val *UpdateTeamRoleRequest) *NullableUpdateTeamRoleRequest {
+	return &NullableUpdateTeamRoleRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateTeamRoleRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateTeamRoleRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateTeamSecurityRequest struct for UpdateTeamSecurityRequest
+type UpdateTeamSecurityRequest struct {
+	// Require two-step sign-in (an authenticator app or a passkey) of every teammate.
+	RequireTwoFactor bool `json:"requireTwoFactor"`
+}
+
+// NewUpdateTeamSecurityRequest instantiates a new UpdateTeamSecurityRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateTeamSecurityRequest(requireTwoFactor bool) *UpdateTeamSecurityRequest {
+	this := UpdateTeamSecurityRequest{}
+	this.RequireTwoFactor = requireTwoFactor
+	return &this
+}
+
+// NewUpdateTeamSecurityRequestWithDefaults instantiates a new UpdateTeamSecurityRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateTeamSecurityRequestWithDefaults() *UpdateTeamSecurityRequest {
+	this := UpdateTeamSecurityRequest{}
+	return &this
+}
+
+// GetRequireTwoFactor returns the RequireTwoFactor field value
+func (o *UpdateTeamSecurityRequest) GetRequireTwoFactor() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.RequireTwoFactor
+}
+
+// GetRequireTwoFactorOk returns a tuple with the RequireTwoFactor field value
+// and a boolean to check if the value has been set.
+func (o *UpdateTeamSecurityRequest) GetRequireTwoFactorOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RequireTwoFactor, true
+}
+
+// SetRequireTwoFactor sets field value
+func (o *UpdateTeamSecurityRequest) SetRequireTwoFactor(v bool) {
+	o.RequireTwoFactor = v
+}
+
+func (o UpdateTeamSecurityRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["requireTwoFactor"] = o.RequireTwoFactor
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateTeamSecurityRequest struct {
+	value *UpdateTeamSecurityRequest
+	isSet bool
+}
+
+func (v NullableUpdateTeamSecurityRequest) Get() *UpdateTeamSecurityRequest {
+	return v.value
+}
+
+func (v *NullableUpdateTeamSecurityRequest) Set(val *UpdateTeamSecurityRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateTeamSecurityRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateTeamSecurityRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateTeamSecurityRequest(val *UpdateTeamSecurityRequest) *NullableUpdateTeamSecurityRequest {
+	return &NullableUpdateTeamSecurityRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateTeamSecurityRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateTeamSecurityRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

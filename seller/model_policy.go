@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -693,6 +693,104 @@ func (v *NullableCreatePolicyPresetResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreatePolicyReturnReceivedRequest struct for CreatePolicyReturnReceivedRequest
+type CreatePolicyReturnReceivedRequest struct {
+	RefundAs *string `json:"refundAs,omitempty"`
+}
+
+// NewCreatePolicyReturnReceivedRequest instantiates a new CreatePolicyReturnReceivedRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePolicyReturnReceivedRequest() *CreatePolicyReturnReceivedRequest {
+	this := CreatePolicyReturnReceivedRequest{}
+	return &this
+}
+
+// NewCreatePolicyReturnReceivedRequestWithDefaults instantiates a new CreatePolicyReturnReceivedRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePolicyReturnReceivedRequestWithDefaults() *CreatePolicyReturnReceivedRequest {
+	this := CreatePolicyReturnReceivedRequest{}
+	return &this
+}
+
+// GetRefundAs returns the RefundAs field value if set, zero value otherwise.
+func (o *CreatePolicyReturnReceivedRequest) GetRefundAs() string {
+	if o == nil || o.RefundAs == nil {
+		var ret string
+		return ret
+	}
+	return *o.RefundAs
+}
+
+// GetRefundAsOk returns a tuple with the RefundAs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePolicyReturnReceivedRequest) GetRefundAsOk() (*string, bool) {
+	if o == nil || o.RefundAs == nil {
+		return nil, false
+	}
+	return o.RefundAs, true
+}
+
+// HasRefundAs returns a boolean if a field has been set.
+func (o *CreatePolicyReturnReceivedRequest) HasRefundAs() bool {
+	if o != nil && o.RefundAs != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRefundAs gets a reference to the given string and assigns it to the RefundAs field.
+func (o *CreatePolicyReturnReceivedRequest) SetRefundAs(v string) {
+	o.RefundAs = &v
+}
+
+func (o CreatePolicyReturnReceivedRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.RefundAs != nil {
+		toSerialize["refundAs"] = o.RefundAs
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePolicyReturnReceivedRequest struct {
+	value *CreatePolicyReturnReceivedRequest
+	isSet bool
+}
+
+func (v NullableCreatePolicyReturnReceivedRequest) Get() *CreatePolicyReturnReceivedRequest {
+	return v.value
+}
+
+func (v *NullableCreatePolicyReturnReceivedRequest) Set(val *CreatePolicyReturnReceivedRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePolicyReturnReceivedRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePolicyReturnReceivedRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePolicyReturnReceivedRequest(val *CreatePolicyReturnReceivedRequest) *NullableCreatePolicyReturnReceivedRequest {
+	return &NullableCreatePolicyReturnReceivedRequest{value: val, isSet: true}
+}
+
+func (v NullableCreatePolicyReturnReceivedRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePolicyReturnReceivedRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreatePolicyReturnReceivedResponse struct for CreatePolicyReturnReceivedResponse
 type CreatePolicyReturnReceivedResponse struct {
 	Data CreatePolicyReturnReceivedResponseData `json:"data"`
@@ -787,6 +885,7 @@ func (v *NullableCreatePolicyReturnReceivedResponse) UnmarshalJSON(src []byte) e
 // CreatePolicyReturnReceivedResponseData struct for CreatePolicyReturnReceivedResponseData
 type CreatePolicyReturnReceivedResponseData struct {
 	RefundCents float32 `json:"refundCents"`
+	StoreCreditCents NullableFloat32 `json:"storeCreditCents,omitempty"`
 }
 
 // NewCreatePolicyReturnReceivedResponseData instantiates a new CreatePolicyReturnReceivedResponseData object
@@ -831,10 +930,55 @@ func (o *CreatePolicyReturnReceivedResponseData) SetRefundCents(v float32) {
 	o.RefundCents = v
 }
 
+// GetStoreCreditCents returns the StoreCreditCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreatePolicyReturnReceivedResponseData) GetStoreCreditCents() float32 {
+	if o == nil || o.StoreCreditCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.StoreCreditCents.Get()
+}
+
+// GetStoreCreditCentsOk returns a tuple with the StoreCreditCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreatePolicyReturnReceivedResponseData) GetStoreCreditCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StoreCreditCents.Get(), o.StoreCreditCents.IsSet()
+}
+
+// HasStoreCreditCents returns a boolean if a field has been set.
+func (o *CreatePolicyReturnReceivedResponseData) HasStoreCreditCents() bool {
+	if o != nil && o.StoreCreditCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStoreCreditCents gets a reference to the given NullableFloat32 and assigns it to the StoreCreditCents field.
+func (o *CreatePolicyReturnReceivedResponseData) SetStoreCreditCents(v float32) {
+	o.StoreCreditCents.Set(&v)
+}
+// SetStoreCreditCentsNil sets the value for StoreCreditCents to be an explicit nil
+func (o *CreatePolicyReturnReceivedResponseData) SetStoreCreditCentsNil() {
+	o.StoreCreditCents.Set(nil)
+}
+
+// UnsetStoreCreditCents ensures that no value is present for StoreCreditCents, not even an explicit nil
+func (o *CreatePolicyReturnReceivedResponseData) UnsetStoreCreditCents() {
+	o.StoreCreditCents.Unset()
+}
+
 func (o CreatePolicyReturnReceivedResponseData) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["refundCents"] = o.RefundCents
+	}
+	if o.StoreCreditCents.IsSet() {
+		toSerialize["storeCreditCents"] = o.StoreCreditCents.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -5235,11 +5379,11 @@ type ListPolicyReturnsItem struct {
 	ShippedAt NullableTime `json:"shippedAt,omitempty"`
 	RefundedAt NullableTime `json:"refundedAt,omitempty"`
 	Note NullableString `json:"note,omitempty"`
+	SellerUserId string `json:"sellerUserId"`
+	ReceivedAt NullableTime `json:"receivedAt,omitempty"`
 	BuyerUserId string `json:"buyerUserId"`
 	Reason string `json:"reason"`
-	ReceivedAt NullableTime `json:"receivedAt,omitempty"`
 	LabelUrl NullableString `json:"labelUrl,omitempty"`
-	SellerUserId string `json:"sellerUserId"`
 	RefundStripeId NullableString `json:"refundStripeId,omitempty"`
 	PurchaseId string `json:"purchaseId"`
 	FeeCents float32 `json:"feeCents"`
@@ -5247,20 +5391,21 @@ type ListPolicyReturnsItem struct {
 	Fit NullableString `json:"fit,omitempty"`
 	RefundCents float32 `json:"refundCents"`
 	PrepaidLabel bool `json:"prepaidLabel"`
+	RefundStoreCreditCents NullableFloat32 `json:"refundStoreCreditCents,omitempty"`
 }
 
 // NewListPolicyReturnsItem instantiates a new ListPolicyReturnsItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListPolicyReturnsItem(id string, createdAt time.Time, status string, buyerUserId string, reason string, sellerUserId string, purchaseId string, feeCents float32, refundCents float32, prepaidLabel bool) *ListPolicyReturnsItem {
+func NewListPolicyReturnsItem(id string, createdAt time.Time, status string, sellerUserId string, buyerUserId string, reason string, purchaseId string, feeCents float32, refundCents float32, prepaidLabel bool) *ListPolicyReturnsItem {
 	this := ListPolicyReturnsItem{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.Status = status
+	this.SellerUserId = sellerUserId
 	this.BuyerUserId = buyerUserId
 	this.Reason = reason
-	this.SellerUserId = sellerUserId
 	this.PurchaseId = purchaseId
 	this.FeeCents = feeCents
 	this.RefundCents = refundCents
@@ -5558,6 +5703,72 @@ func (o *ListPolicyReturnsItem) UnsetNote() {
 	o.Note.Unset()
 }
 
+// GetSellerUserId returns the SellerUserId field value
+func (o *ListPolicyReturnsItem) GetSellerUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SellerUserId
+}
+
+// GetSellerUserIdOk returns a tuple with the SellerUserId field value
+// and a boolean to check if the value has been set.
+func (o *ListPolicyReturnsItem) GetSellerUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SellerUserId, true
+}
+
+// SetSellerUserId sets field value
+func (o *ListPolicyReturnsItem) SetSellerUserId(v string) {
+	o.SellerUserId = v
+}
+
+// GetReceivedAt returns the ReceivedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListPolicyReturnsItem) GetReceivedAt() time.Time {
+	if o == nil || o.ReceivedAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.ReceivedAt.Get()
+}
+
+// GetReceivedAtOk returns a tuple with the ReceivedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListPolicyReturnsItem) GetReceivedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ReceivedAt.Get(), o.ReceivedAt.IsSet()
+}
+
+// HasReceivedAt returns a boolean if a field has been set.
+func (o *ListPolicyReturnsItem) HasReceivedAt() bool {
+	if o != nil && o.ReceivedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReceivedAt gets a reference to the given NullableTime and assigns it to the ReceivedAt field.
+func (o *ListPolicyReturnsItem) SetReceivedAt(v time.Time) {
+	o.ReceivedAt.Set(&v)
+}
+// SetReceivedAtNil sets the value for ReceivedAt to be an explicit nil
+func (o *ListPolicyReturnsItem) SetReceivedAtNil() {
+	o.ReceivedAt.Set(nil)
+}
+
+// UnsetReceivedAt ensures that no value is present for ReceivedAt, not even an explicit nil
+func (o *ListPolicyReturnsItem) UnsetReceivedAt() {
+	o.ReceivedAt.Unset()
+}
+
 // GetBuyerUserId returns the BuyerUserId field value
 func (o *ListPolicyReturnsItem) GetBuyerUserId() string {
 	if o == nil {
@@ -5606,48 +5817,6 @@ func (o *ListPolicyReturnsItem) SetReason(v string) {
 	o.Reason = v
 }
 
-// GetReceivedAt returns the ReceivedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListPolicyReturnsItem) GetReceivedAt() time.Time {
-	if o == nil || o.ReceivedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.ReceivedAt.Get()
-}
-
-// GetReceivedAtOk returns a tuple with the ReceivedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListPolicyReturnsItem) GetReceivedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ReceivedAt.Get(), o.ReceivedAt.IsSet()
-}
-
-// HasReceivedAt returns a boolean if a field has been set.
-func (o *ListPolicyReturnsItem) HasReceivedAt() bool {
-	if o != nil && o.ReceivedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetReceivedAt gets a reference to the given NullableTime and assigns it to the ReceivedAt field.
-func (o *ListPolicyReturnsItem) SetReceivedAt(v time.Time) {
-	o.ReceivedAt.Set(&v)
-}
-// SetReceivedAtNil sets the value for ReceivedAt to be an explicit nil
-func (o *ListPolicyReturnsItem) SetReceivedAtNil() {
-	o.ReceivedAt.Set(nil)
-}
-
-// UnsetReceivedAt ensures that no value is present for ReceivedAt, not even an explicit nil
-func (o *ListPolicyReturnsItem) UnsetReceivedAt() {
-	o.ReceivedAt.Unset()
-}
-
 // GetLabelUrl returns the LabelUrl field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ListPolicyReturnsItem) GetLabelUrl() string {
 	if o == nil || o.LabelUrl.Get() == nil {
@@ -5688,30 +5857,6 @@ func (o *ListPolicyReturnsItem) SetLabelUrlNil() {
 // UnsetLabelUrl ensures that no value is present for LabelUrl, not even an explicit nil
 func (o *ListPolicyReturnsItem) UnsetLabelUrl() {
 	o.LabelUrl.Unset()
-}
-
-// GetSellerUserId returns the SellerUserId field value
-func (o *ListPolicyReturnsItem) GetSellerUserId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SellerUserId
-}
-
-// GetSellerUserIdOk returns a tuple with the SellerUserId field value
-// and a boolean to check if the value has been set.
-func (o *ListPolicyReturnsItem) GetSellerUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SellerUserId, true
-}
-
-// SetSellerUserId sets field value
-func (o *ListPolicyReturnsItem) SetSellerUserId(v string) {
-	o.SellerUserId = v
 }
 
 // GetRefundStripeId returns the RefundStripeId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -5936,6 +6081,48 @@ func (o *ListPolicyReturnsItem) SetPrepaidLabel(v bool) {
 	o.PrepaidLabel = v
 }
 
+// GetRefundStoreCreditCents returns the RefundStoreCreditCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListPolicyReturnsItem) GetRefundStoreCreditCents() float32 {
+	if o == nil || o.RefundStoreCreditCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.RefundStoreCreditCents.Get()
+}
+
+// GetRefundStoreCreditCentsOk returns a tuple with the RefundStoreCreditCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListPolicyReturnsItem) GetRefundStoreCreditCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RefundStoreCreditCents.Get(), o.RefundStoreCreditCents.IsSet()
+}
+
+// HasRefundStoreCreditCents returns a boolean if a field has been set.
+func (o *ListPolicyReturnsItem) HasRefundStoreCreditCents() bool {
+	if o != nil && o.RefundStoreCreditCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRefundStoreCreditCents gets a reference to the given NullableFloat32 and assigns it to the RefundStoreCreditCents field.
+func (o *ListPolicyReturnsItem) SetRefundStoreCreditCents(v float32) {
+	o.RefundStoreCreditCents.Set(&v)
+}
+// SetRefundStoreCreditCentsNil sets the value for RefundStoreCreditCents to be an explicit nil
+func (o *ListPolicyReturnsItem) SetRefundStoreCreditCentsNil() {
+	o.RefundStoreCreditCents.Set(nil)
+}
+
+// UnsetRefundStoreCreditCents ensures that no value is present for RefundStoreCreditCents, not even an explicit nil
+func (o *ListPolicyReturnsItem) UnsetRefundStoreCreditCents() {
+	o.RefundStoreCreditCents.Unset()
+}
+
 func (o ListPolicyReturnsItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.OrderId.IsSet() {
@@ -5963,19 +6150,19 @@ func (o ListPolicyReturnsItem) MarshalJSON() ([]byte, error) {
 		toSerialize["note"] = o.Note.Get()
 	}
 	if true {
+		toSerialize["sellerUserId"] = o.SellerUserId
+	}
+	if o.ReceivedAt.IsSet() {
+		toSerialize["receivedAt"] = o.ReceivedAt.Get()
+	}
+	if true {
 		toSerialize["buyerUserId"] = o.BuyerUserId
 	}
 	if true {
 		toSerialize["reason"] = o.Reason
 	}
-	if o.ReceivedAt.IsSet() {
-		toSerialize["receivedAt"] = o.ReceivedAt.Get()
-	}
 	if o.LabelUrl.IsSet() {
 		toSerialize["labelUrl"] = o.LabelUrl.Get()
-	}
-	if true {
-		toSerialize["sellerUserId"] = o.SellerUserId
 	}
 	if o.RefundStripeId.IsSet() {
 		toSerialize["refundStripeId"] = o.RefundStripeId.Get()
@@ -5997,6 +6184,9 @@ func (o ListPolicyReturnsItem) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["prepaidLabel"] = o.PrepaidLabel
+	}
+	if o.RefundStoreCreditCents.IsSet() {
+		toSerialize["refundStoreCreditCents"] = o.RefundStoreCreditCents.Get()
 	}
 	return json.Marshal(toSerialize)
 }

@@ -6,11 +6,13 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**DeleteChannelAccountSetting**](ChannelInventoryApi.md#DeleteChannelAccountSetting) | **Delete** /v1/channel-accounts/{accountId}/settings | Reset a platform account&#39;s settings in the store to the defaults (no cap, no buffer, sync on, end on sell-out, republish automatically).
 [**DeleteChannelInventory**](ChannelInventoryApi.md#DeleteChannelInventory) | **Delete** /v1/channel-inventory/{platform}/{slot} | Deprecated alias of DELETE /api/v1/channel-accounts/:accountId/settings (removed next release).
+[**GetChannelAccountDefault**](ChannelInventoryApi.md#GetChannelAccountDefault) | **Get** /v1/channel-accounts/defaults | Get the store&#39;s channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
 [**GetChannelAccountSetting**](ChannelInventoryApi.md#GetChannelAccountSetting) | **Get** /v1/channel-accounts/{accountId}/settings | Get one platform account&#39;s inventory and restock settings in the store.
 [**GetChannelInventory**](ChannelInventoryApi.md#GetChannelInventory) | **Get** /v1/channel-inventory/{platform}/{slot} | Deprecated alias of GET /api/v1/channel-accounts/:accountId/settings (removed next release).
 [**ListChannelAccounts**](ChannelInventoryApi.md#ListChannelAccounts) | **Get** /v1/channel-accounts | List every platform account of the store with its inventory and restock settings.
 [**ListChannelInventory**](ChannelInventoryApi.md#ListChannelInventory) | **Get** /v1/channel-inventory | Deprecated alias of GET /api/v1/channel-accounts (removed next release).
-[**UpdateChannelAccountSetting**](ChannelInventoryApi.md#UpdateChannelAccountSetting) | **Put** /v1/channel-accounts/{accountId}/settings | Set a platform account&#39;s quantity cap, buffer, sync toggle, out-of-stock action, exclusions and restock auto-republish in the store (merge write).
+[**UpdateChannelAccountDefault**](ChannelInventoryApi.md#UpdateChannelAccountDefault) | **Put** /v1/channel-accounts/defaults | Set the store&#39;s channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+[**UpdateChannelAccountSetting**](ChannelInventoryApi.md#UpdateChannelAccountSetting) | **Put** /v1/channel-accounts/{accountId}/settings | Set a platform account&#39;s quantity cap, buffer, sync toggle, out-of-stock action, exclusions, restock auto-republish and stockPush (always | ask | never; null &#x3D; the store default) in the store (merge write).
 [**UpdateChannelInventory**](ChannelInventoryApi.md#UpdateChannelInventory) | **Put** /v1/channel-inventory/{platform}/{slot} | Deprecated alias of PUT /api/v1/channel-accounts/:accountId/settings (removed next release).
 
 
@@ -138,6 +140,64 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListChannelAccountsItem**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetChannelAccountDefault
+
+> GetChannelAccountDefaultResponse GetChannelAccountDefault(ctx).Execute()
+
+Get the store's channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.ChannelInventoryApi.GetChannelAccountDefault(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `ChannelInventoryApi.GetChannelAccountDefault``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetChannelAccountDefault`: GetChannelAccountDefaultResponse
+    fmt.Fprintf(os.Stdout, "Response from `ChannelInventoryApi.GetChannelAccountDefault`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetChannelAccountDefaultRequest struct via the builder pattern
+
+
+### Return type
+
+**GetChannelAccountDefaultResponse**
 
 ### Authorization
 
@@ -405,11 +465,74 @@ Other parameters are passed through a pointer to a apiListChannelInventoryReques
 [[Back to README]](../README.md)
 
 
+## UpdateChannelAccountDefault
+
+> GetChannelAccountDefaultResponse UpdateChannelAccountDefault(ctx).UpdateChannelAccountDefaultRequest(updateChannelAccountDefaultRequest).Execute()
+
+Set the store's channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    updateChannelAccountDefaultRequest := *openapiclient.NewUpdateChannelAccountDefaultRequest("StockPush_example") // UpdateChannelAccountDefaultRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.ChannelInventoryApi.UpdateChannelAccountDefault(context.Background()).UpdateChannelAccountDefaultRequest(updateChannelAccountDefaultRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `ChannelInventoryApi.UpdateChannelAccountDefault``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateChannelAccountDefault`: GetChannelAccountDefaultResponse
+    fmt.Fprintf(os.Stdout, "Response from `ChannelInventoryApi.UpdateChannelAccountDefault`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateChannelAccountDefaultRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateChannelAccountDefaultRequest** | **UpdateChannelAccountDefaultRequest** |  | 
+
+### Return type
+
+**GetChannelAccountDefaultResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## UpdateChannelAccountSetting
 
 > ListChannelAccountsItem UpdateChannelAccountSetting(ctx, accountId).UpdateChannelInventoryRequest(updateChannelInventoryRequest).Execute()
 
-Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions and restock auto-republish in the store (merge write).
+Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions, restock auto-republish and stockPush (always | ask | never; null = the store default) in the store (merge write).
 
 ### Example
 

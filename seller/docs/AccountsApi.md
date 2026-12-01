@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**CreateConnectionEmailImap**](AccountsApi.md#CreateConnectionEmailImap) | **Post** /v1/connections/email/imap | Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null &#x3D; all).
 [**CreateConnectionEmailImapTest**](AccountsApi.md#CreateConnectionEmailImapTest) | **Post** /v1/connections/email/imap/test | Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
 [**CreateConnectionLightspeedXToken**](AccountsApi.md#CreateConnectionLightspeedXToken) | **Post** /v1/connections/lightspeed_x/token | Connect Lightspeed X-Series with a personal token (Setup → Personal tokens, Plus plan) and the store prefix.
+[**CreateConnectionSettingAction**](AccountsApi.md#CreateConnectionSettingAction) | **Post** /v1/connections/{accountId}/settings/{panelId}/actions/{actionId} | Run a settings panel&#39;s action (sync_business_policies: import the eBay account&#39;s business policies as Crossly policies).
 [**CreateConnectionStoreAttach**](AccountsApi.md#CreateConnectionStoreAttach) | **Post** /v1/connections/stores/attach | Let this store (X-Storefront-Id) use one of your marketplace accounts.
 [**CreateConnectionStoreCopy**](AccountsApi.md#CreateConnectionStoreCopy) | **Post** /v1/connections/stores/copy | Let several of your stores use a marketplace account at once.
 [**CreateConnectionStoreDetach**](AccountsApi.md#CreateConnectionStoreDetach) | **Post** /v1/connections/stores/detach | Stop this store using a marketplace account. The account stays connected for your other stores.
@@ -26,12 +27,14 @@ Method | HTTP request | Description
 [**GetConnectionEmail**](AccountsApi.md#GetConnectionEmail) | **Get** /v1/connections/email/{id} | One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
 [**GetConnectionExtensionOnline**](AccountsApi.md#GetConnectionExtensionOnline) | **Get** /v1/connections/extension-online | Check if the browser extension is online.
 [**GetConnectionPolicyManagementOption**](AccountsApi.md#GetConnectionPolicyManagementOption) | **Get** /v1/connections/policy-management/{connectionId}/options/{source} | List the live options a marketplace policy field offers (e.g. Allegro delivery methods).
+[**GetConnectionSetting**](AccountsApi.md#GetConnectionSetting) | **Get** /v1/connections/{accountId}/settings/{panelId} | One of a marketplace account&#39;s settings panels: every field&#39;s saved value, else its default.
 [**GetConnectionStore**](AccountsApi.md#GetConnectionStore) | **Get** /v1/connections/stores | Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
 [**GetOauthInit**](AccountsApi.md#GetOauthInit) | **Get** /v1/oauth/{platform}/init | Return the OAuth authorize URL for an API-track platform.
 [**GetPlatformLimit**](AccountsApi.md#GetPlatformLimit) | **Get** /v1/platforms/limits | eBay free-tier + Etsy fees aggregate.
 [**ListAccounts**](AccountsApi.md#ListAccounts) | **Get** /v1/accounts | List your connected platform accounts.
 [**ListConnectionEmail**](AccountsApi.md#ListConnectionEmail) | **Get** /v1/connections/email | List email connections (mailboxes Crossly reads marketplace email from).
 [**ListConnectionEmailEmails**](AccountsApi.md#ListConnectionEmailEmails) | **Get** /v1/connections/email/{id}/emails | An email connection&#39;s inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+[**ListConnectionHealth**](AccountsApi.md#ListConnectionHealth) | **Get** /v1/connections/health | Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
 [**ListConnectionOwnApps**](AccountsApi.md#ListConnectionOwnApps) | **Get** /v1/connections/own-apps | List the marketplaces you can connect with your own developer app, and what you&#39;ve saved.
 [**ListConnectionPolicyManagement**](AccountsApi.md#ListConnectionPolicyManagement) | **Get** /v1/connections/policy-management | List eBay and Etsy accounts with whether Crossly manages their policies.
 [**ListConnections**](AccountsApi.md#ListConnections) | **Get** /v1/connections | List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
@@ -41,6 +44,7 @@ Method | HTTP request | Description
 [**UpdateConnectionEmailImap**](AccountsApi.md#UpdateConnectionEmailImap) | **Patch** /v1/connections/email/imap/{id} | Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
 [**UpdateConnectionOwnApp**](AccountsApi.md#UpdateConnectionOwnApp) | **Put** /v1/connections/own-apps/{platform} | Save your own developer app for a marketplace (client id, secret and any required parameters).
 [**UpdateConnectionPolicyManagement**](AccountsApi.md#UpdateConnectionPolicyManagement) | **Put** /v1/connections/policy-management/{connectionId} | Turn Crossly policy management on or off for one eBay or Etsy account.
+[**UpdateConnectionSetting**](AccountsApi.md#UpdateConnectionSetting) | **Patch** /v1/connections/{accountId}/settings/{panelId} | Change some fields of a marketplace account&#39;s settings panel (null puts a field back to its default).
 [**UpdatePlatformPreference**](AccountsApi.md#UpdatePlatformPreference) | **Patch** /v1/platforms/{platform}/preferences | Update per-platform connection preferences.
 
 
@@ -421,6 +425,79 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateConnectionSettingAction
+
+> CreateConnectionSettingActionResponse CreateConnectionSettingAction(ctx, accountId, panelId, actionId).Execute()
+
+Run a settings panel's action (sync_business_policies: import the eBay account's business policies as Crossly policies).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    accountId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | A marketplace account id (browser-session account or OAuth / key connection).
+    panelId := "panelId_example" // string | The settings panel; which ones an account has depends on its marketplace.
+    actionId := "actionId_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.CreateConnectionSettingAction(context.Background(), accountId, panelId, actionId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.CreateConnectionSettingAction``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateConnectionSettingAction`: CreateConnectionSettingActionResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.CreateConnectionSettingAction`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**accountId** | **string** | A marketplace account id (browser-session account or OAuth / key connection). | 
+**panelId** | **string** | The settings panel; which ones an account has depends on its marketplace. | 
+**actionId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateConnectionSettingActionRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+**CreateConnectionSettingActionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1478,6 +1555,76 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetConnectionSetting
+
+> GetConnectionSettingResponse GetConnectionSetting(ctx, accountId, panelId).Execute()
+
+One of a marketplace account's settings panels: every field's saved value, else its default.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    accountId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | A marketplace account id (browser-session account or OAuth / key connection).
+    panelId := "panelId_example" // string | The settings panel; which ones an account has depends on its marketplace.
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.GetConnectionSetting(context.Background(), accountId, panelId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.GetConnectionSetting``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetConnectionSetting`: GetConnectionSettingResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.GetConnectionSetting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**accountId** | **string** | A marketplace account id (browser-session account or OAuth / key connection). | 
+**panelId** | **string** | The settings panel; which ones an account has depends on its marketplace. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetConnectionSettingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+**GetConnectionSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## GetConnectionStore
 
 > GetConnectionStoreResponse GetConnectionStore(ctx).Execute()
@@ -1855,6 +2002,64 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListConnectionEmailEmailsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListConnectionHealth
+
+> ListConnectionHealthResponse ListConnectionHealth(ctx).Execute()
+
+Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.ListConnectionHealth(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.ListConnectionHealth``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListConnectionHealth`: ListConnectionHealthResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.ListConnectionHealth`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListConnectionHealthRequest struct via the builder pattern
+
+
+### Return type
+
+**ListConnectionHealthResponse**
 
 ### Authorization
 
@@ -2436,6 +2641,78 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListConnectionPolicyManagementItem**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateConnectionSetting
+
+> GetConnectionSettingResponse UpdateConnectionSetting(ctx, accountId, panelId).RequestBody(requestBody).Execute()
+
+Change some fields of a marketplace account's settings panel (null puts a field back to its default).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    accountId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | A marketplace account id (browser-session account or OAuth / key connection).
+    panelId := "panelId_example" // string | The settings panel; which ones an account has depends on its marketplace.
+    requestBody := map[string]map[string]interface{}{"key": map[string]interface{}(123)} // map[string]map[string]interface{} | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.UpdateConnectionSetting(context.Background(), accountId, panelId).RequestBody(requestBody).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.UpdateConnectionSetting``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateConnectionSetting`: GetConnectionSettingResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.UpdateConnectionSetting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**accountId** | **string** | A marketplace account id (browser-session account or OAuth / key connection). | 
+**panelId** | **string** | The settings panel; which ones an account has depends on its marketplace. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateConnectionSettingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **requestBody** | **map[string]map[string]interface{}** |  | 
+
+### Return type
+
+**GetConnectionSettingResponse**
 
 ### Authorization
 

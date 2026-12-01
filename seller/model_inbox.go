@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -414,25 +414,25 @@ type CreateInboxCannedResponseResponseCannedResponse struct {
 	Name string `json:"name"`
 	CreatedAt time.Time `json:"createdAt"`
 	UserId string `json:"userId"`
+	SortOrder float32 `json:"sortOrder"`
 	Title NullableString `json:"title,omitempty"`
 	Body string `json:"body"`
 	Surface string `json:"surface"`
-	SortOrder float32 `json:"sortOrder"`
 }
 
 // NewCreateInboxCannedResponseResponseCannedResponse instantiates a new CreateInboxCannedResponseResponseCannedResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateInboxCannedResponseResponseCannedResponse(id string, name string, createdAt time.Time, userId string, body string, surface string, sortOrder float32) *CreateInboxCannedResponseResponseCannedResponse {
+func NewCreateInboxCannedResponseResponseCannedResponse(id string, name string, createdAt time.Time, userId string, sortOrder float32, body string, surface string) *CreateInboxCannedResponseResponseCannedResponse {
 	this := CreateInboxCannedResponseResponseCannedResponse{}
 	this.Id = id
 	this.Name = name
 	this.CreatedAt = createdAt
 	this.UserId = userId
+	this.SortOrder = sortOrder
 	this.Body = body
 	this.Surface = surface
-	this.SortOrder = sortOrder
 	return &this
 }
 
@@ -540,6 +540,30 @@ func (o *CreateInboxCannedResponseResponseCannedResponse) SetUserId(v string) {
 	o.UserId = v
 }
 
+// GetSortOrder returns the SortOrder field value
+func (o *CreateInboxCannedResponseResponseCannedResponse) GetSortOrder() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SortOrder
+}
+
+// GetSortOrderOk returns a tuple with the SortOrder field value
+// and a boolean to check if the value has been set.
+func (o *CreateInboxCannedResponseResponseCannedResponse) GetSortOrderOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SortOrder, true
+}
+
+// SetSortOrder sets field value
+func (o *CreateInboxCannedResponseResponseCannedResponse) SetSortOrder(v float32) {
+	o.SortOrder = v
+}
+
 // GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateInboxCannedResponseResponseCannedResponse) GetTitle() string {
 	if o == nil || o.Title.Get() == nil {
@@ -630,30 +654,6 @@ func (o *CreateInboxCannedResponseResponseCannedResponse) SetSurface(v string) {
 	o.Surface = v
 }
 
-// GetSortOrder returns the SortOrder field value
-func (o *CreateInboxCannedResponseResponseCannedResponse) GetSortOrder() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.SortOrder
-}
-
-// GetSortOrderOk returns a tuple with the SortOrder field value
-// and a boolean to check if the value has been set.
-func (o *CreateInboxCannedResponseResponseCannedResponse) GetSortOrderOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SortOrder, true
-}
-
-// SetSortOrder sets field value
-func (o *CreateInboxCannedResponseResponseCannedResponse) SetSortOrder(v float32) {
-	o.SortOrder = v
-}
-
 func (o CreateInboxCannedResponseResponseCannedResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -668,6 +668,9 @@ func (o CreateInboxCannedResponseResponseCannedResponse) MarshalJSON() ([]byte, 
 	if true {
 		toSerialize["userId"] = o.UserId
 	}
+	if true {
+		toSerialize["sortOrder"] = o.SortOrder
+	}
 	if o.Title.IsSet() {
 		toSerialize["title"] = o.Title.Get()
 	}
@@ -676,9 +679,6 @@ func (o CreateInboxCannedResponseResponseCannedResponse) MarshalJSON() ([]byte, 
 	}
 	if true {
 		toSerialize["surface"] = o.Surface
-	}
-	if true {
-		toSerialize["sortOrder"] = o.SortOrder
 	}
 	return json.Marshal(toSerialize)
 }
@@ -1146,6 +1146,10 @@ func (v *NullableCreateInboxConversationBulkAiRespondResponseResults) UnmarshalJ
 type CreateInboxConversationBulkRequest struct {
 	ConversationIds []string `json:"conversationIds"`
 	Action string `json:"action"`
+	// assign: the owner or an active teammate.
+	AssigneeUserId *string `json:"assigneeUserId,omitempty"`
+	// snooze: until when.
+	SnoozedUntil *string `json:"snoozedUntil,omitempty"`
 }
 
 // NewCreateInboxConversationBulkRequest instantiates a new CreateInboxConversationBulkRequest object
@@ -1215,6 +1219,70 @@ func (o *CreateInboxConversationBulkRequest) SetAction(v string) {
 	o.Action = v
 }
 
+// GetAssigneeUserId returns the AssigneeUserId field value if set, zero value otherwise.
+func (o *CreateInboxConversationBulkRequest) GetAssigneeUserId() string {
+	if o == nil || o.AssigneeUserId == nil {
+		var ret string
+		return ret
+	}
+	return *o.AssigneeUserId
+}
+
+// GetAssigneeUserIdOk returns a tuple with the AssigneeUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInboxConversationBulkRequest) GetAssigneeUserIdOk() (*string, bool) {
+	if o == nil || o.AssigneeUserId == nil {
+		return nil, false
+	}
+	return o.AssigneeUserId, true
+}
+
+// HasAssigneeUserId returns a boolean if a field has been set.
+func (o *CreateInboxConversationBulkRequest) HasAssigneeUserId() bool {
+	if o != nil && o.AssigneeUserId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAssigneeUserId gets a reference to the given string and assigns it to the AssigneeUserId field.
+func (o *CreateInboxConversationBulkRequest) SetAssigneeUserId(v string) {
+	o.AssigneeUserId = &v
+}
+
+// GetSnoozedUntil returns the SnoozedUntil field value if set, zero value otherwise.
+func (o *CreateInboxConversationBulkRequest) GetSnoozedUntil() string {
+	if o == nil || o.SnoozedUntil == nil {
+		var ret string
+		return ret
+	}
+	return *o.SnoozedUntil
+}
+
+// GetSnoozedUntilOk returns a tuple with the SnoozedUntil field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInboxConversationBulkRequest) GetSnoozedUntilOk() (*string, bool) {
+	if o == nil || o.SnoozedUntil == nil {
+		return nil, false
+	}
+	return o.SnoozedUntil, true
+}
+
+// HasSnoozedUntil returns a boolean if a field has been set.
+func (o *CreateInboxConversationBulkRequest) HasSnoozedUntil() bool {
+	if o != nil && o.SnoozedUntil != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSnoozedUntil gets a reference to the given string and assigns it to the SnoozedUntil field.
+func (o *CreateInboxConversationBulkRequest) SetSnoozedUntil(v string) {
+	o.SnoozedUntil = &v
+}
+
 func (o CreateInboxConversationBulkRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -1222,6 +1290,12 @@ func (o CreateInboxConversationBulkRequest) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["action"] = o.Action
+	}
+	if o.AssigneeUserId != nil {
+		toSerialize["assigneeUserId"] = o.AssigneeUserId
+	}
+	if o.SnoozedUntil != nil {
+		toSerialize["snoozedUntil"] = o.SnoozedUntil
 	}
 	return json.Marshal(toSerialize)
 }
@@ -2508,6 +2582,8 @@ type CreateInboxSendOfferResponseMessage struct {
 	DeliveryStatus NullableString `json:"deliveryStatus,omitempty"`
 	DeliveryError NullableString `json:"deliveryError,omitempty"`
 	Automation NullableString `json:"automation,omitempty"`
+	AutomationWorkflowId NullableString `json:"automationWorkflowId,omitempty"`
+	AutomationRunId NullableString `json:"automationRunId,omitempty"`
 }
 
 // NewCreateInboxSendOfferResponseMessage instantiates a new CreateInboxSendOfferResponseMessage object
@@ -3542,6 +3618,90 @@ func (o *CreateInboxSendOfferResponseMessage) UnsetAutomation() {
 	o.Automation.Unset()
 }
 
+// GetAutomationWorkflowId returns the AutomationWorkflowId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInboxSendOfferResponseMessage) GetAutomationWorkflowId() string {
+	if o == nil || o.AutomationWorkflowId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AutomationWorkflowId.Get()
+}
+
+// GetAutomationWorkflowIdOk returns a tuple with the AutomationWorkflowId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInboxSendOfferResponseMessage) GetAutomationWorkflowIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AutomationWorkflowId.Get(), o.AutomationWorkflowId.IsSet()
+}
+
+// HasAutomationWorkflowId returns a boolean if a field has been set.
+func (o *CreateInboxSendOfferResponseMessage) HasAutomationWorkflowId() bool {
+	if o != nil && o.AutomationWorkflowId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAutomationWorkflowId gets a reference to the given NullableString and assigns it to the AutomationWorkflowId field.
+func (o *CreateInboxSendOfferResponseMessage) SetAutomationWorkflowId(v string) {
+	o.AutomationWorkflowId.Set(&v)
+}
+// SetAutomationWorkflowIdNil sets the value for AutomationWorkflowId to be an explicit nil
+func (o *CreateInboxSendOfferResponseMessage) SetAutomationWorkflowIdNil() {
+	o.AutomationWorkflowId.Set(nil)
+}
+
+// UnsetAutomationWorkflowId ensures that no value is present for AutomationWorkflowId, not even an explicit nil
+func (o *CreateInboxSendOfferResponseMessage) UnsetAutomationWorkflowId() {
+	o.AutomationWorkflowId.Unset()
+}
+
+// GetAutomationRunId returns the AutomationRunId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInboxSendOfferResponseMessage) GetAutomationRunId() string {
+	if o == nil || o.AutomationRunId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AutomationRunId.Get()
+}
+
+// GetAutomationRunIdOk returns a tuple with the AutomationRunId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInboxSendOfferResponseMessage) GetAutomationRunIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AutomationRunId.Get(), o.AutomationRunId.IsSet()
+}
+
+// HasAutomationRunId returns a boolean if a field has been set.
+func (o *CreateInboxSendOfferResponseMessage) HasAutomationRunId() bool {
+	if o != nil && o.AutomationRunId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAutomationRunId gets a reference to the given NullableString and assigns it to the AutomationRunId field.
+func (o *CreateInboxSendOfferResponseMessage) SetAutomationRunId(v string) {
+	o.AutomationRunId.Set(&v)
+}
+// SetAutomationRunIdNil sets the value for AutomationRunId to be an explicit nil
+func (o *CreateInboxSendOfferResponseMessage) SetAutomationRunIdNil() {
+	o.AutomationRunId.Set(nil)
+}
+
+// UnsetAutomationRunId ensures that no value is present for AutomationRunId, not even an explicit nil
+func (o *CreateInboxSendOfferResponseMessage) UnsetAutomationRunId() {
+	o.AutomationRunId.Unset()
+}
+
 func (o CreateInboxSendOfferResponseMessage) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -3622,6 +3782,12 @@ func (o CreateInboxSendOfferResponseMessage) MarshalJSON() ([]byte, error) {
 	if o.Automation.IsSet() {
 		toSerialize["automation"] = o.Automation.Get()
 	}
+	if o.AutomationWorkflowId.IsSet() {
+		toSerialize["automationWorkflowId"] = o.AutomationWorkflowId.Get()
+	}
+	if o.AutomationRunId.IsSet() {
+		toSerialize["automationRunId"] = o.AutomationRunId.Get()
+	}
 	return json.Marshal(toSerialize)
 }
 
@@ -3657,6 +3823,356 @@ func (v NullableCreateInboxSendOfferResponseMessage) MarshalJSON() ([]byte, erro
 }
 
 func (v *NullableCreateInboxSendOfferResponseMessage) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetInboxAssigneeResponse struct for GetInboxAssigneeResponse
+type GetInboxAssigneeResponse struct {
+	Assignees []GetInboxAssigneeResponseAssignees `json:"assignees"`
+}
+
+// NewGetInboxAssigneeResponse instantiates a new GetInboxAssigneeResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetInboxAssigneeResponse(assignees []GetInboxAssigneeResponseAssignees) *GetInboxAssigneeResponse {
+	this := GetInboxAssigneeResponse{}
+	this.Assignees = assignees
+	return &this
+}
+
+// NewGetInboxAssigneeResponseWithDefaults instantiates a new GetInboxAssigneeResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetInboxAssigneeResponseWithDefaults() *GetInboxAssigneeResponse {
+	this := GetInboxAssigneeResponse{}
+	return &this
+}
+
+// GetAssignees returns the Assignees field value
+func (o *GetInboxAssigneeResponse) GetAssignees() []GetInboxAssigneeResponseAssignees {
+	if o == nil {
+		var ret []GetInboxAssigneeResponseAssignees
+		return ret
+	}
+
+	return o.Assignees
+}
+
+// GetAssigneesOk returns a tuple with the Assignees field value
+// and a boolean to check if the value has been set.
+func (o *GetInboxAssigneeResponse) GetAssigneesOk() ([]GetInboxAssigneeResponseAssignees, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Assignees, true
+}
+
+// SetAssignees sets field value
+func (o *GetInboxAssigneeResponse) SetAssignees(v []GetInboxAssigneeResponseAssignees) {
+	o.Assignees = v
+}
+
+func (o GetInboxAssigneeResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["assignees"] = o.Assignees
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetInboxAssigneeResponse struct {
+	value *GetInboxAssigneeResponse
+	isSet bool
+}
+
+func (v NullableGetInboxAssigneeResponse) Get() *GetInboxAssigneeResponse {
+	return v.value
+}
+
+func (v *NullableGetInboxAssigneeResponse) Set(val *GetInboxAssigneeResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetInboxAssigneeResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetInboxAssigneeResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetInboxAssigneeResponse(val *GetInboxAssigneeResponse) *NullableGetInboxAssigneeResponse {
+	return &NullableGetInboxAssigneeResponse{value: val, isSet: true}
+}
+
+func (v NullableGetInboxAssigneeResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetInboxAssigneeResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetInboxAssigneeResponseAssignees struct for GetInboxAssigneeResponseAssignees
+type GetInboxAssigneeResponseAssignees struct {
+	UserId string `json:"userId"`
+	DisplayName NullableString `json:"displayName,omitempty"`
+	Email NullableString `json:"email,omitempty"`
+	AvatarUrl NullableString `json:"avatarUrl,omitempty"`
+	// The business owner (the account the conversations belong to).
+	IsOwner bool `json:"isOwner"`
+}
+
+// NewGetInboxAssigneeResponseAssignees instantiates a new GetInboxAssigneeResponseAssignees object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetInboxAssigneeResponseAssignees(userId string, isOwner bool) *GetInboxAssigneeResponseAssignees {
+	this := GetInboxAssigneeResponseAssignees{}
+	this.UserId = userId
+	this.IsOwner = isOwner
+	return &this
+}
+
+// NewGetInboxAssigneeResponseAssigneesWithDefaults instantiates a new GetInboxAssigneeResponseAssignees object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetInboxAssigneeResponseAssigneesWithDefaults() *GetInboxAssigneeResponseAssignees {
+	this := GetInboxAssigneeResponseAssignees{}
+	return &this
+}
+
+// GetUserId returns the UserId field value
+func (o *GetInboxAssigneeResponseAssignees) GetUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UserId
+}
+
+// GetUserIdOk returns a tuple with the UserId field value
+// and a boolean to check if the value has been set.
+func (o *GetInboxAssigneeResponseAssignees) GetUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UserId, true
+}
+
+// SetUserId sets field value
+func (o *GetInboxAssigneeResponseAssignees) SetUserId(v string) {
+	o.UserId = v
+}
+
+// GetDisplayName returns the DisplayName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetInboxAssigneeResponseAssignees) GetDisplayName() string {
+	if o == nil || o.DisplayName.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DisplayName.Get()
+}
+
+// GetDisplayNameOk returns a tuple with the DisplayName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetInboxAssigneeResponseAssignees) GetDisplayNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DisplayName.Get(), o.DisplayName.IsSet()
+}
+
+// HasDisplayName returns a boolean if a field has been set.
+func (o *GetInboxAssigneeResponseAssignees) HasDisplayName() bool {
+	if o != nil && o.DisplayName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDisplayName gets a reference to the given NullableString and assigns it to the DisplayName field.
+func (o *GetInboxAssigneeResponseAssignees) SetDisplayName(v string) {
+	o.DisplayName.Set(&v)
+}
+// SetDisplayNameNil sets the value for DisplayName to be an explicit nil
+func (o *GetInboxAssigneeResponseAssignees) SetDisplayNameNil() {
+	o.DisplayName.Set(nil)
+}
+
+// UnsetDisplayName ensures that no value is present for DisplayName, not even an explicit nil
+func (o *GetInboxAssigneeResponseAssignees) UnsetDisplayName() {
+	o.DisplayName.Unset()
+}
+
+// GetEmail returns the Email field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetInboxAssigneeResponseAssignees) GetEmail() string {
+	if o == nil || o.Email.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Email.Get()
+}
+
+// GetEmailOk returns a tuple with the Email field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetInboxAssigneeResponseAssignees) GetEmailOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Email.Get(), o.Email.IsSet()
+}
+
+// HasEmail returns a boolean if a field has been set.
+func (o *GetInboxAssigneeResponseAssignees) HasEmail() bool {
+	if o != nil && o.Email.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEmail gets a reference to the given NullableString and assigns it to the Email field.
+func (o *GetInboxAssigneeResponseAssignees) SetEmail(v string) {
+	o.Email.Set(&v)
+}
+// SetEmailNil sets the value for Email to be an explicit nil
+func (o *GetInboxAssigneeResponseAssignees) SetEmailNil() {
+	o.Email.Set(nil)
+}
+
+// UnsetEmail ensures that no value is present for Email, not even an explicit nil
+func (o *GetInboxAssigneeResponseAssignees) UnsetEmail() {
+	o.Email.Unset()
+}
+
+// GetAvatarUrl returns the AvatarUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetInboxAssigneeResponseAssignees) GetAvatarUrl() string {
+	if o == nil || o.AvatarUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AvatarUrl.Get()
+}
+
+// GetAvatarUrlOk returns a tuple with the AvatarUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetInboxAssigneeResponseAssignees) GetAvatarUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AvatarUrl.Get(), o.AvatarUrl.IsSet()
+}
+
+// HasAvatarUrl returns a boolean if a field has been set.
+func (o *GetInboxAssigneeResponseAssignees) HasAvatarUrl() bool {
+	if o != nil && o.AvatarUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAvatarUrl gets a reference to the given NullableString and assigns it to the AvatarUrl field.
+func (o *GetInboxAssigneeResponseAssignees) SetAvatarUrl(v string) {
+	o.AvatarUrl.Set(&v)
+}
+// SetAvatarUrlNil sets the value for AvatarUrl to be an explicit nil
+func (o *GetInboxAssigneeResponseAssignees) SetAvatarUrlNil() {
+	o.AvatarUrl.Set(nil)
+}
+
+// UnsetAvatarUrl ensures that no value is present for AvatarUrl, not even an explicit nil
+func (o *GetInboxAssigneeResponseAssignees) UnsetAvatarUrl() {
+	o.AvatarUrl.Unset()
+}
+
+// GetIsOwner returns the IsOwner field value
+func (o *GetInboxAssigneeResponseAssignees) GetIsOwner() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsOwner
+}
+
+// GetIsOwnerOk returns a tuple with the IsOwner field value
+// and a boolean to check if the value has been set.
+func (o *GetInboxAssigneeResponseAssignees) GetIsOwnerOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.IsOwner, true
+}
+
+// SetIsOwner sets field value
+func (o *GetInboxAssigneeResponseAssignees) SetIsOwner(v bool) {
+	o.IsOwner = v
+}
+
+func (o GetInboxAssigneeResponseAssignees) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["userId"] = o.UserId
+	}
+	if o.DisplayName.IsSet() {
+		toSerialize["displayName"] = o.DisplayName.Get()
+	}
+	if o.Email.IsSet() {
+		toSerialize["email"] = o.Email.Get()
+	}
+	if o.AvatarUrl.IsSet() {
+		toSerialize["avatarUrl"] = o.AvatarUrl.Get()
+	}
+	if true {
+		toSerialize["isOwner"] = o.IsOwner
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetInboxAssigneeResponseAssignees struct {
+	value *GetInboxAssigneeResponseAssignees
+	isSet bool
+}
+
+func (v NullableGetInboxAssigneeResponseAssignees) Get() *GetInboxAssigneeResponseAssignees {
+	return v.value
+}
+
+func (v *NullableGetInboxAssigneeResponseAssignees) Set(val *GetInboxAssigneeResponseAssignees) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetInboxAssigneeResponseAssignees) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetInboxAssigneeResponseAssignees) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetInboxAssigneeResponseAssignees(val *GetInboxAssigneeResponseAssignees) *NullableGetInboxAssigneeResponseAssignees {
+	return &NullableGetInboxAssigneeResponseAssignees{value: val, isSet: true}
+}
+
+func (v NullableGetInboxAssigneeResponseAssignees) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetInboxAssigneeResponseAssignees) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -4524,17 +5040,19 @@ type GetInboxCountResponse struct {
 	NeedsReply GetInboxCountResponseNeedsReply `json:"needsReply"`
 	// Live offers (open, not past their deadline).
 	OpenOffers float32 `json:"openOffers"`
+	Triage GetInboxCountResponseTriage `json:"triage"`
 }
 
 // NewGetInboxCountResponse instantiates a new GetInboxCountResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetInboxCountResponse(unread GetInboxCountResponseUnread, needsReply GetInboxCountResponseNeedsReply, openOffers float32) *GetInboxCountResponse {
+func NewGetInboxCountResponse(unread GetInboxCountResponseUnread, needsReply GetInboxCountResponseNeedsReply, openOffers float32, triage GetInboxCountResponseTriage) *GetInboxCountResponse {
 	this := GetInboxCountResponse{}
 	this.Unread = unread
 	this.NeedsReply = needsReply
 	this.OpenOffers = openOffers
+	this.Triage = triage
 	return &this
 }
 
@@ -4618,6 +5136,30 @@ func (o *GetInboxCountResponse) SetOpenOffers(v float32) {
 	o.OpenOffers = v
 }
 
+// GetTriage returns the Triage field value
+func (o *GetInboxCountResponse) GetTriage() GetInboxCountResponseTriage {
+	if o == nil {
+		var ret GetInboxCountResponseTriage
+		return ret
+	}
+
+	return o.Triage
+}
+
+// GetTriageOk returns a tuple with the Triage field value
+// and a boolean to check if the value has been set.
+func (o *GetInboxCountResponse) GetTriageOk() (*GetInboxCountResponseTriage, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Triage, true
+}
+
+// SetTriage sets field value
+func (o *GetInboxCountResponse) SetTriage(v GetInboxCountResponseTriage) {
+	o.Triage = v
+}
+
 func (o GetInboxCountResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -4628,6 +5170,9 @@ func (o GetInboxCountResponse) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["openOffers"] = o.OpenOffers
+	}
+	if true {
+		toSerialize["triage"] = o.Triage
 	}
 	return json.Marshal(toSerialize)
 }
@@ -4846,6 +5391,155 @@ func (v *NullableGetInboxCountResponseNeedsReply) UnmarshalJSON(src []byte) erro
 	return json.Unmarshal(src, &v.value)
 }
 
+// GetInboxCountResponseTriage Team triage (feature inbox-assign-snooze-sla): threads assigned to the caller and waiting on a reply, every thread assigned to them (the Assigned to me tab), and threads snoozed until later (the Snoozed tab).
+type GetInboxCountResponseTriage struct {
+	MineNeedsReply float32 `json:"mineNeedsReply"`
+	Mine float32 `json:"mine"`
+	Snoozed float32 `json:"snoozed"`
+}
+
+// NewGetInboxCountResponseTriage instantiates a new GetInboxCountResponseTriage object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetInboxCountResponseTriage(mineNeedsReply float32, mine float32, snoozed float32) *GetInboxCountResponseTriage {
+	this := GetInboxCountResponseTriage{}
+	this.MineNeedsReply = mineNeedsReply
+	this.Mine = mine
+	this.Snoozed = snoozed
+	return &this
+}
+
+// NewGetInboxCountResponseTriageWithDefaults instantiates a new GetInboxCountResponseTriage object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetInboxCountResponseTriageWithDefaults() *GetInboxCountResponseTriage {
+	this := GetInboxCountResponseTriage{}
+	return &this
+}
+
+// GetMineNeedsReply returns the MineNeedsReply field value
+func (o *GetInboxCountResponseTriage) GetMineNeedsReply() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MineNeedsReply
+}
+
+// GetMineNeedsReplyOk returns a tuple with the MineNeedsReply field value
+// and a boolean to check if the value has been set.
+func (o *GetInboxCountResponseTriage) GetMineNeedsReplyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MineNeedsReply, true
+}
+
+// SetMineNeedsReply sets field value
+func (o *GetInboxCountResponseTriage) SetMineNeedsReply(v float32) {
+	o.MineNeedsReply = v
+}
+
+// GetMine returns the Mine field value
+func (o *GetInboxCountResponseTriage) GetMine() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Mine
+}
+
+// GetMineOk returns a tuple with the Mine field value
+// and a boolean to check if the value has been set.
+func (o *GetInboxCountResponseTriage) GetMineOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mine, true
+}
+
+// SetMine sets field value
+func (o *GetInboxCountResponseTriage) SetMine(v float32) {
+	o.Mine = v
+}
+
+// GetSnoozed returns the Snoozed field value
+func (o *GetInboxCountResponseTriage) GetSnoozed() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Snoozed
+}
+
+// GetSnoozedOk returns a tuple with the Snoozed field value
+// and a boolean to check if the value has been set.
+func (o *GetInboxCountResponseTriage) GetSnoozedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Snoozed, true
+}
+
+// SetSnoozed sets field value
+func (o *GetInboxCountResponseTriage) SetSnoozed(v float32) {
+	o.Snoozed = v
+}
+
+func (o GetInboxCountResponseTriage) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["mineNeedsReply"] = o.MineNeedsReply
+	}
+	if true {
+		toSerialize["mine"] = o.Mine
+	}
+	if true {
+		toSerialize["snoozed"] = o.Snoozed
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetInboxCountResponseTriage struct {
+	value *GetInboxCountResponseTriage
+	isSet bool
+}
+
+func (v NullableGetInboxCountResponseTriage) Get() *GetInboxCountResponseTriage {
+	return v.value
+}
+
+func (v *NullableGetInboxCountResponseTriage) Set(val *GetInboxCountResponseTriage) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetInboxCountResponseTriage) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetInboxCountResponseTriage) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetInboxCountResponseTriage(val *GetInboxCountResponseTriage) *NullableGetInboxCountResponseTriage {
+	return &NullableGetInboxCountResponseTriage{value: val, isSet: true}
+}
+
+func (v NullableGetInboxCountResponseTriage) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetInboxCountResponseTriage) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // GetInboxCountResponseUnread struct for GetInboxCountResponseUnread
 type GetInboxCountResponseUnread struct {
 	Conversations float32 `json:"conversations"`
@@ -5017,6 +5711,7 @@ type GetInboxResponse struct {
 	InventoryItemId NullableString `json:"inventoryItemId,omitempty"`
 	PlatformListingId NullableString `json:"platformListingId,omitempty"`
 	BuyerUsername NullableString `json:"buyerUsername,omitempty"`
+	OrderId NullableString `json:"orderId,omitempty"`
 	PlatformConversationId string `json:"platformConversationId"`
 	BuyerPlatformId NullableString `json:"buyerPlatformId,omitempty"`
 	BuyerAvatarUrl NullableString `json:"buyerAvatarUrl,omitempty"`
@@ -5030,6 +5725,9 @@ type GetInboxResponse struct {
 	LastMessageAt NullableTime `json:"lastMessageAt,omitempty"`
 	SupersededAt NullableTime `json:"supersededAt,omitempty"`
 	IsStarred bool `json:"isStarred"`
+	AssigneeUserId NullableString `json:"assigneeUserId,omitempty"`
+	SnoozedUntil NullableTime `json:"snoozedUntil,omitempty"`
+	FirstUnansweredAt NullableTime `json:"firstUnansweredAt,omitempty"`
 }
 
 // NewGetInboxResponse instantiates a new GetInboxResponse object
@@ -5741,6 +6439,48 @@ func (o *GetInboxResponse) UnsetBuyerUsername() {
 	o.BuyerUsername.Unset()
 }
 
+// GetOrderId returns the OrderId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetInboxResponse) GetOrderId() string {
+	if o == nil || o.OrderId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OrderId.Get()
+}
+
+// GetOrderIdOk returns a tuple with the OrderId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetInboxResponse) GetOrderIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OrderId.Get(), o.OrderId.IsSet()
+}
+
+// HasOrderId returns a boolean if a field has been set.
+func (o *GetInboxResponse) HasOrderId() bool {
+	if o != nil && o.OrderId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrderId gets a reference to the given NullableString and assigns it to the OrderId field.
+func (o *GetInboxResponse) SetOrderId(v string) {
+	o.OrderId.Set(&v)
+}
+// SetOrderIdNil sets the value for OrderId to be an explicit nil
+func (o *GetInboxResponse) SetOrderIdNil() {
+	o.OrderId.Set(nil)
+}
+
+// UnsetOrderId ensures that no value is present for OrderId, not even an explicit nil
+func (o *GetInboxResponse) UnsetOrderId() {
+	o.OrderId.Unset()
+}
+
 // GetPlatformConversationId returns the PlatformConversationId field value
 func (o *GetInboxResponse) GetPlatformConversationId() string {
 	if o == nil {
@@ -6197,6 +6937,132 @@ func (o *GetInboxResponse) SetIsStarred(v bool) {
 	o.IsStarred = v
 }
 
+// GetAssigneeUserId returns the AssigneeUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetInboxResponse) GetAssigneeUserId() string {
+	if o == nil || o.AssigneeUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AssigneeUserId.Get()
+}
+
+// GetAssigneeUserIdOk returns a tuple with the AssigneeUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetInboxResponse) GetAssigneeUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AssigneeUserId.Get(), o.AssigneeUserId.IsSet()
+}
+
+// HasAssigneeUserId returns a boolean if a field has been set.
+func (o *GetInboxResponse) HasAssigneeUserId() bool {
+	if o != nil && o.AssigneeUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAssigneeUserId gets a reference to the given NullableString and assigns it to the AssigneeUserId field.
+func (o *GetInboxResponse) SetAssigneeUserId(v string) {
+	o.AssigneeUserId.Set(&v)
+}
+// SetAssigneeUserIdNil sets the value for AssigneeUserId to be an explicit nil
+func (o *GetInboxResponse) SetAssigneeUserIdNil() {
+	o.AssigneeUserId.Set(nil)
+}
+
+// UnsetAssigneeUserId ensures that no value is present for AssigneeUserId, not even an explicit nil
+func (o *GetInboxResponse) UnsetAssigneeUserId() {
+	o.AssigneeUserId.Unset()
+}
+
+// GetSnoozedUntil returns the SnoozedUntil field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetInboxResponse) GetSnoozedUntil() time.Time {
+	if o == nil || o.SnoozedUntil.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.SnoozedUntil.Get()
+}
+
+// GetSnoozedUntilOk returns a tuple with the SnoozedUntil field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetInboxResponse) GetSnoozedUntilOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SnoozedUntil.Get(), o.SnoozedUntil.IsSet()
+}
+
+// HasSnoozedUntil returns a boolean if a field has been set.
+func (o *GetInboxResponse) HasSnoozedUntil() bool {
+	if o != nil && o.SnoozedUntil.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSnoozedUntil gets a reference to the given NullableTime and assigns it to the SnoozedUntil field.
+func (o *GetInboxResponse) SetSnoozedUntil(v time.Time) {
+	o.SnoozedUntil.Set(&v)
+}
+// SetSnoozedUntilNil sets the value for SnoozedUntil to be an explicit nil
+func (o *GetInboxResponse) SetSnoozedUntilNil() {
+	o.SnoozedUntil.Set(nil)
+}
+
+// UnsetSnoozedUntil ensures that no value is present for SnoozedUntil, not even an explicit nil
+func (o *GetInboxResponse) UnsetSnoozedUntil() {
+	o.SnoozedUntil.Unset()
+}
+
+// GetFirstUnansweredAt returns the FirstUnansweredAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetInboxResponse) GetFirstUnansweredAt() time.Time {
+	if o == nil || o.FirstUnansweredAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.FirstUnansweredAt.Get()
+}
+
+// GetFirstUnansweredAtOk returns a tuple with the FirstUnansweredAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetInboxResponse) GetFirstUnansweredAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FirstUnansweredAt.Get(), o.FirstUnansweredAt.IsSet()
+}
+
+// HasFirstUnansweredAt returns a boolean if a field has been set.
+func (o *GetInboxResponse) HasFirstUnansweredAt() bool {
+	if o != nil && o.FirstUnansweredAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFirstUnansweredAt gets a reference to the given NullableTime and assigns it to the FirstUnansweredAt field.
+func (o *GetInboxResponse) SetFirstUnansweredAt(v time.Time) {
+	o.FirstUnansweredAt.Set(&v)
+}
+// SetFirstUnansweredAtNil sets the value for FirstUnansweredAt to be an explicit nil
+func (o *GetInboxResponse) SetFirstUnansweredAtNil() {
+	o.FirstUnansweredAt.Set(nil)
+}
+
+// UnsetFirstUnansweredAt ensures that no value is present for FirstUnansweredAt, not even an explicit nil
+func (o *GetInboxResponse) UnsetFirstUnansweredAt() {
+	o.FirstUnansweredAt.Unset()
+}
+
 func (o GetInboxResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -6259,6 +7125,9 @@ func (o GetInboxResponse) MarshalJSON() ([]byte, error) {
 	if o.BuyerUsername.IsSet() {
 		toSerialize["buyerUsername"] = o.BuyerUsername.Get()
 	}
+	if o.OrderId.IsSet() {
+		toSerialize["orderId"] = o.OrderId.Get()
+	}
 	if true {
 		toSerialize["platformConversationId"] = o.PlatformConversationId
 	}
@@ -6297,6 +7166,15 @@ func (o GetInboxResponse) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["isStarred"] = o.IsStarred
+	}
+	if o.AssigneeUserId.IsSet() {
+		toSerialize["assigneeUserId"] = o.AssigneeUserId.Get()
+	}
+	if o.SnoozedUntil.IsSet() {
+		toSerialize["snoozedUntil"] = o.SnoozedUntil.Get()
+	}
+	if o.FirstUnansweredAt.IsSet() {
+		toSerialize["firstUnansweredAt"] = o.FirstUnansweredAt.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -6337,6 +7215,462 @@ func (v *NullableGetInboxResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// GetInboxSettingResponse struct for GetInboxSettingResponse
+type GetInboxSettingResponse struct {
+	Settings GetInboxSettingResponseSettings `json:"settings"`
+}
+
+// NewGetInboxSettingResponse instantiates a new GetInboxSettingResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetInboxSettingResponse(settings GetInboxSettingResponseSettings) *GetInboxSettingResponse {
+	this := GetInboxSettingResponse{}
+	this.Settings = settings
+	return &this
+}
+
+// NewGetInboxSettingResponseWithDefaults instantiates a new GetInboxSettingResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetInboxSettingResponseWithDefaults() *GetInboxSettingResponse {
+	this := GetInboxSettingResponse{}
+	return &this
+}
+
+// GetSettings returns the Settings field value
+func (o *GetInboxSettingResponse) GetSettings() GetInboxSettingResponseSettings {
+	if o == nil {
+		var ret GetInboxSettingResponseSettings
+		return ret
+	}
+
+	return o.Settings
+}
+
+// GetSettingsOk returns a tuple with the Settings field value
+// and a boolean to check if the value has been set.
+func (o *GetInboxSettingResponse) GetSettingsOk() (*GetInboxSettingResponseSettings, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Settings, true
+}
+
+// SetSettings sets field value
+func (o *GetInboxSettingResponse) SetSettings(v GetInboxSettingResponseSettings) {
+	o.Settings = v
+}
+
+func (o GetInboxSettingResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["settings"] = o.Settings
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetInboxSettingResponse struct {
+	value *GetInboxSettingResponse
+	isSet bool
+}
+
+func (v NullableGetInboxSettingResponse) Get() *GetInboxSettingResponse {
+	return v.value
+}
+
+func (v *NullableGetInboxSettingResponse) Set(val *GetInboxSettingResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetInboxSettingResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetInboxSettingResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetInboxSettingResponse(val *GetInboxSettingResponse) *NullableGetInboxSettingResponse {
+	return &NullableGetInboxSettingResponse{value: val, isSet: true}
+}
+
+func (v NullableGetInboxSettingResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetInboxSettingResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetInboxSettingResponseSettings struct for GetInboxSettingResponseSettings
+type GetInboxSettingResponseSettings struct {
+	AutoAssignRules []GetInboxSettingResponseSettingsAutoAssignRules `json:"autoAssignRules"`
+	// Hours waiting before the chip turns amber.
+	WarnHours float32 `json:"warnHours"`
+	// Hours waiting before the chip turns red.
+	BreachHours float32 `json:"breachHours"`
+}
+
+// NewGetInboxSettingResponseSettings instantiates a new GetInboxSettingResponseSettings object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetInboxSettingResponseSettings(autoAssignRules []GetInboxSettingResponseSettingsAutoAssignRules, warnHours float32, breachHours float32) *GetInboxSettingResponseSettings {
+	this := GetInboxSettingResponseSettings{}
+	this.AutoAssignRules = autoAssignRules
+	this.WarnHours = warnHours
+	this.BreachHours = breachHours
+	return &this
+}
+
+// NewGetInboxSettingResponseSettingsWithDefaults instantiates a new GetInboxSettingResponseSettings object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetInboxSettingResponseSettingsWithDefaults() *GetInboxSettingResponseSettings {
+	this := GetInboxSettingResponseSettings{}
+	return &this
+}
+
+// GetAutoAssignRules returns the AutoAssignRules field value
+func (o *GetInboxSettingResponseSettings) GetAutoAssignRules() []GetInboxSettingResponseSettingsAutoAssignRules {
+	if o == nil {
+		var ret []GetInboxSettingResponseSettingsAutoAssignRules
+		return ret
+	}
+
+	return o.AutoAssignRules
+}
+
+// GetAutoAssignRulesOk returns a tuple with the AutoAssignRules field value
+// and a boolean to check if the value has been set.
+func (o *GetInboxSettingResponseSettings) GetAutoAssignRulesOk() ([]GetInboxSettingResponseSettingsAutoAssignRules, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AutoAssignRules, true
+}
+
+// SetAutoAssignRules sets field value
+func (o *GetInboxSettingResponseSettings) SetAutoAssignRules(v []GetInboxSettingResponseSettingsAutoAssignRules) {
+	o.AutoAssignRules = v
+}
+
+// GetWarnHours returns the WarnHours field value
+func (o *GetInboxSettingResponseSettings) GetWarnHours() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.WarnHours
+}
+
+// GetWarnHoursOk returns a tuple with the WarnHours field value
+// and a boolean to check if the value has been set.
+func (o *GetInboxSettingResponseSettings) GetWarnHoursOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.WarnHours, true
+}
+
+// SetWarnHours sets field value
+func (o *GetInboxSettingResponseSettings) SetWarnHours(v float32) {
+	o.WarnHours = v
+}
+
+// GetBreachHours returns the BreachHours field value
+func (o *GetInboxSettingResponseSettings) GetBreachHours() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.BreachHours
+}
+
+// GetBreachHoursOk returns a tuple with the BreachHours field value
+// and a boolean to check if the value has been set.
+func (o *GetInboxSettingResponseSettings) GetBreachHoursOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BreachHours, true
+}
+
+// SetBreachHours sets field value
+func (o *GetInboxSettingResponseSettings) SetBreachHours(v float32) {
+	o.BreachHours = v
+}
+
+func (o GetInboxSettingResponseSettings) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["autoAssignRules"] = o.AutoAssignRules
+	}
+	if true {
+		toSerialize["warnHours"] = o.WarnHours
+	}
+	if true {
+		toSerialize["breachHours"] = o.BreachHours
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetInboxSettingResponseSettings struct {
+	value *GetInboxSettingResponseSettings
+	isSet bool
+}
+
+func (v NullableGetInboxSettingResponseSettings) Get() *GetInboxSettingResponseSettings {
+	return v.value
+}
+
+func (v *NullableGetInboxSettingResponseSettings) Set(val *GetInboxSettingResponseSettings) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetInboxSettingResponseSettings) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetInboxSettingResponseSettings) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetInboxSettingResponseSettings(val *GetInboxSettingResponseSettings) *NullableGetInboxSettingResponseSettings {
+	return &NullableGetInboxSettingResponseSettings{value: val, isSet: true}
+}
+
+func (v NullableGetInboxSettingResponseSettings) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetInboxSettingResponseSettings) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetInboxSettingResponseSettingsAutoAssignRules struct for GetInboxSettingResponseSettingsAutoAssignRules
+type GetInboxSettingResponseSettingsAutoAssignRules struct {
+	Id string `json:"id"`
+	// A marketplace id (`ebay`, `poshmark`, ...); null = any.
+	Platform NullableString `json:"platform,omitempty"`
+	// A conversation label; null = any.
+	Label NullableString `json:"label,omitempty"`
+	AssigneeUserId string `json:"assigneeUserId"`
+}
+
+// NewGetInboxSettingResponseSettingsAutoAssignRules instantiates a new GetInboxSettingResponseSettingsAutoAssignRules object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetInboxSettingResponseSettingsAutoAssignRules(id string, assigneeUserId string) *GetInboxSettingResponseSettingsAutoAssignRules {
+	this := GetInboxSettingResponseSettingsAutoAssignRules{}
+	this.Id = id
+	this.AssigneeUserId = assigneeUserId
+	return &this
+}
+
+// NewGetInboxSettingResponseSettingsAutoAssignRulesWithDefaults instantiates a new GetInboxSettingResponseSettingsAutoAssignRules object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetInboxSettingResponseSettingsAutoAssignRulesWithDefaults() *GetInboxSettingResponseSettingsAutoAssignRules {
+	this := GetInboxSettingResponseSettingsAutoAssignRules{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) SetId(v string) {
+	o.Id = v
+}
+
+// GetPlatform returns the Platform field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) GetPlatform() string {
+	if o == nil || o.Platform.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Platform.Get()
+}
+
+// GetPlatformOk returns a tuple with the Platform field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Platform.Get(), o.Platform.IsSet()
+}
+
+// HasPlatform returns a boolean if a field has been set.
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) HasPlatform() bool {
+	if o != nil && o.Platform.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatform gets a reference to the given NullableString and assigns it to the Platform field.
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) SetPlatform(v string) {
+	o.Platform.Set(&v)
+}
+// SetPlatformNil sets the value for Platform to be an explicit nil
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) SetPlatformNil() {
+	o.Platform.Set(nil)
+}
+
+// UnsetPlatform ensures that no value is present for Platform, not even an explicit nil
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) UnsetPlatform() {
+	o.Platform.Unset()
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) GetLabel() string {
+	if o == nil || o.Label.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label.Get()
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Label.Get(), o.Label.IsSet()
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) HasLabel() bool {
+	if o != nil && o.Label.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given NullableString and assigns it to the Label field.
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) SetLabel(v string) {
+	o.Label.Set(&v)
+}
+// SetLabelNil sets the value for Label to be an explicit nil
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) SetLabelNil() {
+	o.Label.Set(nil)
+}
+
+// UnsetLabel ensures that no value is present for Label, not even an explicit nil
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) UnsetLabel() {
+	o.Label.Unset()
+}
+
+// GetAssigneeUserId returns the AssigneeUserId field value
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) GetAssigneeUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AssigneeUserId
+}
+
+// GetAssigneeUserIdOk returns a tuple with the AssigneeUserId field value
+// and a boolean to check if the value has been set.
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) GetAssigneeUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AssigneeUserId, true
+}
+
+// SetAssigneeUserId sets field value
+func (o *GetInboxSettingResponseSettingsAutoAssignRules) SetAssigneeUserId(v string) {
+	o.AssigneeUserId = v
+}
+
+func (o GetInboxSettingResponseSettingsAutoAssignRules) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if o.Platform.IsSet() {
+		toSerialize["platform"] = o.Platform.Get()
+	}
+	if o.Label.IsSet() {
+		toSerialize["label"] = o.Label.Get()
+	}
+	if true {
+		toSerialize["assigneeUserId"] = o.AssigneeUserId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetInboxSettingResponseSettingsAutoAssignRules struct {
+	value *GetInboxSettingResponseSettingsAutoAssignRules
+	isSet bool
+}
+
+func (v NullableGetInboxSettingResponseSettingsAutoAssignRules) Get() *GetInboxSettingResponseSettingsAutoAssignRules {
+	return v.value
+}
+
+func (v *NullableGetInboxSettingResponseSettingsAutoAssignRules) Set(val *GetInboxSettingResponseSettingsAutoAssignRules) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetInboxSettingResponseSettingsAutoAssignRules) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetInboxSettingResponseSettingsAutoAssignRules) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetInboxSettingResponseSettingsAutoAssignRules(val *GetInboxSettingResponseSettingsAutoAssignRules) *NullableGetInboxSettingResponseSettingsAutoAssignRules {
+	return &NullableGetInboxSettingResponseSettingsAutoAssignRules{value: val, isSet: true}
+}
+
+func (v NullableGetInboxSettingResponseSettingsAutoAssignRules) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetInboxSettingResponseSettingsAutoAssignRules) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // ListInboxItem struct for ListInboxItem
 type ListInboxItem struct {
 	CanSendOffer bool `json:"canSendOffer"`
@@ -6352,6 +7686,7 @@ type ListInboxItem struct {
 	ListingId NullableString `json:"listingId,omitempty"`
 	PlatformListingId NullableString `json:"platformListingId,omitempty"`
 	BuyerUsername NullableString `json:"buyerUsername,omitempty"`
+	OrderId NullableString `json:"orderId,omitempty"`
 	PlatformConversationId string `json:"platformConversationId"`
 	BuyerPlatformId NullableString `json:"buyerPlatformId,omitempty"`
 	BuyerAvatarUrl NullableString `json:"buyerAvatarUrl,omitempty"`
@@ -6365,6 +7700,9 @@ type ListInboxItem struct {
 	LastMessageAt NullableTime `json:"lastMessageAt,omitempty"`
 	SupersededAt NullableTime `json:"supersededAt,omitempty"`
 	IsStarred bool `json:"isStarred"`
+	AssigneeUserId NullableString `json:"assigneeUserId,omitempty"`
+	SnoozedUntil NullableTime `json:"snoozedUntil,omitempty"`
+	FirstUnansweredAt NullableTime `json:"firstUnansweredAt,omitempty"`
 }
 
 // NewListInboxItem instantiates a new ListInboxItem object
@@ -6797,6 +8135,48 @@ func (o *ListInboxItem) SetBuyerUsernameNil() {
 // UnsetBuyerUsername ensures that no value is present for BuyerUsername, not even an explicit nil
 func (o *ListInboxItem) UnsetBuyerUsername() {
 	o.BuyerUsername.Unset()
+}
+
+// GetOrderId returns the OrderId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListInboxItem) GetOrderId() string {
+	if o == nil || o.OrderId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OrderId.Get()
+}
+
+// GetOrderIdOk returns a tuple with the OrderId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListInboxItem) GetOrderIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OrderId.Get(), o.OrderId.IsSet()
+}
+
+// HasOrderId returns a boolean if a field has been set.
+func (o *ListInboxItem) HasOrderId() bool {
+	if o != nil && o.OrderId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrderId gets a reference to the given NullableString and assigns it to the OrderId field.
+func (o *ListInboxItem) SetOrderId(v string) {
+	o.OrderId.Set(&v)
+}
+// SetOrderIdNil sets the value for OrderId to be an explicit nil
+func (o *ListInboxItem) SetOrderIdNil() {
+	o.OrderId.Set(nil)
+}
+
+// UnsetOrderId ensures that no value is present for OrderId, not even an explicit nil
+func (o *ListInboxItem) UnsetOrderId() {
+	o.OrderId.Unset()
 }
 
 // GetPlatformConversationId returns the PlatformConversationId field value
@@ -7255,6 +8635,132 @@ func (o *ListInboxItem) SetIsStarred(v bool) {
 	o.IsStarred = v
 }
 
+// GetAssigneeUserId returns the AssigneeUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListInboxItem) GetAssigneeUserId() string {
+	if o == nil || o.AssigneeUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AssigneeUserId.Get()
+}
+
+// GetAssigneeUserIdOk returns a tuple with the AssigneeUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListInboxItem) GetAssigneeUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AssigneeUserId.Get(), o.AssigneeUserId.IsSet()
+}
+
+// HasAssigneeUserId returns a boolean if a field has been set.
+func (o *ListInboxItem) HasAssigneeUserId() bool {
+	if o != nil && o.AssigneeUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAssigneeUserId gets a reference to the given NullableString and assigns it to the AssigneeUserId field.
+func (o *ListInboxItem) SetAssigneeUserId(v string) {
+	o.AssigneeUserId.Set(&v)
+}
+// SetAssigneeUserIdNil sets the value for AssigneeUserId to be an explicit nil
+func (o *ListInboxItem) SetAssigneeUserIdNil() {
+	o.AssigneeUserId.Set(nil)
+}
+
+// UnsetAssigneeUserId ensures that no value is present for AssigneeUserId, not even an explicit nil
+func (o *ListInboxItem) UnsetAssigneeUserId() {
+	o.AssigneeUserId.Unset()
+}
+
+// GetSnoozedUntil returns the SnoozedUntil field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListInboxItem) GetSnoozedUntil() time.Time {
+	if o == nil || o.SnoozedUntil.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.SnoozedUntil.Get()
+}
+
+// GetSnoozedUntilOk returns a tuple with the SnoozedUntil field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListInboxItem) GetSnoozedUntilOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SnoozedUntil.Get(), o.SnoozedUntil.IsSet()
+}
+
+// HasSnoozedUntil returns a boolean if a field has been set.
+func (o *ListInboxItem) HasSnoozedUntil() bool {
+	if o != nil && o.SnoozedUntil.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSnoozedUntil gets a reference to the given NullableTime and assigns it to the SnoozedUntil field.
+func (o *ListInboxItem) SetSnoozedUntil(v time.Time) {
+	o.SnoozedUntil.Set(&v)
+}
+// SetSnoozedUntilNil sets the value for SnoozedUntil to be an explicit nil
+func (o *ListInboxItem) SetSnoozedUntilNil() {
+	o.SnoozedUntil.Set(nil)
+}
+
+// UnsetSnoozedUntil ensures that no value is present for SnoozedUntil, not even an explicit nil
+func (o *ListInboxItem) UnsetSnoozedUntil() {
+	o.SnoozedUntil.Unset()
+}
+
+// GetFirstUnansweredAt returns the FirstUnansweredAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListInboxItem) GetFirstUnansweredAt() time.Time {
+	if o == nil || o.FirstUnansweredAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.FirstUnansweredAt.Get()
+}
+
+// GetFirstUnansweredAtOk returns a tuple with the FirstUnansweredAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListInboxItem) GetFirstUnansweredAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FirstUnansweredAt.Get(), o.FirstUnansweredAt.IsSet()
+}
+
+// HasFirstUnansweredAt returns a boolean if a field has been set.
+func (o *ListInboxItem) HasFirstUnansweredAt() bool {
+	if o != nil && o.FirstUnansweredAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFirstUnansweredAt gets a reference to the given NullableTime and assigns it to the FirstUnansweredAt field.
+func (o *ListInboxItem) SetFirstUnansweredAt(v time.Time) {
+	o.FirstUnansweredAt.Set(&v)
+}
+// SetFirstUnansweredAtNil sets the value for FirstUnansweredAt to be an explicit nil
+func (o *ListInboxItem) SetFirstUnansweredAtNil() {
+	o.FirstUnansweredAt.Set(nil)
+}
+
+// UnsetFirstUnansweredAt ensures that no value is present for FirstUnansweredAt, not even an explicit nil
+func (o *ListInboxItem) UnsetFirstUnansweredAt() {
+	o.FirstUnansweredAt.Unset()
+}
+
 func (o ListInboxItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -7296,6 +8802,9 @@ func (o ListInboxItem) MarshalJSON() ([]byte, error) {
 	if o.BuyerUsername.IsSet() {
 		toSerialize["buyerUsername"] = o.BuyerUsername.Get()
 	}
+	if o.OrderId.IsSet() {
+		toSerialize["orderId"] = o.OrderId.Get()
+	}
 	if true {
 		toSerialize["platformConversationId"] = o.PlatformConversationId
 	}
@@ -7334,6 +8843,15 @@ func (o ListInboxItem) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["isStarred"] = o.IsStarred
+	}
+	if o.AssigneeUserId.IsSet() {
+		toSerialize["assigneeUserId"] = o.AssigneeUserId.Get()
+	}
+	if o.SnoozedUntil.IsSet() {
+		toSerialize["snoozedUntil"] = o.SnoozedUntil.Get()
+	}
+	if o.FirstUnansweredAt.IsSet() {
+		toSerialize["firstUnansweredAt"] = o.FirstUnansweredAt.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -7768,6 +9286,10 @@ func (v *NullableUpdateInboxCannedResponseRequest) UnmarshalJSON(src []byte) err
 type UpdateInboxConversationRequest struct {
 	IsRead *bool `json:"isRead,omitempty"`
 	Status *string `json:"status,omitempty"`
+	// Assign to the owner or an active teammate; null = unassign (team permission inbox.assign).
+	AssigneeUserId NullableString `json:"assigneeUserId,omitempty"`
+	// Snooze until then (at most SNOOZE_MAX_DAYS ahead); null = bring it back now.
+	SnoozedUntil NullableString `json:"snoozedUntil,omitempty"`
 }
 
 // NewUpdateInboxConversationRequest instantiates a new UpdateInboxConversationRequest object
@@ -7851,6 +9373,90 @@ func (o *UpdateInboxConversationRequest) SetStatus(v string) {
 	o.Status = &v
 }
 
+// GetAssigneeUserId returns the AssigneeUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateInboxConversationRequest) GetAssigneeUserId() string {
+	if o == nil || o.AssigneeUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AssigneeUserId.Get()
+}
+
+// GetAssigneeUserIdOk returns a tuple with the AssigneeUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateInboxConversationRequest) GetAssigneeUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AssigneeUserId.Get(), o.AssigneeUserId.IsSet()
+}
+
+// HasAssigneeUserId returns a boolean if a field has been set.
+func (o *UpdateInboxConversationRequest) HasAssigneeUserId() bool {
+	if o != nil && o.AssigneeUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAssigneeUserId gets a reference to the given NullableString and assigns it to the AssigneeUserId field.
+func (o *UpdateInboxConversationRequest) SetAssigneeUserId(v string) {
+	o.AssigneeUserId.Set(&v)
+}
+// SetAssigneeUserIdNil sets the value for AssigneeUserId to be an explicit nil
+func (o *UpdateInboxConversationRequest) SetAssigneeUserIdNil() {
+	o.AssigneeUserId.Set(nil)
+}
+
+// UnsetAssigneeUserId ensures that no value is present for AssigneeUserId, not even an explicit nil
+func (o *UpdateInboxConversationRequest) UnsetAssigneeUserId() {
+	o.AssigneeUserId.Unset()
+}
+
+// GetSnoozedUntil returns the SnoozedUntil field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateInboxConversationRequest) GetSnoozedUntil() string {
+	if o == nil || o.SnoozedUntil.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SnoozedUntil.Get()
+}
+
+// GetSnoozedUntilOk returns a tuple with the SnoozedUntil field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateInboxConversationRequest) GetSnoozedUntilOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SnoozedUntil.Get(), o.SnoozedUntil.IsSet()
+}
+
+// HasSnoozedUntil returns a boolean if a field has been set.
+func (o *UpdateInboxConversationRequest) HasSnoozedUntil() bool {
+	if o != nil && o.SnoozedUntil.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSnoozedUntil gets a reference to the given NullableString and assigns it to the SnoozedUntil field.
+func (o *UpdateInboxConversationRequest) SetSnoozedUntil(v string) {
+	o.SnoozedUntil.Set(&v)
+}
+// SetSnoozedUntilNil sets the value for SnoozedUntil to be an explicit nil
+func (o *UpdateInboxConversationRequest) SetSnoozedUntilNil() {
+	o.SnoozedUntil.Set(nil)
+}
+
+// UnsetSnoozedUntil ensures that no value is present for SnoozedUntil, not even an explicit nil
+func (o *UpdateInboxConversationRequest) UnsetSnoozedUntil() {
+	o.SnoozedUntil.Unset()
+}
+
 func (o UpdateInboxConversationRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.IsRead != nil {
@@ -7858,6 +9464,12 @@ func (o UpdateInboxConversationRequest) MarshalJSON() ([]byte, error) {
 	}
 	if o.Status != nil {
 		toSerialize["status"] = o.Status
+	}
+	if o.AssigneeUserId.IsSet() {
+		toSerialize["assigneeUserId"] = o.AssigneeUserId.Get()
+	}
+	if o.SnoozedUntil.IsSet() {
+		toSerialize["snoozedUntil"] = o.SnoozedUntil.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -8003,6 +9615,7 @@ type UpdateInboxConversationResponseConversation struct {
 	ListingId NullableString `json:"listingId,omitempty"`
 	PlatformListingId NullableString `json:"platformListingId,omitempty"`
 	BuyerUsername NullableString `json:"buyerUsername,omitempty"`
+	OrderId NullableString `json:"orderId,omitempty"`
 	PlatformConversationId string `json:"platformConversationId"`
 	BuyerPlatformId NullableString `json:"buyerPlatformId,omitempty"`
 	BuyerAvatarUrl NullableString `json:"buyerAvatarUrl,omitempty"`
@@ -8017,6 +9630,9 @@ type UpdateInboxConversationResponseConversation struct {
 	LastMessageAt NullableTime `json:"lastMessageAt,omitempty"`
 	SupersededAt NullableTime `json:"supersededAt,omitempty"`
 	IsStarred bool `json:"isStarred"`
+	AssigneeUserId NullableString `json:"assigneeUserId,omitempty"`
+	SnoozedUntil NullableTime `json:"snoozedUntil,omitempty"`
+	FirstUnansweredAt NullableTime `json:"firstUnansweredAt,omitempty"`
 }
 
 // NewUpdateInboxConversationResponseConversation instantiates a new UpdateInboxConversationResponseConversation object
@@ -8424,6 +10040,48 @@ func (o *UpdateInboxConversationResponseConversation) SetBuyerUsernameNil() {
 // UnsetBuyerUsername ensures that no value is present for BuyerUsername, not even an explicit nil
 func (o *UpdateInboxConversationResponseConversation) UnsetBuyerUsername() {
 	o.BuyerUsername.Unset()
+}
+
+// GetOrderId returns the OrderId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateInboxConversationResponseConversation) GetOrderId() string {
+	if o == nil || o.OrderId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OrderId.Get()
+}
+
+// GetOrderIdOk returns a tuple with the OrderId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateInboxConversationResponseConversation) GetOrderIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OrderId.Get(), o.OrderId.IsSet()
+}
+
+// HasOrderId returns a boolean if a field has been set.
+func (o *UpdateInboxConversationResponseConversation) HasOrderId() bool {
+	if o != nil && o.OrderId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrderId gets a reference to the given NullableString and assigns it to the OrderId field.
+func (o *UpdateInboxConversationResponseConversation) SetOrderId(v string) {
+	o.OrderId.Set(&v)
+}
+// SetOrderIdNil sets the value for OrderId to be an explicit nil
+func (o *UpdateInboxConversationResponseConversation) SetOrderIdNil() {
+	o.OrderId.Set(nil)
+}
+
+// UnsetOrderId ensures that no value is present for OrderId, not even an explicit nil
+func (o *UpdateInboxConversationResponseConversation) UnsetOrderId() {
+	o.OrderId.Unset()
 }
 
 // GetPlatformConversationId returns the PlatformConversationId field value
@@ -8924,6 +10582,132 @@ func (o *UpdateInboxConversationResponseConversation) SetIsStarred(v bool) {
 	o.IsStarred = v
 }
 
+// GetAssigneeUserId returns the AssigneeUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateInboxConversationResponseConversation) GetAssigneeUserId() string {
+	if o == nil || o.AssigneeUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AssigneeUserId.Get()
+}
+
+// GetAssigneeUserIdOk returns a tuple with the AssigneeUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateInboxConversationResponseConversation) GetAssigneeUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AssigneeUserId.Get(), o.AssigneeUserId.IsSet()
+}
+
+// HasAssigneeUserId returns a boolean if a field has been set.
+func (o *UpdateInboxConversationResponseConversation) HasAssigneeUserId() bool {
+	if o != nil && o.AssigneeUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAssigneeUserId gets a reference to the given NullableString and assigns it to the AssigneeUserId field.
+func (o *UpdateInboxConversationResponseConversation) SetAssigneeUserId(v string) {
+	o.AssigneeUserId.Set(&v)
+}
+// SetAssigneeUserIdNil sets the value for AssigneeUserId to be an explicit nil
+func (o *UpdateInboxConversationResponseConversation) SetAssigneeUserIdNil() {
+	o.AssigneeUserId.Set(nil)
+}
+
+// UnsetAssigneeUserId ensures that no value is present for AssigneeUserId, not even an explicit nil
+func (o *UpdateInboxConversationResponseConversation) UnsetAssigneeUserId() {
+	o.AssigneeUserId.Unset()
+}
+
+// GetSnoozedUntil returns the SnoozedUntil field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateInboxConversationResponseConversation) GetSnoozedUntil() time.Time {
+	if o == nil || o.SnoozedUntil.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.SnoozedUntil.Get()
+}
+
+// GetSnoozedUntilOk returns a tuple with the SnoozedUntil field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateInboxConversationResponseConversation) GetSnoozedUntilOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SnoozedUntil.Get(), o.SnoozedUntil.IsSet()
+}
+
+// HasSnoozedUntil returns a boolean if a field has been set.
+func (o *UpdateInboxConversationResponseConversation) HasSnoozedUntil() bool {
+	if o != nil && o.SnoozedUntil.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSnoozedUntil gets a reference to the given NullableTime and assigns it to the SnoozedUntil field.
+func (o *UpdateInboxConversationResponseConversation) SetSnoozedUntil(v time.Time) {
+	o.SnoozedUntil.Set(&v)
+}
+// SetSnoozedUntilNil sets the value for SnoozedUntil to be an explicit nil
+func (o *UpdateInboxConversationResponseConversation) SetSnoozedUntilNil() {
+	o.SnoozedUntil.Set(nil)
+}
+
+// UnsetSnoozedUntil ensures that no value is present for SnoozedUntil, not even an explicit nil
+func (o *UpdateInboxConversationResponseConversation) UnsetSnoozedUntil() {
+	o.SnoozedUntil.Unset()
+}
+
+// GetFirstUnansweredAt returns the FirstUnansweredAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateInboxConversationResponseConversation) GetFirstUnansweredAt() time.Time {
+	if o == nil || o.FirstUnansweredAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.FirstUnansweredAt.Get()
+}
+
+// GetFirstUnansweredAtOk returns a tuple with the FirstUnansweredAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateInboxConversationResponseConversation) GetFirstUnansweredAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FirstUnansweredAt.Get(), o.FirstUnansweredAt.IsSet()
+}
+
+// HasFirstUnansweredAt returns a boolean if a field has been set.
+func (o *UpdateInboxConversationResponseConversation) HasFirstUnansweredAt() bool {
+	if o != nil && o.FirstUnansweredAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFirstUnansweredAt gets a reference to the given NullableTime and assigns it to the FirstUnansweredAt field.
+func (o *UpdateInboxConversationResponseConversation) SetFirstUnansweredAt(v time.Time) {
+	o.FirstUnansweredAt.Set(&v)
+}
+// SetFirstUnansweredAtNil sets the value for FirstUnansweredAt to be an explicit nil
+func (o *UpdateInboxConversationResponseConversation) SetFirstUnansweredAtNil() {
+	o.FirstUnansweredAt.Set(nil)
+}
+
+// UnsetFirstUnansweredAt ensures that no value is present for FirstUnansweredAt, not even an explicit nil
+func (o *UpdateInboxConversationResponseConversation) UnsetFirstUnansweredAt() {
+	o.FirstUnansweredAt.Unset()
+}
+
 func (o UpdateInboxConversationResponseConversation) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -8961,6 +10745,9 @@ func (o UpdateInboxConversationResponseConversation) MarshalJSON() ([]byte, erro
 	}
 	if o.BuyerUsername.IsSet() {
 		toSerialize["buyerUsername"] = o.BuyerUsername.Get()
+	}
+	if o.OrderId.IsSet() {
+		toSerialize["orderId"] = o.OrderId.Get()
 	}
 	if true {
 		toSerialize["platformConversationId"] = o.PlatformConversationId
@@ -9004,6 +10791,15 @@ func (o UpdateInboxConversationResponseConversation) MarshalJSON() ([]byte, erro
 	if true {
 		toSerialize["isStarred"] = o.IsStarred
 	}
+	if o.AssigneeUserId.IsSet() {
+		toSerialize["assigneeUserId"] = o.AssigneeUserId.Get()
+	}
+	if o.SnoozedUntil.IsSet() {
+		toSerialize["snoozedUntil"] = o.SnoozedUntil.Get()
+	}
+	if o.FirstUnansweredAt.IsSet() {
+		toSerialize["firstUnansweredAt"] = o.FirstUnansweredAt.Get()
+	}
 	return json.Marshal(toSerialize)
 }
 
@@ -9039,6 +10835,395 @@ func (v NullableUpdateInboxConversationResponseConversation) MarshalJSON() ([]by
 }
 
 func (v *NullableUpdateInboxConversationResponseConversation) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateInboxSettingRequest struct for UpdateInboxSettingRequest
+type UpdateInboxSettingRequest struct {
+	SlaWarnHours *float32 `json:"slaWarnHours,omitempty"`
+	SlaBreachHours *float32 `json:"slaBreachHours,omitempty"`
+	AutoAssignRules []UpdateInboxSettingRequestAutoAssignRules `json:"autoAssignRules,omitempty"`
+}
+
+// NewUpdateInboxSettingRequest instantiates a new UpdateInboxSettingRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateInboxSettingRequest() *UpdateInboxSettingRequest {
+	this := UpdateInboxSettingRequest{}
+	return &this
+}
+
+// NewUpdateInboxSettingRequestWithDefaults instantiates a new UpdateInboxSettingRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateInboxSettingRequestWithDefaults() *UpdateInboxSettingRequest {
+	this := UpdateInboxSettingRequest{}
+	return &this
+}
+
+// GetSlaWarnHours returns the SlaWarnHours field value if set, zero value otherwise.
+func (o *UpdateInboxSettingRequest) GetSlaWarnHours() float32 {
+	if o == nil || o.SlaWarnHours == nil {
+		var ret float32
+		return ret
+	}
+	return *o.SlaWarnHours
+}
+
+// GetSlaWarnHoursOk returns a tuple with the SlaWarnHours field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateInboxSettingRequest) GetSlaWarnHoursOk() (*float32, bool) {
+	if o == nil || o.SlaWarnHours == nil {
+		return nil, false
+	}
+	return o.SlaWarnHours, true
+}
+
+// HasSlaWarnHours returns a boolean if a field has been set.
+func (o *UpdateInboxSettingRequest) HasSlaWarnHours() bool {
+	if o != nil && o.SlaWarnHours != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSlaWarnHours gets a reference to the given float32 and assigns it to the SlaWarnHours field.
+func (o *UpdateInboxSettingRequest) SetSlaWarnHours(v float32) {
+	o.SlaWarnHours = &v
+}
+
+// GetSlaBreachHours returns the SlaBreachHours field value if set, zero value otherwise.
+func (o *UpdateInboxSettingRequest) GetSlaBreachHours() float32 {
+	if o == nil || o.SlaBreachHours == nil {
+		var ret float32
+		return ret
+	}
+	return *o.SlaBreachHours
+}
+
+// GetSlaBreachHoursOk returns a tuple with the SlaBreachHours field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateInboxSettingRequest) GetSlaBreachHoursOk() (*float32, bool) {
+	if o == nil || o.SlaBreachHours == nil {
+		return nil, false
+	}
+	return o.SlaBreachHours, true
+}
+
+// HasSlaBreachHours returns a boolean if a field has been set.
+func (o *UpdateInboxSettingRequest) HasSlaBreachHours() bool {
+	if o != nil && o.SlaBreachHours != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSlaBreachHours gets a reference to the given float32 and assigns it to the SlaBreachHours field.
+func (o *UpdateInboxSettingRequest) SetSlaBreachHours(v float32) {
+	o.SlaBreachHours = &v
+}
+
+// GetAutoAssignRules returns the AutoAssignRules field value if set, zero value otherwise.
+func (o *UpdateInboxSettingRequest) GetAutoAssignRules() []UpdateInboxSettingRequestAutoAssignRules {
+	if o == nil || o.AutoAssignRules == nil {
+		var ret []UpdateInboxSettingRequestAutoAssignRules
+		return ret
+	}
+	return o.AutoAssignRules
+}
+
+// GetAutoAssignRulesOk returns a tuple with the AutoAssignRules field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateInboxSettingRequest) GetAutoAssignRulesOk() ([]UpdateInboxSettingRequestAutoAssignRules, bool) {
+	if o == nil || o.AutoAssignRules == nil {
+		return nil, false
+	}
+	return o.AutoAssignRules, true
+}
+
+// HasAutoAssignRules returns a boolean if a field has been set.
+func (o *UpdateInboxSettingRequest) HasAutoAssignRules() bool {
+	if o != nil && o.AutoAssignRules != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoAssignRules gets a reference to the given []UpdateInboxSettingRequestAutoAssignRules and assigns it to the AutoAssignRules field.
+func (o *UpdateInboxSettingRequest) SetAutoAssignRules(v []UpdateInboxSettingRequestAutoAssignRules) {
+	o.AutoAssignRules = v
+}
+
+func (o UpdateInboxSettingRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.SlaWarnHours != nil {
+		toSerialize["slaWarnHours"] = o.SlaWarnHours
+	}
+	if o.SlaBreachHours != nil {
+		toSerialize["slaBreachHours"] = o.SlaBreachHours
+	}
+	if o.AutoAssignRules != nil {
+		toSerialize["autoAssignRules"] = o.AutoAssignRules
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateInboxSettingRequest struct {
+	value *UpdateInboxSettingRequest
+	isSet bool
+}
+
+func (v NullableUpdateInboxSettingRequest) Get() *UpdateInboxSettingRequest {
+	return v.value
+}
+
+func (v *NullableUpdateInboxSettingRequest) Set(val *UpdateInboxSettingRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateInboxSettingRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateInboxSettingRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateInboxSettingRequest(val *UpdateInboxSettingRequest) *NullableUpdateInboxSettingRequest {
+	return &NullableUpdateInboxSettingRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateInboxSettingRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateInboxSettingRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateInboxSettingRequestAutoAssignRules struct for UpdateInboxSettingRequestAutoAssignRules
+type UpdateInboxSettingRequestAutoAssignRules struct {
+	AssigneeUserId string `json:"assigneeUserId"`
+	Id *string `json:"id,omitempty"`
+	Platform NullableString `json:"platform,omitempty"`
+	Label NullableString `json:"label,omitempty"`
+}
+
+// NewUpdateInboxSettingRequestAutoAssignRules instantiates a new UpdateInboxSettingRequestAutoAssignRules object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateInboxSettingRequestAutoAssignRules(assigneeUserId string) *UpdateInboxSettingRequestAutoAssignRules {
+	this := UpdateInboxSettingRequestAutoAssignRules{}
+	this.AssigneeUserId = assigneeUserId
+	return &this
+}
+
+// NewUpdateInboxSettingRequestAutoAssignRulesWithDefaults instantiates a new UpdateInboxSettingRequestAutoAssignRules object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateInboxSettingRequestAutoAssignRulesWithDefaults() *UpdateInboxSettingRequestAutoAssignRules {
+	this := UpdateInboxSettingRequestAutoAssignRules{}
+	return &this
+}
+
+// GetAssigneeUserId returns the AssigneeUserId field value
+func (o *UpdateInboxSettingRequestAutoAssignRules) GetAssigneeUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AssigneeUserId
+}
+
+// GetAssigneeUserIdOk returns a tuple with the AssigneeUserId field value
+// and a boolean to check if the value has been set.
+func (o *UpdateInboxSettingRequestAutoAssignRules) GetAssigneeUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AssigneeUserId, true
+}
+
+// SetAssigneeUserId sets field value
+func (o *UpdateInboxSettingRequestAutoAssignRules) SetAssigneeUserId(v string) {
+	o.AssigneeUserId = v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *UpdateInboxSettingRequestAutoAssignRules) GetId() string {
+	if o == nil || o.Id == nil {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateInboxSettingRequestAutoAssignRules) GetIdOk() (*string, bool) {
+	if o == nil || o.Id == nil {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *UpdateInboxSettingRequestAutoAssignRules) HasId() bool {
+	if o != nil && o.Id != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *UpdateInboxSettingRequestAutoAssignRules) SetId(v string) {
+	o.Id = &v
+}
+
+// GetPlatform returns the Platform field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateInboxSettingRequestAutoAssignRules) GetPlatform() string {
+	if o == nil || o.Platform.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Platform.Get()
+}
+
+// GetPlatformOk returns a tuple with the Platform field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateInboxSettingRequestAutoAssignRules) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Platform.Get(), o.Platform.IsSet()
+}
+
+// HasPlatform returns a boolean if a field has been set.
+func (o *UpdateInboxSettingRequestAutoAssignRules) HasPlatform() bool {
+	if o != nil && o.Platform.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatform gets a reference to the given NullableString and assigns it to the Platform field.
+func (o *UpdateInboxSettingRequestAutoAssignRules) SetPlatform(v string) {
+	o.Platform.Set(&v)
+}
+// SetPlatformNil sets the value for Platform to be an explicit nil
+func (o *UpdateInboxSettingRequestAutoAssignRules) SetPlatformNil() {
+	o.Platform.Set(nil)
+}
+
+// UnsetPlatform ensures that no value is present for Platform, not even an explicit nil
+func (o *UpdateInboxSettingRequestAutoAssignRules) UnsetPlatform() {
+	o.Platform.Unset()
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateInboxSettingRequestAutoAssignRules) GetLabel() string {
+	if o == nil || o.Label.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label.Get()
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateInboxSettingRequestAutoAssignRules) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Label.Get(), o.Label.IsSet()
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *UpdateInboxSettingRequestAutoAssignRules) HasLabel() bool {
+	if o != nil && o.Label.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given NullableString and assigns it to the Label field.
+func (o *UpdateInboxSettingRequestAutoAssignRules) SetLabel(v string) {
+	o.Label.Set(&v)
+}
+// SetLabelNil sets the value for Label to be an explicit nil
+func (o *UpdateInboxSettingRequestAutoAssignRules) SetLabelNil() {
+	o.Label.Set(nil)
+}
+
+// UnsetLabel ensures that no value is present for Label, not even an explicit nil
+func (o *UpdateInboxSettingRequestAutoAssignRules) UnsetLabel() {
+	o.Label.Unset()
+}
+
+func (o UpdateInboxSettingRequestAutoAssignRules) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["assigneeUserId"] = o.AssigneeUserId
+	}
+	if o.Id != nil {
+		toSerialize["id"] = o.Id
+	}
+	if o.Platform.IsSet() {
+		toSerialize["platform"] = o.Platform.Get()
+	}
+	if o.Label.IsSet() {
+		toSerialize["label"] = o.Label.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateInboxSettingRequestAutoAssignRules struct {
+	value *UpdateInboxSettingRequestAutoAssignRules
+	isSet bool
+}
+
+func (v NullableUpdateInboxSettingRequestAutoAssignRules) Get() *UpdateInboxSettingRequestAutoAssignRules {
+	return v.value
+}
+
+func (v *NullableUpdateInboxSettingRequestAutoAssignRules) Set(val *UpdateInboxSettingRequestAutoAssignRules) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateInboxSettingRequestAutoAssignRules) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateInboxSettingRequestAutoAssignRules) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateInboxSettingRequestAutoAssignRules(val *UpdateInboxSettingRequestAutoAssignRules) *NullableUpdateInboxSettingRequestAutoAssignRules {
+	return &NullableUpdateInboxSettingRequestAutoAssignRules{value: val, isSet: true}
+}
+
+func (v NullableUpdateInboxSettingRequestAutoAssignRules) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateInboxSettingRequestAutoAssignRules) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -239,6 +239,10 @@ type CreateBrandingDropPublishResponseData struct {
 	LinkedGroupBuy NullableListBrandingDropsItemLinkedGroupBuy `json:"linkedGroupBuy,omitempty"`
 	// E5: the drop's Crossly listings with their stock now; only set by getSellerDrop.
 	RestockListings []ListBrandingDropsItemRestockListings `json:"restockListings,omitempty"`
+	// Drop everywhere: the other marketplaces the drop releases on (config.release.platforms).
+	ReleasePlatforms []string `json:"releasePlatforms"`
+	// Drop everywhere: each marketplace's release state from the publish results; only set by getSellerDrop.
+	Releases []ListBrandingDropsItemReleases `json:"releases,omitempty"`
 	CreatedAt string `json:"createdAt"`
 	UpdatedAt string `json:"updatedAt"`
 }
@@ -247,7 +251,7 @@ type CreateBrandingDropPublishResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateBrandingDropPublishResponseData(id string, name string, status string, phase string, format string, placements []string, dropAt string, config CreateBrandingDropPublishResponseDataConfig, waves []ListBrandingDropsItemWaves, counts ListBrandingDropsItemCounts, href string, createdAt string, updatedAt string) *CreateBrandingDropPublishResponseData {
+func NewCreateBrandingDropPublishResponseData(id string, name string, status string, phase string, format string, placements []string, dropAt string, config CreateBrandingDropPublishResponseDataConfig, waves []ListBrandingDropsItemWaves, counts ListBrandingDropsItemCounts, href string, releasePlatforms []string, createdAt string, updatedAt string) *CreateBrandingDropPublishResponseData {
 	this := CreateBrandingDropPublishResponseData{}
 	this.Id = id
 	this.Name = name
@@ -260,6 +264,7 @@ func NewCreateBrandingDropPublishResponseData(id string, name string, status str
 	this.Waves = waves
 	this.Counts = counts
 	this.Href = href
+	this.ReleasePlatforms = releasePlatforms
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	return &this
@@ -1284,6 +1289,63 @@ func (o *CreateBrandingDropPublishResponseData) SetRestockListings(v []ListBrand
 	o.RestockListings = v
 }
 
+// GetReleasePlatforms returns the ReleasePlatforms field value
+func (o *CreateBrandingDropPublishResponseData) GetReleasePlatforms() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.ReleasePlatforms
+}
+
+// GetReleasePlatformsOk returns a tuple with the ReleasePlatforms field value
+// and a boolean to check if the value has been set.
+func (o *CreateBrandingDropPublishResponseData) GetReleasePlatformsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ReleasePlatforms, true
+}
+
+// SetReleasePlatforms sets field value
+func (o *CreateBrandingDropPublishResponseData) SetReleasePlatforms(v []string) {
+	o.ReleasePlatforms = v
+}
+
+// GetReleases returns the Releases field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBrandingDropPublishResponseData) GetReleases() []ListBrandingDropsItemReleases {
+	if o == nil  {
+		var ret []ListBrandingDropsItemReleases
+		return ret
+	}
+	return o.Releases
+}
+
+// GetReleasesOk returns a tuple with the Releases field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBrandingDropPublishResponseData) GetReleasesOk() ([]ListBrandingDropsItemReleases, bool) {
+	if o == nil || o.Releases == nil {
+		return nil, false
+	}
+	return o.Releases, true
+}
+
+// HasReleases returns a boolean if a field has been set.
+func (o *CreateBrandingDropPublishResponseData) HasReleases() bool {
+	if o != nil && o.Releases != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReleases gets a reference to the given []ListBrandingDropsItemReleases and assigns it to the Releases field.
+func (o *CreateBrandingDropPublishResponseData) SetReleases(v []ListBrandingDropsItemReleases) {
+	o.Releases = v
+}
+
 // GetCreatedAt returns the CreatedAt field value
 func (o *CreateBrandingDropPublishResponseData) GetCreatedAt() string {
 	if o == nil {
@@ -1422,6 +1484,12 @@ func (o CreateBrandingDropPublishResponseData) MarshalJSON() ([]byte, error) {
 		toSerialize["restockListings"] = o.RestockListings
 	}
 	if true {
+		toSerialize["releasePlatforms"] = o.ReleasePlatforms
+	}
+	if o.Releases != nil {
+		toSerialize["releases"] = o.Releases
+	}
+	if true {
 		toSerialize["createdAt"] = o.CreatedAt
 	}
 	if true {
@@ -1478,6 +1546,7 @@ type CreateBrandingDropPublishResponseDataConfig struct {
 	Promotion CreateBrandingDropPublishResponseDataConfigPromotion `json:"promotion"`
 	Fulfilment CreateBrandingDropPublishResponseDataConfigFulfilment `json:"fulfilment"`
 	After ListBrandingDropsItemConfigAfter `json:"after"`
+	Release ListBrandingDropsItemConfigRelease `json:"release"`
 	World NullableCreateBrandingDropPublishResponseDataConfigWorld `json:"world,omitempty"`
 }
 
@@ -1485,7 +1554,7 @@ type CreateBrandingDropPublishResponseDataConfig struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateBrandingDropPublishResponseDataConfig(what CreateBrandingDropPublishResponseDataConfigWhat, where ListBrandingDropsItemConfigWhere, format CreateBrandingDropPublishResponseDataConfigFormat, access CreateBrandingDropPublishResponseDataConfigAccess, limits CreateBrandingDropPublishResponseDataConfigLimits, pricing ListBrandingDropsItemConfigPricing, schedule ListBrandingDropsItemConfigSchedule, promotion CreateBrandingDropPublishResponseDataConfigPromotion, fulfilment CreateBrandingDropPublishResponseDataConfigFulfilment, after ListBrandingDropsItemConfigAfter) *CreateBrandingDropPublishResponseDataConfig {
+func NewCreateBrandingDropPublishResponseDataConfig(what CreateBrandingDropPublishResponseDataConfigWhat, where ListBrandingDropsItemConfigWhere, format CreateBrandingDropPublishResponseDataConfigFormat, access CreateBrandingDropPublishResponseDataConfigAccess, limits CreateBrandingDropPublishResponseDataConfigLimits, pricing ListBrandingDropsItemConfigPricing, schedule ListBrandingDropsItemConfigSchedule, promotion CreateBrandingDropPublishResponseDataConfigPromotion, fulfilment CreateBrandingDropPublishResponseDataConfigFulfilment, after ListBrandingDropsItemConfigAfter, release ListBrandingDropsItemConfigRelease) *CreateBrandingDropPublishResponseDataConfig {
 	this := CreateBrandingDropPublishResponseDataConfig{}
 	this.What = what
 	this.Where = where
@@ -1497,6 +1566,7 @@ func NewCreateBrandingDropPublishResponseDataConfig(what CreateBrandingDropPubli
 	this.Promotion = promotion
 	this.Fulfilment = fulfilment
 	this.After = after
+	this.Release = release
 	return &this
 }
 
@@ -1748,6 +1818,30 @@ func (o *CreateBrandingDropPublishResponseDataConfig) SetAfter(v ListBrandingDro
 	o.After = v
 }
 
+// GetRelease returns the Release field value
+func (o *CreateBrandingDropPublishResponseDataConfig) GetRelease() ListBrandingDropsItemConfigRelease {
+	if o == nil {
+		var ret ListBrandingDropsItemConfigRelease
+		return ret
+	}
+
+	return o.Release
+}
+
+// GetReleaseOk returns a tuple with the Release field value
+// and a boolean to check if the value has been set.
+func (o *CreateBrandingDropPublishResponseDataConfig) GetReleaseOk() (*ListBrandingDropsItemConfigRelease, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Release, true
+}
+
+// SetRelease sets field value
+func (o *CreateBrandingDropPublishResponseDataConfig) SetRelease(v ListBrandingDropsItemConfigRelease) {
+	o.Release = v
+}
+
 // GetWorld returns the World field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateBrandingDropPublishResponseDataConfig) GetWorld() CreateBrandingDropPublishResponseDataConfigWorld {
 	if o == nil || o.World.Get() == nil {
@@ -1821,6 +1915,9 @@ func (o CreateBrandingDropPublishResponseDataConfig) MarshalJSON() ([]byte, erro
 	}
 	if true {
 		toSerialize["after"] = o.After
+	}
+	if true {
+		toSerialize["release"] = o.Release
 	}
 	if o.World.IsSet() {
 		toSerialize["world"] = o.World.Get()
@@ -4140,6 +4237,217 @@ func (v *NullableCreateBrandingDropPublishResponseDataConfigWorld) UnmarshalJSON
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateBrandingDropReleaseRetryResponse struct for CreateBrandingDropReleaseRetryResponse
+type CreateBrandingDropReleaseRetryResponse struct {
+	Data CreateBrandingDropReleaseRetryResponseData `json:"data"`
+}
+
+// NewCreateBrandingDropReleaseRetryResponse instantiates a new CreateBrandingDropReleaseRetryResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBrandingDropReleaseRetryResponse(data CreateBrandingDropReleaseRetryResponseData) *CreateBrandingDropReleaseRetryResponse {
+	this := CreateBrandingDropReleaseRetryResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateBrandingDropReleaseRetryResponseWithDefaults instantiates a new CreateBrandingDropReleaseRetryResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBrandingDropReleaseRetryResponseWithDefaults() *CreateBrandingDropReleaseRetryResponse {
+	this := CreateBrandingDropReleaseRetryResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateBrandingDropReleaseRetryResponse) GetData() CreateBrandingDropReleaseRetryResponseData {
+	if o == nil {
+		var ret CreateBrandingDropReleaseRetryResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateBrandingDropReleaseRetryResponse) GetDataOk() (*CreateBrandingDropReleaseRetryResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateBrandingDropReleaseRetryResponse) SetData(v CreateBrandingDropReleaseRetryResponseData) {
+	o.Data = v
+}
+
+func (o CreateBrandingDropReleaseRetryResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBrandingDropReleaseRetryResponse struct {
+	value *CreateBrandingDropReleaseRetryResponse
+	isSet bool
+}
+
+func (v NullableCreateBrandingDropReleaseRetryResponse) Get() *CreateBrandingDropReleaseRetryResponse {
+	return v.value
+}
+
+func (v *NullableCreateBrandingDropReleaseRetryResponse) Set(val *CreateBrandingDropReleaseRetryResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBrandingDropReleaseRetryResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBrandingDropReleaseRetryResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBrandingDropReleaseRetryResponse(val *CreateBrandingDropReleaseRetryResponse) *NullableCreateBrandingDropReleaseRetryResponse {
+	return &NullableCreateBrandingDropReleaseRetryResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateBrandingDropReleaseRetryResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBrandingDropReleaseRetryResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBrandingDropReleaseRetryResponseData struct for CreateBrandingDropReleaseRetryResponseData
+type CreateBrandingDropReleaseRetryResponseData struct {
+	Sent float32 `json:"sent"`
+	Drop CreateBrandingDropResponseDataDrop `json:"drop"`
+}
+
+// NewCreateBrandingDropReleaseRetryResponseData instantiates a new CreateBrandingDropReleaseRetryResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBrandingDropReleaseRetryResponseData(sent float32, drop CreateBrandingDropResponseDataDrop) *CreateBrandingDropReleaseRetryResponseData {
+	this := CreateBrandingDropReleaseRetryResponseData{}
+	this.Sent = sent
+	this.Drop = drop
+	return &this
+}
+
+// NewCreateBrandingDropReleaseRetryResponseDataWithDefaults instantiates a new CreateBrandingDropReleaseRetryResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBrandingDropReleaseRetryResponseDataWithDefaults() *CreateBrandingDropReleaseRetryResponseData {
+	this := CreateBrandingDropReleaseRetryResponseData{}
+	return &this
+}
+
+// GetSent returns the Sent field value
+func (o *CreateBrandingDropReleaseRetryResponseData) GetSent() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Sent
+}
+
+// GetSentOk returns a tuple with the Sent field value
+// and a boolean to check if the value has been set.
+func (o *CreateBrandingDropReleaseRetryResponseData) GetSentOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Sent, true
+}
+
+// SetSent sets field value
+func (o *CreateBrandingDropReleaseRetryResponseData) SetSent(v float32) {
+	o.Sent = v
+}
+
+// GetDrop returns the Drop field value
+func (o *CreateBrandingDropReleaseRetryResponseData) GetDrop() CreateBrandingDropResponseDataDrop {
+	if o == nil {
+		var ret CreateBrandingDropResponseDataDrop
+		return ret
+	}
+
+	return o.Drop
+}
+
+// GetDropOk returns a tuple with the Drop field value
+// and a boolean to check if the value has been set.
+func (o *CreateBrandingDropReleaseRetryResponseData) GetDropOk() (*CreateBrandingDropResponseDataDrop, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Drop, true
+}
+
+// SetDrop sets field value
+func (o *CreateBrandingDropReleaseRetryResponseData) SetDrop(v CreateBrandingDropResponseDataDrop) {
+	o.Drop = v
+}
+
+func (o CreateBrandingDropReleaseRetryResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["sent"] = o.Sent
+	}
+	if true {
+		toSerialize["drop"] = o.Drop
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBrandingDropReleaseRetryResponseData struct {
+	value *CreateBrandingDropReleaseRetryResponseData
+	isSet bool
+}
+
+func (v NullableCreateBrandingDropReleaseRetryResponseData) Get() *CreateBrandingDropReleaseRetryResponseData {
+	return v.value
+}
+
+func (v *NullableCreateBrandingDropReleaseRetryResponseData) Set(val *CreateBrandingDropReleaseRetryResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBrandingDropReleaseRetryResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBrandingDropReleaseRetryResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBrandingDropReleaseRetryResponseData(val *CreateBrandingDropReleaseRetryResponseData) *NullableCreateBrandingDropReleaseRetryResponseData {
+	return &NullableCreateBrandingDropReleaseRetryResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateBrandingDropReleaseRetryResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBrandingDropReleaseRetryResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBrandingDropRequest struct for CreateBrandingDropRequest
 type CreateBrandingDropRequest struct {
 	Name string `json:"name"`
@@ -4597,6 +4905,10 @@ type CreateBrandingDropResponseDataDrop struct {
 	LinkedGroupBuy NullableListBrandingDropsItemLinkedGroupBuy `json:"linkedGroupBuy,omitempty"`
 	// E5: the drop's Crossly listings with their stock now; only set by getSellerDrop.
 	RestockListings []map[string]interface{} `json:"restockListings,omitempty"`
+	// Drop everywhere: the other marketplaces the drop releases on (config.release.platforms).
+	ReleasePlatforms []string `json:"releasePlatforms"`
+	// Drop everywhere: each marketplace's release state from the publish results; only set by getSellerDrop.
+	Releases []map[string]interface{} `json:"releases,omitempty"`
 	CreatedAt string `json:"createdAt"`
 	UpdatedAt string `json:"updatedAt"`
 }
@@ -4605,7 +4917,7 @@ type CreateBrandingDropResponseDataDrop struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateBrandingDropResponseDataDrop(id string, name string, status string, phase string, format string, placements []string, dropAt string, config CreateBrandingDropResponseDataDropConfig, waves []map[string]interface{}, counts ListBrandingDropsItemCounts, href string, createdAt string, updatedAt string) *CreateBrandingDropResponseDataDrop {
+func NewCreateBrandingDropResponseDataDrop(id string, name string, status string, phase string, format string, placements []string, dropAt string, config CreateBrandingDropResponseDataDropConfig, waves []map[string]interface{}, counts ListBrandingDropsItemCounts, href string, releasePlatforms []string, createdAt string, updatedAt string) *CreateBrandingDropResponseDataDrop {
 	this := CreateBrandingDropResponseDataDrop{}
 	this.Id = id
 	this.Name = name
@@ -4618,6 +4930,7 @@ func NewCreateBrandingDropResponseDataDrop(id string, name string, status string
 	this.Waves = waves
 	this.Counts = counts
 	this.Href = href
+	this.ReleasePlatforms = releasePlatforms
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	return &this
@@ -5642,6 +5955,63 @@ func (o *CreateBrandingDropResponseDataDrop) SetRestockListings(v []map[string]i
 	o.RestockListings = v
 }
 
+// GetReleasePlatforms returns the ReleasePlatforms field value
+func (o *CreateBrandingDropResponseDataDrop) GetReleasePlatforms() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.ReleasePlatforms
+}
+
+// GetReleasePlatformsOk returns a tuple with the ReleasePlatforms field value
+// and a boolean to check if the value has been set.
+func (o *CreateBrandingDropResponseDataDrop) GetReleasePlatformsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ReleasePlatforms, true
+}
+
+// SetReleasePlatforms sets field value
+func (o *CreateBrandingDropResponseDataDrop) SetReleasePlatforms(v []string) {
+	o.ReleasePlatforms = v
+}
+
+// GetReleases returns the Releases field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBrandingDropResponseDataDrop) GetReleases() []map[string]interface{} {
+	if o == nil  {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Releases
+}
+
+// GetReleasesOk returns a tuple with the Releases field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBrandingDropResponseDataDrop) GetReleasesOk() ([]map[string]interface{}, bool) {
+	if o == nil || o.Releases == nil {
+		return nil, false
+	}
+	return o.Releases, true
+}
+
+// HasReleases returns a boolean if a field has been set.
+func (o *CreateBrandingDropResponseDataDrop) HasReleases() bool {
+	if o != nil && o.Releases != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReleases gets a reference to the given []map[string]interface{} and assigns it to the Releases field.
+func (o *CreateBrandingDropResponseDataDrop) SetReleases(v []map[string]interface{}) {
+	o.Releases = v
+}
+
 // GetCreatedAt returns the CreatedAt field value
 func (o *CreateBrandingDropResponseDataDrop) GetCreatedAt() string {
 	if o == nil {
@@ -5780,6 +6150,12 @@ func (o CreateBrandingDropResponseDataDrop) MarshalJSON() ([]byte, error) {
 		toSerialize["restockListings"] = o.RestockListings
 	}
 	if true {
+		toSerialize["releasePlatforms"] = o.ReleasePlatforms
+	}
+	if o.Releases != nil {
+		toSerialize["releases"] = o.Releases
+	}
+	if true {
 		toSerialize["createdAt"] = o.CreatedAt
 	}
 	if true {
@@ -5836,6 +6212,8 @@ type CreateBrandingDropResponseDataDropConfig struct {
 	Promotion map[string]interface{} `json:"promotion"`
 	Fulfilment map[string]interface{} `json:"fulfilment"`
 	After map[string]interface{} `json:"after"`
+	// Drop everywhere: the other marketplaces it releases on (shared branding/drop-release.ts).
+	Release map[string]interface{} `json:"release"`
 	World map[string]interface{} `json:"world,omitempty"`
 }
 
@@ -5843,7 +6221,7 @@ type CreateBrandingDropResponseDataDropConfig struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateBrandingDropResponseDataDropConfig(what map[string]interface{}, where map[string]interface{}, format map[string]interface{}, access map[string]interface{}, limits map[string]interface{}, pricing map[string]interface{}, schedule map[string]interface{}, promotion map[string]interface{}, fulfilment map[string]interface{}, after map[string]interface{}) *CreateBrandingDropResponseDataDropConfig {
+func NewCreateBrandingDropResponseDataDropConfig(what map[string]interface{}, where map[string]interface{}, format map[string]interface{}, access map[string]interface{}, limits map[string]interface{}, pricing map[string]interface{}, schedule map[string]interface{}, promotion map[string]interface{}, fulfilment map[string]interface{}, after map[string]interface{}, release map[string]interface{}) *CreateBrandingDropResponseDataDropConfig {
 	this := CreateBrandingDropResponseDataDropConfig{}
 	this.What = what
 	this.Where = where
@@ -5855,6 +6233,7 @@ func NewCreateBrandingDropResponseDataDropConfig(what map[string]interface{}, wh
 	this.Promotion = promotion
 	this.Fulfilment = fulfilment
 	this.After = after
+	this.Release = release
 	return &this
 }
 
@@ -6106,6 +6485,30 @@ func (o *CreateBrandingDropResponseDataDropConfig) SetAfter(v map[string]interfa
 	o.After = v
 }
 
+// GetRelease returns the Release field value
+func (o *CreateBrandingDropResponseDataDropConfig) GetRelease() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Release
+}
+
+// GetReleaseOk returns a tuple with the Release field value
+// and a boolean to check if the value has been set.
+func (o *CreateBrandingDropResponseDataDropConfig) GetReleaseOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Release, true
+}
+
+// SetRelease sets field value
+func (o *CreateBrandingDropResponseDataDropConfig) SetRelease(v map[string]interface{}) {
+	o.Release = v
+}
+
 // GetWorld returns the World field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateBrandingDropResponseDataDropConfig) GetWorld() map[string]interface{} {
 	if o == nil  {
@@ -6170,6 +6573,9 @@ func (o CreateBrandingDropResponseDataDropConfig) MarshalJSON() ([]byte, error) 
 	}
 	if true {
 		toSerialize["after"] = o.After
+	}
+	if true {
+		toSerialize["release"] = o.Release
 	}
 	if o.World != nil {
 		toSerialize["world"] = o.World
@@ -7220,22 +7626,22 @@ type CreateBrandingEventCancelResponseData struct {
 	Slug string `json:"slug"`
 	StorefrontId NullableString `json:"storefrontId,omitempty"`
 	Kind string `json:"kind"`
+	Capacity NullableFloat32 `json:"capacity,omitempty"`
 	Title string `json:"title"`
 	EndsAt NullableTime `json:"endsAt,omitempty"`
 	CancelledAt NullableTime `json:"cancelledAt,omitempty"`
-	Config map[string]interface{} `json:"config"`
 	SellerUserId string `json:"sellerUserId"`
+	SeriesId NullableString `json:"seriesId,omitempty"`
+	Config map[string]interface{} `json:"config"`
 	CoverImageUrl NullableString `json:"coverImageUrl,omitempty"`
 	ViewCount float32 `json:"viewCount"`
 	StartsAt time.Time `json:"startsAt"`
+	ListingIds []string `json:"listingIds"`
 	LiveStreamId NullableString `json:"liveStreamId,omitempty"`
 	Timezone NullableString `json:"timezone,omitempty"`
-	ListingIds []string `json:"listingIds"`
 	NotifiedAt NullableTime `json:"notifiedAt,omitempty"`
 	DiscountCodeId NullableString `json:"discountCodeId,omitempty"`
 	CancelReason NullableString `json:"cancelReason,omitempty"`
-	SeriesId NullableString `json:"seriesId,omitempty"`
-	Capacity NullableFloat32 `json:"capacity,omitempty"`
 	LocationType string `json:"locationType"`
 	LocationText NullableString `json:"locationText,omitempty"`
 	LocationUrl NullableString `json:"locationUrl,omitempty"`
@@ -7255,7 +7661,7 @@ type CreateBrandingEventCancelResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateBrandingEventCancelResponseData(id string, createdAt time.Time, updatedAt time.Time, status string, slug string, kind string, title string, config map[string]interface{}, sellerUserId string, viewCount float32, startsAt time.Time, listingIds []string, locationType string, rsvpEnabled bool, featureOnStorefront bool, notifyFollowers bool, cohostUserIds []string, ticketingEnabled bool, checkInEnabled bool, remindersSent []float32) *CreateBrandingEventCancelResponseData {
+func NewCreateBrandingEventCancelResponseData(id string, createdAt time.Time, updatedAt time.Time, status string, slug string, kind string, title string, sellerUserId string, config map[string]interface{}, viewCount float32, startsAt time.Time, listingIds []string, locationType string, rsvpEnabled bool, featureOnStorefront bool, notifyFollowers bool, cohostUserIds []string, ticketingEnabled bool, checkInEnabled bool, remindersSent []float32) *CreateBrandingEventCancelResponseData {
 	this := CreateBrandingEventCancelResponseData{}
 	this.Id = id
 	this.CreatedAt = createdAt
@@ -7264,8 +7670,8 @@ func NewCreateBrandingEventCancelResponseData(id string, createdAt time.Time, up
 	this.Slug = slug
 	this.Kind = kind
 	this.Title = title
-	this.Config = config
 	this.SellerUserId = sellerUserId
+	this.Config = config
 	this.ViewCount = viewCount
 	this.StartsAt = startsAt
 	this.ListingIds = listingIds
@@ -7516,6 +7922,48 @@ func (o *CreateBrandingEventCancelResponseData) SetKind(v string) {
 	o.Kind = v
 }
 
+// GetCapacity returns the Capacity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBrandingEventCancelResponseData) GetCapacity() float32 {
+	if o == nil || o.Capacity.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Capacity.Get()
+}
+
+// GetCapacityOk returns a tuple with the Capacity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBrandingEventCancelResponseData) GetCapacityOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Capacity.Get(), o.Capacity.IsSet()
+}
+
+// HasCapacity returns a boolean if a field has been set.
+func (o *CreateBrandingEventCancelResponseData) HasCapacity() bool {
+	if o != nil && o.Capacity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCapacity gets a reference to the given NullableFloat32 and assigns it to the Capacity field.
+func (o *CreateBrandingEventCancelResponseData) SetCapacity(v float32) {
+	o.Capacity.Set(&v)
+}
+// SetCapacityNil sets the value for Capacity to be an explicit nil
+func (o *CreateBrandingEventCancelResponseData) SetCapacityNil() {
+	o.Capacity.Set(nil)
+}
+
+// UnsetCapacity ensures that no value is present for Capacity, not even an explicit nil
+func (o *CreateBrandingEventCancelResponseData) UnsetCapacity() {
+	o.Capacity.Unset()
+}
+
 // GetTitle returns the Title field value
 func (o *CreateBrandingEventCancelResponseData) GetTitle() string {
 	if o == nil {
@@ -7624,30 +8072,6 @@ func (o *CreateBrandingEventCancelResponseData) UnsetCancelledAt() {
 	o.CancelledAt.Unset()
 }
 
-// GetConfig returns the Config field value
-func (o *CreateBrandingEventCancelResponseData) GetConfig() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.Config
-}
-
-// GetConfigOk returns a tuple with the Config field value
-// and a boolean to check if the value has been set.
-func (o *CreateBrandingEventCancelResponseData) GetConfigOk() (map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Config, true
-}
-
-// SetConfig sets field value
-func (o *CreateBrandingEventCancelResponseData) SetConfig(v map[string]interface{}) {
-	o.Config = v
-}
-
 // GetSellerUserId returns the SellerUserId field value
 func (o *CreateBrandingEventCancelResponseData) GetSellerUserId() string {
 	if o == nil {
@@ -7670,6 +8094,72 @@ func (o *CreateBrandingEventCancelResponseData) GetSellerUserIdOk() (*string, bo
 // SetSellerUserId sets field value
 func (o *CreateBrandingEventCancelResponseData) SetSellerUserId(v string) {
 	o.SellerUserId = v
+}
+
+// GetSeriesId returns the SeriesId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBrandingEventCancelResponseData) GetSeriesId() string {
+	if o == nil || o.SeriesId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SeriesId.Get()
+}
+
+// GetSeriesIdOk returns a tuple with the SeriesId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBrandingEventCancelResponseData) GetSeriesIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SeriesId.Get(), o.SeriesId.IsSet()
+}
+
+// HasSeriesId returns a boolean if a field has been set.
+func (o *CreateBrandingEventCancelResponseData) HasSeriesId() bool {
+	if o != nil && o.SeriesId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSeriesId gets a reference to the given NullableString and assigns it to the SeriesId field.
+func (o *CreateBrandingEventCancelResponseData) SetSeriesId(v string) {
+	o.SeriesId.Set(&v)
+}
+// SetSeriesIdNil sets the value for SeriesId to be an explicit nil
+func (o *CreateBrandingEventCancelResponseData) SetSeriesIdNil() {
+	o.SeriesId.Set(nil)
+}
+
+// UnsetSeriesId ensures that no value is present for SeriesId, not even an explicit nil
+func (o *CreateBrandingEventCancelResponseData) UnsetSeriesId() {
+	o.SeriesId.Unset()
+}
+
+// GetConfig returns the Config field value
+func (o *CreateBrandingEventCancelResponseData) GetConfig() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Config
+}
+
+// GetConfigOk returns a tuple with the Config field value
+// and a boolean to check if the value has been set.
+func (o *CreateBrandingEventCancelResponseData) GetConfigOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Config, true
+}
+
+// SetConfig sets field value
+func (o *CreateBrandingEventCancelResponseData) SetConfig(v map[string]interface{}) {
+	o.Config = v
 }
 
 // GetCoverImageUrl returns the CoverImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -7762,6 +8252,30 @@ func (o *CreateBrandingEventCancelResponseData) SetStartsAt(v time.Time) {
 	o.StartsAt = v
 }
 
+// GetListingIds returns the ListingIds field value
+func (o *CreateBrandingEventCancelResponseData) GetListingIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.ListingIds
+}
+
+// GetListingIdsOk returns a tuple with the ListingIds field value
+// and a boolean to check if the value has been set.
+func (o *CreateBrandingEventCancelResponseData) GetListingIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ListingIds, true
+}
+
+// SetListingIds sets field value
+func (o *CreateBrandingEventCancelResponseData) SetListingIds(v []string) {
+	o.ListingIds = v
+}
+
 // GetLiveStreamId returns the LiveStreamId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateBrandingEventCancelResponseData) GetLiveStreamId() string {
 	if o == nil || o.LiveStreamId.Get() == nil {
@@ -7844,30 +8358,6 @@ func (o *CreateBrandingEventCancelResponseData) SetTimezoneNil() {
 // UnsetTimezone ensures that no value is present for Timezone, not even an explicit nil
 func (o *CreateBrandingEventCancelResponseData) UnsetTimezone() {
 	o.Timezone.Unset()
-}
-
-// GetListingIds returns the ListingIds field value
-func (o *CreateBrandingEventCancelResponseData) GetListingIds() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.ListingIds
-}
-
-// GetListingIdsOk returns a tuple with the ListingIds field value
-// and a boolean to check if the value has been set.
-func (o *CreateBrandingEventCancelResponseData) GetListingIdsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ListingIds, true
-}
-
-// SetListingIds sets field value
-func (o *CreateBrandingEventCancelResponseData) SetListingIds(v []string) {
-	o.ListingIds = v
 }
 
 // GetNotifiedAt returns the NotifiedAt field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -7994,90 +8484,6 @@ func (o *CreateBrandingEventCancelResponseData) SetCancelReasonNil() {
 // UnsetCancelReason ensures that no value is present for CancelReason, not even an explicit nil
 func (o *CreateBrandingEventCancelResponseData) UnsetCancelReason() {
 	o.CancelReason.Unset()
-}
-
-// GetSeriesId returns the SeriesId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateBrandingEventCancelResponseData) GetSeriesId() string {
-	if o == nil || o.SeriesId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.SeriesId.Get()
-}
-
-// GetSeriesIdOk returns a tuple with the SeriesId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateBrandingEventCancelResponseData) GetSeriesIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SeriesId.Get(), o.SeriesId.IsSet()
-}
-
-// HasSeriesId returns a boolean if a field has been set.
-func (o *CreateBrandingEventCancelResponseData) HasSeriesId() bool {
-	if o != nil && o.SeriesId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSeriesId gets a reference to the given NullableString and assigns it to the SeriesId field.
-func (o *CreateBrandingEventCancelResponseData) SetSeriesId(v string) {
-	o.SeriesId.Set(&v)
-}
-// SetSeriesIdNil sets the value for SeriesId to be an explicit nil
-func (o *CreateBrandingEventCancelResponseData) SetSeriesIdNil() {
-	o.SeriesId.Set(nil)
-}
-
-// UnsetSeriesId ensures that no value is present for SeriesId, not even an explicit nil
-func (o *CreateBrandingEventCancelResponseData) UnsetSeriesId() {
-	o.SeriesId.Unset()
-}
-
-// GetCapacity returns the Capacity field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateBrandingEventCancelResponseData) GetCapacity() float32 {
-	if o == nil || o.Capacity.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Capacity.Get()
-}
-
-// GetCapacityOk returns a tuple with the Capacity field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateBrandingEventCancelResponseData) GetCapacityOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Capacity.Get(), o.Capacity.IsSet()
-}
-
-// HasCapacity returns a boolean if a field has been set.
-func (o *CreateBrandingEventCancelResponseData) HasCapacity() bool {
-	if o != nil && o.Capacity.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCapacity gets a reference to the given NullableFloat32 and assigns it to the Capacity field.
-func (o *CreateBrandingEventCancelResponseData) SetCapacity(v float32) {
-	o.Capacity.Set(&v)
-}
-// SetCapacityNil sets the value for Capacity to be an explicit nil
-func (o *CreateBrandingEventCancelResponseData) SetCapacityNil() {
-	o.Capacity.Set(nil)
-}
-
-// UnsetCapacity ensures that no value is present for Capacity, not even an explicit nil
-func (o *CreateBrandingEventCancelResponseData) UnsetCapacity() {
-	o.Capacity.Unset()
 }
 
 // GetLocationType returns the LocationType field value
@@ -8490,6 +8896,9 @@ func (o CreateBrandingEventCancelResponseData) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["kind"] = o.Kind
 	}
+	if o.Capacity.IsSet() {
+		toSerialize["capacity"] = o.Capacity.Get()
+	}
 	if true {
 		toSerialize["title"] = o.Title
 	}
@@ -8500,10 +8909,13 @@ func (o CreateBrandingEventCancelResponseData) MarshalJSON() ([]byte, error) {
 		toSerialize["cancelledAt"] = o.CancelledAt.Get()
 	}
 	if true {
-		toSerialize["config"] = o.Config
+		toSerialize["sellerUserId"] = o.SellerUserId
+	}
+	if o.SeriesId.IsSet() {
+		toSerialize["seriesId"] = o.SeriesId.Get()
 	}
 	if true {
-		toSerialize["sellerUserId"] = o.SellerUserId
+		toSerialize["config"] = o.Config
 	}
 	if o.CoverImageUrl.IsSet() {
 		toSerialize["coverImageUrl"] = o.CoverImageUrl.Get()
@@ -8514,14 +8926,14 @@ func (o CreateBrandingEventCancelResponseData) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["startsAt"] = o.StartsAt
 	}
+	if true {
+		toSerialize["listingIds"] = o.ListingIds
+	}
 	if o.LiveStreamId.IsSet() {
 		toSerialize["liveStreamId"] = o.LiveStreamId.Get()
 	}
 	if o.Timezone.IsSet() {
 		toSerialize["timezone"] = o.Timezone.Get()
-	}
-	if true {
-		toSerialize["listingIds"] = o.ListingIds
 	}
 	if o.NotifiedAt.IsSet() {
 		toSerialize["notifiedAt"] = o.NotifiedAt.Get()
@@ -8531,12 +8943,6 @@ func (o CreateBrandingEventCancelResponseData) MarshalJSON() ([]byte, error) {
 	}
 	if o.CancelReason.IsSet() {
 		toSerialize["cancelReason"] = o.CancelReason.Get()
-	}
-	if o.SeriesId.IsSet() {
-		toSerialize["seriesId"] = o.SeriesId.Get()
-	}
-	if o.Capacity.IsSet() {
-		toSerialize["capacity"] = o.Capacity.Get()
 	}
 	if true {
 		toSerialize["locationType"] = o.LocationType
@@ -9655,6 +10061,10 @@ type DeleteBrandingDropResponseDataDrop struct {
 	LinkedGroupBuy NullableListBrandingDropsItemLinkedGroupBuy `json:"linkedGroupBuy,omitempty"`
 	// E5: the drop's Crossly listings with their stock now; only set by getSellerDrop.
 	RestockListings []ListBrandingDropsItemRestockListings `json:"restockListings,omitempty"`
+	// Drop everywhere: the other marketplaces the drop releases on (config.release.platforms).
+	ReleasePlatforms []string `json:"releasePlatforms"`
+	// Drop everywhere: each marketplace's release state from the publish results; only set by getSellerDrop.
+	Releases []ListBrandingDropsItemReleases `json:"releases,omitempty"`
 	CreatedAt string `json:"createdAt"`
 	UpdatedAt string `json:"updatedAt"`
 }
@@ -9663,7 +10073,7 @@ type DeleteBrandingDropResponseDataDrop struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDeleteBrandingDropResponseDataDrop(id string, name string, status string, phase string, format string, placements []string, dropAt string, config CreateBrandingDropPublishResponseDataConfig, waves []ListBrandingDropsItemWaves, counts ListBrandingDropsItemCounts, href string, createdAt string, updatedAt string) *DeleteBrandingDropResponseDataDrop {
+func NewDeleteBrandingDropResponseDataDrop(id string, name string, status string, phase string, format string, placements []string, dropAt string, config CreateBrandingDropPublishResponseDataConfig, waves []ListBrandingDropsItemWaves, counts ListBrandingDropsItemCounts, href string, releasePlatforms []string, createdAt string, updatedAt string) *DeleteBrandingDropResponseDataDrop {
 	this := DeleteBrandingDropResponseDataDrop{}
 	this.Id = id
 	this.Name = name
@@ -9676,6 +10086,7 @@ func NewDeleteBrandingDropResponseDataDrop(id string, name string, status string
 	this.Waves = waves
 	this.Counts = counts
 	this.Href = href
+	this.ReleasePlatforms = releasePlatforms
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	return &this
@@ -10700,6 +11111,63 @@ func (o *DeleteBrandingDropResponseDataDrop) SetRestockListings(v []ListBranding
 	o.RestockListings = v
 }
 
+// GetReleasePlatforms returns the ReleasePlatforms field value
+func (o *DeleteBrandingDropResponseDataDrop) GetReleasePlatforms() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.ReleasePlatforms
+}
+
+// GetReleasePlatformsOk returns a tuple with the ReleasePlatforms field value
+// and a boolean to check if the value has been set.
+func (o *DeleteBrandingDropResponseDataDrop) GetReleasePlatformsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ReleasePlatforms, true
+}
+
+// SetReleasePlatforms sets field value
+func (o *DeleteBrandingDropResponseDataDrop) SetReleasePlatforms(v []string) {
+	o.ReleasePlatforms = v
+}
+
+// GetReleases returns the Releases field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DeleteBrandingDropResponseDataDrop) GetReleases() []ListBrandingDropsItemReleases {
+	if o == nil  {
+		var ret []ListBrandingDropsItemReleases
+		return ret
+	}
+	return o.Releases
+}
+
+// GetReleasesOk returns a tuple with the Releases field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DeleteBrandingDropResponseDataDrop) GetReleasesOk() ([]ListBrandingDropsItemReleases, bool) {
+	if o == nil || o.Releases == nil {
+		return nil, false
+	}
+	return o.Releases, true
+}
+
+// HasReleases returns a boolean if a field has been set.
+func (o *DeleteBrandingDropResponseDataDrop) HasReleases() bool {
+	if o != nil && o.Releases != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReleases gets a reference to the given []ListBrandingDropsItemReleases and assigns it to the Releases field.
+func (o *DeleteBrandingDropResponseDataDrop) SetReleases(v []ListBrandingDropsItemReleases) {
+	o.Releases = v
+}
+
 // GetCreatedAt returns the CreatedAt field value
 func (o *DeleteBrandingDropResponseDataDrop) GetCreatedAt() string {
 	if o == nil {
@@ -10836,6 +11304,12 @@ func (o DeleteBrandingDropResponseDataDrop) MarshalJSON() ([]byte, error) {
 	}
 	if o.RestockListings != nil {
 		toSerialize["restockListings"] = o.RestockListings
+	}
+	if true {
+		toSerialize["releasePlatforms"] = o.ReleasePlatforms
+	}
+	if o.Releases != nil {
+		toSerialize["releases"] = o.Releases
 	}
 	if true {
 		toSerialize["createdAt"] = o.CreatedAt
@@ -11560,678 +12034,6 @@ func (v NullableGetBrandingBrandTermResponseData) MarshalJSON() ([]byte, error) 
 }
 
 func (v *NullableGetBrandingBrandTermResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetBrandingBrandTermResponseDataCurrent struct for GetBrandingBrandTermResponseDataCurrent
-type GetBrandingBrandTermResponseDataCurrent struct {
-	Kind string `json:"kind"`
-	FeeBps NullableFloat32 `json:"feeBps,omitempty"`
-	MaxDropsPerMonth float32 `json:"maxDropsPerMonth"`
-	MaxUnitsPerDrop NullableFloat32 `json:"maxUnitsPerDrop,omitempty"`
-	CanSelfPublish bool `json:"canSelfPublish"`
-	CanPreBid bool `json:"canPreBid"`
-	PromoTier string `json:"promoTier"`
-}
-
-// NewGetBrandingBrandTermResponseDataCurrent instantiates a new GetBrandingBrandTermResponseDataCurrent object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetBrandingBrandTermResponseDataCurrent(kind string, maxDropsPerMonth float32, canSelfPublish bool, canPreBid bool, promoTier string) *GetBrandingBrandTermResponseDataCurrent {
-	this := GetBrandingBrandTermResponseDataCurrent{}
-	this.Kind = kind
-	this.MaxDropsPerMonth = maxDropsPerMonth
-	this.CanSelfPublish = canSelfPublish
-	this.CanPreBid = canPreBid
-	this.PromoTier = promoTier
-	return &this
-}
-
-// NewGetBrandingBrandTermResponseDataCurrentWithDefaults instantiates a new GetBrandingBrandTermResponseDataCurrent object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetBrandingBrandTermResponseDataCurrentWithDefaults() *GetBrandingBrandTermResponseDataCurrent {
-	this := GetBrandingBrandTermResponseDataCurrent{}
-	return &this
-}
-
-// GetKind returns the Kind field value
-func (o *GetBrandingBrandTermResponseDataCurrent) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *GetBrandingBrandTermResponseDataCurrent) GetKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *GetBrandingBrandTermResponseDataCurrent) SetKind(v string) {
-	o.Kind = v
-}
-
-// GetFeeBps returns the FeeBps field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetBrandingBrandTermResponseDataCurrent) GetFeeBps() float32 {
-	if o == nil || o.FeeBps.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.FeeBps.Get()
-}
-
-// GetFeeBpsOk returns a tuple with the FeeBps field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetBrandingBrandTermResponseDataCurrent) GetFeeBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.FeeBps.Get(), o.FeeBps.IsSet()
-}
-
-// HasFeeBps returns a boolean if a field has been set.
-func (o *GetBrandingBrandTermResponseDataCurrent) HasFeeBps() bool {
-	if o != nil && o.FeeBps.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetFeeBps gets a reference to the given NullableFloat32 and assigns it to the FeeBps field.
-func (o *GetBrandingBrandTermResponseDataCurrent) SetFeeBps(v float32) {
-	o.FeeBps.Set(&v)
-}
-// SetFeeBpsNil sets the value for FeeBps to be an explicit nil
-func (o *GetBrandingBrandTermResponseDataCurrent) SetFeeBpsNil() {
-	o.FeeBps.Set(nil)
-}
-
-// UnsetFeeBps ensures that no value is present for FeeBps, not even an explicit nil
-func (o *GetBrandingBrandTermResponseDataCurrent) UnsetFeeBps() {
-	o.FeeBps.Unset()
-}
-
-// GetMaxDropsPerMonth returns the MaxDropsPerMonth field value
-func (o *GetBrandingBrandTermResponseDataCurrent) GetMaxDropsPerMonth() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.MaxDropsPerMonth
-}
-
-// GetMaxDropsPerMonthOk returns a tuple with the MaxDropsPerMonth field value
-// and a boolean to check if the value has been set.
-func (o *GetBrandingBrandTermResponseDataCurrent) GetMaxDropsPerMonthOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MaxDropsPerMonth, true
-}
-
-// SetMaxDropsPerMonth sets field value
-func (o *GetBrandingBrandTermResponseDataCurrent) SetMaxDropsPerMonth(v float32) {
-	o.MaxDropsPerMonth = v
-}
-
-// GetMaxUnitsPerDrop returns the MaxUnitsPerDrop field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetBrandingBrandTermResponseDataCurrent) GetMaxUnitsPerDrop() float32 {
-	if o == nil || o.MaxUnitsPerDrop.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.MaxUnitsPerDrop.Get()
-}
-
-// GetMaxUnitsPerDropOk returns a tuple with the MaxUnitsPerDrop field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetBrandingBrandTermResponseDataCurrent) GetMaxUnitsPerDropOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MaxUnitsPerDrop.Get(), o.MaxUnitsPerDrop.IsSet()
-}
-
-// HasMaxUnitsPerDrop returns a boolean if a field has been set.
-func (o *GetBrandingBrandTermResponseDataCurrent) HasMaxUnitsPerDrop() bool {
-	if o != nil && o.MaxUnitsPerDrop.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMaxUnitsPerDrop gets a reference to the given NullableFloat32 and assigns it to the MaxUnitsPerDrop field.
-func (o *GetBrandingBrandTermResponseDataCurrent) SetMaxUnitsPerDrop(v float32) {
-	o.MaxUnitsPerDrop.Set(&v)
-}
-// SetMaxUnitsPerDropNil sets the value for MaxUnitsPerDrop to be an explicit nil
-func (o *GetBrandingBrandTermResponseDataCurrent) SetMaxUnitsPerDropNil() {
-	o.MaxUnitsPerDrop.Set(nil)
-}
-
-// UnsetMaxUnitsPerDrop ensures that no value is present for MaxUnitsPerDrop, not even an explicit nil
-func (o *GetBrandingBrandTermResponseDataCurrent) UnsetMaxUnitsPerDrop() {
-	o.MaxUnitsPerDrop.Unset()
-}
-
-// GetCanSelfPublish returns the CanSelfPublish field value
-func (o *GetBrandingBrandTermResponseDataCurrent) GetCanSelfPublish() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.CanSelfPublish
-}
-
-// GetCanSelfPublishOk returns a tuple with the CanSelfPublish field value
-// and a boolean to check if the value has been set.
-func (o *GetBrandingBrandTermResponseDataCurrent) GetCanSelfPublishOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CanSelfPublish, true
-}
-
-// SetCanSelfPublish sets field value
-func (o *GetBrandingBrandTermResponseDataCurrent) SetCanSelfPublish(v bool) {
-	o.CanSelfPublish = v
-}
-
-// GetCanPreBid returns the CanPreBid field value
-func (o *GetBrandingBrandTermResponseDataCurrent) GetCanPreBid() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.CanPreBid
-}
-
-// GetCanPreBidOk returns a tuple with the CanPreBid field value
-// and a boolean to check if the value has been set.
-func (o *GetBrandingBrandTermResponseDataCurrent) GetCanPreBidOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CanPreBid, true
-}
-
-// SetCanPreBid sets field value
-func (o *GetBrandingBrandTermResponseDataCurrent) SetCanPreBid(v bool) {
-	o.CanPreBid = v
-}
-
-// GetPromoTier returns the PromoTier field value
-func (o *GetBrandingBrandTermResponseDataCurrent) GetPromoTier() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.PromoTier
-}
-
-// GetPromoTierOk returns a tuple with the PromoTier field value
-// and a boolean to check if the value has been set.
-func (o *GetBrandingBrandTermResponseDataCurrent) GetPromoTierOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PromoTier, true
-}
-
-// SetPromoTier sets field value
-func (o *GetBrandingBrandTermResponseDataCurrent) SetPromoTier(v string) {
-	o.PromoTier = v
-}
-
-func (o GetBrandingBrandTermResponseDataCurrent) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["kind"] = o.Kind
-	}
-	if o.FeeBps.IsSet() {
-		toSerialize["feeBps"] = o.FeeBps.Get()
-	}
-	if true {
-		toSerialize["maxDropsPerMonth"] = o.MaxDropsPerMonth
-	}
-	if o.MaxUnitsPerDrop.IsSet() {
-		toSerialize["maxUnitsPerDrop"] = o.MaxUnitsPerDrop.Get()
-	}
-	if true {
-		toSerialize["canSelfPublish"] = o.CanSelfPublish
-	}
-	if true {
-		toSerialize["canPreBid"] = o.CanPreBid
-	}
-	if true {
-		toSerialize["promoTier"] = o.PromoTier
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetBrandingBrandTermResponseDataCurrent struct {
-	value *GetBrandingBrandTermResponseDataCurrent
-	isSet bool
-}
-
-func (v NullableGetBrandingBrandTermResponseDataCurrent) Get() *GetBrandingBrandTermResponseDataCurrent {
-	return v.value
-}
-
-func (v *NullableGetBrandingBrandTermResponseDataCurrent) Set(val *GetBrandingBrandTermResponseDataCurrent) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetBrandingBrandTermResponseDataCurrent) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetBrandingBrandTermResponseDataCurrent) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetBrandingBrandTermResponseDataCurrent(val *GetBrandingBrandTermResponseDataCurrent) *NullableGetBrandingBrandTermResponseDataCurrent {
-	return &NullableGetBrandingBrandTermResponseDataCurrent{value: val, isSet: true}
-}
-
-func (v NullableGetBrandingBrandTermResponseDataCurrent) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetBrandingBrandTermResponseDataCurrent) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetBrandingBrandTermResponseDataHistory struct for GetBrandingBrandTermResponseDataHistory
-type GetBrandingBrandTermResponseDataHistory struct {
-	Id string `json:"id"`
-	CreatedAt time.Time `json:"createdAt"`
-	Version float32 `json:"version"`
-	PartnerId string `json:"partnerId"`
-	Terms map[string]interface{} `json:"terms"`
-	ChangedBy NullableString `json:"changedBy,omitempty"`
-}
-
-// NewGetBrandingBrandTermResponseDataHistory instantiates a new GetBrandingBrandTermResponseDataHistory object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetBrandingBrandTermResponseDataHistory(id string, createdAt time.Time, version float32, partnerId string, terms map[string]interface{}) *GetBrandingBrandTermResponseDataHistory {
-	this := GetBrandingBrandTermResponseDataHistory{}
-	this.Id = id
-	this.CreatedAt = createdAt
-	this.Version = version
-	this.PartnerId = partnerId
-	this.Terms = terms
-	return &this
-}
-
-// NewGetBrandingBrandTermResponseDataHistoryWithDefaults instantiates a new GetBrandingBrandTermResponseDataHistory object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetBrandingBrandTermResponseDataHistoryWithDefaults() *GetBrandingBrandTermResponseDataHistory {
-	this := GetBrandingBrandTermResponseDataHistory{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *GetBrandingBrandTermResponseDataHistory) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *GetBrandingBrandTermResponseDataHistory) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *GetBrandingBrandTermResponseDataHistory) SetId(v string) {
-	o.Id = v
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *GetBrandingBrandTermResponseDataHistory) GetCreatedAt() time.Time {
-	if o == nil {
-		var ret time.Time
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *GetBrandingBrandTermResponseDataHistory) GetCreatedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *GetBrandingBrandTermResponseDataHistory) SetCreatedAt(v time.Time) {
-	o.CreatedAt = v
-}
-
-// GetVersion returns the Version field value
-func (o *GetBrandingBrandTermResponseDataHistory) GetVersion() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Version
-}
-
-// GetVersionOk returns a tuple with the Version field value
-// and a boolean to check if the value has been set.
-func (o *GetBrandingBrandTermResponseDataHistory) GetVersionOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Version, true
-}
-
-// SetVersion sets field value
-func (o *GetBrandingBrandTermResponseDataHistory) SetVersion(v float32) {
-	o.Version = v
-}
-
-// GetPartnerId returns the PartnerId field value
-func (o *GetBrandingBrandTermResponseDataHistory) GetPartnerId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.PartnerId
-}
-
-// GetPartnerIdOk returns a tuple with the PartnerId field value
-// and a boolean to check if the value has been set.
-func (o *GetBrandingBrandTermResponseDataHistory) GetPartnerIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PartnerId, true
-}
-
-// SetPartnerId sets field value
-func (o *GetBrandingBrandTermResponseDataHistory) SetPartnerId(v string) {
-	o.PartnerId = v
-}
-
-// GetTerms returns the Terms field value
-func (o *GetBrandingBrandTermResponseDataHistory) GetTerms() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.Terms
-}
-
-// GetTermsOk returns a tuple with the Terms field value
-// and a boolean to check if the value has been set.
-func (o *GetBrandingBrandTermResponseDataHistory) GetTermsOk() (map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Terms, true
-}
-
-// SetTerms sets field value
-func (o *GetBrandingBrandTermResponseDataHistory) SetTerms(v map[string]interface{}) {
-	o.Terms = v
-}
-
-// GetChangedBy returns the ChangedBy field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetBrandingBrandTermResponseDataHistory) GetChangedBy() string {
-	if o == nil || o.ChangedBy.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ChangedBy.Get()
-}
-
-// GetChangedByOk returns a tuple with the ChangedBy field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetBrandingBrandTermResponseDataHistory) GetChangedByOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ChangedBy.Get(), o.ChangedBy.IsSet()
-}
-
-// HasChangedBy returns a boolean if a field has been set.
-func (o *GetBrandingBrandTermResponseDataHistory) HasChangedBy() bool {
-	if o != nil && o.ChangedBy.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetChangedBy gets a reference to the given NullableString and assigns it to the ChangedBy field.
-func (o *GetBrandingBrandTermResponseDataHistory) SetChangedBy(v string) {
-	o.ChangedBy.Set(&v)
-}
-// SetChangedByNil sets the value for ChangedBy to be an explicit nil
-func (o *GetBrandingBrandTermResponseDataHistory) SetChangedByNil() {
-	o.ChangedBy.Set(nil)
-}
-
-// UnsetChangedBy ensures that no value is present for ChangedBy, not even an explicit nil
-func (o *GetBrandingBrandTermResponseDataHistory) UnsetChangedBy() {
-	o.ChangedBy.Unset()
-}
-
-func (o GetBrandingBrandTermResponseDataHistory) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	if true {
-		toSerialize["version"] = o.Version
-	}
-	if true {
-		toSerialize["partnerId"] = o.PartnerId
-	}
-	if true {
-		toSerialize["terms"] = o.Terms
-	}
-	if o.ChangedBy.IsSet() {
-		toSerialize["changedBy"] = o.ChangedBy.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetBrandingBrandTermResponseDataHistory struct {
-	value *GetBrandingBrandTermResponseDataHistory
-	isSet bool
-}
-
-func (v NullableGetBrandingBrandTermResponseDataHistory) Get() *GetBrandingBrandTermResponseDataHistory {
-	return v.value
-}
-
-func (v *NullableGetBrandingBrandTermResponseDataHistory) Set(val *GetBrandingBrandTermResponseDataHistory) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetBrandingBrandTermResponseDataHistory) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetBrandingBrandTermResponseDataHistory) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetBrandingBrandTermResponseDataHistory(val *GetBrandingBrandTermResponseDataHistory) *NullableGetBrandingBrandTermResponseDataHistory {
-	return &NullableGetBrandingBrandTermResponseDataHistory{value: val, isSet: true}
-}
-
-func (v NullableGetBrandingBrandTermResponseDataHistory) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetBrandingBrandTermResponseDataHistory) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetBrandingBrandTermResponseDataUsage This month's drop allowance (the same count write.ts assertQuota refuses on).
-type GetBrandingBrandTermResponseDataUsage struct {
-	UsedThisMonth float32 `json:"usedThisMonth"`
-	MaxDropsPerMonth float32 `json:"maxDropsPerMonth"`
-}
-
-// NewGetBrandingBrandTermResponseDataUsage instantiates a new GetBrandingBrandTermResponseDataUsage object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetBrandingBrandTermResponseDataUsage(usedThisMonth float32, maxDropsPerMonth float32) *GetBrandingBrandTermResponseDataUsage {
-	this := GetBrandingBrandTermResponseDataUsage{}
-	this.UsedThisMonth = usedThisMonth
-	this.MaxDropsPerMonth = maxDropsPerMonth
-	return &this
-}
-
-// NewGetBrandingBrandTermResponseDataUsageWithDefaults instantiates a new GetBrandingBrandTermResponseDataUsage object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetBrandingBrandTermResponseDataUsageWithDefaults() *GetBrandingBrandTermResponseDataUsage {
-	this := GetBrandingBrandTermResponseDataUsage{}
-	return &this
-}
-
-// GetUsedThisMonth returns the UsedThisMonth field value
-func (o *GetBrandingBrandTermResponseDataUsage) GetUsedThisMonth() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.UsedThisMonth
-}
-
-// GetUsedThisMonthOk returns a tuple with the UsedThisMonth field value
-// and a boolean to check if the value has been set.
-func (o *GetBrandingBrandTermResponseDataUsage) GetUsedThisMonthOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UsedThisMonth, true
-}
-
-// SetUsedThisMonth sets field value
-func (o *GetBrandingBrandTermResponseDataUsage) SetUsedThisMonth(v float32) {
-	o.UsedThisMonth = v
-}
-
-// GetMaxDropsPerMonth returns the MaxDropsPerMonth field value
-func (o *GetBrandingBrandTermResponseDataUsage) GetMaxDropsPerMonth() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.MaxDropsPerMonth
-}
-
-// GetMaxDropsPerMonthOk returns a tuple with the MaxDropsPerMonth field value
-// and a boolean to check if the value has been set.
-func (o *GetBrandingBrandTermResponseDataUsage) GetMaxDropsPerMonthOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MaxDropsPerMonth, true
-}
-
-// SetMaxDropsPerMonth sets field value
-func (o *GetBrandingBrandTermResponseDataUsage) SetMaxDropsPerMonth(v float32) {
-	o.MaxDropsPerMonth = v
-}
-
-func (o GetBrandingBrandTermResponseDataUsage) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["usedThisMonth"] = o.UsedThisMonth
-	}
-	if true {
-		toSerialize["maxDropsPerMonth"] = o.MaxDropsPerMonth
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetBrandingBrandTermResponseDataUsage struct {
-	value *GetBrandingBrandTermResponseDataUsage
-	isSet bool
-}
-
-func (v NullableGetBrandingBrandTermResponseDataUsage) Get() *GetBrandingBrandTermResponseDataUsage {
-	return v.value
-}
-
-func (v *NullableGetBrandingBrandTermResponseDataUsage) Set(val *GetBrandingBrandTermResponseDataUsage) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetBrandingBrandTermResponseDataUsage) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetBrandingBrandTermResponseDataUsage) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetBrandingBrandTermResponseDataUsage(val *GetBrandingBrandTermResponseDataUsage) *NullableGetBrandingBrandTermResponseDataUsage {
-	return &NullableGetBrandingBrandTermResponseDataUsage{value: val, isSet: true}
-}
-
-func (v NullableGetBrandingBrandTermResponseDataUsage) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetBrandingBrandTermResponseDataUsage) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

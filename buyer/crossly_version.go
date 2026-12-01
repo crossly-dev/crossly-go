@@ -3,4 +3,4 @@
 package crossly_buyer
 
 // SDKVersion is this module's release (its tag is buyer/v<SDKVersion>).
-const SDKVersion = "0.3.1"
+const SDKVersion = "0.4.0"

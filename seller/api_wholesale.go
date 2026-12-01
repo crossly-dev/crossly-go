@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -3503,7 +3503,7 @@ type ApiDeleteWholesaleBuyerTermRequest struct {
 }
 
 
-func (r ApiDeleteWholesaleBuyerTermRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
+func (r ApiDeleteWholesaleBuyerTermRequest) Execute() (*DeleteLiveClipResponse, *http.Response, error) {
 	return r.ApiService.DeleteWholesaleBuyerTermExecute(r)
 }
 
@@ -3523,13 +3523,13 @@ func (a *WholesaleApiService) DeleteWholesaleBuyerTerm(ctx context.Context, buye
 }
 
 // Execute executes the request
-//  @return UpdateGroupBuyResponse
-func (a *WholesaleApiService) DeleteWholesaleBuyerTermExecute(r ApiDeleteWholesaleBuyerTermRequest) (*UpdateGroupBuyResponse, *http.Response, error) {
+//  @return DeleteLiveClipResponse
+func (a *WholesaleApiService) DeleteWholesaleBuyerTermExecute(r ApiDeleteWholesaleBuyerTermRequest) (*DeleteLiveClipResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UpdateGroupBuyResponse
+		localVarReturnValue  *DeleteLiveClipResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WholesaleApiService.DeleteWholesaleBuyerTerm")
@@ -3664,7 +3664,7 @@ type ApiDeleteWholesaleCatalogRequest struct {
 }
 
 
-func (r ApiDeleteWholesaleCatalogRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
+func (r ApiDeleteWholesaleCatalogRequest) Execute() (*DeleteLiveClipResponse, *http.Response, error) {
 	return r.ApiService.DeleteWholesaleCatalogExecute(r)
 }
 
@@ -3684,13 +3684,13 @@ func (a *WholesaleApiService) DeleteWholesaleCatalog(ctx context.Context, id str
 }
 
 // Execute executes the request
-//  @return UpdateGroupBuyResponse
-func (a *WholesaleApiService) DeleteWholesaleCatalogExecute(r ApiDeleteWholesaleCatalogRequest) (*UpdateGroupBuyResponse, *http.Response, error) {
+//  @return DeleteLiveClipResponse
+func (a *WholesaleApiService) DeleteWholesaleCatalogExecute(r ApiDeleteWholesaleCatalogRequest) (*DeleteLiveClipResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UpdateGroupBuyResponse
+		localVarReturnValue  *DeleteLiveClipResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WholesaleApiService.DeleteWholesaleCatalog")
@@ -3991,7 +3991,7 @@ type ApiDeleteWholesaleCatalogItemRequest struct {
 }
 
 
-func (r ApiDeleteWholesaleCatalogItemRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
+func (r ApiDeleteWholesaleCatalogItemRequest) Execute() (*DeleteLiveClipResponse, *http.Response, error) {
 	return r.ApiService.DeleteWholesaleCatalogItemExecute(r)
 }
 
@@ -4013,13 +4013,13 @@ func (a *WholesaleApiService) DeleteWholesaleCatalogItem(ctx context.Context, id
 }
 
 // Execute executes the request
-//  @return UpdateGroupBuyResponse
-func (a *WholesaleApiService) DeleteWholesaleCatalogItemExecute(r ApiDeleteWholesaleCatalogItemRequest) (*UpdateGroupBuyResponse, *http.Response, error) {
+//  @return DeleteLiveClipResponse
+func (a *WholesaleApiService) DeleteWholesaleCatalogItemExecute(r ApiDeleteWholesaleCatalogItemRequest) (*DeleteLiveClipResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UpdateGroupBuyResponse
+		localVarReturnValue  *DeleteLiveClipResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WholesaleApiService.DeleteWholesaleCatalogItem")
@@ -4155,7 +4155,7 @@ type ApiDeleteWholesaleGroupRequest struct {
 }
 
 
-func (r ApiDeleteWholesaleGroupRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
+func (r ApiDeleteWholesaleGroupRequest) Execute() (*DeleteLiveClipResponse, *http.Response, error) {
 	return r.ApiService.DeleteWholesaleGroupExecute(r)
 }
 
@@ -4175,13 +4175,13 @@ func (a *WholesaleApiService) DeleteWholesaleGroup(ctx context.Context, id strin
 }
 
 // Execute executes the request
-//  @return UpdateGroupBuyResponse
-func (a *WholesaleApiService) DeleteWholesaleGroupExecute(r ApiDeleteWholesaleGroupRequest) (*UpdateGroupBuyResponse, *http.Response, error) {
+//  @return DeleteLiveClipResponse
+func (a *WholesaleApiService) DeleteWholesaleGroupExecute(r ApiDeleteWholesaleGroupRequest) (*DeleteLiveClipResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UpdateGroupBuyResponse
+		localVarReturnValue  *DeleteLiveClipResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WholesaleApiService.DeleteWholesaleGroup")
@@ -4317,7 +4317,7 @@ type ApiDeleteWholesaleGroupMemberRequest struct {
 }
 
 
-func (r ApiDeleteWholesaleGroupMemberRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
+func (r ApiDeleteWholesaleGroupMemberRequest) Execute() (*DeleteLiveClipResponse, *http.Response, error) {
 	return r.ApiService.DeleteWholesaleGroupMemberExecute(r)
 }
 
@@ -4339,13 +4339,13 @@ func (a *WholesaleApiService) DeleteWholesaleGroupMember(ctx context.Context, id
 }
 
 // Execute executes the request
-//  @return UpdateGroupBuyResponse
-func (a *WholesaleApiService) DeleteWholesaleGroupMemberExecute(r ApiDeleteWholesaleGroupMemberRequest) (*UpdateGroupBuyResponse, *http.Response, error) {
+//  @return DeleteLiveClipResponse
+func (a *WholesaleApiService) DeleteWholesaleGroupMemberExecute(r ApiDeleteWholesaleGroupMemberRequest) (*DeleteLiveClipResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UpdateGroupBuyResponse
+		localVarReturnValue  *DeleteLiveClipResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WholesaleApiService.DeleteWholesaleGroupMember")
@@ -8380,7 +8380,7 @@ func (r ApiUpdateWholesaleCatalogItemByPlatformListingIdRequest) UpdateWholesale
 	return r
 }
 
-func (r ApiUpdateWholesaleCatalogItemByPlatformListingIdRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
+func (r ApiUpdateWholesaleCatalogItemByPlatformListingIdRequest) Execute() (*DeleteLiveClipResponse, *http.Response, error) {
 	return r.ApiService.UpdateWholesaleCatalogItemByPlatformListingIdExecute(r)
 }
 
@@ -8402,13 +8402,13 @@ func (a *WholesaleApiService) UpdateWholesaleCatalogItemByPlatformListingId(ctx 
 }
 
 // Execute executes the request
-//  @return UpdateGroupBuyResponse
-func (a *WholesaleApiService) UpdateWholesaleCatalogItemByPlatformListingIdExecute(r ApiUpdateWholesaleCatalogItemByPlatformListingIdRequest) (*UpdateGroupBuyResponse, *http.Response, error) {
+//  @return DeleteLiveClipResponse
+func (a *WholesaleApiService) UpdateWholesaleCatalogItemByPlatformListingIdExecute(r ApiUpdateWholesaleCatalogItemByPlatformListingIdRequest) (*DeleteLiveClipResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UpdateGroupBuyResponse
+		localVarReturnValue  *DeleteLiveClipResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WholesaleApiService.UpdateWholesaleCatalogItemByPlatformListingId")
@@ -8543,11 +8543,11 @@ type ApiUpdateWholesaleCatalogItemOrderRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
-	updateLiveStreamLineupRequest *UpdateLiveStreamLineupRequest
+	createSponsoredAdBoostRemoveRequest *CreateSponsoredAdBoostRemoveRequest
 }
 
-func (r ApiUpdateWholesaleCatalogItemOrderRequest) UpdateLiveStreamLineupRequest(updateLiveStreamLineupRequest UpdateLiveStreamLineupRequest) ApiUpdateWholesaleCatalogItemOrderRequest {
-	r.updateLiveStreamLineupRequest = &updateLiveStreamLineupRequest
+func (r ApiUpdateWholesaleCatalogItemOrderRequest) CreateSponsoredAdBoostRemoveRequest(createSponsoredAdBoostRemoveRequest CreateSponsoredAdBoostRemoveRequest) ApiUpdateWholesaleCatalogItemOrderRequest {
+	r.createSponsoredAdBoostRemoveRequest = &createSponsoredAdBoostRemoveRequest
 	return r
 }
 
@@ -8610,7 +8610,7 @@ func (a *WholesaleApiService) UpdateWholesaleCatalogItemOrderExecute(r ApiUpdate
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.updateLiveStreamLineupRequest
+	localVarPostBody = r.createSponsoredAdBoostRemoveRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -408,6 +408,891 @@ func (v *NullableCreateDeveloperAppConformanceRunAbortResponseData) UnmarshalJSO
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateDeveloperAppRequest struct for CreateDeveloperAppRequest
+type CreateDeveloperAppRequest struct {
+	Name string `json:"name"`
+	Description NullableString `json:"description,omitempty"`
+	HomepageUrl NullableString `json:"homepageUrl,omitempty"`
+	LogoUrl NullableString `json:"logoUrl,omitempty"`
+	RedirectUris []string `json:"redirectUris"`
+	Scopes []string `json:"scopes"`
+	IsPublic *bool `json:"isPublic,omitempty"`
+	Tagline NullableString `json:"tagline,omitempty"`
+	Category NullableString `json:"category,omitempty"`
+	Screenshots []string `json:"screenshots,omitempty"`
+	SupportEmail NullableString `json:"supportEmail,omitempty"`
+	SupportUrl NullableString `json:"supportUrl,omitempty"`
+	PrivacyUrl NullableString `json:"privacyUrl,omitempty"`
+	TermsUrl NullableString `json:"termsUrl,omitempty"`
+	Monetization *string `json:"monetization,omitempty"`
+	RevShareBps NullableInt32 `json:"revShareBps,omitempty"`
+	RevShareCapCents NullableInt32 `json:"revShareCapCents,omitempty"`
+	RevShareMinOrderCents NullableInt32 `json:"revShareMinOrderCents,omitempty"`
+	PayoutMethod *string `json:"payoutMethod,omitempty"`
+	StorefrontId *string `json:"storefrontId,omitempty"`
+}
+
+// NewCreateDeveloperAppRequest instantiates a new CreateDeveloperAppRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDeveloperAppRequest(name string, redirectUris []string, scopes []string) *CreateDeveloperAppRequest {
+	this := CreateDeveloperAppRequest{}
+	this.Name = name
+	this.RedirectUris = redirectUris
+	this.Scopes = scopes
+	var isPublic bool = false
+	this.IsPublic = &isPublic
+	return &this
+}
+
+// NewCreateDeveloperAppRequestWithDefaults instantiates a new CreateDeveloperAppRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDeveloperAppRequestWithDefaults() *CreateDeveloperAppRequest {
+	this := CreateDeveloperAppRequest{}
+	var isPublic bool = false
+	this.IsPublic = &isPublic
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateDeveloperAppRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateDeveloperAppRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateDeveloperAppRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDeveloperAppRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDeveloperAppRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *CreateDeveloperAppRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *CreateDeveloperAppRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *CreateDeveloperAppRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetHomepageUrl returns the HomepageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDeveloperAppRequest) GetHomepageUrl() string {
+	if o == nil || o.HomepageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.HomepageUrl.Get()
+}
+
+// GetHomepageUrlOk returns a tuple with the HomepageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDeveloperAppRequest) GetHomepageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.HomepageUrl.Get(), o.HomepageUrl.IsSet()
+}
+
+// HasHomepageUrl returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasHomepageUrl() bool {
+	if o != nil && o.HomepageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHomepageUrl gets a reference to the given NullableString and assigns it to the HomepageUrl field.
+func (o *CreateDeveloperAppRequest) SetHomepageUrl(v string) {
+	o.HomepageUrl.Set(&v)
+}
+// SetHomepageUrlNil sets the value for HomepageUrl to be an explicit nil
+func (o *CreateDeveloperAppRequest) SetHomepageUrlNil() {
+	o.HomepageUrl.Set(nil)
+}
+
+// UnsetHomepageUrl ensures that no value is present for HomepageUrl, not even an explicit nil
+func (o *CreateDeveloperAppRequest) UnsetHomepageUrl() {
+	o.HomepageUrl.Unset()
+}
+
+// GetLogoUrl returns the LogoUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDeveloperAppRequest) GetLogoUrl() string {
+	if o == nil || o.LogoUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LogoUrl.Get()
+}
+
+// GetLogoUrlOk returns a tuple with the LogoUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDeveloperAppRequest) GetLogoUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LogoUrl.Get(), o.LogoUrl.IsSet()
+}
+
+// HasLogoUrl returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasLogoUrl() bool {
+	if o != nil && o.LogoUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLogoUrl gets a reference to the given NullableString and assigns it to the LogoUrl field.
+func (o *CreateDeveloperAppRequest) SetLogoUrl(v string) {
+	o.LogoUrl.Set(&v)
+}
+// SetLogoUrlNil sets the value for LogoUrl to be an explicit nil
+func (o *CreateDeveloperAppRequest) SetLogoUrlNil() {
+	o.LogoUrl.Set(nil)
+}
+
+// UnsetLogoUrl ensures that no value is present for LogoUrl, not even an explicit nil
+func (o *CreateDeveloperAppRequest) UnsetLogoUrl() {
+	o.LogoUrl.Unset()
+}
+
+// GetRedirectUris returns the RedirectUris field value
+func (o *CreateDeveloperAppRequest) GetRedirectUris() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.RedirectUris
+}
+
+// GetRedirectUrisOk returns a tuple with the RedirectUris field value
+// and a boolean to check if the value has been set.
+func (o *CreateDeveloperAppRequest) GetRedirectUrisOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RedirectUris, true
+}
+
+// SetRedirectUris sets field value
+func (o *CreateDeveloperAppRequest) SetRedirectUris(v []string) {
+	o.RedirectUris = v
+}
+
+// GetScopes returns the Scopes field value
+func (o *CreateDeveloperAppRequest) GetScopes() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Scopes
+}
+
+// GetScopesOk returns a tuple with the Scopes field value
+// and a boolean to check if the value has been set.
+func (o *CreateDeveloperAppRequest) GetScopesOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Scopes, true
+}
+
+// SetScopes sets field value
+func (o *CreateDeveloperAppRequest) SetScopes(v []string) {
+	o.Scopes = v
+}
+
+// GetIsPublic returns the IsPublic field value if set, zero value otherwise.
+func (o *CreateDeveloperAppRequest) GetIsPublic() bool {
+	if o == nil || o.IsPublic == nil {
+		var ret bool
+		return ret
+	}
+	return *o.IsPublic
+}
+
+// GetIsPublicOk returns a tuple with the IsPublic field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDeveloperAppRequest) GetIsPublicOk() (*bool, bool) {
+	if o == nil || o.IsPublic == nil {
+		return nil, false
+	}
+	return o.IsPublic, true
+}
+
+// HasIsPublic returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasIsPublic() bool {
+	if o != nil && o.IsPublic != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIsPublic gets a reference to the given bool and assigns it to the IsPublic field.
+func (o *CreateDeveloperAppRequest) SetIsPublic(v bool) {
+	o.IsPublic = &v
+}
+
+// GetTagline returns the Tagline field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDeveloperAppRequest) GetTagline() string {
+	if o == nil || o.Tagline.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Tagline.Get()
+}
+
+// GetTaglineOk returns a tuple with the Tagline field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDeveloperAppRequest) GetTaglineOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Tagline.Get(), o.Tagline.IsSet()
+}
+
+// HasTagline returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasTagline() bool {
+	if o != nil && o.Tagline.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTagline gets a reference to the given NullableString and assigns it to the Tagline field.
+func (o *CreateDeveloperAppRequest) SetTagline(v string) {
+	o.Tagline.Set(&v)
+}
+// SetTaglineNil sets the value for Tagline to be an explicit nil
+func (o *CreateDeveloperAppRequest) SetTaglineNil() {
+	o.Tagline.Set(nil)
+}
+
+// UnsetTagline ensures that no value is present for Tagline, not even an explicit nil
+func (o *CreateDeveloperAppRequest) UnsetTagline() {
+	o.Tagline.Unset()
+}
+
+// GetCategory returns the Category field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDeveloperAppRequest) GetCategory() string {
+	if o == nil || o.Category.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Category.Get()
+}
+
+// GetCategoryOk returns a tuple with the Category field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDeveloperAppRequest) GetCategoryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Category.Get(), o.Category.IsSet()
+}
+
+// HasCategory returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasCategory() bool {
+	if o != nil && o.Category.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCategory gets a reference to the given NullableString and assigns it to the Category field.
+func (o *CreateDeveloperAppRequest) SetCategory(v string) {
+	o.Category.Set(&v)
+}
+// SetCategoryNil sets the value for Category to be an explicit nil
+func (o *CreateDeveloperAppRequest) SetCategoryNil() {
+	o.Category.Set(nil)
+}
+
+// UnsetCategory ensures that no value is present for Category, not even an explicit nil
+func (o *CreateDeveloperAppRequest) UnsetCategory() {
+	o.Category.Unset()
+}
+
+// GetScreenshots returns the Screenshots field value if set, zero value otherwise.
+func (o *CreateDeveloperAppRequest) GetScreenshots() []string {
+	if o == nil || o.Screenshots == nil {
+		var ret []string
+		return ret
+	}
+	return o.Screenshots
+}
+
+// GetScreenshotsOk returns a tuple with the Screenshots field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDeveloperAppRequest) GetScreenshotsOk() ([]string, bool) {
+	if o == nil || o.Screenshots == nil {
+		return nil, false
+	}
+	return o.Screenshots, true
+}
+
+// HasScreenshots returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasScreenshots() bool {
+	if o != nil && o.Screenshots != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetScreenshots gets a reference to the given []string and assigns it to the Screenshots field.
+func (o *CreateDeveloperAppRequest) SetScreenshots(v []string) {
+	o.Screenshots = v
+}
+
+// GetSupportEmail returns the SupportEmail field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDeveloperAppRequest) GetSupportEmail() string {
+	if o == nil || o.SupportEmail.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SupportEmail.Get()
+}
+
+// GetSupportEmailOk returns a tuple with the SupportEmail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDeveloperAppRequest) GetSupportEmailOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SupportEmail.Get(), o.SupportEmail.IsSet()
+}
+
+// HasSupportEmail returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasSupportEmail() bool {
+	if o != nil && o.SupportEmail.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportEmail gets a reference to the given NullableString and assigns it to the SupportEmail field.
+func (o *CreateDeveloperAppRequest) SetSupportEmail(v string) {
+	o.SupportEmail.Set(&v)
+}
+// SetSupportEmailNil sets the value for SupportEmail to be an explicit nil
+func (o *CreateDeveloperAppRequest) SetSupportEmailNil() {
+	o.SupportEmail.Set(nil)
+}
+
+// UnsetSupportEmail ensures that no value is present for SupportEmail, not even an explicit nil
+func (o *CreateDeveloperAppRequest) UnsetSupportEmail() {
+	o.SupportEmail.Unset()
+}
+
+// GetSupportUrl returns the SupportUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDeveloperAppRequest) GetSupportUrl() string {
+	if o == nil || o.SupportUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SupportUrl.Get()
+}
+
+// GetSupportUrlOk returns a tuple with the SupportUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDeveloperAppRequest) GetSupportUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SupportUrl.Get(), o.SupportUrl.IsSet()
+}
+
+// HasSupportUrl returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasSupportUrl() bool {
+	if o != nil && o.SupportUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportUrl gets a reference to the given NullableString and assigns it to the SupportUrl field.
+func (o *CreateDeveloperAppRequest) SetSupportUrl(v string) {
+	o.SupportUrl.Set(&v)
+}
+// SetSupportUrlNil sets the value for SupportUrl to be an explicit nil
+func (o *CreateDeveloperAppRequest) SetSupportUrlNil() {
+	o.SupportUrl.Set(nil)
+}
+
+// UnsetSupportUrl ensures that no value is present for SupportUrl, not even an explicit nil
+func (o *CreateDeveloperAppRequest) UnsetSupportUrl() {
+	o.SupportUrl.Unset()
+}
+
+// GetPrivacyUrl returns the PrivacyUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDeveloperAppRequest) GetPrivacyUrl() string {
+	if o == nil || o.PrivacyUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PrivacyUrl.Get()
+}
+
+// GetPrivacyUrlOk returns a tuple with the PrivacyUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDeveloperAppRequest) GetPrivacyUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PrivacyUrl.Get(), o.PrivacyUrl.IsSet()
+}
+
+// HasPrivacyUrl returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasPrivacyUrl() bool {
+	if o != nil && o.PrivacyUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrivacyUrl gets a reference to the given NullableString and assigns it to the PrivacyUrl field.
+func (o *CreateDeveloperAppRequest) SetPrivacyUrl(v string) {
+	o.PrivacyUrl.Set(&v)
+}
+// SetPrivacyUrlNil sets the value for PrivacyUrl to be an explicit nil
+func (o *CreateDeveloperAppRequest) SetPrivacyUrlNil() {
+	o.PrivacyUrl.Set(nil)
+}
+
+// UnsetPrivacyUrl ensures that no value is present for PrivacyUrl, not even an explicit nil
+func (o *CreateDeveloperAppRequest) UnsetPrivacyUrl() {
+	o.PrivacyUrl.Unset()
+}
+
+// GetTermsUrl returns the TermsUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDeveloperAppRequest) GetTermsUrl() string {
+	if o == nil || o.TermsUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.TermsUrl.Get()
+}
+
+// GetTermsUrlOk returns a tuple with the TermsUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDeveloperAppRequest) GetTermsUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TermsUrl.Get(), o.TermsUrl.IsSet()
+}
+
+// HasTermsUrl returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasTermsUrl() bool {
+	if o != nil && o.TermsUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTermsUrl gets a reference to the given NullableString and assigns it to the TermsUrl field.
+func (o *CreateDeveloperAppRequest) SetTermsUrl(v string) {
+	o.TermsUrl.Set(&v)
+}
+// SetTermsUrlNil sets the value for TermsUrl to be an explicit nil
+func (o *CreateDeveloperAppRequest) SetTermsUrlNil() {
+	o.TermsUrl.Set(nil)
+}
+
+// UnsetTermsUrl ensures that no value is present for TermsUrl, not even an explicit nil
+func (o *CreateDeveloperAppRequest) UnsetTermsUrl() {
+	o.TermsUrl.Unset()
+}
+
+// GetMonetization returns the Monetization field value if set, zero value otherwise.
+func (o *CreateDeveloperAppRequest) GetMonetization() string {
+	if o == nil || o.Monetization == nil {
+		var ret string
+		return ret
+	}
+	return *o.Monetization
+}
+
+// GetMonetizationOk returns a tuple with the Monetization field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDeveloperAppRequest) GetMonetizationOk() (*string, bool) {
+	if o == nil || o.Monetization == nil {
+		return nil, false
+	}
+	return o.Monetization, true
+}
+
+// HasMonetization returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasMonetization() bool {
+	if o != nil && o.Monetization != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMonetization gets a reference to the given string and assigns it to the Monetization field.
+func (o *CreateDeveloperAppRequest) SetMonetization(v string) {
+	o.Monetization = &v
+}
+
+// GetRevShareBps returns the RevShareBps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDeveloperAppRequest) GetRevShareBps() int32 {
+	if o == nil || o.RevShareBps.Get() == nil {
+		var ret int32
+		return ret
+	}
+	return *o.RevShareBps.Get()
+}
+
+// GetRevShareBpsOk returns a tuple with the RevShareBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDeveloperAppRequest) GetRevShareBpsOk() (*int32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RevShareBps.Get(), o.RevShareBps.IsSet()
+}
+
+// HasRevShareBps returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasRevShareBps() bool {
+	if o != nil && o.RevShareBps.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRevShareBps gets a reference to the given NullableInt32 and assigns it to the RevShareBps field.
+func (o *CreateDeveloperAppRequest) SetRevShareBps(v int32) {
+	o.RevShareBps.Set(&v)
+}
+// SetRevShareBpsNil sets the value for RevShareBps to be an explicit nil
+func (o *CreateDeveloperAppRequest) SetRevShareBpsNil() {
+	o.RevShareBps.Set(nil)
+}
+
+// UnsetRevShareBps ensures that no value is present for RevShareBps, not even an explicit nil
+func (o *CreateDeveloperAppRequest) UnsetRevShareBps() {
+	o.RevShareBps.Unset()
+}
+
+// GetRevShareCapCents returns the RevShareCapCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDeveloperAppRequest) GetRevShareCapCents() int32 {
+	if o == nil || o.RevShareCapCents.Get() == nil {
+		var ret int32
+		return ret
+	}
+	return *o.RevShareCapCents.Get()
+}
+
+// GetRevShareCapCentsOk returns a tuple with the RevShareCapCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDeveloperAppRequest) GetRevShareCapCentsOk() (*int32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RevShareCapCents.Get(), o.RevShareCapCents.IsSet()
+}
+
+// HasRevShareCapCents returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasRevShareCapCents() bool {
+	if o != nil && o.RevShareCapCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRevShareCapCents gets a reference to the given NullableInt32 and assigns it to the RevShareCapCents field.
+func (o *CreateDeveloperAppRequest) SetRevShareCapCents(v int32) {
+	o.RevShareCapCents.Set(&v)
+}
+// SetRevShareCapCentsNil sets the value for RevShareCapCents to be an explicit nil
+func (o *CreateDeveloperAppRequest) SetRevShareCapCentsNil() {
+	o.RevShareCapCents.Set(nil)
+}
+
+// UnsetRevShareCapCents ensures that no value is present for RevShareCapCents, not even an explicit nil
+func (o *CreateDeveloperAppRequest) UnsetRevShareCapCents() {
+	o.RevShareCapCents.Unset()
+}
+
+// GetRevShareMinOrderCents returns the RevShareMinOrderCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDeveloperAppRequest) GetRevShareMinOrderCents() int32 {
+	if o == nil || o.RevShareMinOrderCents.Get() == nil {
+		var ret int32
+		return ret
+	}
+	return *o.RevShareMinOrderCents.Get()
+}
+
+// GetRevShareMinOrderCentsOk returns a tuple with the RevShareMinOrderCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDeveloperAppRequest) GetRevShareMinOrderCentsOk() (*int32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RevShareMinOrderCents.Get(), o.RevShareMinOrderCents.IsSet()
+}
+
+// HasRevShareMinOrderCents returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasRevShareMinOrderCents() bool {
+	if o != nil && o.RevShareMinOrderCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRevShareMinOrderCents gets a reference to the given NullableInt32 and assigns it to the RevShareMinOrderCents field.
+func (o *CreateDeveloperAppRequest) SetRevShareMinOrderCents(v int32) {
+	o.RevShareMinOrderCents.Set(&v)
+}
+// SetRevShareMinOrderCentsNil sets the value for RevShareMinOrderCents to be an explicit nil
+func (o *CreateDeveloperAppRequest) SetRevShareMinOrderCentsNil() {
+	o.RevShareMinOrderCents.Set(nil)
+}
+
+// UnsetRevShareMinOrderCents ensures that no value is present for RevShareMinOrderCents, not even an explicit nil
+func (o *CreateDeveloperAppRequest) UnsetRevShareMinOrderCents() {
+	o.RevShareMinOrderCents.Unset()
+}
+
+// GetPayoutMethod returns the PayoutMethod field value if set, zero value otherwise.
+func (o *CreateDeveloperAppRequest) GetPayoutMethod() string {
+	if o == nil || o.PayoutMethod == nil {
+		var ret string
+		return ret
+	}
+	return *o.PayoutMethod
+}
+
+// GetPayoutMethodOk returns a tuple with the PayoutMethod field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDeveloperAppRequest) GetPayoutMethodOk() (*string, bool) {
+	if o == nil || o.PayoutMethod == nil {
+		return nil, false
+	}
+	return o.PayoutMethod, true
+}
+
+// HasPayoutMethod returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasPayoutMethod() bool {
+	if o != nil && o.PayoutMethod != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPayoutMethod gets a reference to the given string and assigns it to the PayoutMethod field.
+func (o *CreateDeveloperAppRequest) SetPayoutMethod(v string) {
+	o.PayoutMethod = &v
+}
+
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise.
+func (o *CreateDeveloperAppRequest) GetStorefrontId() string {
+	if o == nil || o.StorefrontId == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDeveloperAppRequest) GetStorefrontIdOk() (*string, bool) {
+	if o == nil || o.StorefrontId == nil {
+		return nil, false
+	}
+	return o.StorefrontId, true
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *CreateDeveloperAppRequest) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given string and assigns it to the StorefrontId field.
+func (o *CreateDeveloperAppRequest) SetStorefrontId(v string) {
+	o.StorefrontId = &v
+}
+
+func (o CreateDeveloperAppRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if o.HomepageUrl.IsSet() {
+		toSerialize["homepageUrl"] = o.HomepageUrl.Get()
+	}
+	if o.LogoUrl.IsSet() {
+		toSerialize["logoUrl"] = o.LogoUrl.Get()
+	}
+	if true {
+		toSerialize["redirectUris"] = o.RedirectUris
+	}
+	if true {
+		toSerialize["scopes"] = o.Scopes
+	}
+	if o.IsPublic != nil {
+		toSerialize["isPublic"] = o.IsPublic
+	}
+	if o.Tagline.IsSet() {
+		toSerialize["tagline"] = o.Tagline.Get()
+	}
+	if o.Category.IsSet() {
+		toSerialize["category"] = o.Category.Get()
+	}
+	if o.Screenshots != nil {
+		toSerialize["screenshots"] = o.Screenshots
+	}
+	if o.SupportEmail.IsSet() {
+		toSerialize["supportEmail"] = o.SupportEmail.Get()
+	}
+	if o.SupportUrl.IsSet() {
+		toSerialize["supportUrl"] = o.SupportUrl.Get()
+	}
+	if o.PrivacyUrl.IsSet() {
+		toSerialize["privacyUrl"] = o.PrivacyUrl.Get()
+	}
+	if o.TermsUrl.IsSet() {
+		toSerialize["termsUrl"] = o.TermsUrl.Get()
+	}
+	if o.Monetization != nil {
+		toSerialize["monetization"] = o.Monetization
+	}
+	if o.RevShareBps.IsSet() {
+		toSerialize["revShareBps"] = o.RevShareBps.Get()
+	}
+	if o.RevShareCapCents.IsSet() {
+		toSerialize["revShareCapCents"] = o.RevShareCapCents.Get()
+	}
+	if o.RevShareMinOrderCents.IsSet() {
+		toSerialize["revShareMinOrderCents"] = o.RevShareMinOrderCents.Get()
+	}
+	if o.PayoutMethod != nil {
+		toSerialize["payoutMethod"] = o.PayoutMethod
+	}
+	if o.StorefrontId != nil {
+		toSerialize["storefrontId"] = o.StorefrontId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDeveloperAppRequest struct {
+	value *CreateDeveloperAppRequest
+	isSet bool
+}
+
+func (v NullableCreateDeveloperAppRequest) Get() *CreateDeveloperAppRequest {
+	return v.value
+}
+
+func (v *NullableCreateDeveloperAppRequest) Set(val *CreateDeveloperAppRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDeveloperAppRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDeveloperAppRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDeveloperAppRequest(val *CreateDeveloperAppRequest) *NullableCreateDeveloperAppRequest {
+	return &NullableCreateDeveloperAppRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateDeveloperAppRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDeveloperAppRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateDeveloperAppResponse struct for CreateDeveloperAppResponse
 type CreateDeveloperAppResponse struct {
 	Data CreateDeveloperAppResponseData `json:"data"`
@@ -512,8 +1397,10 @@ type CreateDeveloperAppResponseData struct {
 	Scopes []string `json:"scopes"`
 	Slug NullableString `json:"slug,omitempty"`
 	Category NullableString `json:"category,omitempty"`
+	PayoutMethod string `json:"payoutMethod"`
 	ListedAt NullableTime `json:"listedAt,omitempty"`
 	Verified bool `json:"verified"`
+	Featured bool `json:"featured"`
 	Audience string `json:"audience"`
 	IsPublic bool `json:"isPublic"`
 	VerifiedAt NullableTime `json:"verifiedAt,omitempty"`
@@ -525,12 +1412,11 @@ type CreateDeveloperAppResponseData struct {
 	RevShareBps NullableFloat32 `json:"revShareBps,omitempty"`
 	SupportUrl NullableString `json:"supportUrl,omitempty"`
 	PrivacyUrl NullableString `json:"privacyUrl,omitempty"`
-	Featured bool `json:"featured"`
+	SecretRotatedAt NullableTime `json:"secretRotatedAt,omitempty"`
 	BannerUrl NullableString `json:"bannerUrl,omitempty"`
 	OwnerStorefrontId NullableString `json:"ownerStorefrontId,omitempty"`
 	NeedsStoreChoice bool `json:"needsStoreChoice"`
 	ClientSecretPrefix string `json:"clientSecretPrefix"`
-	SecretRotatedAt NullableTime `json:"secretRotatedAt,omitempty"`
 	RedirectUris []string `json:"redirectUris"`
 	Screenshots []string `json:"screenshots"`
 	SupportEmail NullableString `json:"supportEmail,omitempty"`
@@ -543,7 +1429,6 @@ type CreateDeveloperAppResponseData struct {
 	Monetization string `json:"monetization"`
 	RevShareCapCents NullableFloat32 `json:"revShareCapCents,omitempty"`
 	RevShareMinOrderCents NullableFloat32 `json:"revShareMinOrderCents,omitempty"`
-	PayoutMethod string `json:"payoutMethod"`
 	PayoutState string `json:"payoutState"`
 }
 
@@ -551,7 +1436,7 @@ type CreateDeveloperAppResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateDeveloperAppResponseData(clientId string, storeName string, id string, name string, createdAt time.Time, scopes []string, verified bool, audience string, isPublic bool, listingStatus string, featured bool, needsStoreChoice bool, clientSecretPrefix string, redirectUris []string, screenshots []string, docsLinks []LabelUrl, monetization string, payoutMethod string, payoutState string) *CreateDeveloperAppResponseData {
+func NewCreateDeveloperAppResponseData(clientId string, storeName string, id string, name string, createdAt time.Time, scopes []string, payoutMethod string, verified bool, featured bool, audience string, isPublic bool, listingStatus string, needsStoreChoice bool, clientSecretPrefix string, redirectUris []string, screenshots []string, docsLinks []LabelUrl, monetization string, payoutState string) *CreateDeveloperAppResponseData {
 	this := CreateDeveloperAppResponseData{}
 	this.ClientId = clientId
 	this.StoreName = storeName
@@ -559,18 +1444,18 @@ func NewCreateDeveloperAppResponseData(clientId string, storeName string, id str
 	this.Name = name
 	this.CreatedAt = createdAt
 	this.Scopes = scopes
+	this.PayoutMethod = payoutMethod
 	this.Verified = verified
+	this.Featured = featured
 	this.Audience = audience
 	this.IsPublic = isPublic
 	this.ListingStatus = listingStatus
-	this.Featured = featured
 	this.NeedsStoreChoice = needsStoreChoice
 	this.ClientSecretPrefix = clientSecretPrefix
 	this.RedirectUris = redirectUris
 	this.Screenshots = screenshots
 	this.DocsLinks = docsLinks
 	this.Monetization = monetization
-	this.PayoutMethod = payoutMethod
 	this.PayoutState = payoutState
 	return &this
 }
@@ -937,6 +1822,30 @@ func (o *CreateDeveloperAppResponseData) UnsetCategory() {
 	o.Category.Unset()
 }
 
+// GetPayoutMethod returns the PayoutMethod field value
+func (o *CreateDeveloperAppResponseData) GetPayoutMethod() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PayoutMethod
+}
+
+// GetPayoutMethodOk returns a tuple with the PayoutMethod field value
+// and a boolean to check if the value has been set.
+func (o *CreateDeveloperAppResponseData) GetPayoutMethodOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PayoutMethod, true
+}
+
+// SetPayoutMethod sets field value
+func (o *CreateDeveloperAppResponseData) SetPayoutMethod(v string) {
+	o.PayoutMethod = v
+}
+
 // GetListedAt returns the ListedAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateDeveloperAppResponseData) GetListedAt() time.Time {
 	if o == nil || o.ListedAt.Get() == nil {
@@ -1001,6 +1910,30 @@ func (o *CreateDeveloperAppResponseData) GetVerifiedOk() (*bool, bool) {
 // SetVerified sets field value
 func (o *CreateDeveloperAppResponseData) SetVerified(v bool) {
 	o.Verified = v
+}
+
+// GetFeatured returns the Featured field value
+func (o *CreateDeveloperAppResponseData) GetFeatured() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Featured
+}
+
+// GetFeaturedOk returns a tuple with the Featured field value
+// and a boolean to check if the value has been set.
+func (o *CreateDeveloperAppResponseData) GetFeaturedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Featured, true
+}
+
+// SetFeatured sets field value
+func (o *CreateDeveloperAppResponseData) SetFeatured(v bool) {
+	o.Featured = v
 }
 
 // GetAudience returns the Audience field value
@@ -1411,28 +2344,46 @@ func (o *CreateDeveloperAppResponseData) UnsetPrivacyUrl() {
 	o.PrivacyUrl.Unset()
 }
 
-// GetFeatured returns the Featured field value
-func (o *CreateDeveloperAppResponseData) GetFeatured() bool {
-	if o == nil {
-		var ret bool
+// GetSecretRotatedAt returns the SecretRotatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDeveloperAppResponseData) GetSecretRotatedAt() time.Time {
+	if o == nil || o.SecretRotatedAt.Get() == nil {
+		var ret time.Time
 		return ret
 	}
-
-	return o.Featured
+	return *o.SecretRotatedAt.Get()
 }
 
-// GetFeaturedOk returns a tuple with the Featured field value
+// GetSecretRotatedAtOk returns a tuple with the SecretRotatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateDeveloperAppResponseData) GetFeaturedOk() (*bool, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDeveloperAppResponseData) GetSecretRotatedAtOk() (*time.Time, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Featured, true
+	return o.SecretRotatedAt.Get(), o.SecretRotatedAt.IsSet()
 }
 
-// SetFeatured sets field value
-func (o *CreateDeveloperAppResponseData) SetFeatured(v bool) {
-	o.Featured = v
+// HasSecretRotatedAt returns a boolean if a field has been set.
+func (o *CreateDeveloperAppResponseData) HasSecretRotatedAt() bool {
+	if o != nil && o.SecretRotatedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretRotatedAt gets a reference to the given NullableTime and assigns it to the SecretRotatedAt field.
+func (o *CreateDeveloperAppResponseData) SetSecretRotatedAt(v time.Time) {
+	o.SecretRotatedAt.Set(&v)
+}
+// SetSecretRotatedAtNil sets the value for SecretRotatedAt to be an explicit nil
+func (o *CreateDeveloperAppResponseData) SetSecretRotatedAtNil() {
+	o.SecretRotatedAt.Set(nil)
+}
+
+// UnsetSecretRotatedAt ensures that no value is present for SecretRotatedAt, not even an explicit nil
+func (o *CreateDeveloperAppResponseData) UnsetSecretRotatedAt() {
+	o.SecretRotatedAt.Unset()
 }
 
 // GetBannerUrl returns the BannerUrl field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1565,48 +2516,6 @@ func (o *CreateDeveloperAppResponseData) GetClientSecretPrefixOk() (*string, boo
 // SetClientSecretPrefix sets field value
 func (o *CreateDeveloperAppResponseData) SetClientSecretPrefix(v string) {
 	o.ClientSecretPrefix = v
-}
-
-// GetSecretRotatedAt returns the SecretRotatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateDeveloperAppResponseData) GetSecretRotatedAt() time.Time {
-	if o == nil || o.SecretRotatedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.SecretRotatedAt.Get()
-}
-
-// GetSecretRotatedAtOk returns a tuple with the SecretRotatedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateDeveloperAppResponseData) GetSecretRotatedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SecretRotatedAt.Get(), o.SecretRotatedAt.IsSet()
-}
-
-// HasSecretRotatedAt returns a boolean if a field has been set.
-func (o *CreateDeveloperAppResponseData) HasSecretRotatedAt() bool {
-	if o != nil && o.SecretRotatedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSecretRotatedAt gets a reference to the given NullableTime and assigns it to the SecretRotatedAt field.
-func (o *CreateDeveloperAppResponseData) SetSecretRotatedAt(v time.Time) {
-	o.SecretRotatedAt.Set(&v)
-}
-// SetSecretRotatedAtNil sets the value for SecretRotatedAt to be an explicit nil
-func (o *CreateDeveloperAppResponseData) SetSecretRotatedAtNil() {
-	o.SecretRotatedAt.Set(nil)
-}
-
-// UnsetSecretRotatedAt ensures that no value is present for SecretRotatedAt, not even an explicit nil
-func (o *CreateDeveloperAppResponseData) UnsetSecretRotatedAt() {
-	o.SecretRotatedAt.Unset()
 }
 
 // GetRedirectUris returns the RedirectUris field value
@@ -2041,30 +2950,6 @@ func (o *CreateDeveloperAppResponseData) UnsetRevShareMinOrderCents() {
 	o.RevShareMinOrderCents.Unset()
 }
 
-// GetPayoutMethod returns the PayoutMethod field value
-func (o *CreateDeveloperAppResponseData) GetPayoutMethod() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.PayoutMethod
-}
-
-// GetPayoutMethodOk returns a tuple with the PayoutMethod field value
-// and a boolean to check if the value has been set.
-func (o *CreateDeveloperAppResponseData) GetPayoutMethodOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PayoutMethod, true
-}
-
-// SetPayoutMethod sets field value
-func (o *CreateDeveloperAppResponseData) SetPayoutMethod(v string) {
-	o.PayoutMethod = v
-}
-
 // GetPayoutState returns the PayoutState field value
 func (o *CreateDeveloperAppResponseData) GetPayoutState() string {
 	if o == nil {
@@ -2124,11 +3009,17 @@ func (o CreateDeveloperAppResponseData) MarshalJSON() ([]byte, error) {
 	if o.Category.IsSet() {
 		toSerialize["category"] = o.Category.Get()
 	}
+	if true {
+		toSerialize["payoutMethod"] = o.PayoutMethod
+	}
 	if o.ListedAt.IsSet() {
 		toSerialize["listedAt"] = o.ListedAt.Get()
 	}
 	if true {
 		toSerialize["verified"] = o.Verified
+	}
+	if true {
+		toSerialize["featured"] = o.Featured
 	}
 	if true {
 		toSerialize["audience"] = o.Audience
@@ -2163,8 +3054,8 @@ func (o CreateDeveloperAppResponseData) MarshalJSON() ([]byte, error) {
 	if o.PrivacyUrl.IsSet() {
 		toSerialize["privacyUrl"] = o.PrivacyUrl.Get()
 	}
-	if true {
-		toSerialize["featured"] = o.Featured
+	if o.SecretRotatedAt.IsSet() {
+		toSerialize["secretRotatedAt"] = o.SecretRotatedAt.Get()
 	}
 	if o.BannerUrl.IsSet() {
 		toSerialize["bannerUrl"] = o.BannerUrl.Get()
@@ -2177,9 +3068,6 @@ func (o CreateDeveloperAppResponseData) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["clientSecretPrefix"] = o.ClientSecretPrefix
-	}
-	if o.SecretRotatedAt.IsSet() {
-		toSerialize["secretRotatedAt"] = o.SecretRotatedAt.Get()
 	}
 	if true {
 		toSerialize["redirectUris"] = o.RedirectUris
@@ -2216,9 +3104,6 @@ func (o CreateDeveloperAppResponseData) MarshalJSON() ([]byte, error) {
 	}
 	if o.RevShareMinOrderCents.IsSet() {
 		toSerialize["revShareMinOrderCents"] = o.RevShareMinOrderCents.Get()
-	}
-	if true {
-		toSerialize["payoutMethod"] = o.PayoutMethod
 	}
 	if true {
 		toSerialize["payoutState"] = o.PayoutState
@@ -10673,1992 +11558,6 @@ func (v NullableListDeveloperAppConformanceRunsResponse) MarshalJSON() ([]byte, 
 }
 
 func (v *NullableListDeveloperAppConformanceRunsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListDeveloperAppsItem struct for ListDeveloperAppsItem
-type ListDeveloperAppsItem struct {
-	Installs float32 `json:"installs"`
-	LifetimeEarningsCents float32 `json:"lifetimeEarningsCents"`
-	Status string `json:"status"`
-	StoreName NullableString `json:"storeName,omitempty"`
-	Id string `json:"id"`
-	Name string `json:"name"`
-	Description NullableString `json:"description,omitempty"`
-	HomepageUrl NullableString `json:"homepageUrl,omitempty"`
-	LogoUrl NullableString `json:"logoUrl,omitempty"`
-	ClientId string `json:"clientId"`
-	ClientSecretPrefix string `json:"clientSecretPrefix"`
-	SecretRotatedAt NullableTime `json:"secretRotatedAt,omitempty"`
-	RedirectUris []string `json:"redirectUris"`
-	Scopes []string `json:"scopes"`
-	IsPublic bool `json:"isPublic"`
-	Tagline NullableString `json:"tagline,omitempty"`
-	Category NullableString `json:"category,omitempty"`
-	Screenshots []string `json:"screenshots"`
-	SupportEmail NullableString `json:"supportEmail,omitempty"`
-	SupportUrl NullableString `json:"supportUrl,omitempty"`
-	PrivacyUrl NullableString `json:"privacyUrl,omitempty"`
-	TermsUrl NullableString `json:"termsUrl,omitempty"`
-	ListingStatus string `json:"listingStatus"`
-	Slug NullableString `json:"slug,omitempty"`
-	Audience string `json:"audience"`
-	AudienceOverride NullableString `json:"audienceOverride,omitempty"`
-	BannerUrl NullableString `json:"bannerUrl,omitempty"`
-	LongDescription NullableString `json:"longDescription,omitempty"`
-	DocsLinks []LabelUrl `json:"docsLinks"`
-	DemoVideoUrl NullableString `json:"demoVideoUrl,omitempty"`
-	PricingNote NullableString `json:"pricingNote,omitempty"`
-	InstallUrl NullableString `json:"installUrl,omitempty"`
-	Featured bool `json:"featured"`
-	ListedAt NullableTime `json:"listedAt,omitempty"`
-	Verified bool `json:"verified"`
-	VerifiedAt NullableTime `json:"verifiedAt,omitempty"`
-	Monetization string `json:"monetization"`
-	RevShareBps NullableFloat32 `json:"revShareBps,omitempty"`
-	RevShareCapCents NullableFloat32 `json:"revShareCapCents,omitempty"`
-	RevShareMinOrderCents NullableFloat32 `json:"revShareMinOrderCents,omitempty"`
-	PayoutMethod string `json:"payoutMethod"`
-	PayoutState string `json:"payoutState"`
-	OwnerStorefrontId NullableString `json:"ownerStorefrontId,omitempty"`
-	NeedsStoreChoice bool `json:"needsStoreChoice"`
-	CreatedAt time.Time `json:"createdAt"`
-	RevokedAt NullableTime `json:"revokedAt,omitempty"`
-}
-
-// NewListDeveloperAppsItem instantiates a new ListDeveloperAppsItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListDeveloperAppsItem(installs float32, lifetimeEarningsCents float32, status string, id string, name string, clientId string, clientSecretPrefix string, redirectUris []string, scopes []string, isPublic bool, screenshots []string, listingStatus string, audience string, docsLinks []LabelUrl, featured bool, verified bool, monetization string, payoutMethod string, payoutState string, needsStoreChoice bool, createdAt time.Time) *ListDeveloperAppsItem {
-	this := ListDeveloperAppsItem{}
-	this.Installs = installs
-	this.LifetimeEarningsCents = lifetimeEarningsCents
-	this.Status = status
-	this.Id = id
-	this.Name = name
-	this.ClientId = clientId
-	this.ClientSecretPrefix = clientSecretPrefix
-	this.RedirectUris = redirectUris
-	this.Scopes = scopes
-	this.IsPublic = isPublic
-	this.Screenshots = screenshots
-	this.ListingStatus = listingStatus
-	this.Audience = audience
-	this.DocsLinks = docsLinks
-	this.Featured = featured
-	this.Verified = verified
-	this.Monetization = monetization
-	this.PayoutMethod = payoutMethod
-	this.PayoutState = payoutState
-	this.NeedsStoreChoice = needsStoreChoice
-	this.CreatedAt = createdAt
-	return &this
-}
-
-// NewListDeveloperAppsItemWithDefaults instantiates a new ListDeveloperAppsItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListDeveloperAppsItemWithDefaults() *ListDeveloperAppsItem {
-	this := ListDeveloperAppsItem{}
-	return &this
-}
-
-// GetInstalls returns the Installs field value
-func (o *ListDeveloperAppsItem) GetInstalls() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Installs
-}
-
-// GetInstallsOk returns a tuple with the Installs field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetInstallsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Installs, true
-}
-
-// SetInstalls sets field value
-func (o *ListDeveloperAppsItem) SetInstalls(v float32) {
-	o.Installs = v
-}
-
-// GetLifetimeEarningsCents returns the LifetimeEarningsCents field value
-func (o *ListDeveloperAppsItem) GetLifetimeEarningsCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.LifetimeEarningsCents
-}
-
-// GetLifetimeEarningsCentsOk returns a tuple with the LifetimeEarningsCents field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetLifetimeEarningsCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.LifetimeEarningsCents, true
-}
-
-// SetLifetimeEarningsCents sets field value
-func (o *ListDeveloperAppsItem) SetLifetimeEarningsCents(v float32) {
-	o.LifetimeEarningsCents = v
-}
-
-// GetStatus returns the Status field value
-func (o *ListDeveloperAppsItem) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *ListDeveloperAppsItem) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetStoreName returns the StoreName field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetStoreName() string {
-	if o == nil || o.StoreName.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.StoreName.Get()
-}
-
-// GetStoreNameOk returns a tuple with the StoreName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetStoreNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.StoreName.Get(), o.StoreName.IsSet()
-}
-
-// HasStoreName returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasStoreName() bool {
-	if o != nil && o.StoreName.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetStoreName gets a reference to the given NullableString and assigns it to the StoreName field.
-func (o *ListDeveloperAppsItem) SetStoreName(v string) {
-	o.StoreName.Set(&v)
-}
-// SetStoreNameNil sets the value for StoreName to be an explicit nil
-func (o *ListDeveloperAppsItem) SetStoreNameNil() {
-	o.StoreName.Set(nil)
-}
-
-// UnsetStoreName ensures that no value is present for StoreName, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetStoreName() {
-	o.StoreName.Unset()
-}
-
-// GetId returns the Id field value
-func (o *ListDeveloperAppsItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListDeveloperAppsItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetName returns the Name field value
-func (o *ListDeveloperAppsItem) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *ListDeveloperAppsItem) SetName(v string) {
-	o.Name = v
-}
-
-// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetDescription() string {
-	if o == nil || o.Description.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Description.Get()
-}
-
-// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetDescriptionOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Description.Get(), o.Description.IsSet()
-}
-
-// HasDescription returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasDescription() bool {
-	if o != nil && o.Description.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
-func (o *ListDeveloperAppsItem) SetDescription(v string) {
-	o.Description.Set(&v)
-}
-// SetDescriptionNil sets the value for Description to be an explicit nil
-func (o *ListDeveloperAppsItem) SetDescriptionNil() {
-	o.Description.Set(nil)
-}
-
-// UnsetDescription ensures that no value is present for Description, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetDescription() {
-	o.Description.Unset()
-}
-
-// GetHomepageUrl returns the HomepageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetHomepageUrl() string {
-	if o == nil || o.HomepageUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.HomepageUrl.Get()
-}
-
-// GetHomepageUrlOk returns a tuple with the HomepageUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetHomepageUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.HomepageUrl.Get(), o.HomepageUrl.IsSet()
-}
-
-// HasHomepageUrl returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasHomepageUrl() bool {
-	if o != nil && o.HomepageUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetHomepageUrl gets a reference to the given NullableString and assigns it to the HomepageUrl field.
-func (o *ListDeveloperAppsItem) SetHomepageUrl(v string) {
-	o.HomepageUrl.Set(&v)
-}
-// SetHomepageUrlNil sets the value for HomepageUrl to be an explicit nil
-func (o *ListDeveloperAppsItem) SetHomepageUrlNil() {
-	o.HomepageUrl.Set(nil)
-}
-
-// UnsetHomepageUrl ensures that no value is present for HomepageUrl, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetHomepageUrl() {
-	o.HomepageUrl.Unset()
-}
-
-// GetLogoUrl returns the LogoUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetLogoUrl() string {
-	if o == nil || o.LogoUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LogoUrl.Get()
-}
-
-// GetLogoUrlOk returns a tuple with the LogoUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetLogoUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LogoUrl.Get(), o.LogoUrl.IsSet()
-}
-
-// HasLogoUrl returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasLogoUrl() bool {
-	if o != nil && o.LogoUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLogoUrl gets a reference to the given NullableString and assigns it to the LogoUrl field.
-func (o *ListDeveloperAppsItem) SetLogoUrl(v string) {
-	o.LogoUrl.Set(&v)
-}
-// SetLogoUrlNil sets the value for LogoUrl to be an explicit nil
-func (o *ListDeveloperAppsItem) SetLogoUrlNil() {
-	o.LogoUrl.Set(nil)
-}
-
-// UnsetLogoUrl ensures that no value is present for LogoUrl, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetLogoUrl() {
-	o.LogoUrl.Unset()
-}
-
-// GetClientId returns the ClientId field value
-func (o *ListDeveloperAppsItem) GetClientId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ClientId
-}
-
-// GetClientIdOk returns a tuple with the ClientId field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetClientIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ClientId, true
-}
-
-// SetClientId sets field value
-func (o *ListDeveloperAppsItem) SetClientId(v string) {
-	o.ClientId = v
-}
-
-// GetClientSecretPrefix returns the ClientSecretPrefix field value
-func (o *ListDeveloperAppsItem) GetClientSecretPrefix() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ClientSecretPrefix
-}
-
-// GetClientSecretPrefixOk returns a tuple with the ClientSecretPrefix field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetClientSecretPrefixOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ClientSecretPrefix, true
-}
-
-// SetClientSecretPrefix sets field value
-func (o *ListDeveloperAppsItem) SetClientSecretPrefix(v string) {
-	o.ClientSecretPrefix = v
-}
-
-// GetSecretRotatedAt returns the SecretRotatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetSecretRotatedAt() time.Time {
-	if o == nil || o.SecretRotatedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.SecretRotatedAt.Get()
-}
-
-// GetSecretRotatedAtOk returns a tuple with the SecretRotatedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetSecretRotatedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SecretRotatedAt.Get(), o.SecretRotatedAt.IsSet()
-}
-
-// HasSecretRotatedAt returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasSecretRotatedAt() bool {
-	if o != nil && o.SecretRotatedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSecretRotatedAt gets a reference to the given NullableTime and assigns it to the SecretRotatedAt field.
-func (o *ListDeveloperAppsItem) SetSecretRotatedAt(v time.Time) {
-	o.SecretRotatedAt.Set(&v)
-}
-// SetSecretRotatedAtNil sets the value for SecretRotatedAt to be an explicit nil
-func (o *ListDeveloperAppsItem) SetSecretRotatedAtNil() {
-	o.SecretRotatedAt.Set(nil)
-}
-
-// UnsetSecretRotatedAt ensures that no value is present for SecretRotatedAt, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetSecretRotatedAt() {
-	o.SecretRotatedAt.Unset()
-}
-
-// GetRedirectUris returns the RedirectUris field value
-func (o *ListDeveloperAppsItem) GetRedirectUris() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.RedirectUris
-}
-
-// GetRedirectUrisOk returns a tuple with the RedirectUris field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetRedirectUrisOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RedirectUris, true
-}
-
-// SetRedirectUris sets field value
-func (o *ListDeveloperAppsItem) SetRedirectUris(v []string) {
-	o.RedirectUris = v
-}
-
-// GetScopes returns the Scopes field value
-func (o *ListDeveloperAppsItem) GetScopes() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Scopes
-}
-
-// GetScopesOk returns a tuple with the Scopes field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetScopesOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Scopes, true
-}
-
-// SetScopes sets field value
-func (o *ListDeveloperAppsItem) SetScopes(v []string) {
-	o.Scopes = v
-}
-
-// GetIsPublic returns the IsPublic field value
-func (o *ListDeveloperAppsItem) GetIsPublic() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.IsPublic
-}
-
-// GetIsPublicOk returns a tuple with the IsPublic field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetIsPublicOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.IsPublic, true
-}
-
-// SetIsPublic sets field value
-func (o *ListDeveloperAppsItem) SetIsPublic(v bool) {
-	o.IsPublic = v
-}
-
-// GetTagline returns the Tagline field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetTagline() string {
-	if o == nil || o.Tagline.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Tagline.Get()
-}
-
-// GetTaglineOk returns a tuple with the Tagline field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetTaglineOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Tagline.Get(), o.Tagline.IsSet()
-}
-
-// HasTagline returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasTagline() bool {
-	if o != nil && o.Tagline.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTagline gets a reference to the given NullableString and assigns it to the Tagline field.
-func (o *ListDeveloperAppsItem) SetTagline(v string) {
-	o.Tagline.Set(&v)
-}
-// SetTaglineNil sets the value for Tagline to be an explicit nil
-func (o *ListDeveloperAppsItem) SetTaglineNil() {
-	o.Tagline.Set(nil)
-}
-
-// UnsetTagline ensures that no value is present for Tagline, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetTagline() {
-	o.Tagline.Unset()
-}
-
-// GetCategory returns the Category field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetCategory() string {
-	if o == nil || o.Category.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Category.Get()
-}
-
-// GetCategoryOk returns a tuple with the Category field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetCategoryOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Category.Get(), o.Category.IsSet()
-}
-
-// HasCategory returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasCategory() bool {
-	if o != nil && o.Category.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCategory gets a reference to the given NullableString and assigns it to the Category field.
-func (o *ListDeveloperAppsItem) SetCategory(v string) {
-	o.Category.Set(&v)
-}
-// SetCategoryNil sets the value for Category to be an explicit nil
-func (o *ListDeveloperAppsItem) SetCategoryNil() {
-	o.Category.Set(nil)
-}
-
-// UnsetCategory ensures that no value is present for Category, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetCategory() {
-	o.Category.Unset()
-}
-
-// GetScreenshots returns the Screenshots field value
-func (o *ListDeveloperAppsItem) GetScreenshots() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Screenshots
-}
-
-// GetScreenshotsOk returns a tuple with the Screenshots field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetScreenshotsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Screenshots, true
-}
-
-// SetScreenshots sets field value
-func (o *ListDeveloperAppsItem) SetScreenshots(v []string) {
-	o.Screenshots = v
-}
-
-// GetSupportEmail returns the SupportEmail field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetSupportEmail() string {
-	if o == nil || o.SupportEmail.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.SupportEmail.Get()
-}
-
-// GetSupportEmailOk returns a tuple with the SupportEmail field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetSupportEmailOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SupportEmail.Get(), o.SupportEmail.IsSet()
-}
-
-// HasSupportEmail returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasSupportEmail() bool {
-	if o != nil && o.SupportEmail.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSupportEmail gets a reference to the given NullableString and assigns it to the SupportEmail field.
-func (o *ListDeveloperAppsItem) SetSupportEmail(v string) {
-	o.SupportEmail.Set(&v)
-}
-// SetSupportEmailNil sets the value for SupportEmail to be an explicit nil
-func (o *ListDeveloperAppsItem) SetSupportEmailNil() {
-	o.SupportEmail.Set(nil)
-}
-
-// UnsetSupportEmail ensures that no value is present for SupportEmail, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetSupportEmail() {
-	o.SupportEmail.Unset()
-}
-
-// GetSupportUrl returns the SupportUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetSupportUrl() string {
-	if o == nil || o.SupportUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.SupportUrl.Get()
-}
-
-// GetSupportUrlOk returns a tuple with the SupportUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetSupportUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SupportUrl.Get(), o.SupportUrl.IsSet()
-}
-
-// HasSupportUrl returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasSupportUrl() bool {
-	if o != nil && o.SupportUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSupportUrl gets a reference to the given NullableString and assigns it to the SupportUrl field.
-func (o *ListDeveloperAppsItem) SetSupportUrl(v string) {
-	o.SupportUrl.Set(&v)
-}
-// SetSupportUrlNil sets the value for SupportUrl to be an explicit nil
-func (o *ListDeveloperAppsItem) SetSupportUrlNil() {
-	o.SupportUrl.Set(nil)
-}
-
-// UnsetSupportUrl ensures that no value is present for SupportUrl, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetSupportUrl() {
-	o.SupportUrl.Unset()
-}
-
-// GetPrivacyUrl returns the PrivacyUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetPrivacyUrl() string {
-	if o == nil || o.PrivacyUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.PrivacyUrl.Get()
-}
-
-// GetPrivacyUrlOk returns a tuple with the PrivacyUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetPrivacyUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PrivacyUrl.Get(), o.PrivacyUrl.IsSet()
-}
-
-// HasPrivacyUrl returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasPrivacyUrl() bool {
-	if o != nil && o.PrivacyUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPrivacyUrl gets a reference to the given NullableString and assigns it to the PrivacyUrl field.
-func (o *ListDeveloperAppsItem) SetPrivacyUrl(v string) {
-	o.PrivacyUrl.Set(&v)
-}
-// SetPrivacyUrlNil sets the value for PrivacyUrl to be an explicit nil
-func (o *ListDeveloperAppsItem) SetPrivacyUrlNil() {
-	o.PrivacyUrl.Set(nil)
-}
-
-// UnsetPrivacyUrl ensures that no value is present for PrivacyUrl, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetPrivacyUrl() {
-	o.PrivacyUrl.Unset()
-}
-
-// GetTermsUrl returns the TermsUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetTermsUrl() string {
-	if o == nil || o.TermsUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.TermsUrl.Get()
-}
-
-// GetTermsUrlOk returns a tuple with the TermsUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetTermsUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.TermsUrl.Get(), o.TermsUrl.IsSet()
-}
-
-// HasTermsUrl returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasTermsUrl() bool {
-	if o != nil && o.TermsUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTermsUrl gets a reference to the given NullableString and assigns it to the TermsUrl field.
-func (o *ListDeveloperAppsItem) SetTermsUrl(v string) {
-	o.TermsUrl.Set(&v)
-}
-// SetTermsUrlNil sets the value for TermsUrl to be an explicit nil
-func (o *ListDeveloperAppsItem) SetTermsUrlNil() {
-	o.TermsUrl.Set(nil)
-}
-
-// UnsetTermsUrl ensures that no value is present for TermsUrl, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetTermsUrl() {
-	o.TermsUrl.Unset()
-}
-
-// GetListingStatus returns the ListingStatus field value
-func (o *ListDeveloperAppsItem) GetListingStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ListingStatus
-}
-
-// GetListingStatusOk returns a tuple with the ListingStatus field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetListingStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ListingStatus, true
-}
-
-// SetListingStatus sets field value
-func (o *ListDeveloperAppsItem) SetListingStatus(v string) {
-	o.ListingStatus = v
-}
-
-// GetSlug returns the Slug field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetSlug() string {
-	if o == nil || o.Slug.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Slug.Get()
-}
-
-// GetSlugOk returns a tuple with the Slug field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetSlugOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Slug.Get(), o.Slug.IsSet()
-}
-
-// HasSlug returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasSlug() bool {
-	if o != nil && o.Slug.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSlug gets a reference to the given NullableString and assigns it to the Slug field.
-func (o *ListDeveloperAppsItem) SetSlug(v string) {
-	o.Slug.Set(&v)
-}
-// SetSlugNil sets the value for Slug to be an explicit nil
-func (o *ListDeveloperAppsItem) SetSlugNil() {
-	o.Slug.Set(nil)
-}
-
-// UnsetSlug ensures that no value is present for Slug, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetSlug() {
-	o.Slug.Unset()
-}
-
-// GetAudience returns the Audience field value
-func (o *ListDeveloperAppsItem) GetAudience() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Audience
-}
-
-// GetAudienceOk returns a tuple with the Audience field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetAudienceOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Audience, true
-}
-
-// SetAudience sets field value
-func (o *ListDeveloperAppsItem) SetAudience(v string) {
-	o.Audience = v
-}
-
-// GetAudienceOverride returns the AudienceOverride field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetAudienceOverride() string {
-	if o == nil || o.AudienceOverride.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.AudienceOverride.Get()
-}
-
-// GetAudienceOverrideOk returns a tuple with the AudienceOverride field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetAudienceOverrideOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AudienceOverride.Get(), o.AudienceOverride.IsSet()
-}
-
-// HasAudienceOverride returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasAudienceOverride() bool {
-	if o != nil && o.AudienceOverride.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAudienceOverride gets a reference to the given NullableString and assigns it to the AudienceOverride field.
-func (o *ListDeveloperAppsItem) SetAudienceOverride(v string) {
-	o.AudienceOverride.Set(&v)
-}
-// SetAudienceOverrideNil sets the value for AudienceOverride to be an explicit nil
-func (o *ListDeveloperAppsItem) SetAudienceOverrideNil() {
-	o.AudienceOverride.Set(nil)
-}
-
-// UnsetAudienceOverride ensures that no value is present for AudienceOverride, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetAudienceOverride() {
-	o.AudienceOverride.Unset()
-}
-
-// GetBannerUrl returns the BannerUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetBannerUrl() string {
-	if o == nil || o.BannerUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.BannerUrl.Get()
-}
-
-// GetBannerUrlOk returns a tuple with the BannerUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetBannerUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.BannerUrl.Get(), o.BannerUrl.IsSet()
-}
-
-// HasBannerUrl returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasBannerUrl() bool {
-	if o != nil && o.BannerUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetBannerUrl gets a reference to the given NullableString and assigns it to the BannerUrl field.
-func (o *ListDeveloperAppsItem) SetBannerUrl(v string) {
-	o.BannerUrl.Set(&v)
-}
-// SetBannerUrlNil sets the value for BannerUrl to be an explicit nil
-func (o *ListDeveloperAppsItem) SetBannerUrlNil() {
-	o.BannerUrl.Set(nil)
-}
-
-// UnsetBannerUrl ensures that no value is present for BannerUrl, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetBannerUrl() {
-	o.BannerUrl.Unset()
-}
-
-// GetLongDescription returns the LongDescription field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetLongDescription() string {
-	if o == nil || o.LongDescription.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LongDescription.Get()
-}
-
-// GetLongDescriptionOk returns a tuple with the LongDescription field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetLongDescriptionOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LongDescription.Get(), o.LongDescription.IsSet()
-}
-
-// HasLongDescription returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasLongDescription() bool {
-	if o != nil && o.LongDescription.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLongDescription gets a reference to the given NullableString and assigns it to the LongDescription field.
-func (o *ListDeveloperAppsItem) SetLongDescription(v string) {
-	o.LongDescription.Set(&v)
-}
-// SetLongDescriptionNil sets the value for LongDescription to be an explicit nil
-func (o *ListDeveloperAppsItem) SetLongDescriptionNil() {
-	o.LongDescription.Set(nil)
-}
-
-// UnsetLongDescription ensures that no value is present for LongDescription, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetLongDescription() {
-	o.LongDescription.Unset()
-}
-
-// GetDocsLinks returns the DocsLinks field value
-func (o *ListDeveloperAppsItem) GetDocsLinks() []LabelUrl {
-	if o == nil {
-		var ret []LabelUrl
-		return ret
-	}
-
-	return o.DocsLinks
-}
-
-// GetDocsLinksOk returns a tuple with the DocsLinks field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetDocsLinksOk() ([]LabelUrl, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DocsLinks, true
-}
-
-// SetDocsLinks sets field value
-func (o *ListDeveloperAppsItem) SetDocsLinks(v []LabelUrl) {
-	o.DocsLinks = v
-}
-
-// GetDemoVideoUrl returns the DemoVideoUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetDemoVideoUrl() string {
-	if o == nil || o.DemoVideoUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DemoVideoUrl.Get()
-}
-
-// GetDemoVideoUrlOk returns a tuple with the DemoVideoUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetDemoVideoUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DemoVideoUrl.Get(), o.DemoVideoUrl.IsSet()
-}
-
-// HasDemoVideoUrl returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasDemoVideoUrl() bool {
-	if o != nil && o.DemoVideoUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDemoVideoUrl gets a reference to the given NullableString and assigns it to the DemoVideoUrl field.
-func (o *ListDeveloperAppsItem) SetDemoVideoUrl(v string) {
-	o.DemoVideoUrl.Set(&v)
-}
-// SetDemoVideoUrlNil sets the value for DemoVideoUrl to be an explicit nil
-func (o *ListDeveloperAppsItem) SetDemoVideoUrlNil() {
-	o.DemoVideoUrl.Set(nil)
-}
-
-// UnsetDemoVideoUrl ensures that no value is present for DemoVideoUrl, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetDemoVideoUrl() {
-	o.DemoVideoUrl.Unset()
-}
-
-// GetPricingNote returns the PricingNote field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetPricingNote() string {
-	if o == nil || o.PricingNote.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.PricingNote.Get()
-}
-
-// GetPricingNoteOk returns a tuple with the PricingNote field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetPricingNoteOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PricingNote.Get(), o.PricingNote.IsSet()
-}
-
-// HasPricingNote returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasPricingNote() bool {
-	if o != nil && o.PricingNote.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPricingNote gets a reference to the given NullableString and assigns it to the PricingNote field.
-func (o *ListDeveloperAppsItem) SetPricingNote(v string) {
-	o.PricingNote.Set(&v)
-}
-// SetPricingNoteNil sets the value for PricingNote to be an explicit nil
-func (o *ListDeveloperAppsItem) SetPricingNoteNil() {
-	o.PricingNote.Set(nil)
-}
-
-// UnsetPricingNote ensures that no value is present for PricingNote, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetPricingNote() {
-	o.PricingNote.Unset()
-}
-
-// GetInstallUrl returns the InstallUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetInstallUrl() string {
-	if o == nil || o.InstallUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.InstallUrl.Get()
-}
-
-// GetInstallUrlOk returns a tuple with the InstallUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetInstallUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.InstallUrl.Get(), o.InstallUrl.IsSet()
-}
-
-// HasInstallUrl returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasInstallUrl() bool {
-	if o != nil && o.InstallUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetInstallUrl gets a reference to the given NullableString and assigns it to the InstallUrl field.
-func (o *ListDeveloperAppsItem) SetInstallUrl(v string) {
-	o.InstallUrl.Set(&v)
-}
-// SetInstallUrlNil sets the value for InstallUrl to be an explicit nil
-func (o *ListDeveloperAppsItem) SetInstallUrlNil() {
-	o.InstallUrl.Set(nil)
-}
-
-// UnsetInstallUrl ensures that no value is present for InstallUrl, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetInstallUrl() {
-	o.InstallUrl.Unset()
-}
-
-// GetFeatured returns the Featured field value
-func (o *ListDeveloperAppsItem) GetFeatured() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Featured
-}
-
-// GetFeaturedOk returns a tuple with the Featured field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetFeaturedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Featured, true
-}
-
-// SetFeatured sets field value
-func (o *ListDeveloperAppsItem) SetFeatured(v bool) {
-	o.Featured = v
-}
-
-// GetListedAt returns the ListedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetListedAt() time.Time {
-	if o == nil || o.ListedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.ListedAt.Get()
-}
-
-// GetListedAtOk returns a tuple with the ListedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetListedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ListedAt.Get(), o.ListedAt.IsSet()
-}
-
-// HasListedAt returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasListedAt() bool {
-	if o != nil && o.ListedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetListedAt gets a reference to the given NullableTime and assigns it to the ListedAt field.
-func (o *ListDeveloperAppsItem) SetListedAt(v time.Time) {
-	o.ListedAt.Set(&v)
-}
-// SetListedAtNil sets the value for ListedAt to be an explicit nil
-func (o *ListDeveloperAppsItem) SetListedAtNil() {
-	o.ListedAt.Set(nil)
-}
-
-// UnsetListedAt ensures that no value is present for ListedAt, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetListedAt() {
-	o.ListedAt.Unset()
-}
-
-// GetVerified returns the Verified field value
-func (o *ListDeveloperAppsItem) GetVerified() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Verified
-}
-
-// GetVerifiedOk returns a tuple with the Verified field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetVerifiedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Verified, true
-}
-
-// SetVerified sets field value
-func (o *ListDeveloperAppsItem) SetVerified(v bool) {
-	o.Verified = v
-}
-
-// GetVerifiedAt returns the VerifiedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetVerifiedAt() time.Time {
-	if o == nil || o.VerifiedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.VerifiedAt.Get()
-}
-
-// GetVerifiedAtOk returns a tuple with the VerifiedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetVerifiedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.VerifiedAt.Get(), o.VerifiedAt.IsSet()
-}
-
-// HasVerifiedAt returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasVerifiedAt() bool {
-	if o != nil && o.VerifiedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetVerifiedAt gets a reference to the given NullableTime and assigns it to the VerifiedAt field.
-func (o *ListDeveloperAppsItem) SetVerifiedAt(v time.Time) {
-	o.VerifiedAt.Set(&v)
-}
-// SetVerifiedAtNil sets the value for VerifiedAt to be an explicit nil
-func (o *ListDeveloperAppsItem) SetVerifiedAtNil() {
-	o.VerifiedAt.Set(nil)
-}
-
-// UnsetVerifiedAt ensures that no value is present for VerifiedAt, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetVerifiedAt() {
-	o.VerifiedAt.Unset()
-}
-
-// GetMonetization returns the Monetization field value
-func (o *ListDeveloperAppsItem) GetMonetization() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Monetization
-}
-
-// GetMonetizationOk returns a tuple with the Monetization field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetMonetizationOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Monetization, true
-}
-
-// SetMonetization sets field value
-func (o *ListDeveloperAppsItem) SetMonetization(v string) {
-	o.Monetization = v
-}
-
-// GetRevShareBps returns the RevShareBps field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetRevShareBps() float32 {
-	if o == nil || o.RevShareBps.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.RevShareBps.Get()
-}
-
-// GetRevShareBpsOk returns a tuple with the RevShareBps field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetRevShareBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RevShareBps.Get(), o.RevShareBps.IsSet()
-}
-
-// HasRevShareBps returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasRevShareBps() bool {
-	if o != nil && o.RevShareBps.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRevShareBps gets a reference to the given NullableFloat32 and assigns it to the RevShareBps field.
-func (o *ListDeveloperAppsItem) SetRevShareBps(v float32) {
-	o.RevShareBps.Set(&v)
-}
-// SetRevShareBpsNil sets the value for RevShareBps to be an explicit nil
-func (o *ListDeveloperAppsItem) SetRevShareBpsNil() {
-	o.RevShareBps.Set(nil)
-}
-
-// UnsetRevShareBps ensures that no value is present for RevShareBps, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetRevShareBps() {
-	o.RevShareBps.Unset()
-}
-
-// GetRevShareCapCents returns the RevShareCapCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetRevShareCapCents() float32 {
-	if o == nil || o.RevShareCapCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.RevShareCapCents.Get()
-}
-
-// GetRevShareCapCentsOk returns a tuple with the RevShareCapCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetRevShareCapCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RevShareCapCents.Get(), o.RevShareCapCents.IsSet()
-}
-
-// HasRevShareCapCents returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasRevShareCapCents() bool {
-	if o != nil && o.RevShareCapCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRevShareCapCents gets a reference to the given NullableFloat32 and assigns it to the RevShareCapCents field.
-func (o *ListDeveloperAppsItem) SetRevShareCapCents(v float32) {
-	o.RevShareCapCents.Set(&v)
-}
-// SetRevShareCapCentsNil sets the value for RevShareCapCents to be an explicit nil
-func (o *ListDeveloperAppsItem) SetRevShareCapCentsNil() {
-	o.RevShareCapCents.Set(nil)
-}
-
-// UnsetRevShareCapCents ensures that no value is present for RevShareCapCents, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetRevShareCapCents() {
-	o.RevShareCapCents.Unset()
-}
-
-// GetRevShareMinOrderCents returns the RevShareMinOrderCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetRevShareMinOrderCents() float32 {
-	if o == nil || o.RevShareMinOrderCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.RevShareMinOrderCents.Get()
-}
-
-// GetRevShareMinOrderCentsOk returns a tuple with the RevShareMinOrderCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetRevShareMinOrderCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RevShareMinOrderCents.Get(), o.RevShareMinOrderCents.IsSet()
-}
-
-// HasRevShareMinOrderCents returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasRevShareMinOrderCents() bool {
-	if o != nil && o.RevShareMinOrderCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRevShareMinOrderCents gets a reference to the given NullableFloat32 and assigns it to the RevShareMinOrderCents field.
-func (o *ListDeveloperAppsItem) SetRevShareMinOrderCents(v float32) {
-	o.RevShareMinOrderCents.Set(&v)
-}
-// SetRevShareMinOrderCentsNil sets the value for RevShareMinOrderCents to be an explicit nil
-func (o *ListDeveloperAppsItem) SetRevShareMinOrderCentsNil() {
-	o.RevShareMinOrderCents.Set(nil)
-}
-
-// UnsetRevShareMinOrderCents ensures that no value is present for RevShareMinOrderCents, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetRevShareMinOrderCents() {
-	o.RevShareMinOrderCents.Unset()
-}
-
-// GetPayoutMethod returns the PayoutMethod field value
-func (o *ListDeveloperAppsItem) GetPayoutMethod() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.PayoutMethod
-}
-
-// GetPayoutMethodOk returns a tuple with the PayoutMethod field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetPayoutMethodOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PayoutMethod, true
-}
-
-// SetPayoutMethod sets field value
-func (o *ListDeveloperAppsItem) SetPayoutMethod(v string) {
-	o.PayoutMethod = v
-}
-
-// GetPayoutState returns the PayoutState field value
-func (o *ListDeveloperAppsItem) GetPayoutState() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.PayoutState
-}
-
-// GetPayoutStateOk returns a tuple with the PayoutState field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetPayoutStateOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PayoutState, true
-}
-
-// SetPayoutState sets field value
-func (o *ListDeveloperAppsItem) SetPayoutState(v string) {
-	o.PayoutState = v
-}
-
-// GetOwnerStorefrontId returns the OwnerStorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetOwnerStorefrontId() string {
-	if o == nil || o.OwnerStorefrontId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.OwnerStorefrontId.Get()
-}
-
-// GetOwnerStorefrontIdOk returns a tuple with the OwnerStorefrontId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetOwnerStorefrontIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.OwnerStorefrontId.Get(), o.OwnerStorefrontId.IsSet()
-}
-
-// HasOwnerStorefrontId returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasOwnerStorefrontId() bool {
-	if o != nil && o.OwnerStorefrontId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOwnerStorefrontId gets a reference to the given NullableString and assigns it to the OwnerStorefrontId field.
-func (o *ListDeveloperAppsItem) SetOwnerStorefrontId(v string) {
-	o.OwnerStorefrontId.Set(&v)
-}
-// SetOwnerStorefrontIdNil sets the value for OwnerStorefrontId to be an explicit nil
-func (o *ListDeveloperAppsItem) SetOwnerStorefrontIdNil() {
-	o.OwnerStorefrontId.Set(nil)
-}
-
-// UnsetOwnerStorefrontId ensures that no value is present for OwnerStorefrontId, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetOwnerStorefrontId() {
-	o.OwnerStorefrontId.Unset()
-}
-
-// GetNeedsStoreChoice returns the NeedsStoreChoice field value
-func (o *ListDeveloperAppsItem) GetNeedsStoreChoice() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.NeedsStoreChoice
-}
-
-// GetNeedsStoreChoiceOk returns a tuple with the NeedsStoreChoice field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetNeedsStoreChoiceOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.NeedsStoreChoice, true
-}
-
-// SetNeedsStoreChoice sets field value
-func (o *ListDeveloperAppsItem) SetNeedsStoreChoice(v bool) {
-	o.NeedsStoreChoice = v
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListDeveloperAppsItem) GetCreatedAt() time.Time {
-	if o == nil {
-		var ret time.Time
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsItem) GetCreatedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *ListDeveloperAppsItem) SetCreatedAt(v time.Time) {
-	o.CreatedAt = v
-}
-
-// GetRevokedAt returns the RevokedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDeveloperAppsItem) GetRevokedAt() time.Time {
-	if o == nil || o.RevokedAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.RevokedAt.Get()
-}
-
-// GetRevokedAtOk returns a tuple with the RevokedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDeveloperAppsItem) GetRevokedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RevokedAt.Get(), o.RevokedAt.IsSet()
-}
-
-// HasRevokedAt returns a boolean if a field has been set.
-func (o *ListDeveloperAppsItem) HasRevokedAt() bool {
-	if o != nil && o.RevokedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRevokedAt gets a reference to the given NullableTime and assigns it to the RevokedAt field.
-func (o *ListDeveloperAppsItem) SetRevokedAt(v time.Time) {
-	o.RevokedAt.Set(&v)
-}
-// SetRevokedAtNil sets the value for RevokedAt to be an explicit nil
-func (o *ListDeveloperAppsItem) SetRevokedAtNil() {
-	o.RevokedAt.Set(nil)
-}
-
-// UnsetRevokedAt ensures that no value is present for RevokedAt, not even an explicit nil
-func (o *ListDeveloperAppsItem) UnsetRevokedAt() {
-	o.RevokedAt.Unset()
-}
-
-func (o ListDeveloperAppsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["installs"] = o.Installs
-	}
-	if true {
-		toSerialize["lifetimeEarningsCents"] = o.LifetimeEarningsCents
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if o.StoreName.IsSet() {
-		toSerialize["storeName"] = o.StoreName.Get()
-	}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if o.Description.IsSet() {
-		toSerialize["description"] = o.Description.Get()
-	}
-	if o.HomepageUrl.IsSet() {
-		toSerialize["homepageUrl"] = o.HomepageUrl.Get()
-	}
-	if o.LogoUrl.IsSet() {
-		toSerialize["logoUrl"] = o.LogoUrl.Get()
-	}
-	if true {
-		toSerialize["clientId"] = o.ClientId
-	}
-	if true {
-		toSerialize["clientSecretPrefix"] = o.ClientSecretPrefix
-	}
-	if o.SecretRotatedAt.IsSet() {
-		toSerialize["secretRotatedAt"] = o.SecretRotatedAt.Get()
-	}
-	if true {
-		toSerialize["redirectUris"] = o.RedirectUris
-	}
-	if true {
-		toSerialize["scopes"] = o.Scopes
-	}
-	if true {
-		toSerialize["isPublic"] = o.IsPublic
-	}
-	if o.Tagline.IsSet() {
-		toSerialize["tagline"] = o.Tagline.Get()
-	}
-	if o.Category.IsSet() {
-		toSerialize["category"] = o.Category.Get()
-	}
-	if true {
-		toSerialize["screenshots"] = o.Screenshots
-	}
-	if o.SupportEmail.IsSet() {
-		toSerialize["supportEmail"] = o.SupportEmail.Get()
-	}
-	if o.SupportUrl.IsSet() {
-		toSerialize["supportUrl"] = o.SupportUrl.Get()
-	}
-	if o.PrivacyUrl.IsSet() {
-		toSerialize["privacyUrl"] = o.PrivacyUrl.Get()
-	}
-	if o.TermsUrl.IsSet() {
-		toSerialize["termsUrl"] = o.TermsUrl.Get()
-	}
-	if true {
-		toSerialize["listingStatus"] = o.ListingStatus
-	}
-	if o.Slug.IsSet() {
-		toSerialize["slug"] = o.Slug.Get()
-	}
-	if true {
-		toSerialize["audience"] = o.Audience
-	}
-	if o.AudienceOverride.IsSet() {
-		toSerialize["audienceOverride"] = o.AudienceOverride.Get()
-	}
-	if o.BannerUrl.IsSet() {
-		toSerialize["bannerUrl"] = o.BannerUrl.Get()
-	}
-	if o.LongDescription.IsSet() {
-		toSerialize["longDescription"] = o.LongDescription.Get()
-	}
-	if true {
-		toSerialize["docsLinks"] = o.DocsLinks
-	}
-	if o.DemoVideoUrl.IsSet() {
-		toSerialize["demoVideoUrl"] = o.DemoVideoUrl.Get()
-	}
-	if o.PricingNote.IsSet() {
-		toSerialize["pricingNote"] = o.PricingNote.Get()
-	}
-	if o.InstallUrl.IsSet() {
-		toSerialize["installUrl"] = o.InstallUrl.Get()
-	}
-	if true {
-		toSerialize["featured"] = o.Featured
-	}
-	if o.ListedAt.IsSet() {
-		toSerialize["listedAt"] = o.ListedAt.Get()
-	}
-	if true {
-		toSerialize["verified"] = o.Verified
-	}
-	if o.VerifiedAt.IsSet() {
-		toSerialize["verifiedAt"] = o.VerifiedAt.Get()
-	}
-	if true {
-		toSerialize["monetization"] = o.Monetization
-	}
-	if o.RevShareBps.IsSet() {
-		toSerialize["revShareBps"] = o.RevShareBps.Get()
-	}
-	if o.RevShareCapCents.IsSet() {
-		toSerialize["revShareCapCents"] = o.RevShareCapCents.Get()
-	}
-	if o.RevShareMinOrderCents.IsSet() {
-		toSerialize["revShareMinOrderCents"] = o.RevShareMinOrderCents.Get()
-	}
-	if true {
-		toSerialize["payoutMethod"] = o.PayoutMethod
-	}
-	if true {
-		toSerialize["payoutState"] = o.PayoutState
-	}
-	if o.OwnerStorefrontId.IsSet() {
-		toSerialize["ownerStorefrontId"] = o.OwnerStorefrontId.Get()
-	}
-	if true {
-		toSerialize["needsStoreChoice"] = o.NeedsStoreChoice
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	if o.RevokedAt.IsSet() {
-		toSerialize["revokedAt"] = o.RevokedAt.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListDeveloperAppsItem struct {
-	value *ListDeveloperAppsItem
-	isSet bool
-}
-
-func (v NullableListDeveloperAppsItem) Get() *ListDeveloperAppsItem {
-	return v.value
-}
-
-func (v *NullableListDeveloperAppsItem) Set(val *ListDeveloperAppsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListDeveloperAppsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListDeveloperAppsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListDeveloperAppsItem(val *ListDeveloperAppsItem) *NullableListDeveloperAppsItem {
-	return &NullableListDeveloperAppsItem{value: val, isSet: true}
-}
-
-func (v NullableListDeveloperAppsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListDeveloperAppsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListDeveloperAppsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListDeveloperAppsResponse struct {
-	// The rows.
-	Data []ListDeveloperAppsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListDeveloperAppsResponse instantiates a new ListDeveloperAppsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListDeveloperAppsResponse(data []ListDeveloperAppsItem) *ListDeveloperAppsResponse {
-	this := ListDeveloperAppsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListDeveloperAppsResponseWithDefaults instantiates a new ListDeveloperAppsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListDeveloperAppsResponseWithDefaults() *ListDeveloperAppsResponse {
-	this := ListDeveloperAppsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListDeveloperAppsResponse) GetData() []ListDeveloperAppsItem {
-	if o == nil {
-		var ret []ListDeveloperAppsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsResponse) GetDataOk() ([]ListDeveloperAppsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListDeveloperAppsResponse) SetData(v []ListDeveloperAppsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListDeveloperAppsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListDeveloperAppsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListDeveloperAppsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListDeveloperAppsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListDeveloperAppsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListDeveloperAppsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListDeveloperAppsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListDeveloperAppsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListDeveloperAppsResponse struct {
-	value *ListDeveloperAppsResponse
-	isSet bool
-}
-
-func (v NullableListDeveloperAppsResponse) Get() *ListDeveloperAppsResponse {
-	return v.value
-}
-
-func (v *NullableListDeveloperAppsResponse) Set(val *ListDeveloperAppsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListDeveloperAppsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListDeveloperAppsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListDeveloperAppsResponse(val *ListDeveloperAppsResponse) *NullableListDeveloperAppsResponse {
-	return &NullableListDeveloperAppsResponse{value: val, isSet: true}
-}
-
-func (v NullableListDeveloperAppsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListDeveloperAppsResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

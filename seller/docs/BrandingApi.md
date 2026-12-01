@@ -4,9 +4,10 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CreateBrandingDrop**](BrandingApi.md#CreateBrandingDrop) | **Post** /v1/branding/drops | Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
+[**CreateBrandingDrop**](BrandingApi.md#CreateBrandingDrop) | **Post** /v1/branding/drops | Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state).
 [**CreateBrandingDropControl**](BrandingApi.md#CreateBrandingDropControl) | **Post** /v1/branding/drops/{id}/controls/{control} | Live controls: pause, resume, extend (body endsAt), release-wave, end, draw (raffle).
 [**CreateBrandingDropPublish**](BrandingApi.md#CreateBrandingDropPublish) | **Post** /v1/branding/drops/{id}/publish | Publish: scheduled, or pending_review for a brand partner without self-publish. Brand partners need a verified business on Stripe (403 business_verification_required).
+[**CreateBrandingDropReleaseRetry**](BrandingApi.md#CreateBrandingDropReleaseRetry) | **Post** /v1/branding/drops/{id}/releases/{platform}/retry | Drop everywhere: resend one marketplace&#39;s failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop&#39;s &#x60;releases&#x60; rows show each marketplace&#39;s state. 409 before the marketplaces&#39; turn or after the drop is over.
 [**CreateBrandingDropRestockRun**](BrandingApi.md#CreateBrandingDropRestockRun) | **Post** /v1/branding/drops/{id}/restock-run | Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
 [**CreateBrandingEventCancel**](BrandingApi.md#CreateBrandingEventCancel) | **Post** /v1/branding/events/{id}/cancel | Cancel a published event with the reason attendees see.
 [**CreateBrandingEventCheckIn**](BrandingApi.md#CreateBrandingEventCheckIn) | **Post** /v1/branding/events/{id}/check-in | Check a ticket in at the door by its QR token.
@@ -21,6 +22,7 @@ Method | HTTP request | Description
 [**ListBrandingBrandSellerSearch**](BrandingApi.md#ListBrandingBrandSellerSearch) | **Get** /v1/branding/brand/sellers/search | Find a store to authorise by its name or slug (?q&#x3D;, at least 2 characters).
 [**ListBrandingBrandSellers**](BrandingApi.md#ListBrandingBrandSellers) | **Get** /v1/branding/brand/sellers | Your authorised sellers (approved brand partners), each with its store name and status.
 [**ListBrandingDropBuyers**](BrandingApi.md#ListBrandingDropBuyers) | **Get** /v1/branding/drops/{id}/buyers | A drop&#39;s buyers: public username, units claimed, order id and when, oldest first.
+[**ListBrandingDropVaultFulfilment**](BrandingApi.md#ListBrandingDropVaultFulfilment) | **Get** /v1/branding/drops/{id}/vault-fulfilment | A vault-held drop&#39;s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking.
 [**ListBrandingDrops**](BrandingApi.md#ListBrandingDrops) | **Get** /v1/branding/drops | Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all.
 [**UpdateBrandingBrand**](BrandingApi.md#UpdateBrandingBrand) | **Patch** /v1/branding/brand | Edit your brand profile: logoUrl, bannerUrl, story, links.
 [**UpdateBrandingBrandSeller**](BrandingApi.md#UpdateBrandingBrandSeller) | **Put** /v1/branding/brand/sellers | Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
@@ -34,7 +36,7 @@ Method | HTTP request | Description
 
 > CreateBrandingDropResponse CreateBrandingDrop(ctx).CreateBrandingDropRequest(createBrandingDropRequest).Execute()
 
-Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
+Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state).
 
 ### Example
 
@@ -218,6 +220,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateBrandingDropPublishResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateBrandingDropReleaseRetry
+
+> CreateBrandingDropReleaseRetryResponse CreateBrandingDropReleaseRetry(ctx, id, platform).Execute()
+
+Drop everywhere: resend one marketplace's failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop's `releases` rows show each marketplace's state. 409 before the marketplaces' turn or after the drop is over.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    platform := "platform_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BrandingApi.CreateBrandingDropReleaseRetry(context.Background(), id, platform).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.CreateBrandingDropReleaseRetry``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateBrandingDropReleaseRetry`: CreateBrandingDropReleaseRetryResponse
+    fmt.Fprintf(os.Stdout, "Response from `BrandingApi.CreateBrandingDropReleaseRetry`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+**platform** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateBrandingDropReleaseRetryRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+**CreateBrandingDropReleaseRetryResponse**
 
 ### Authorization
 
@@ -1111,6 +1183,73 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListBrandingDropBuyersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListBrandingDropVaultFulfilment
+
+> ListLiveStreamVaultFulfilmentResponse ListBrandingDropVaultFulfilment(ctx, id).Execute()
+
+A vault-held drop's sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BrandingApi.ListBrandingDropVaultFulfilment(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.ListBrandingDropVaultFulfilment``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListBrandingDropVaultFulfilment`: ListLiveStreamVaultFulfilmentResponse
+    fmt.Fprintf(os.Stdout, "Response from `BrandingApi.ListBrandingDropVaultFulfilment`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListBrandingDropVaultFulfilmentRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**ListLiveStreamVaultFulfilmentResponse**
 
 ### Authorization
 

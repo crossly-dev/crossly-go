@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -8142,10 +8142,10 @@ type ListVaultMarketAlertsItem struct {
 	Id string `json:"id"`
 	CreatedAt time.Time `json:"createdAt"`
 	UserId string `json:"userId"`
+	FiredAt NullableTime `json:"firedAt,omitempty"`
 	ThresholdCents float32 `json:"thresholdCents"`
 	BookKey string `json:"bookKey"`
 	Direction string `json:"direction"`
-	FiredAt NullableTime `json:"firedAt,omitempty"`
 }
 
 // NewListVaultMarketAlertsItem instantiates a new ListVaultMarketAlertsItem object
@@ -8243,6 +8243,48 @@ func (o *ListVaultMarketAlertsItem) SetUserId(v string) {
 	o.UserId = v
 }
 
+// GetFiredAt returns the FiredAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketAlertsItem) GetFiredAt() time.Time {
+	if o == nil || o.FiredAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.FiredAt.Get()
+}
+
+// GetFiredAtOk returns a tuple with the FiredAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketAlertsItem) GetFiredAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FiredAt.Get(), o.FiredAt.IsSet()
+}
+
+// HasFiredAt returns a boolean if a field has been set.
+func (o *ListVaultMarketAlertsItem) HasFiredAt() bool {
+	if o != nil && o.FiredAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFiredAt gets a reference to the given NullableTime and assigns it to the FiredAt field.
+func (o *ListVaultMarketAlertsItem) SetFiredAt(v time.Time) {
+	o.FiredAt.Set(&v)
+}
+// SetFiredAtNil sets the value for FiredAt to be an explicit nil
+func (o *ListVaultMarketAlertsItem) SetFiredAtNil() {
+	o.FiredAt.Set(nil)
+}
+
+// UnsetFiredAt ensures that no value is present for FiredAt, not even an explicit nil
+func (o *ListVaultMarketAlertsItem) UnsetFiredAt() {
+	o.FiredAt.Unset()
+}
+
 // GetThresholdCents returns the ThresholdCents field value
 func (o *ListVaultMarketAlertsItem) GetThresholdCents() float32 {
 	if o == nil {
@@ -8315,48 +8357,6 @@ func (o *ListVaultMarketAlertsItem) SetDirection(v string) {
 	o.Direction = v
 }
 
-// GetFiredAt returns the FiredAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketAlertsItem) GetFiredAt() time.Time {
-	if o == nil || o.FiredAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.FiredAt.Get()
-}
-
-// GetFiredAtOk returns a tuple with the FiredAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketAlertsItem) GetFiredAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.FiredAt.Get(), o.FiredAt.IsSet()
-}
-
-// HasFiredAt returns a boolean if a field has been set.
-func (o *ListVaultMarketAlertsItem) HasFiredAt() bool {
-	if o != nil && o.FiredAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetFiredAt gets a reference to the given NullableTime and assigns it to the FiredAt field.
-func (o *ListVaultMarketAlertsItem) SetFiredAt(v time.Time) {
-	o.FiredAt.Set(&v)
-}
-// SetFiredAtNil sets the value for FiredAt to be an explicit nil
-func (o *ListVaultMarketAlertsItem) SetFiredAtNil() {
-	o.FiredAt.Set(nil)
-}
-
-// UnsetFiredAt ensures that no value is present for FiredAt, not even an explicit nil
-func (o *ListVaultMarketAlertsItem) UnsetFiredAt() {
-	o.FiredAt.Unset()
-}
-
 func (o ListVaultMarketAlertsItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -8368,6 +8368,9 @@ func (o ListVaultMarketAlertsItem) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["userId"] = o.UserId
 	}
+	if o.FiredAt.IsSet() {
+		toSerialize["firedAt"] = o.FiredAt.Get()
+	}
 	if true {
 		toSerialize["thresholdCents"] = o.ThresholdCents
 	}
@@ -8376,9 +8379,6 @@ func (o ListVaultMarketAlertsItem) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["direction"] = o.Direction
-	}
-	if o.FiredAt.IsSet() {
-		toSerialize["firedAt"] = o.FiredAt.Get()
 	}
 	return json.Marshal(toSerialize)
 }

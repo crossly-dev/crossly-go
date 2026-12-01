@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -29,11 +29,11 @@ type SalesApiService service
 type ApiCreateSaleBulkDeleteRequest struct {
 	ctx context.Context
 	ApiService *SalesApiService
-	createListingByIdRequest *CreateListingByIdRequest
+	createSaleBulkDeleteRequest *CreateSaleBulkDeleteRequest
 }
 
-func (r ApiCreateSaleBulkDeleteRequest) CreateListingByIdRequest(createListingByIdRequest CreateListingByIdRequest) ApiCreateSaleBulkDeleteRequest {
-	r.createListingByIdRequest = &createListingByIdRequest
+func (r ApiCreateSaleBulkDeleteRequest) CreateSaleBulkDeleteRequest(createSaleBulkDeleteRequest CreateSaleBulkDeleteRequest) ApiCreateSaleBulkDeleteRequest {
+	r.createSaleBulkDeleteRequest = &createSaleBulkDeleteRequest
 	return r
 }
 
@@ -74,8 +74,8 @@ func (a *SalesApiService) CreateSaleBulkDeleteExecute(r ApiCreateSaleBulkDeleteR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.createListingByIdRequest == nil {
-		return localVarReturnValue, nil, reportError("createListingByIdRequest is required and must be specified")
+	if r.createSaleBulkDeleteRequest == nil {
+		return localVarReturnValue, nil, reportError("createSaleBulkDeleteRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -96,7 +96,7 @@ func (a *SalesApiService) CreateSaleBulkDeleteExecute(r ApiCreateSaleBulkDeleteR
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.createListingByIdRequest
+	localVarPostBody = r.createSaleBulkDeleteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

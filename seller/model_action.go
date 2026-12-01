@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -977,14 +977,14 @@ type GetActionLogExportDownloadResponse struct {
 	// The **`tee()`** method of the two-element array containing the two resulting branches as new ReadableStream instances.  [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStream/tee)
 	Tee map[string]interface{} `json:"tee"`
 	Values map[string]interface{} `json:"values"`
-	AsyncIterator5980 map[string]interface{} `json:"__@asyncIterator@5980"`
+	AsyncIterator6143 map[string]interface{} `json:"__@asyncIterator@6143"`
 }
 
 // NewGetActionLogExportDownloadResponse instantiates a new GetActionLogExportDownloadResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetActionLogExportDownloadResponse(locked bool, cancel map[string]interface{}, getReader map[string]interface{}, pipeThrough map[string]interface{}, pipeTo map[string]interface{}, tee map[string]interface{}, values map[string]interface{}, asyncIterator5980 map[string]interface{}) *GetActionLogExportDownloadResponse {
+func NewGetActionLogExportDownloadResponse(locked bool, cancel map[string]interface{}, getReader map[string]interface{}, pipeThrough map[string]interface{}, pipeTo map[string]interface{}, tee map[string]interface{}, values map[string]interface{}, asyncIterator6143 map[string]interface{}) *GetActionLogExportDownloadResponse {
 	this := GetActionLogExportDownloadResponse{}
 	this.Locked = locked
 	this.Cancel = cancel
@@ -993,7 +993,7 @@ func NewGetActionLogExportDownloadResponse(locked bool, cancel map[string]interf
 	this.PipeTo = pipeTo
 	this.Tee = tee
 	this.Values = values
-	this.AsyncIterator5980 = asyncIterator5980
+	this.AsyncIterator6143 = asyncIterator6143
 	return &this
 }
 
@@ -1173,28 +1173,28 @@ func (o *GetActionLogExportDownloadResponse) SetValues(v map[string]interface{})
 	o.Values = v
 }
 
-// GetAsyncIterator5980 returns the AsyncIterator5980 field value
-func (o *GetActionLogExportDownloadResponse) GetAsyncIterator5980() map[string]interface{} {
+// GetAsyncIterator6143 returns the AsyncIterator6143 field value
+func (o *GetActionLogExportDownloadResponse) GetAsyncIterator6143() map[string]interface{} {
 	if o == nil {
 		var ret map[string]interface{}
 		return ret
 	}
 
-	return o.AsyncIterator5980
+	return o.AsyncIterator6143
 }
 
-// GetAsyncIterator5980Ok returns a tuple with the AsyncIterator5980 field value
+// GetAsyncIterator6143Ok returns a tuple with the AsyncIterator6143 field value
 // and a boolean to check if the value has been set.
-func (o *GetActionLogExportDownloadResponse) GetAsyncIterator5980Ok() (map[string]interface{}, bool) {
+func (o *GetActionLogExportDownloadResponse) GetAsyncIterator6143Ok() (map[string]interface{}, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.AsyncIterator5980, true
+	return o.AsyncIterator6143, true
 }
 
-// SetAsyncIterator5980 sets field value
-func (o *GetActionLogExportDownloadResponse) SetAsyncIterator5980(v map[string]interface{}) {
-	o.AsyncIterator5980 = v
+// SetAsyncIterator6143 sets field value
+func (o *GetActionLogExportDownloadResponse) SetAsyncIterator6143(v map[string]interface{}) {
+	o.AsyncIterator6143 = v
 }
 
 func (o GetActionLogExportDownloadResponse) MarshalJSON() ([]byte, error) {
@@ -1221,7 +1221,7 @@ func (o GetActionLogExportDownloadResponse) MarshalJSON() ([]byte, error) {
 		toSerialize["values"] = o.Values
 	}
 	if true {
-		toSerialize["__@asyncIterator@5980"] = o.AsyncIterator5980
+		toSerialize["__@asyncIterator@6143"] = o.AsyncIterator6143
 	}
 	return json.Marshal(toSerialize)
 }

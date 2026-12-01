@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1044,7 +1044,7 @@ type ApiListCategorySearchRequest struct {
 	ctx context.Context
 	ApiService *TaxonomyApiService
 	q *string
-	path *string
+	nodePath *string
 	limit *int32
 }
 
@@ -1052,8 +1052,8 @@ func (r ApiListCategorySearchRequest) Q(q string) ApiListCategorySearchRequest {
 	r.q = &q
 	return r
 }
-func (r ApiListCategorySearchRequest) Path(path string) ApiListCategorySearchRequest {
-	r.path = &path
+func (r ApiListCategorySearchRequest) NodePath(nodePath string) ApiListCategorySearchRequest {
+	r.nodePath = &nodePath
 	return r
 }
 func (r ApiListCategorySearchRequest) Limit(limit int32) ApiListCategorySearchRequest {
@@ -1104,8 +1104,8 @@ func (a *TaxonomyApiService) ListCategorySearchExecute(r ApiListCategorySearchRe
 	if r.q != nil {
 		localVarQueryParams.Add("q", parameterToString(*r.q, ""))
 	}
-	if r.path != nil {
-		localVarQueryParams.Add("path", parameterToString(*r.path, ""))
+	if r.nodePath != nil {
+		localVarQueryParams.Add("nodePath", parameterToString(*r.nodePath, ""))
 	}
 	if r.limit != nil {
 		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))

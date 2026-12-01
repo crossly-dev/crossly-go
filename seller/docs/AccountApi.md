@@ -23,6 +23,7 @@ Method | HTTP request | Description
 [**ListAuthSessions**](AccountApi.md#ListAuthSessions) | **Get** /v1/auth/sessions | List, search and filter your sign-in sessions.
 [**ListConnectedApps**](AccountApi.md#ListConnectedApps) | **Get** /v1/connected-apps | List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
 [**UpdateAccountNotificationPreference**](AccountApi.md#UpdateAccountNotificationPreference) | **Put** /v1/account/notification-preferences | Turn notifications on or off per event and channel (email, push, in-app).
+[**UpdateAccountNotificationPreference2**](AccountApi.md#UpdateAccountNotificationPreference2) | **Patch** /v1/account/notification-preferences | Set quiet hours and the daily or weekly digest, for you or for one store you work in.
 
 
 
@@ -1176,6 +1177,69 @@ Other parameters are passed through a pointer to a apiUpdateAccountNotificationP
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **updateAccountNotificationPreferenceRequest** | **UpdateAccountNotificationPreferenceRequest** |  | 
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateAccountNotificationPreference2
+
+> GetAccountNotificationPreferenceResponse UpdateAccountNotificationPreference2(ctx).UpdateAccountNotificationPreference2Request(updateAccountNotificationPreference2Request).Execute()
+
+Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    updateAccountNotificationPreference2Request := *openapiclient.NewUpdateAccountNotificationPreference2Request() // UpdateAccountNotificationPreference2Request | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountApi.UpdateAccountNotificationPreference2(context.Background()).UpdateAccountNotificationPreference2Request(updateAccountNotificationPreference2Request).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountApi.UpdateAccountNotificationPreference2``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateAccountNotificationPreference2`: GetAccountNotificationPreferenceResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountApi.UpdateAccountNotificationPreference2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateAccountNotificationPreference2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAccountNotificationPreference2Request** | **UpdateAccountNotificationPreference2Request** |  | 
 
 ### Return type
 

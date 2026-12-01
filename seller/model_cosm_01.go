@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1165,16 +1165,16 @@ func (v *NullableCreateCosmCosmeticBuyCbxResponseData) UnmarshalJSON(src []byte)
 type CreateCosmCosmeticBuyCbxResponseDataOwnership struct {
 	Id string `json:"id"`
 	AcquiredAt time.Time `json:"acquiredAt"`
-	CosmeticId string `json:"cosmeticId"`
 	MerchantId string `json:"merchantId"`
-	RetiredAt NullableTime `json:"retiredAt,omitempty"`
 	SubjectId string `json:"subjectId"`
+	PaymentRef NullableString `json:"paymentRef,omitempty"`
+	CosmeticId string `json:"cosmeticId"`
+	RetiredAt NullableTime `json:"retiredAt,omitempty"`
 	AcquiredVia string `json:"acquiredVia"`
 	Bound bool `json:"bound"`
 	PaidCents NullableFloat32 `json:"paidCents,omitempty"`
 	LedgerId NullableString `json:"ledgerId,omitempty"`
 	EditionNumber NullableFloat32 `json:"editionNumber,omitempty"`
-	PaymentRef NullableString `json:"paymentRef,omitempty"`
 	RetiredReason NullableString `json:"retiredReason,omitempty"`
 	RequestRef NullableString `json:"requestRef,omitempty"`
 }
@@ -1183,13 +1183,13 @@ type CreateCosmCosmeticBuyCbxResponseDataOwnership struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateCosmCosmeticBuyCbxResponseDataOwnership(id string, acquiredAt time.Time, cosmeticId string, merchantId string, subjectId string, acquiredVia string, bound bool) *CreateCosmCosmeticBuyCbxResponseDataOwnership {
+func NewCreateCosmCosmeticBuyCbxResponseDataOwnership(id string, acquiredAt time.Time, merchantId string, subjectId string, cosmeticId string, acquiredVia string, bound bool) *CreateCosmCosmeticBuyCbxResponseDataOwnership {
 	this := CreateCosmCosmeticBuyCbxResponseDataOwnership{}
 	this.Id = id
 	this.AcquiredAt = acquiredAt
-	this.CosmeticId = cosmeticId
 	this.MerchantId = merchantId
 	this.SubjectId = subjectId
+	this.CosmeticId = cosmeticId
 	this.AcquiredVia = acquiredVia
 	this.Bound = bound
 	return &this
@@ -1251,30 +1251,6 @@ func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) SetAcquiredAt(v time.Tim
 	o.AcquiredAt = v
 }
 
-// GetCosmeticId returns the CosmeticId field value
-func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetCosmeticId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CosmeticId
-}
-
-// GetCosmeticIdOk returns a tuple with the CosmeticId field value
-// and a boolean to check if the value has been set.
-func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetCosmeticIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CosmeticId, true
-}
-
-// SetCosmeticId sets field value
-func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) SetCosmeticId(v string) {
-	o.CosmeticId = v
-}
-
 // GetMerchantId returns the MerchantId field value
 func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetMerchantId() string {
 	if o == nil {
@@ -1297,6 +1273,96 @@ func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetMerchantIdOk() (*stri
 // SetMerchantId sets field value
 func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) SetMerchantId(v string) {
 	o.MerchantId = v
+}
+
+// GetSubjectId returns the SubjectId field value
+func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetSubjectId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SubjectId
+}
+
+// GetSubjectIdOk returns a tuple with the SubjectId field value
+// and a boolean to check if the value has been set.
+func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetSubjectIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SubjectId, true
+}
+
+// SetSubjectId sets field value
+func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) SetSubjectId(v string) {
+	o.SubjectId = v
+}
+
+// GetPaymentRef returns the PaymentRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetPaymentRef() string {
+	if o == nil || o.PaymentRef.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PaymentRef.Get()
+}
+
+// GetPaymentRefOk returns a tuple with the PaymentRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetPaymentRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PaymentRef.Get(), o.PaymentRef.IsSet()
+}
+
+// HasPaymentRef returns a boolean if a field has been set.
+func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) HasPaymentRef() bool {
+	if o != nil && o.PaymentRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPaymentRef gets a reference to the given NullableString and assigns it to the PaymentRef field.
+func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) SetPaymentRef(v string) {
+	o.PaymentRef.Set(&v)
+}
+// SetPaymentRefNil sets the value for PaymentRef to be an explicit nil
+func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) SetPaymentRefNil() {
+	o.PaymentRef.Set(nil)
+}
+
+// UnsetPaymentRef ensures that no value is present for PaymentRef, not even an explicit nil
+func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) UnsetPaymentRef() {
+	o.PaymentRef.Unset()
+}
+
+// GetCosmeticId returns the CosmeticId field value
+func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetCosmeticId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CosmeticId
+}
+
+// GetCosmeticIdOk returns a tuple with the CosmeticId field value
+// and a boolean to check if the value has been set.
+func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetCosmeticIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CosmeticId, true
+}
+
+// SetCosmeticId sets field value
+func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) SetCosmeticId(v string) {
+	o.CosmeticId = v
 }
 
 // GetRetiredAt returns the RetiredAt field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1339,30 +1405,6 @@ func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) SetRetiredAtNil() {
 // UnsetRetiredAt ensures that no value is present for RetiredAt, not even an explicit nil
 func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) UnsetRetiredAt() {
 	o.RetiredAt.Unset()
-}
-
-// GetSubjectId returns the SubjectId field value
-func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetSubjectId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SubjectId
-}
-
-// GetSubjectIdOk returns a tuple with the SubjectId field value
-// and a boolean to check if the value has been set.
-func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetSubjectIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SubjectId, true
-}
-
-// SetSubjectId sets field value
-func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) SetSubjectId(v string) {
-	o.SubjectId = v
 }
 
 // GetAcquiredVia returns the AcquiredVia field value
@@ -1539,48 +1581,6 @@ func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) UnsetEditionNumber() {
 	o.EditionNumber.Unset()
 }
 
-// GetPaymentRef returns the PaymentRef field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetPaymentRef() string {
-	if o == nil || o.PaymentRef.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.PaymentRef.Get()
-}
-
-// GetPaymentRefOk returns a tuple with the PaymentRef field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetPaymentRefOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PaymentRef.Get(), o.PaymentRef.IsSet()
-}
-
-// HasPaymentRef returns a boolean if a field has been set.
-func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) HasPaymentRef() bool {
-	if o != nil && o.PaymentRef.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPaymentRef gets a reference to the given NullableString and assigns it to the PaymentRef field.
-func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) SetPaymentRef(v string) {
-	o.PaymentRef.Set(&v)
-}
-// SetPaymentRefNil sets the value for PaymentRef to be an explicit nil
-func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) SetPaymentRefNil() {
-	o.PaymentRef.Set(nil)
-}
-
-// UnsetPaymentRef ensures that no value is present for PaymentRef, not even an explicit nil
-func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) UnsetPaymentRef() {
-	o.PaymentRef.Unset()
-}
-
 // GetRetiredReason returns the RetiredReason field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateCosmCosmeticBuyCbxResponseDataOwnership) GetRetiredReason() string {
 	if o == nil || o.RetiredReason.Get() == nil {
@@ -1674,16 +1674,19 @@ func (o CreateCosmCosmeticBuyCbxResponseDataOwnership) MarshalJSON() ([]byte, er
 		toSerialize["acquiredAt"] = o.AcquiredAt
 	}
 	if true {
-		toSerialize["cosmeticId"] = o.CosmeticId
-	}
-	if true {
 		toSerialize["merchantId"] = o.MerchantId
-	}
-	if o.RetiredAt.IsSet() {
-		toSerialize["retiredAt"] = o.RetiredAt.Get()
 	}
 	if true {
 		toSerialize["subjectId"] = o.SubjectId
+	}
+	if o.PaymentRef.IsSet() {
+		toSerialize["paymentRef"] = o.PaymentRef.Get()
+	}
+	if true {
+		toSerialize["cosmeticId"] = o.CosmeticId
+	}
+	if o.RetiredAt.IsSet() {
+		toSerialize["retiredAt"] = o.RetiredAt.Get()
 	}
 	if true {
 		toSerialize["acquiredVia"] = o.AcquiredVia
@@ -1699,9 +1702,6 @@ func (o CreateCosmCosmeticBuyCbxResponseDataOwnership) MarshalJSON() ([]byte, er
 	}
 	if o.EditionNumber.IsSet() {
 		toSerialize["editionNumber"] = o.EditionNumber.Get()
-	}
-	if o.PaymentRef.IsSet() {
-		toSerialize["paymentRef"] = o.PaymentRef.Get()
 	}
 	if o.RetiredReason.IsSet() {
 		toSerialize["retiredReason"] = o.RetiredReason.Get()

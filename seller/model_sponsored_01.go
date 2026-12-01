@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -13,6 +13,7 @@ package crossly
 import (
 	"encoding/json"
 	"fmt"
+	"time"
 )
 
 // CreateSponsoredAdBillingTopupLinkRequest struct for CreateSponsoredAdBillingTopupLinkRequest
@@ -479,6 +480,97 @@ func (v *NullableCreateSponsoredAdBillingTopupLinkResponseData) UnmarshalJSON(sr
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateSponsoredAdBoostRemoveRequest struct for CreateSponsoredAdBoostRemoveRequest
+type CreateSponsoredAdBoostRemoveRequest struct {
+	PlatformListingIds []string `json:"platformListingIds"`
+}
+
+// NewCreateSponsoredAdBoostRemoveRequest instantiates a new CreateSponsoredAdBoostRemoveRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSponsoredAdBoostRemoveRequest(platformListingIds []string) *CreateSponsoredAdBoostRemoveRequest {
+	this := CreateSponsoredAdBoostRemoveRequest{}
+	this.PlatformListingIds = platformListingIds
+	return &this
+}
+
+// NewCreateSponsoredAdBoostRemoveRequestWithDefaults instantiates a new CreateSponsoredAdBoostRemoveRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSponsoredAdBoostRemoveRequestWithDefaults() *CreateSponsoredAdBoostRemoveRequest {
+	this := CreateSponsoredAdBoostRemoveRequest{}
+	return &this
+}
+
+// GetPlatformListingIds returns the PlatformListingIds field value
+func (o *CreateSponsoredAdBoostRemoveRequest) GetPlatformListingIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.PlatformListingIds
+}
+
+// GetPlatformListingIdsOk returns a tuple with the PlatformListingIds field value
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdBoostRemoveRequest) GetPlatformListingIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PlatformListingIds, true
+}
+
+// SetPlatformListingIds sets field value
+func (o *CreateSponsoredAdBoostRemoveRequest) SetPlatformListingIds(v []string) {
+	o.PlatformListingIds = v
+}
+
+func (o CreateSponsoredAdBoostRemoveRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platformListingIds"] = o.PlatformListingIds
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSponsoredAdBoostRemoveRequest struct {
+	value *CreateSponsoredAdBoostRemoveRequest
+	isSet bool
+}
+
+func (v NullableCreateSponsoredAdBoostRemoveRequest) Get() *CreateSponsoredAdBoostRemoveRequest {
+	return v.value
+}
+
+func (v *NullableCreateSponsoredAdBoostRemoveRequest) Set(val *CreateSponsoredAdBoostRemoveRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSponsoredAdBoostRemoveRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSponsoredAdBoostRemoveRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSponsoredAdBoostRemoveRequest(val *CreateSponsoredAdBoostRemoveRequest) *NullableCreateSponsoredAdBoostRemoveRequest {
+	return &NullableCreateSponsoredAdBoostRemoveRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateSponsoredAdBoostRemoveRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSponsoredAdBoostRemoveRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateSponsoredAdBoostRemoveResponse struct for CreateSponsoredAdBoostRemoveResponse
 type CreateSponsoredAdBoostRemoveResponse struct {
 	Data CreateSponsoredAdBoostRemoveResponseData `json:"data"`
@@ -657,6 +749,1591 @@ func (v NullableCreateSponsoredAdBoostRemoveResponseData) MarshalJSON() ([]byte,
 }
 
 func (v *NullableCreateSponsoredAdBoostRemoveResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateSponsoredAdCampaignRequest struct for CreateSponsoredAdCampaignRequest
+type CreateSponsoredAdCampaignRequest struct {
+	Name string `json:"name"`
+	Goal *string `json:"goal,omitempty"`
+	DailyBudgetCents int32 `json:"dailyBudgetCents"`
+	TotalBudgetCents NullableInt32 `json:"totalBudgetCents,omitempty"`
+	DefaultBidCents int32 `json:"defaultBidCents"`
+	BidStrategy *string `json:"bidStrategy,omitempty"`
+	StartsAt NullableTime `json:"startsAt,omitempty"`
+	EndsAt NullableTime `json:"endsAt,omitempty"`
+	Placements []CreateSponsoredAdCampaignRequestPlacementsItem `json:"placements,omitempty"`
+	TargetCategories []string `json:"targetCategories,omitempty"`
+	TargetRegions []string `json:"targetRegions,omitempty"`
+	TargetDevices []CreateSponsoredAdCampaignRequestTargetDevicesItem `json:"targetDevices,omitempty"`
+	Listings []CreateSponsoredAdCampaignRequestListings `json:"listings,omitempty"`
+	Keywords []CreateSponsoredAdCampaignRequestKeywords `json:"keywords,omitempty"`
+	WorldTargets []CreateSponsoredAdCampaignRequestWorldTargets `json:"worldTargets,omitempty"`
+	TargetType *string `json:"targetType,omitempty"`
+	TargetCatalogId NullableString `json:"targetCatalogId,omitempty"`
+	Status *string `json:"status,omitempty"`
+}
+
+// NewCreateSponsoredAdCampaignRequest instantiates a new CreateSponsoredAdCampaignRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSponsoredAdCampaignRequest(name string, dailyBudgetCents int32, defaultBidCents int32) *CreateSponsoredAdCampaignRequest {
+	this := CreateSponsoredAdCampaignRequest{}
+	this.Name = name
+	var goal string = "sales"
+	this.Goal = &goal
+	this.DailyBudgetCents = dailyBudgetCents
+	this.DefaultBidCents = defaultBidCents
+	var targetType string = "listings"
+	this.TargetType = &targetType
+	var status string = "active"
+	this.Status = &status
+	return &this
+}
+
+// NewCreateSponsoredAdCampaignRequestWithDefaults instantiates a new CreateSponsoredAdCampaignRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSponsoredAdCampaignRequestWithDefaults() *CreateSponsoredAdCampaignRequest {
+	this := CreateSponsoredAdCampaignRequest{}
+	var goal string = "sales"
+	this.Goal = &goal
+	var targetType string = "listings"
+	this.TargetType = &targetType
+	var status string = "active"
+	this.Status = &status
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateSponsoredAdCampaignRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateSponsoredAdCampaignRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetGoal returns the Goal field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequest) GetGoal() string {
+	if o == nil || o.Goal == nil {
+		var ret string
+		return ret
+	}
+	return *o.Goal
+}
+
+// GetGoalOk returns a tuple with the Goal field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequest) GetGoalOk() (*string, bool) {
+	if o == nil || o.Goal == nil {
+		return nil, false
+	}
+	return o.Goal, true
+}
+
+// HasGoal returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasGoal() bool {
+	if o != nil && o.Goal != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetGoal gets a reference to the given string and assigns it to the Goal field.
+func (o *CreateSponsoredAdCampaignRequest) SetGoal(v string) {
+	o.Goal = &v
+}
+
+// GetDailyBudgetCents returns the DailyBudgetCents field value
+func (o *CreateSponsoredAdCampaignRequest) GetDailyBudgetCents() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.DailyBudgetCents
+}
+
+// GetDailyBudgetCentsOk returns a tuple with the DailyBudgetCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequest) GetDailyBudgetCentsOk() (*int32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DailyBudgetCents, true
+}
+
+// SetDailyBudgetCents sets field value
+func (o *CreateSponsoredAdCampaignRequest) SetDailyBudgetCents(v int32) {
+	o.DailyBudgetCents = v
+}
+
+// GetTotalBudgetCents returns the TotalBudgetCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateSponsoredAdCampaignRequest) GetTotalBudgetCents() int32 {
+	if o == nil || o.TotalBudgetCents.Get() == nil {
+		var ret int32
+		return ret
+	}
+	return *o.TotalBudgetCents.Get()
+}
+
+// GetTotalBudgetCentsOk returns a tuple with the TotalBudgetCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateSponsoredAdCampaignRequest) GetTotalBudgetCentsOk() (*int32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TotalBudgetCents.Get(), o.TotalBudgetCents.IsSet()
+}
+
+// HasTotalBudgetCents returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasTotalBudgetCents() bool {
+	if o != nil && o.TotalBudgetCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTotalBudgetCents gets a reference to the given NullableInt32 and assigns it to the TotalBudgetCents field.
+func (o *CreateSponsoredAdCampaignRequest) SetTotalBudgetCents(v int32) {
+	o.TotalBudgetCents.Set(&v)
+}
+// SetTotalBudgetCentsNil sets the value for TotalBudgetCents to be an explicit nil
+func (o *CreateSponsoredAdCampaignRequest) SetTotalBudgetCentsNil() {
+	o.TotalBudgetCents.Set(nil)
+}
+
+// UnsetTotalBudgetCents ensures that no value is present for TotalBudgetCents, not even an explicit nil
+func (o *CreateSponsoredAdCampaignRequest) UnsetTotalBudgetCents() {
+	o.TotalBudgetCents.Unset()
+}
+
+// GetDefaultBidCents returns the DefaultBidCents field value
+func (o *CreateSponsoredAdCampaignRequest) GetDefaultBidCents() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.DefaultBidCents
+}
+
+// GetDefaultBidCentsOk returns a tuple with the DefaultBidCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequest) GetDefaultBidCentsOk() (*int32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DefaultBidCents, true
+}
+
+// SetDefaultBidCents sets field value
+func (o *CreateSponsoredAdCampaignRequest) SetDefaultBidCents(v int32) {
+	o.DefaultBidCents = v
+}
+
+// GetBidStrategy returns the BidStrategy field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequest) GetBidStrategy() string {
+	if o == nil || o.BidStrategy == nil {
+		var ret string
+		return ret
+	}
+	return *o.BidStrategy
+}
+
+// GetBidStrategyOk returns a tuple with the BidStrategy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequest) GetBidStrategyOk() (*string, bool) {
+	if o == nil || o.BidStrategy == nil {
+		return nil, false
+	}
+	return o.BidStrategy, true
+}
+
+// HasBidStrategy returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasBidStrategy() bool {
+	if o != nil && o.BidStrategy != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBidStrategy gets a reference to the given string and assigns it to the BidStrategy field.
+func (o *CreateSponsoredAdCampaignRequest) SetBidStrategy(v string) {
+	o.BidStrategy = &v
+}
+
+// GetStartsAt returns the StartsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateSponsoredAdCampaignRequest) GetStartsAt() time.Time {
+	if o == nil || o.StartsAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.StartsAt.Get()
+}
+
+// GetStartsAtOk returns a tuple with the StartsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateSponsoredAdCampaignRequest) GetStartsAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StartsAt.Get(), o.StartsAt.IsSet()
+}
+
+// HasStartsAt returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasStartsAt() bool {
+	if o != nil && o.StartsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStartsAt gets a reference to the given NullableTime and assigns it to the StartsAt field.
+func (o *CreateSponsoredAdCampaignRequest) SetStartsAt(v time.Time) {
+	o.StartsAt.Set(&v)
+}
+// SetStartsAtNil sets the value for StartsAt to be an explicit nil
+func (o *CreateSponsoredAdCampaignRequest) SetStartsAtNil() {
+	o.StartsAt.Set(nil)
+}
+
+// UnsetStartsAt ensures that no value is present for StartsAt, not even an explicit nil
+func (o *CreateSponsoredAdCampaignRequest) UnsetStartsAt() {
+	o.StartsAt.Unset()
+}
+
+// GetEndsAt returns the EndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateSponsoredAdCampaignRequest) GetEndsAt() time.Time {
+	if o == nil || o.EndsAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.EndsAt.Get()
+}
+
+// GetEndsAtOk returns a tuple with the EndsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateSponsoredAdCampaignRequest) GetEndsAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EndsAt.Get(), o.EndsAt.IsSet()
+}
+
+// HasEndsAt returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasEndsAt() bool {
+	if o != nil && o.EndsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndsAt gets a reference to the given NullableTime and assigns it to the EndsAt field.
+func (o *CreateSponsoredAdCampaignRequest) SetEndsAt(v time.Time) {
+	o.EndsAt.Set(&v)
+}
+// SetEndsAtNil sets the value for EndsAt to be an explicit nil
+func (o *CreateSponsoredAdCampaignRequest) SetEndsAtNil() {
+	o.EndsAt.Set(nil)
+}
+
+// UnsetEndsAt ensures that no value is present for EndsAt, not even an explicit nil
+func (o *CreateSponsoredAdCampaignRequest) UnsetEndsAt() {
+	o.EndsAt.Unset()
+}
+
+// GetPlacements returns the Placements field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequest) GetPlacements() []CreateSponsoredAdCampaignRequestPlacementsItem {
+	if o == nil || o.Placements == nil {
+		var ret []CreateSponsoredAdCampaignRequestPlacementsItem
+		return ret
+	}
+	return o.Placements
+}
+
+// GetPlacementsOk returns a tuple with the Placements field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequest) GetPlacementsOk() ([]CreateSponsoredAdCampaignRequestPlacementsItem, bool) {
+	if o == nil || o.Placements == nil {
+		return nil, false
+	}
+	return o.Placements, true
+}
+
+// HasPlacements returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasPlacements() bool {
+	if o != nil && o.Placements != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPlacements gets a reference to the given []CreateSponsoredAdCampaignRequestPlacementsItem and assigns it to the Placements field.
+func (o *CreateSponsoredAdCampaignRequest) SetPlacements(v []CreateSponsoredAdCampaignRequestPlacementsItem) {
+	o.Placements = v
+}
+
+// GetTargetCategories returns the TargetCategories field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequest) GetTargetCategories() []string {
+	if o == nil || o.TargetCategories == nil {
+		var ret []string
+		return ret
+	}
+	return o.TargetCategories
+}
+
+// GetTargetCategoriesOk returns a tuple with the TargetCategories field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequest) GetTargetCategoriesOk() ([]string, bool) {
+	if o == nil || o.TargetCategories == nil {
+		return nil, false
+	}
+	return o.TargetCategories, true
+}
+
+// HasTargetCategories returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasTargetCategories() bool {
+	if o != nil && o.TargetCategories != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTargetCategories gets a reference to the given []string and assigns it to the TargetCategories field.
+func (o *CreateSponsoredAdCampaignRequest) SetTargetCategories(v []string) {
+	o.TargetCategories = v
+}
+
+// GetTargetRegions returns the TargetRegions field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequest) GetTargetRegions() []string {
+	if o == nil || o.TargetRegions == nil {
+		var ret []string
+		return ret
+	}
+	return o.TargetRegions
+}
+
+// GetTargetRegionsOk returns a tuple with the TargetRegions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequest) GetTargetRegionsOk() ([]string, bool) {
+	if o == nil || o.TargetRegions == nil {
+		return nil, false
+	}
+	return o.TargetRegions, true
+}
+
+// HasTargetRegions returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasTargetRegions() bool {
+	if o != nil && o.TargetRegions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTargetRegions gets a reference to the given []string and assigns it to the TargetRegions field.
+func (o *CreateSponsoredAdCampaignRequest) SetTargetRegions(v []string) {
+	o.TargetRegions = v
+}
+
+// GetTargetDevices returns the TargetDevices field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequest) GetTargetDevices() []CreateSponsoredAdCampaignRequestTargetDevicesItem {
+	if o == nil || o.TargetDevices == nil {
+		var ret []CreateSponsoredAdCampaignRequestTargetDevicesItem
+		return ret
+	}
+	return o.TargetDevices
+}
+
+// GetTargetDevicesOk returns a tuple with the TargetDevices field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequest) GetTargetDevicesOk() ([]CreateSponsoredAdCampaignRequestTargetDevicesItem, bool) {
+	if o == nil || o.TargetDevices == nil {
+		return nil, false
+	}
+	return o.TargetDevices, true
+}
+
+// HasTargetDevices returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasTargetDevices() bool {
+	if o != nil && o.TargetDevices != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTargetDevices gets a reference to the given []CreateSponsoredAdCampaignRequestTargetDevicesItem and assigns it to the TargetDevices field.
+func (o *CreateSponsoredAdCampaignRequest) SetTargetDevices(v []CreateSponsoredAdCampaignRequestTargetDevicesItem) {
+	o.TargetDevices = v
+}
+
+// GetListings returns the Listings field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequest) GetListings() []CreateSponsoredAdCampaignRequestListings {
+	if o == nil || o.Listings == nil {
+		var ret []CreateSponsoredAdCampaignRequestListings
+		return ret
+	}
+	return o.Listings
+}
+
+// GetListingsOk returns a tuple with the Listings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequest) GetListingsOk() ([]CreateSponsoredAdCampaignRequestListings, bool) {
+	if o == nil || o.Listings == nil {
+		return nil, false
+	}
+	return o.Listings, true
+}
+
+// HasListings returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasListings() bool {
+	if o != nil && o.Listings != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetListings gets a reference to the given []CreateSponsoredAdCampaignRequestListings and assigns it to the Listings field.
+func (o *CreateSponsoredAdCampaignRequest) SetListings(v []CreateSponsoredAdCampaignRequestListings) {
+	o.Listings = v
+}
+
+// GetKeywords returns the Keywords field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequest) GetKeywords() []CreateSponsoredAdCampaignRequestKeywords {
+	if o == nil || o.Keywords == nil {
+		var ret []CreateSponsoredAdCampaignRequestKeywords
+		return ret
+	}
+	return o.Keywords
+}
+
+// GetKeywordsOk returns a tuple with the Keywords field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequest) GetKeywordsOk() ([]CreateSponsoredAdCampaignRequestKeywords, bool) {
+	if o == nil || o.Keywords == nil {
+		return nil, false
+	}
+	return o.Keywords, true
+}
+
+// HasKeywords returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasKeywords() bool {
+	if o != nil && o.Keywords != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetKeywords gets a reference to the given []CreateSponsoredAdCampaignRequestKeywords and assigns it to the Keywords field.
+func (o *CreateSponsoredAdCampaignRequest) SetKeywords(v []CreateSponsoredAdCampaignRequestKeywords) {
+	o.Keywords = v
+}
+
+// GetWorldTargets returns the WorldTargets field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequest) GetWorldTargets() []CreateSponsoredAdCampaignRequestWorldTargets {
+	if o == nil || o.WorldTargets == nil {
+		var ret []CreateSponsoredAdCampaignRequestWorldTargets
+		return ret
+	}
+	return o.WorldTargets
+}
+
+// GetWorldTargetsOk returns a tuple with the WorldTargets field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequest) GetWorldTargetsOk() ([]CreateSponsoredAdCampaignRequestWorldTargets, bool) {
+	if o == nil || o.WorldTargets == nil {
+		return nil, false
+	}
+	return o.WorldTargets, true
+}
+
+// HasWorldTargets returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasWorldTargets() bool {
+	if o != nil && o.WorldTargets != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetWorldTargets gets a reference to the given []CreateSponsoredAdCampaignRequestWorldTargets and assigns it to the WorldTargets field.
+func (o *CreateSponsoredAdCampaignRequest) SetWorldTargets(v []CreateSponsoredAdCampaignRequestWorldTargets) {
+	o.WorldTargets = v
+}
+
+// GetTargetType returns the TargetType field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequest) GetTargetType() string {
+	if o == nil || o.TargetType == nil {
+		var ret string
+		return ret
+	}
+	return *o.TargetType
+}
+
+// GetTargetTypeOk returns a tuple with the TargetType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequest) GetTargetTypeOk() (*string, bool) {
+	if o == nil || o.TargetType == nil {
+		return nil, false
+	}
+	return o.TargetType, true
+}
+
+// HasTargetType returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasTargetType() bool {
+	if o != nil && o.TargetType != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTargetType gets a reference to the given string and assigns it to the TargetType field.
+func (o *CreateSponsoredAdCampaignRequest) SetTargetType(v string) {
+	o.TargetType = &v
+}
+
+// GetTargetCatalogId returns the TargetCatalogId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateSponsoredAdCampaignRequest) GetTargetCatalogId() string {
+	if o == nil || o.TargetCatalogId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.TargetCatalogId.Get()
+}
+
+// GetTargetCatalogIdOk returns a tuple with the TargetCatalogId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateSponsoredAdCampaignRequest) GetTargetCatalogIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TargetCatalogId.Get(), o.TargetCatalogId.IsSet()
+}
+
+// HasTargetCatalogId returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasTargetCatalogId() bool {
+	if o != nil && o.TargetCatalogId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTargetCatalogId gets a reference to the given NullableString and assigns it to the TargetCatalogId field.
+func (o *CreateSponsoredAdCampaignRequest) SetTargetCatalogId(v string) {
+	o.TargetCatalogId.Set(&v)
+}
+// SetTargetCatalogIdNil sets the value for TargetCatalogId to be an explicit nil
+func (o *CreateSponsoredAdCampaignRequest) SetTargetCatalogIdNil() {
+	o.TargetCatalogId.Set(nil)
+}
+
+// UnsetTargetCatalogId ensures that no value is present for TargetCatalogId, not even an explicit nil
+func (o *CreateSponsoredAdCampaignRequest) UnsetTargetCatalogId() {
+	o.TargetCatalogId.Unset()
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequest) GetStatus() string {
+	if o == nil || o.Status == nil {
+		var ret string
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequest) GetStatusOk() (*string, bool) {
+	if o == nil || o.Status == nil {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequest) HasStatus() bool {
+	if o != nil && o.Status != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given string and assigns it to the Status field.
+func (o *CreateSponsoredAdCampaignRequest) SetStatus(v string) {
+	o.Status = &v
+}
+
+func (o CreateSponsoredAdCampaignRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.Goal != nil {
+		toSerialize["goal"] = o.Goal
+	}
+	if true {
+		toSerialize["dailyBudgetCents"] = o.DailyBudgetCents
+	}
+	if o.TotalBudgetCents.IsSet() {
+		toSerialize["totalBudgetCents"] = o.TotalBudgetCents.Get()
+	}
+	if true {
+		toSerialize["defaultBidCents"] = o.DefaultBidCents
+	}
+	if o.BidStrategy != nil {
+		toSerialize["bidStrategy"] = o.BidStrategy
+	}
+	if o.StartsAt.IsSet() {
+		toSerialize["startsAt"] = o.StartsAt.Get()
+	}
+	if o.EndsAt.IsSet() {
+		toSerialize["endsAt"] = o.EndsAt.Get()
+	}
+	if o.Placements != nil {
+		toSerialize["placements"] = o.Placements
+	}
+	if o.TargetCategories != nil {
+		toSerialize["targetCategories"] = o.TargetCategories
+	}
+	if o.TargetRegions != nil {
+		toSerialize["targetRegions"] = o.TargetRegions
+	}
+	if o.TargetDevices != nil {
+		toSerialize["targetDevices"] = o.TargetDevices
+	}
+	if o.Listings != nil {
+		toSerialize["listings"] = o.Listings
+	}
+	if o.Keywords != nil {
+		toSerialize["keywords"] = o.Keywords
+	}
+	if o.WorldTargets != nil {
+		toSerialize["worldTargets"] = o.WorldTargets
+	}
+	if o.TargetType != nil {
+		toSerialize["targetType"] = o.TargetType
+	}
+	if o.TargetCatalogId.IsSet() {
+		toSerialize["targetCatalogId"] = o.TargetCatalogId.Get()
+	}
+	if o.Status != nil {
+		toSerialize["status"] = o.Status
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSponsoredAdCampaignRequest struct {
+	value *CreateSponsoredAdCampaignRequest
+	isSet bool
+}
+
+func (v NullableCreateSponsoredAdCampaignRequest) Get() *CreateSponsoredAdCampaignRequest {
+	return v.value
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequest) Set(val *CreateSponsoredAdCampaignRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSponsoredAdCampaignRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSponsoredAdCampaignRequest(val *CreateSponsoredAdCampaignRequest) *NullableCreateSponsoredAdCampaignRequest {
+	return &NullableCreateSponsoredAdCampaignRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateSponsoredAdCampaignRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateSponsoredAdCampaignRequestKeywords struct for CreateSponsoredAdCampaignRequestKeywords
+type CreateSponsoredAdCampaignRequestKeywords struct {
+	Keyword string `json:"keyword"`
+	MatchType *string `json:"matchType,omitempty"`
+	Negative *bool `json:"negative,omitempty"`
+	BidCents NullableInt32 `json:"bidCents,omitempty"`
+}
+
+// NewCreateSponsoredAdCampaignRequestKeywords instantiates a new CreateSponsoredAdCampaignRequestKeywords object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSponsoredAdCampaignRequestKeywords(keyword string) *CreateSponsoredAdCampaignRequestKeywords {
+	this := CreateSponsoredAdCampaignRequestKeywords{}
+	this.Keyword = keyword
+	var matchType string = "broad"
+	this.MatchType = &matchType
+	var negative bool = false
+	this.Negative = &negative
+	return &this
+}
+
+// NewCreateSponsoredAdCampaignRequestKeywordsWithDefaults instantiates a new CreateSponsoredAdCampaignRequestKeywords object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSponsoredAdCampaignRequestKeywordsWithDefaults() *CreateSponsoredAdCampaignRequestKeywords {
+	this := CreateSponsoredAdCampaignRequestKeywords{}
+	var matchType string = "broad"
+	this.MatchType = &matchType
+	var negative bool = false
+	this.Negative = &negative
+	return &this
+}
+
+// GetKeyword returns the Keyword field value
+func (o *CreateSponsoredAdCampaignRequestKeywords) GetKeyword() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Keyword
+}
+
+// GetKeywordOk returns a tuple with the Keyword field value
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequestKeywords) GetKeywordOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Keyword, true
+}
+
+// SetKeyword sets field value
+func (o *CreateSponsoredAdCampaignRequestKeywords) SetKeyword(v string) {
+	o.Keyword = v
+}
+
+// GetMatchType returns the MatchType field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequestKeywords) GetMatchType() string {
+	if o == nil || o.MatchType == nil {
+		var ret string
+		return ret
+	}
+	return *o.MatchType
+}
+
+// GetMatchTypeOk returns a tuple with the MatchType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequestKeywords) GetMatchTypeOk() (*string, bool) {
+	if o == nil || o.MatchType == nil {
+		return nil, false
+	}
+	return o.MatchType, true
+}
+
+// HasMatchType returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequestKeywords) HasMatchType() bool {
+	if o != nil && o.MatchType != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMatchType gets a reference to the given string and assigns it to the MatchType field.
+func (o *CreateSponsoredAdCampaignRequestKeywords) SetMatchType(v string) {
+	o.MatchType = &v
+}
+
+// GetNegative returns the Negative field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequestKeywords) GetNegative() bool {
+	if o == nil || o.Negative == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Negative
+}
+
+// GetNegativeOk returns a tuple with the Negative field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequestKeywords) GetNegativeOk() (*bool, bool) {
+	if o == nil || o.Negative == nil {
+		return nil, false
+	}
+	return o.Negative, true
+}
+
+// HasNegative returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequestKeywords) HasNegative() bool {
+	if o != nil && o.Negative != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetNegative gets a reference to the given bool and assigns it to the Negative field.
+func (o *CreateSponsoredAdCampaignRequestKeywords) SetNegative(v bool) {
+	o.Negative = &v
+}
+
+// GetBidCents returns the BidCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateSponsoredAdCampaignRequestKeywords) GetBidCents() int32 {
+	if o == nil || o.BidCents.Get() == nil {
+		var ret int32
+		return ret
+	}
+	return *o.BidCents.Get()
+}
+
+// GetBidCentsOk returns a tuple with the BidCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateSponsoredAdCampaignRequestKeywords) GetBidCentsOk() (*int32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BidCents.Get(), o.BidCents.IsSet()
+}
+
+// HasBidCents returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequestKeywords) HasBidCents() bool {
+	if o != nil && o.BidCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBidCents gets a reference to the given NullableInt32 and assigns it to the BidCents field.
+func (o *CreateSponsoredAdCampaignRequestKeywords) SetBidCents(v int32) {
+	o.BidCents.Set(&v)
+}
+// SetBidCentsNil sets the value for BidCents to be an explicit nil
+func (o *CreateSponsoredAdCampaignRequestKeywords) SetBidCentsNil() {
+	o.BidCents.Set(nil)
+}
+
+// UnsetBidCents ensures that no value is present for BidCents, not even an explicit nil
+func (o *CreateSponsoredAdCampaignRequestKeywords) UnsetBidCents() {
+	o.BidCents.Unset()
+}
+
+func (o CreateSponsoredAdCampaignRequestKeywords) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["keyword"] = o.Keyword
+	}
+	if o.MatchType != nil {
+		toSerialize["matchType"] = o.MatchType
+	}
+	if o.Negative != nil {
+		toSerialize["negative"] = o.Negative
+	}
+	if o.BidCents.IsSet() {
+		toSerialize["bidCents"] = o.BidCents.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSponsoredAdCampaignRequestKeywords struct {
+	value *CreateSponsoredAdCampaignRequestKeywords
+	isSet bool
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestKeywords) Get() *CreateSponsoredAdCampaignRequestKeywords {
+	return v.value
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestKeywords) Set(val *CreateSponsoredAdCampaignRequestKeywords) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestKeywords) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestKeywords) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSponsoredAdCampaignRequestKeywords(val *CreateSponsoredAdCampaignRequestKeywords) *NullableCreateSponsoredAdCampaignRequestKeywords {
+	return &NullableCreateSponsoredAdCampaignRequestKeywords{value: val, isSet: true}
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestKeywords) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestKeywords) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateSponsoredAdCampaignRequestListings struct for CreateSponsoredAdCampaignRequestListings
+type CreateSponsoredAdCampaignRequestListings struct {
+	PlatformListingId string `json:"platformListingId"`
+	BidCents NullableInt32 `json:"bidCents,omitempty"`
+	Status *string `json:"status,omitempty"`
+	BoostBps NullableInt32 `json:"boostBps,omitempty"`
+}
+
+// NewCreateSponsoredAdCampaignRequestListings instantiates a new CreateSponsoredAdCampaignRequestListings object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSponsoredAdCampaignRequestListings(platformListingId string) *CreateSponsoredAdCampaignRequestListings {
+	this := CreateSponsoredAdCampaignRequestListings{}
+	this.PlatformListingId = platformListingId
+	var status string = "active"
+	this.Status = &status
+	return &this
+}
+
+// NewCreateSponsoredAdCampaignRequestListingsWithDefaults instantiates a new CreateSponsoredAdCampaignRequestListings object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSponsoredAdCampaignRequestListingsWithDefaults() *CreateSponsoredAdCampaignRequestListings {
+	this := CreateSponsoredAdCampaignRequestListings{}
+	var status string = "active"
+	this.Status = &status
+	return &this
+}
+
+// GetPlatformListingId returns the PlatformListingId field value
+func (o *CreateSponsoredAdCampaignRequestListings) GetPlatformListingId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PlatformListingId
+}
+
+// GetPlatformListingIdOk returns a tuple with the PlatformListingId field value
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequestListings) GetPlatformListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PlatformListingId, true
+}
+
+// SetPlatformListingId sets field value
+func (o *CreateSponsoredAdCampaignRequestListings) SetPlatformListingId(v string) {
+	o.PlatformListingId = v
+}
+
+// GetBidCents returns the BidCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateSponsoredAdCampaignRequestListings) GetBidCents() int32 {
+	if o == nil || o.BidCents.Get() == nil {
+		var ret int32
+		return ret
+	}
+	return *o.BidCents.Get()
+}
+
+// GetBidCentsOk returns a tuple with the BidCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateSponsoredAdCampaignRequestListings) GetBidCentsOk() (*int32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BidCents.Get(), o.BidCents.IsSet()
+}
+
+// HasBidCents returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequestListings) HasBidCents() bool {
+	if o != nil && o.BidCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBidCents gets a reference to the given NullableInt32 and assigns it to the BidCents field.
+func (o *CreateSponsoredAdCampaignRequestListings) SetBidCents(v int32) {
+	o.BidCents.Set(&v)
+}
+// SetBidCentsNil sets the value for BidCents to be an explicit nil
+func (o *CreateSponsoredAdCampaignRequestListings) SetBidCentsNil() {
+	o.BidCents.Set(nil)
+}
+
+// UnsetBidCents ensures that no value is present for BidCents, not even an explicit nil
+func (o *CreateSponsoredAdCampaignRequestListings) UnsetBidCents() {
+	o.BidCents.Unset()
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequestListings) GetStatus() string {
+	if o == nil || o.Status == nil {
+		var ret string
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequestListings) GetStatusOk() (*string, bool) {
+	if o == nil || o.Status == nil {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequestListings) HasStatus() bool {
+	if o != nil && o.Status != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given string and assigns it to the Status field.
+func (o *CreateSponsoredAdCampaignRequestListings) SetStatus(v string) {
+	o.Status = &v
+}
+
+// GetBoostBps returns the BoostBps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateSponsoredAdCampaignRequestListings) GetBoostBps() int32 {
+	if o == nil || o.BoostBps.Get() == nil {
+		var ret int32
+		return ret
+	}
+	return *o.BoostBps.Get()
+}
+
+// GetBoostBpsOk returns a tuple with the BoostBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateSponsoredAdCampaignRequestListings) GetBoostBpsOk() (*int32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BoostBps.Get(), o.BoostBps.IsSet()
+}
+
+// HasBoostBps returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequestListings) HasBoostBps() bool {
+	if o != nil && o.BoostBps.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBoostBps gets a reference to the given NullableInt32 and assigns it to the BoostBps field.
+func (o *CreateSponsoredAdCampaignRequestListings) SetBoostBps(v int32) {
+	o.BoostBps.Set(&v)
+}
+// SetBoostBpsNil sets the value for BoostBps to be an explicit nil
+func (o *CreateSponsoredAdCampaignRequestListings) SetBoostBpsNil() {
+	o.BoostBps.Set(nil)
+}
+
+// UnsetBoostBps ensures that no value is present for BoostBps, not even an explicit nil
+func (o *CreateSponsoredAdCampaignRequestListings) UnsetBoostBps() {
+	o.BoostBps.Unset()
+}
+
+func (o CreateSponsoredAdCampaignRequestListings) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platformListingId"] = o.PlatformListingId
+	}
+	if o.BidCents.IsSet() {
+		toSerialize["bidCents"] = o.BidCents.Get()
+	}
+	if o.Status != nil {
+		toSerialize["status"] = o.Status
+	}
+	if o.BoostBps.IsSet() {
+		toSerialize["boostBps"] = o.BoostBps.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSponsoredAdCampaignRequestListings struct {
+	value *CreateSponsoredAdCampaignRequestListings
+	isSet bool
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestListings) Get() *CreateSponsoredAdCampaignRequestListings {
+	return v.value
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestListings) Set(val *CreateSponsoredAdCampaignRequestListings) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestListings) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestListings) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSponsoredAdCampaignRequestListings(val *CreateSponsoredAdCampaignRequestListings) *NullableCreateSponsoredAdCampaignRequestListings {
+	return &NullableCreateSponsoredAdCampaignRequestListings{value: val, isSet: true}
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestListings) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestListings) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateSponsoredAdCampaignRequestPlacementsItem the model 'CreateSponsoredAdCampaignRequestPlacementsItem'
+type CreateSponsoredAdCampaignRequestPlacementsItem string
+
+// List of CreateSponsoredAdCampaignRequestPlacementsItem
+const (
+	CREATESPONSOREDADCAMPAIGNREQUESTPLACEMENTSITEM_SEARCH CreateSponsoredAdCampaignRequestPlacementsItem = "search"
+	CREATESPONSOREDADCAMPAIGNREQUESTPLACEMENTSITEM_BROWSE CreateSponsoredAdCampaignRequestPlacementsItem = "browse"
+	CREATESPONSOREDADCAMPAIGNREQUESTPLACEMENTSITEM_PRODUCT_PAGE CreateSponsoredAdCampaignRequestPlacementsItem = "product_page"
+	CREATESPONSOREDADCAMPAIGNREQUESTPLACEMENTSITEM_HOME_RAIL CreateSponsoredAdCampaignRequestPlacementsItem = "home_rail"
+	CREATESPONSOREDADCAMPAIGNREQUESTPLACEMENTSITEM_WORLDS_SURFACE CreateSponsoredAdCampaignRequestPlacementsItem = "worlds_surface"
+	CREATESPONSOREDADCAMPAIGNREQUESTPLACEMENTSITEM_STOREFRONT CreateSponsoredAdCampaignRequestPlacementsItem = "storefront"
+)
+
+// All allowed values of CreateSponsoredAdCampaignRequestPlacementsItem enum
+var AllowedCreateSponsoredAdCampaignRequestPlacementsItemEnumValues = []CreateSponsoredAdCampaignRequestPlacementsItem{
+	"search",
+	"browse",
+	"product_page",
+	"home_rail",
+	"worlds_surface",
+	"storefront",
+}
+
+func (v *CreateSponsoredAdCampaignRequestPlacementsItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := CreateSponsoredAdCampaignRequestPlacementsItem(value)
+	for _, existing := range AllowedCreateSponsoredAdCampaignRequestPlacementsItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid CreateSponsoredAdCampaignRequestPlacementsItem", value)
+}
+
+// NewCreateSponsoredAdCampaignRequestPlacementsItemFromValue returns a pointer to a valid CreateSponsoredAdCampaignRequestPlacementsItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewCreateSponsoredAdCampaignRequestPlacementsItemFromValue(v string) (*CreateSponsoredAdCampaignRequestPlacementsItem, error) {
+	ev := CreateSponsoredAdCampaignRequestPlacementsItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for CreateSponsoredAdCampaignRequestPlacementsItem: valid values are %v", v, AllowedCreateSponsoredAdCampaignRequestPlacementsItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v CreateSponsoredAdCampaignRequestPlacementsItem) IsValid() bool {
+	for _, existing := range AllowedCreateSponsoredAdCampaignRequestPlacementsItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to CreateSponsoredAdCampaignRequestPlacementsItem value
+func (v CreateSponsoredAdCampaignRequestPlacementsItem) Ptr() *CreateSponsoredAdCampaignRequestPlacementsItem {
+	return &v
+}
+
+type NullableCreateSponsoredAdCampaignRequestPlacementsItem struct {
+	value *CreateSponsoredAdCampaignRequestPlacementsItem
+	isSet bool
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestPlacementsItem) Get() *CreateSponsoredAdCampaignRequestPlacementsItem {
+	return v.value
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestPlacementsItem) Set(val *CreateSponsoredAdCampaignRequestPlacementsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestPlacementsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestPlacementsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSponsoredAdCampaignRequestPlacementsItem(val *CreateSponsoredAdCampaignRequestPlacementsItem) *NullableCreateSponsoredAdCampaignRequestPlacementsItem {
+	return &NullableCreateSponsoredAdCampaignRequestPlacementsItem{value: val, isSet: true}
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestPlacementsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestPlacementsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateSponsoredAdCampaignRequestTargetDevicesItem the model 'CreateSponsoredAdCampaignRequestTargetDevicesItem'
+type CreateSponsoredAdCampaignRequestTargetDevicesItem string
+
+// List of CreateSponsoredAdCampaignRequestTargetDevicesItem
+const (
+	CREATESPONSOREDADCAMPAIGNREQUESTTARGETDEVICESITEM_MOBILE CreateSponsoredAdCampaignRequestTargetDevicesItem = "mobile"
+	CREATESPONSOREDADCAMPAIGNREQUESTTARGETDEVICESITEM_DESKTOP CreateSponsoredAdCampaignRequestTargetDevicesItem = "desktop"
+	CREATESPONSOREDADCAMPAIGNREQUESTTARGETDEVICESITEM_APP CreateSponsoredAdCampaignRequestTargetDevicesItem = "app"
+)
+
+// All allowed values of CreateSponsoredAdCampaignRequestTargetDevicesItem enum
+var AllowedCreateSponsoredAdCampaignRequestTargetDevicesItemEnumValues = []CreateSponsoredAdCampaignRequestTargetDevicesItem{
+	"mobile",
+	"desktop",
+	"app",
+}
+
+func (v *CreateSponsoredAdCampaignRequestTargetDevicesItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := CreateSponsoredAdCampaignRequestTargetDevicesItem(value)
+	for _, existing := range AllowedCreateSponsoredAdCampaignRequestTargetDevicesItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid CreateSponsoredAdCampaignRequestTargetDevicesItem", value)
+}
+
+// NewCreateSponsoredAdCampaignRequestTargetDevicesItemFromValue returns a pointer to a valid CreateSponsoredAdCampaignRequestTargetDevicesItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewCreateSponsoredAdCampaignRequestTargetDevicesItemFromValue(v string) (*CreateSponsoredAdCampaignRequestTargetDevicesItem, error) {
+	ev := CreateSponsoredAdCampaignRequestTargetDevicesItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for CreateSponsoredAdCampaignRequestTargetDevicesItem: valid values are %v", v, AllowedCreateSponsoredAdCampaignRequestTargetDevicesItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v CreateSponsoredAdCampaignRequestTargetDevicesItem) IsValid() bool {
+	for _, existing := range AllowedCreateSponsoredAdCampaignRequestTargetDevicesItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to CreateSponsoredAdCampaignRequestTargetDevicesItem value
+func (v CreateSponsoredAdCampaignRequestTargetDevicesItem) Ptr() *CreateSponsoredAdCampaignRequestTargetDevicesItem {
+	return &v
+}
+
+type NullableCreateSponsoredAdCampaignRequestTargetDevicesItem struct {
+	value *CreateSponsoredAdCampaignRequestTargetDevicesItem
+	isSet bool
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestTargetDevicesItem) Get() *CreateSponsoredAdCampaignRequestTargetDevicesItem {
+	return v.value
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestTargetDevicesItem) Set(val *CreateSponsoredAdCampaignRequestTargetDevicesItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestTargetDevicesItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestTargetDevicesItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSponsoredAdCampaignRequestTargetDevicesItem(val *CreateSponsoredAdCampaignRequestTargetDevicesItem) *NullableCreateSponsoredAdCampaignRequestTargetDevicesItem {
+	return &NullableCreateSponsoredAdCampaignRequestTargetDevicesItem{value: val, isSet: true}
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestTargetDevicesItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestTargetDevicesItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateSponsoredAdCampaignRequestWorldTargets struct for CreateSponsoredAdCampaignRequestWorldTargets
+type CreateSponsoredAdCampaignRequestWorldTargets struct {
+	Kind string `json:"kind"`
+	Id string `json:"id"`
+	BidCents NullableInt32 `json:"bidCents,omitempty"`
+	Status *string `json:"status,omitempty"`
+}
+
+// NewCreateSponsoredAdCampaignRequestWorldTargets instantiates a new CreateSponsoredAdCampaignRequestWorldTargets object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSponsoredAdCampaignRequestWorldTargets(kind string, id string) *CreateSponsoredAdCampaignRequestWorldTargets {
+	this := CreateSponsoredAdCampaignRequestWorldTargets{}
+	this.Kind = kind
+	this.Id = id
+	var status string = "active"
+	this.Status = &status
+	return &this
+}
+
+// NewCreateSponsoredAdCampaignRequestWorldTargetsWithDefaults instantiates a new CreateSponsoredAdCampaignRequestWorldTargets object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSponsoredAdCampaignRequestWorldTargetsWithDefaults() *CreateSponsoredAdCampaignRequestWorldTargets {
+	this := CreateSponsoredAdCampaignRequestWorldTargets{}
+	var status string = "active"
+	this.Status = &status
+	return &this
+}
+
+// GetKind returns the Kind field value
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetId returns the Id field value
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) SetId(v string) {
+	o.Id = v
+}
+
+// GetBidCents returns the BidCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) GetBidCents() int32 {
+	if o == nil || o.BidCents.Get() == nil {
+		var ret int32
+		return ret
+	}
+	return *o.BidCents.Get()
+}
+
+// GetBidCentsOk returns a tuple with the BidCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) GetBidCentsOk() (*int32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BidCents.Get(), o.BidCents.IsSet()
+}
+
+// HasBidCents returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) HasBidCents() bool {
+	if o != nil && o.BidCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBidCents gets a reference to the given NullableInt32 and assigns it to the BidCents field.
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) SetBidCents(v int32) {
+	o.BidCents.Set(&v)
+}
+// SetBidCentsNil sets the value for BidCents to be an explicit nil
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) SetBidCentsNil() {
+	o.BidCents.Set(nil)
+}
+
+// UnsetBidCents ensures that no value is present for BidCents, not even an explicit nil
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) UnsetBidCents() {
+	o.BidCents.Unset()
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) GetStatus() string {
+	if o == nil || o.Status == nil {
+		var ret string
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) GetStatusOk() (*string, bool) {
+	if o == nil || o.Status == nil {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) HasStatus() bool {
+	if o != nil && o.Status != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given string and assigns it to the Status field.
+func (o *CreateSponsoredAdCampaignRequestWorldTargets) SetStatus(v string) {
+	o.Status = &v
+}
+
+func (o CreateSponsoredAdCampaignRequestWorldTargets) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if o.BidCents.IsSet() {
+		toSerialize["bidCents"] = o.BidCents.Get()
+	}
+	if o.Status != nil {
+		toSerialize["status"] = o.Status
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSponsoredAdCampaignRequestWorldTargets struct {
+	value *CreateSponsoredAdCampaignRequestWorldTargets
+	isSet bool
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestWorldTargets) Get() *CreateSponsoredAdCampaignRequestWorldTargets {
+	return v.value
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestWorldTargets) Set(val *CreateSponsoredAdCampaignRequestWorldTargets) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestWorldTargets) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestWorldTargets) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSponsoredAdCampaignRequestWorldTargets(val *CreateSponsoredAdCampaignRequestWorldTargets) *NullableCreateSponsoredAdCampaignRequestWorldTargets {
+	return &NullableCreateSponsoredAdCampaignRequestWorldTargets{value: val, isSet: true}
+}
+
+func (v NullableCreateSponsoredAdCampaignRequestWorldTargets) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSponsoredAdCampaignRequestWorldTargets) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

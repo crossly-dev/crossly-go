@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -6711,14 +6711,14 @@ type GetCreatorCollectionPerkResponseData struct {
 	Editable bool `json:"editable"`
 	Reason NullableString `json:"reason,omitempty"`
 	// Stored perks that no longer apply (a deleted loyalty tier), left out of `perks`.
-	Notices []GetCreatorCollectionPerkResponseDataNotices `json:"notices"`
+	Notices []CreateListingBulkCrosspostResponseRefusedError `json:"notices"`
 }
 
 // NewGetCreatorCollectionPerkResponseData instantiates a new GetCreatorCollectionPerkResponseData object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetCreatorCollectionPerkResponseData(collectionId string, perks []GetCreatorCollectionPerkResponseDataPerksItem, editable bool, notices []GetCreatorCollectionPerkResponseDataNotices) *GetCreatorCollectionPerkResponseData {
+func NewGetCreatorCollectionPerkResponseData(collectionId string, perks []GetCreatorCollectionPerkResponseDataPerksItem, editable bool, notices []CreateListingBulkCrosspostResponseRefusedError) *GetCreatorCollectionPerkResponseData {
 	this := GetCreatorCollectionPerkResponseData{}
 	this.CollectionId = collectionId
 	this.Perks = perks
@@ -6892,9 +6892,9 @@ func (o *GetCreatorCollectionPerkResponseData) UnsetReason() {
 }
 
 // GetNotices returns the Notices field value
-func (o *GetCreatorCollectionPerkResponseData) GetNotices() []GetCreatorCollectionPerkResponseDataNotices {
+func (o *GetCreatorCollectionPerkResponseData) GetNotices() []CreateListingBulkCrosspostResponseRefusedError {
 	if o == nil {
-		var ret []GetCreatorCollectionPerkResponseDataNotices
+		var ret []CreateListingBulkCrosspostResponseRefusedError
 		return ret
 	}
 
@@ -6903,7 +6903,7 @@ func (o *GetCreatorCollectionPerkResponseData) GetNotices() []GetCreatorCollecti
 
 // GetNoticesOk returns a tuple with the Notices field value
 // and a boolean to check if the value has been set.
-func (o *GetCreatorCollectionPerkResponseData) GetNoticesOk() ([]GetCreatorCollectionPerkResponseDataNotices, bool) {
+func (o *GetCreatorCollectionPerkResponseData) GetNoticesOk() ([]CreateListingBulkCrosspostResponseRefusedError, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -6911,7 +6911,7 @@ func (o *GetCreatorCollectionPerkResponseData) GetNoticesOk() ([]GetCreatorColle
 }
 
 // SetNotices sets field value
-func (o *GetCreatorCollectionPerkResponseData) SetNotices(v []GetCreatorCollectionPerkResponseDataNotices) {
+func (o *GetCreatorCollectionPerkResponseData) SetNotices(v []CreateListingBulkCrosspostResponseRefusedError) {
 	o.Notices = v
 }
 
@@ -6970,126 +6970,6 @@ func (v NullableGetCreatorCollectionPerkResponseData) MarshalJSON() ([]byte, err
 }
 
 func (v *NullableGetCreatorCollectionPerkResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetCreatorCollectionPerkResponseDataNotices struct for GetCreatorCollectionPerkResponseDataNotices
-type GetCreatorCollectionPerkResponseDataNotices struct {
-	Code string `json:"code"`
-	Message string `json:"message"`
-}
-
-// NewGetCreatorCollectionPerkResponseDataNotices instantiates a new GetCreatorCollectionPerkResponseDataNotices object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetCreatorCollectionPerkResponseDataNotices(code string, message string) *GetCreatorCollectionPerkResponseDataNotices {
-	this := GetCreatorCollectionPerkResponseDataNotices{}
-	this.Code = code
-	this.Message = message
-	return &this
-}
-
-// NewGetCreatorCollectionPerkResponseDataNoticesWithDefaults instantiates a new GetCreatorCollectionPerkResponseDataNotices object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetCreatorCollectionPerkResponseDataNoticesWithDefaults() *GetCreatorCollectionPerkResponseDataNotices {
-	this := GetCreatorCollectionPerkResponseDataNotices{}
-	return &this
-}
-
-// GetCode returns the Code field value
-func (o *GetCreatorCollectionPerkResponseDataNotices) GetCode() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Code
-}
-
-// GetCodeOk returns a tuple with the Code field value
-// and a boolean to check if the value has been set.
-func (o *GetCreatorCollectionPerkResponseDataNotices) GetCodeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Code, true
-}
-
-// SetCode sets field value
-func (o *GetCreatorCollectionPerkResponseDataNotices) SetCode(v string) {
-	o.Code = v
-}
-
-// GetMessage returns the Message field value
-func (o *GetCreatorCollectionPerkResponseDataNotices) GetMessage() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Message
-}
-
-// GetMessageOk returns a tuple with the Message field value
-// and a boolean to check if the value has been set.
-func (o *GetCreatorCollectionPerkResponseDataNotices) GetMessageOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Message, true
-}
-
-// SetMessage sets field value
-func (o *GetCreatorCollectionPerkResponseDataNotices) SetMessage(v string) {
-	o.Message = v
-}
-
-func (o GetCreatorCollectionPerkResponseDataNotices) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["code"] = o.Code
-	}
-	if true {
-		toSerialize["message"] = o.Message
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetCreatorCollectionPerkResponseDataNotices struct {
-	value *GetCreatorCollectionPerkResponseDataNotices
-	isSet bool
-}
-
-func (v NullableGetCreatorCollectionPerkResponseDataNotices) Get() *GetCreatorCollectionPerkResponseDataNotices {
-	return v.value
-}
-
-func (v *NullableGetCreatorCollectionPerkResponseDataNotices) Set(val *GetCreatorCollectionPerkResponseDataNotices) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetCreatorCollectionPerkResponseDataNotices) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetCreatorCollectionPerkResponseDataNotices) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetCreatorCollectionPerkResponseDataNotices(val *GetCreatorCollectionPerkResponseDataNotices) *NullableGetCreatorCollectionPerkResponseDataNotices {
-	return &NullableGetCreatorCollectionPerkResponseDataNotices{value: val, isSet: true}
-}
-
-func (v NullableGetCreatorCollectionPerkResponseDataNotices) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetCreatorCollectionPerkResponseDataNotices) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -9117,7 +8997,7 @@ type GetCreatorCollectionResponseDataCreations struct {
 	Id string `json:"id"`
 	Name string `json:"name"`
 	Status string `json:"status"`
-	Collection NullableNameObject2 `json:"collection,omitempty"`
+	Collection NullableNameObject3 `json:"collection,omitempty"`
 	Rail NullableString `json:"rail,omitempty"`
 	PriceCents NullableFloat32 `json:"priceCents,omitempty"`
 	PriceBaseUnits NullableString `json:"priceBaseUnits,omitempty"`
@@ -9307,9 +9187,9 @@ func (o *GetCreatorCollectionResponseDataCreations) SetStatus(v string) {
 }
 
 // GetCollection returns the Collection field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetCreatorCollectionResponseDataCreations) GetCollection() NameObject2 {
+func (o *GetCreatorCollectionResponseDataCreations) GetCollection() NameObject3 {
 	if o == nil || o.Collection.Get() == nil {
-		var ret NameObject2
+		var ret NameObject3
 		return ret
 	}
 	return *o.Collection.Get()
@@ -9318,7 +9198,7 @@ func (o *GetCreatorCollectionResponseDataCreations) GetCollection() NameObject2 
 // GetCollectionOk returns a tuple with the Collection field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetCreatorCollectionResponseDataCreations) GetCollectionOk() (*NameObject2, bool) {
+func (o *GetCreatorCollectionResponseDataCreations) GetCollectionOk() (*NameObject3, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -9334,8 +9214,8 @@ func (o *GetCreatorCollectionResponseDataCreations) HasCollection() bool {
 	return false
 }
 
-// SetCollection gets a reference to the given NullableNameObject2 and assigns it to the Collection field.
-func (o *GetCreatorCollectionResponseDataCreations) SetCollection(v NameObject2) {
+// SetCollection gets a reference to the given NullableNameObject3 and assigns it to the Collection field.
+func (o *GetCreatorCollectionResponseDataCreations) SetCollection(v NameObject3) {
 	o.Collection.Set(&v)
 }
 // SetCollectionNil sets the value for Collection to be an explicit nil
@@ -11426,7 +11306,7 @@ type GetCreatorCollectionResponseDataLaunch struct {
 	RoyaltyBps float32 `json:"royaltyBps"`
 	PlatformBps float32 `json:"platformBps"`
 	Phase string `json:"phase"`
-	Creator NameObject `json:"creator"`
+	Creator NameObject2 `json:"creator"`
 	// Card checkout (Crossmint) is set up and the collection is verified there.
 	Card bool `json:"card"`
 	// The creator set an early-phase allowlist (check a wallet with /launch/:id/allowlist/:address).
@@ -11444,7 +11324,7 @@ type GetCreatorCollectionResponseDataLaunch struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetCreatorCollectionResponseDataLaunch(id string, chain string, status string, name string, symbol string, maxSupply float32, minted float32, priceWei string, publicStart string, maxPerWallet float32, royaltyBps float32, platformBps float32, phase string, creator NameObject, card bool, allowlist bool, revealed bool) *GetCreatorCollectionResponseDataLaunch {
+func NewGetCreatorCollectionResponseDataLaunch(id string, chain string, status string, name string, symbol string, maxSupply float32, minted float32, priceWei string, publicStart string, maxPerWallet float32, royaltyBps float32, platformBps float32, phase string, creator NameObject2, card bool, allowlist bool, revealed bool) *GetCreatorCollectionResponseDataLaunch {
 	this := GetCreatorCollectionResponseDataLaunch{}
 	this.Id = id
 	this.Chain = chain
@@ -12039,9 +11919,9 @@ func (o *GetCreatorCollectionResponseDataLaunch) SetPhase(v string) {
 }
 
 // GetCreator returns the Creator field value
-func (o *GetCreatorCollectionResponseDataLaunch) GetCreator() NameObject {
+func (o *GetCreatorCollectionResponseDataLaunch) GetCreator() NameObject2 {
 	if o == nil {
-		var ret NameObject
+		var ret NameObject2
 		return ret
 	}
 
@@ -12050,7 +11930,7 @@ func (o *GetCreatorCollectionResponseDataLaunch) GetCreator() NameObject {
 
 // GetCreatorOk returns a tuple with the Creator field value
 // and a boolean to check if the value has been set.
-func (o *GetCreatorCollectionResponseDataLaunch) GetCreatorOk() (*NameObject, bool) {
+func (o *GetCreatorCollectionResponseDataLaunch) GetCreatorOk() (*NameObject2, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -12058,7 +11938,7 @@ func (o *GetCreatorCollectionResponseDataLaunch) GetCreatorOk() (*NameObject, bo
 }
 
 // SetCreator sets field value
-func (o *GetCreatorCollectionResponseDataLaunch) SetCreator(v NameObject) {
+func (o *GetCreatorCollectionResponseDataLaunch) SetCreator(v NameObject2) {
 	o.Creator = v
 }
 

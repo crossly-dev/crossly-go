@@ -15627,6 +15627,56 @@ paths:
         the same redemption). A price reward answers a single-use code.'
       tags:
       - Buyer
+  /v1/buyer/store-credit:
+    get:
+      operationId: listBuyerStoreCredit
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListBuyerStoreCreditResponse'
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+      summary: 'Your store credit at every store you hold some: balance and when the
+        soonest part expires. It is spent automatically on that store’s items at checkout.'
+      tags:
+      - Buyer
   /v1/buyer/catalog/listings/{slug}/price:
     get:
       operationId: getBuyerCatalogListingPrice
@@ -21585,7 +21635,7 @@ components:
             token: token
           layout:
           - ref:
-              kind: inventory
+              kind: vault
               id: id
             item:
               market: market
@@ -21611,7 +21661,7 @@ components:
             slot: 4.145608029883936
             tint: oat
           - ref:
-              kind: inventory
+              kind: vault
               id: id
             item:
               market: market
@@ -21767,7 +21817,7 @@ components:
           token: token
         layout:
         - ref:
-            kind: inventory
+            kind: vault
             id: id
           item:
             market: market
@@ -21793,7 +21843,7 @@ components:
           slot: 4.145608029883936
           tint: oat
         - ref:
-            kind: inventory
+            kind: vault
             id: id
           item:
             market: market
@@ -22109,7 +22159,7 @@ components:
       additionalProperties: false
       example:
         ref:
-          kind: inventory
+          kind: vault
           id: id
         item:
           market: market
@@ -22259,16 +22309,16 @@ components:
     BuyerHomeResponseDataLayoutRef:
       additionalProperties: false
       example:
-        kind: inventory
+        kind: vault
         id: id
       nullable: true
       properties:
         kind:
           enum:
-          - inventory
           - vault
-          - portal
           - token
+          - inventory
+          - portal
           - purchase
           - nft
           - portfolio
@@ -26495,9 +26545,9 @@ components:
         note:
           nullable: true
           type: string
-        buyerUserId:
-          type: string
         sellerUserId:
+          type: string
+        buyerUserId:
           type: string
         answeredAt:
           format: date-time
@@ -26849,10 +26899,10 @@ components:
         note:
           nullable: true
           type: string
-        amountCents:
-          type: number
         sellerUserId:
           type: string
+        amountCents:
+          type: number
         poReference:
           nullable: true
           type: string
@@ -29109,12 +29159,12 @@ components:
           type: string
         kind:
           type: string
+        token:
+          type: string
         message:
           nullable: true
           type: string
         wishlistId:
-          type: string
-        token:
           type: string
         eventDate:
           nullable: true
@@ -29922,14 +29972,14 @@ components:
         note:
           nullable: true
           type: string
-        buyerUserId:
-          type: string
         sellerUserId:
           type: string
         lines:
           items:
             $ref: '#/components/schemas/CreateBuyerWholesaleFreightRequestResponseDataLines'
           type: array
+        buyerUserId:
+          type: string
         shipTo:
           additionalProperties: {}
           nullable: true
@@ -30547,8 +30597,19 @@ components:
         message:
           description: Human-readable. May change.
           type: string
+        retryable:
+          description: 'Whether the same request can succeed if sent again. false:
+            it gets the same answer until the body, the seller''s setup or their plan
+            changes. true: retry after Retry-After, or with backoff.'
+          type: boolean
+        docsUrl:
+          description: Where this error code is documented.
+          format: uri
+          type: string
         details:
-          description: Optional structured context.
+          description: 'Optional structured context. Where the seller must act, `requirements`
+            lists each step as { id, label, url } (url: the absolute link to the page
+            that fixes it).'
       required:
       - code
       - message
@@ -33786,8 +33847,8 @@ components:
         phase:
           enum:
           - live
-          - ended
           - upcoming
+          - ended
           type: string
         status:
           type: string
@@ -34316,7 +34377,7 @@ components:
           furniture:
           - market: market
             ref:
-              kind: inventory
+              kind: vault
               id: id
             listed: true
             imageUrl: imageUrl
@@ -34328,7 +34389,7 @@ components:
             object: object
           - market: market
             ref:
-              kind: inventory
+              kind: vault
               id: id
             listed: true
             imageUrl: imageUrl
@@ -34341,7 +34402,7 @@ components:
           items:
           - market: market
             ref:
-              kind: inventory
+              kind: vault
               id: id
             listed: true
             imageUrl: imageUrl
@@ -34353,7 +34414,7 @@ components:
             object: object
           - market: market
             ref:
-              kind: inventory
+              kind: vault
               id: id
             listed: true
             imageUrl: imageUrl
@@ -34375,7 +34436,7 @@ components:
         furniture:
         - market: market
           ref:
-            kind: inventory
+            kind: vault
             id: id
           listed: true
           imageUrl: imageUrl
@@ -34387,7 +34448,7 @@ components:
           object: object
         - market: market
           ref:
-            kind: inventory
+            kind: vault
             id: id
           listed: true
           imageUrl: imageUrl
@@ -34400,7 +34461,7 @@ components:
         items:
         - market: market
           ref:
-            kind: inventory
+            kind: vault
             id: id
           listed: true
           imageUrl: imageUrl
@@ -34412,7 +34473,7 @@ components:
           object: object
         - market: market
           ref:
-            kind: inventory
+            kind: vault
             id: id
           listed: true
           imageUrl: imageUrl
@@ -34440,7 +34501,7 @@ components:
       example:
         market: market
         ref:
-          kind: inventory
+          kind: vault
           id: id
         listed: true
         imageUrl: imageUrl
@@ -34486,15 +34547,15 @@ components:
     GetBuyerHomePlaceableResponseDataItemsRef:
       additionalProperties: false
       example:
-        kind: inventory
+        kind: vault
         id: id
       properties:
         kind:
           enum:
-          - inventory
           - vault
-          - portal
           - token
+          - inventory
+          - portal
           - purchase
           - nft
           - portfolio
@@ -39447,7 +39508,7 @@ components:
             greeks:
               key: ""
             type: put
-            cycle: monthly
+            cycle: weekly
             seriesId: seriesId
             theoCents: 2.027123023002322
             lastPriceCents: 1.2315135367772556
@@ -39475,7 +39536,7 @@ components:
             greeks:
               key: ""
             type: put
-            cycle: monthly
+            cycle: weekly
             seriesId: seriesId
             theoCents: 2.027123023002322
             lastPriceCents: 1.2315135367772556
@@ -39502,7 +39563,7 @@ components:
             greeks:
               key: ""
             type: put
-            cycle: monthly
+            cycle: weekly
             seriesId: seriesId
             theoCents: 2.027123023002322
             lastPriceCents: 1.2315135367772556
@@ -39530,7 +39591,7 @@ components:
             greeks:
               key: ""
             type: put
-            cycle: monthly
+            cycle: weekly
             seriesId: seriesId
             theoCents: 2.027123023002322
             lastPriceCents: 1.2315135367772556
@@ -39616,7 +39677,7 @@ components:
           greeks:
             key: ""
           type: put
-          cycle: monthly
+          cycle: weekly
           seriesId: seriesId
           theoCents: 2.027123023002322
           lastPriceCents: 1.2315135367772556
@@ -39644,7 +39705,7 @@ components:
           greeks:
             key: ""
           type: put
-          cycle: monthly
+          cycle: weekly
           seriesId: seriesId
           theoCents: 2.027123023002322
           lastPriceCents: 1.2315135367772556
@@ -39683,7 +39744,7 @@ components:
         greeks:
           key: ""
         type: put
-        cycle: monthly
+        cycle: weekly
         seriesId: seriesId
         theoCents: 2.027123023002322
         lastPriceCents: 1.2315135367772556
@@ -39749,8 +39810,8 @@ components:
           type: string
         cycle:
           enum:
-          - monthly
           - weekly
+          - monthly
           type: string
         status:
           enum:
@@ -39956,7 +40017,7 @@ components:
             underlying: underlying
             type: put
             underlyingKind: key
-            cycle: monthly
+            cycle: weekly
             expiresAt: expiresAt
             seriesId: seriesId
             strikeCents: 0.8008281904610115
@@ -39991,7 +40052,7 @@ components:
             underlying: underlying
             type: put
             underlyingKind: key
-            cycle: monthly
+            cycle: weekly
             expiresAt: expiresAt
             seriesId: seriesId
             strikeCents: 0.8008281904610115
@@ -40065,7 +40126,7 @@ components:
           underlying: underlying
           type: put
           underlyingKind: key
-          cycle: monthly
+          cycle: weekly
           expiresAt: expiresAt
           seriesId: seriesId
           strikeCents: 0.8008281904610115
@@ -40149,7 +40210,7 @@ components:
         underlying: underlying
         type: put
         underlyingKind: key
-        cycle: monthly
+        cycle: weekly
         expiresAt: expiresAt
         seriesId: seriesId
         strikeCents: 0.8008281904610115
@@ -40176,8 +40237,8 @@ components:
           type: string
         cycle:
           enum:
-          - monthly
           - weekly
+          - monthly
           type: string
         status:
           enum:
@@ -41956,7 +42017,7 @@ components:
           targetKind: series
           maxPremiumBps: 6.704019297950036
           id: id
-          every: monthly
+          every: weekly
           nextRunAt: nextRunAt
           status: active
         - venue: venue
@@ -41974,7 +42035,7 @@ components:
           targetKind: series
           maxPremiumBps: 6.704019297950036
           id: id
-          every: monthly
+          every: weekly
           nextRunAt: nextRunAt
           status: active
         holdings:
@@ -42208,7 +42269,7 @@ components:
         targetKind: series
         maxPremiumBps: 6.704019297950036
         id: id
-        every: monthly
+        every: weekly
         nextRunAt: nextRunAt
         status: active
       properties:
@@ -42235,8 +42296,8 @@ components:
           type: number
         every:
           enum:
-          - monthly
           - weekly
+          - monthly
           type: string
         carryCents:
           type: number
@@ -47183,8 +47244,8 @@ components:
         phase:
           enum:
           - live
-          - ended
           - upcoming
+          - ended
           type: string
         locationType:
           type: string
@@ -48672,6 +48733,7 @@ components:
         position: 0.8008281904610115
         title: title
         slug: slug
+        fromVault: true
       properties:
         platformListingId:
           type: string
@@ -48692,8 +48754,11 @@ components:
           type: boolean
         pinned:
           type: boolean
+        fromVault:
+          type: boolean
       required:
       - available
+      - fromVault
       - pinned
       - platformListingId
       - position
@@ -48718,6 +48783,7 @@ components:
           position: 0.8008281904610115
           title: title
           slug: slug
+          fromVault: true
         - pinned: true
           platformListingId: platformListingId
           imageUrl: imageUrl
@@ -48726,6 +48792,7 @@ components:
           position: 0.8008281904610115
           title: title
           slug: slug
+          fromVault: true
         meta:
           key: '{}'
       properties:
@@ -51132,6 +51199,83 @@ components:
       required:
       - data
       type: object
+    ListBuyerStoreCreditItem:
+      additionalProperties: false
+      example:
+        accountId: accountId
+        storeSlug: storeSlug
+        balanceCents: 0.8008281904610115
+        storeName: storeName
+        currency: currency
+        storeId: storeId
+        nextExpiryAt: nextExpiryAt
+      properties:
+        accountId:
+          type: string
+        storeId:
+          type: string
+        storeName:
+          type: string
+        storeSlug:
+          type: string
+        balanceCents:
+          type: number
+        currency:
+          type: string
+        nextExpiryAt:
+          nullable: true
+          type: string
+      required:
+      - accountId
+      - balanceCents
+      - currency
+      - storeId
+      - storeName
+      - storeSlug
+      type: object
+    ListBuyerStoreCreditResponse:
+      description: The canonical collection envelope. The array is ALWAYS under `data`,
+        never under the noun — so one accessor works for every list endpoint.
+      example:
+        pagination:
+          total: 5
+          pages: 2
+          limit: 1
+          totalPages: 5
+          page: 1
+        data:
+        - accountId: accountId
+          storeSlug: storeSlug
+          balanceCents: 0.8008281904610115
+          storeName: storeName
+          currency: currency
+          storeId: storeId
+          nextExpiryAt: nextExpiryAt
+        - accountId: accountId
+          storeSlug: storeSlug
+          balanceCents: 0.8008281904610115
+          storeName: storeName
+          currency: currency
+          storeId: storeId
+          nextExpiryAt: nextExpiryAt
+        meta:
+          key: '{}'
+      properties:
+        data:
+          description: The rows.
+          items:
+            $ref: '#/components/schemas/ListBuyerStoreCreditItem'
+          type: array
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+        meta:
+          additionalProperties: true
+          description: Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`,
+            `basis`. Omitted when empty.
+          type: object
+      required:
+      - data
+      type: object
     ListBuyerStoreListingsItem:
       additionalProperties: false
       example:
@@ -53369,7 +53513,7 @@ components:
         targetKind: series
         maxPremiumBps: 5.962133916683182
         id: id
-        every: monthly
+        every: weekly
         nextRunAt: nextRunAt
         status: active
       properties:
@@ -53395,8 +53539,8 @@ components:
           type: number
         every:
           enum:
-          - monthly
           - weekly
+          - monthly
           type: string
         carryCents:
           type: number
@@ -53477,7 +53621,7 @@ components:
           targetKind: series
           maxPremiumBps: 5.962133916683182
           id: id
-          every: monthly
+          every: weekly
           nextRunAt: nextRunAt
           status: active
         - venue: venue
@@ -53497,7 +53641,7 @@ components:
           targetKind: series
           maxPremiumBps: 5.962133916683182
           id: id
-          every: monthly
+          every: weekly
           nextRunAt: nextRunAt
           status: active
         meta:

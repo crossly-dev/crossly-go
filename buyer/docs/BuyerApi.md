@@ -271,6 +271,7 @@ Method | HTTP request | Description
 [**ListBuyerSizeMemoryPrompts**](BuyerApi.md#ListBuyerSizeMemoryPrompts) | **Get** /v1/buyer/size-memory/prompts | Delivered orders with a size that you haven’t said how they fit (the last 60 days).
 [**ListBuyerSizeMemorySizes**](BuyerApi.md#ListBuyerSizeMemorySizes) | **Get** /v1/buyer/size-memory/sizes | The sizes learned from what you bought and kept, by kind of item (shoes, tops, bottoms, dresses, outerwear) and department.
 [**ListBuyerSplits**](BuyerApi.md#ListBuyerSplits) | **Get** /v1/buyer/splits | Purchases you split, with each share’s status.
+[**ListBuyerStoreCredit**](BuyerApi.md#ListBuyerStoreCredit) | **Get** /v1/buyer/store-credit | Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
 [**ListBuyerStoreListings**](BuyerApi.md#ListBuyerStoreListings) | **Get** /v1/buyer/stores/{slug}/listings | A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
 [**ListBuyerSubscriptions**](BuyerApi.md#ListBuyerSubscriptions) | **Get** /v1/buyer/subscriptions | Your subscribe &amp; save standing orders.
 [**ListBuyerTogether**](BuyerApi.md#ListBuyerTogether) | **Get** /v1/buyer/together | Shop-together rooms you are in.
@@ -17623,6 +17624,64 @@ Other parameters are passed through a pointer to a apiListBuyerSplitsRequest str
 ### Return type
 
 **BuyerResponse3**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListBuyerStoreCredit
+
+> ListBuyerStoreCreditResponse ListBuyerStoreCredit(ctx).Execute()
+
+Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BuyerApi.ListBuyerStoreCredit(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.ListBuyerStoreCredit``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListBuyerStoreCredit`: ListBuyerStoreCreditResponse
+    fmt.Fprintf(os.Stdout, "Response from `BuyerApi.ListBuyerStoreCredit`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListBuyerStoreCreditRequest struct via the builder pattern
+
+
+### Return type
+
+**ListBuyerStoreCreditResponse**
 
 ### Authorization
 

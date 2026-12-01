@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -15,24 +15,1053 @@ import (
 	"time"
 )
 
+// CreateMileageFromSourcingRequest struct for CreateMileageFromSourcingRequest
+type CreateMileageFromSourcingRequest struct {
+	// Receipt refs (`log:<loggedAt>`) to suggest trips for; omitted = the newest SUGGESTION_WINDOW receipts.
+	SourcingLogRefs []string `json:"sourcingLogRefs,omitempty"`
+}
+
+// NewCreateMileageFromSourcingRequest instantiates a new CreateMileageFromSourcingRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMileageFromSourcingRequest() *CreateMileageFromSourcingRequest {
+	this := CreateMileageFromSourcingRequest{}
+	return &this
+}
+
+// NewCreateMileageFromSourcingRequestWithDefaults instantiates a new CreateMileageFromSourcingRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMileageFromSourcingRequestWithDefaults() *CreateMileageFromSourcingRequest {
+	this := CreateMileageFromSourcingRequest{}
+	return &this
+}
+
+// GetSourcingLogRefs returns the SourcingLogRefs field value if set, zero value otherwise.
+func (o *CreateMileageFromSourcingRequest) GetSourcingLogRefs() []string {
+	if o == nil || o.SourcingLogRefs == nil {
+		var ret []string
+		return ret
+	}
+	return o.SourcingLogRefs
+}
+
+// GetSourcingLogRefsOk returns a tuple with the SourcingLogRefs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMileageFromSourcingRequest) GetSourcingLogRefsOk() ([]string, bool) {
+	if o == nil || o.SourcingLogRefs == nil {
+		return nil, false
+	}
+	return o.SourcingLogRefs, true
+}
+
+// HasSourcingLogRefs returns a boolean if a field has been set.
+func (o *CreateMileageFromSourcingRequest) HasSourcingLogRefs() bool {
+	if o != nil && o.SourcingLogRefs != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSourcingLogRefs gets a reference to the given []string and assigns it to the SourcingLogRefs field.
+func (o *CreateMileageFromSourcingRequest) SetSourcingLogRefs(v []string) {
+	o.SourcingLogRefs = v
+}
+
+func (o CreateMileageFromSourcingRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.SourcingLogRefs != nil {
+		toSerialize["sourcingLogRefs"] = o.SourcingLogRefs
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMileageFromSourcingRequest struct {
+	value *CreateMileageFromSourcingRequest
+	isSet bool
+}
+
+func (v NullableCreateMileageFromSourcingRequest) Get() *CreateMileageFromSourcingRequest {
+	return v.value
+}
+
+func (v *NullableCreateMileageFromSourcingRequest) Set(val *CreateMileageFromSourcingRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMileageFromSourcingRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMileageFromSourcingRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMileageFromSourcingRequest(val *CreateMileageFromSourcingRequest) *NullableCreateMileageFromSourcingRequest {
+	return &NullableCreateMileageFromSourcingRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateMileageFromSourcingRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMileageFromSourcingRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateMileageFromSourcingResponse struct for CreateMileageFromSourcingResponse
+type CreateMileageFromSourcingResponse struct {
+	Suggestions []CreateMileageFromSourcingResponseSuggestions `json:"suggestions"`
+}
+
+// NewCreateMileageFromSourcingResponse instantiates a new CreateMileageFromSourcingResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMileageFromSourcingResponse(suggestions []CreateMileageFromSourcingResponseSuggestions) *CreateMileageFromSourcingResponse {
+	this := CreateMileageFromSourcingResponse{}
+	this.Suggestions = suggestions
+	return &this
+}
+
+// NewCreateMileageFromSourcingResponseWithDefaults instantiates a new CreateMileageFromSourcingResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMileageFromSourcingResponseWithDefaults() *CreateMileageFromSourcingResponse {
+	this := CreateMileageFromSourcingResponse{}
+	return &this
+}
+
+// GetSuggestions returns the Suggestions field value
+func (o *CreateMileageFromSourcingResponse) GetSuggestions() []CreateMileageFromSourcingResponseSuggestions {
+	if o == nil {
+		var ret []CreateMileageFromSourcingResponseSuggestions
+		return ret
+	}
+
+	return o.Suggestions
+}
+
+// GetSuggestionsOk returns a tuple with the Suggestions field value
+// and a boolean to check if the value has been set.
+func (o *CreateMileageFromSourcingResponse) GetSuggestionsOk() ([]CreateMileageFromSourcingResponseSuggestions, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Suggestions, true
+}
+
+// SetSuggestions sets field value
+func (o *CreateMileageFromSourcingResponse) SetSuggestions(v []CreateMileageFromSourcingResponseSuggestions) {
+	o.Suggestions = v
+}
+
+func (o CreateMileageFromSourcingResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["suggestions"] = o.Suggestions
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMileageFromSourcingResponse struct {
+	value *CreateMileageFromSourcingResponse
+	isSet bool
+}
+
+func (v NullableCreateMileageFromSourcingResponse) Get() *CreateMileageFromSourcingResponse {
+	return v.value
+}
+
+func (v *NullableCreateMileageFromSourcingResponse) Set(val *CreateMileageFromSourcingResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMileageFromSourcingResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMileageFromSourcingResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMileageFromSourcingResponse(val *CreateMileageFromSourcingResponse) *NullableCreateMileageFromSourcingResponse {
+	return &NullableCreateMileageFromSourcingResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateMileageFromSourcingResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMileageFromSourcingResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateMileageFromSourcingResponseSuggestions struct for CreateMileageFromSourcingResponseSuggestions
+type CreateMileageFromSourcingResponseSuggestions struct {
+	SourcingLogRef string `json:"sourcingLogRef"`
+	Vendor string `json:"vendor"`
+	Date string `json:"date"`
+	// Set when a trip is already logged for this receipt.
+	TripId NullableString `json:"tripId,omitempty"`
+	Draft CreateMileageFromSourcingResponseSuggestionsDraft `json:"draft"`
+}
+
+// NewCreateMileageFromSourcingResponseSuggestions instantiates a new CreateMileageFromSourcingResponseSuggestions object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMileageFromSourcingResponseSuggestions(sourcingLogRef string, vendor string, date string, draft CreateMileageFromSourcingResponseSuggestionsDraft) *CreateMileageFromSourcingResponseSuggestions {
+	this := CreateMileageFromSourcingResponseSuggestions{}
+	this.SourcingLogRef = sourcingLogRef
+	this.Vendor = vendor
+	this.Date = date
+	this.Draft = draft
+	return &this
+}
+
+// NewCreateMileageFromSourcingResponseSuggestionsWithDefaults instantiates a new CreateMileageFromSourcingResponseSuggestions object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMileageFromSourcingResponseSuggestionsWithDefaults() *CreateMileageFromSourcingResponseSuggestions {
+	this := CreateMileageFromSourcingResponseSuggestions{}
+	return &this
+}
+
+// GetSourcingLogRef returns the SourcingLogRef field value
+func (o *CreateMileageFromSourcingResponseSuggestions) GetSourcingLogRef() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SourcingLogRef
+}
+
+// GetSourcingLogRefOk returns a tuple with the SourcingLogRef field value
+// and a boolean to check if the value has been set.
+func (o *CreateMileageFromSourcingResponseSuggestions) GetSourcingLogRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SourcingLogRef, true
+}
+
+// SetSourcingLogRef sets field value
+func (o *CreateMileageFromSourcingResponseSuggestions) SetSourcingLogRef(v string) {
+	o.SourcingLogRef = v
+}
+
+// GetVendor returns the Vendor field value
+func (o *CreateMileageFromSourcingResponseSuggestions) GetVendor() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Vendor
+}
+
+// GetVendorOk returns a tuple with the Vendor field value
+// and a boolean to check if the value has been set.
+func (o *CreateMileageFromSourcingResponseSuggestions) GetVendorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Vendor, true
+}
+
+// SetVendor sets field value
+func (o *CreateMileageFromSourcingResponseSuggestions) SetVendor(v string) {
+	o.Vendor = v
+}
+
+// GetDate returns the Date field value
+func (o *CreateMileageFromSourcingResponseSuggestions) GetDate() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Date
+}
+
+// GetDateOk returns a tuple with the Date field value
+// and a boolean to check if the value has been set.
+func (o *CreateMileageFromSourcingResponseSuggestions) GetDateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Date, true
+}
+
+// SetDate sets field value
+func (o *CreateMileageFromSourcingResponseSuggestions) SetDate(v string) {
+	o.Date = v
+}
+
+// GetTripId returns the TripId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageFromSourcingResponseSuggestions) GetTripId() string {
+	if o == nil || o.TripId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.TripId.Get()
+}
+
+// GetTripIdOk returns a tuple with the TripId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageFromSourcingResponseSuggestions) GetTripIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TripId.Get(), o.TripId.IsSet()
+}
+
+// HasTripId returns a boolean if a field has been set.
+func (o *CreateMileageFromSourcingResponseSuggestions) HasTripId() bool {
+	if o != nil && o.TripId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTripId gets a reference to the given NullableString and assigns it to the TripId field.
+func (o *CreateMileageFromSourcingResponseSuggestions) SetTripId(v string) {
+	o.TripId.Set(&v)
+}
+// SetTripIdNil sets the value for TripId to be an explicit nil
+func (o *CreateMileageFromSourcingResponseSuggestions) SetTripIdNil() {
+	o.TripId.Set(nil)
+}
+
+// UnsetTripId ensures that no value is present for TripId, not even an explicit nil
+func (o *CreateMileageFromSourcingResponseSuggestions) UnsetTripId() {
+	o.TripId.Unset()
+}
+
+// GetDraft returns the Draft field value
+func (o *CreateMileageFromSourcingResponseSuggestions) GetDraft() CreateMileageFromSourcingResponseSuggestionsDraft {
+	if o == nil {
+		var ret CreateMileageFromSourcingResponseSuggestionsDraft
+		return ret
+	}
+
+	return o.Draft
+}
+
+// GetDraftOk returns a tuple with the Draft field value
+// and a boolean to check if the value has been set.
+func (o *CreateMileageFromSourcingResponseSuggestions) GetDraftOk() (*CreateMileageFromSourcingResponseSuggestionsDraft, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Draft, true
+}
+
+// SetDraft sets field value
+func (o *CreateMileageFromSourcingResponseSuggestions) SetDraft(v CreateMileageFromSourcingResponseSuggestionsDraft) {
+	o.Draft = v
+}
+
+func (o CreateMileageFromSourcingResponseSuggestions) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["sourcingLogRef"] = o.SourcingLogRef
+	}
+	if true {
+		toSerialize["vendor"] = o.Vendor
+	}
+	if true {
+		toSerialize["date"] = o.Date
+	}
+	if o.TripId.IsSet() {
+		toSerialize["tripId"] = o.TripId.Get()
+	}
+	if true {
+		toSerialize["draft"] = o.Draft
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMileageFromSourcingResponseSuggestions struct {
+	value *CreateMileageFromSourcingResponseSuggestions
+	isSet bool
+}
+
+func (v NullableCreateMileageFromSourcingResponseSuggestions) Get() *CreateMileageFromSourcingResponseSuggestions {
+	return v.value
+}
+
+func (v *NullableCreateMileageFromSourcingResponseSuggestions) Set(val *CreateMileageFromSourcingResponseSuggestions) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMileageFromSourcingResponseSuggestions) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMileageFromSourcingResponseSuggestions) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMileageFromSourcingResponseSuggestions(val *CreateMileageFromSourcingResponseSuggestions) *NullableCreateMileageFromSourcingResponseSuggestions {
+	return &NullableCreateMileageFromSourcingResponseSuggestions{value: val, isSet: true}
+}
+
+func (v NullableCreateMileageFromSourcingResponseSuggestions) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMileageFromSourcingResponseSuggestions) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateMileageFromSourcingResponseSuggestionsDraft A ready POST /api/mileage body (miles null when the two places were never driven between).
+type CreateMileageFromSourcingResponseSuggestionsDraft struct {
+	Date string `json:"date"`
+	Purpose string `json:"purpose"`
+	Miles NullableFloat32 `json:"miles,omitempty"`
+	RoundTrip bool `json:"roundTrip"`
+	FromPlaceId NullableString `json:"fromPlaceId,omitempty"`
+	ToPlaceId NullableString `json:"toPlaceId,omitempty"`
+	EndLocation NullableString `json:"endLocation,omitempty"`
+	SourcingLogRef string `json:"sourcingLogRef"`
+}
+
+// NewCreateMileageFromSourcingResponseSuggestionsDraft instantiates a new CreateMileageFromSourcingResponseSuggestionsDraft object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMileageFromSourcingResponseSuggestionsDraft(date string, purpose string, roundTrip bool, sourcingLogRef string) *CreateMileageFromSourcingResponseSuggestionsDraft {
+	this := CreateMileageFromSourcingResponseSuggestionsDraft{}
+	this.Date = date
+	this.Purpose = purpose
+	this.RoundTrip = roundTrip
+	this.SourcingLogRef = sourcingLogRef
+	return &this
+}
+
+// NewCreateMileageFromSourcingResponseSuggestionsDraftWithDefaults instantiates a new CreateMileageFromSourcingResponseSuggestionsDraft object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMileageFromSourcingResponseSuggestionsDraftWithDefaults() *CreateMileageFromSourcingResponseSuggestionsDraft {
+	this := CreateMileageFromSourcingResponseSuggestionsDraft{}
+	return &this
+}
+
+// GetDate returns the Date field value
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetDate() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Date
+}
+
+// GetDateOk returns a tuple with the Date field value
+// and a boolean to check if the value has been set.
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetDateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Date, true
+}
+
+// SetDate sets field value
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) SetDate(v string) {
+	o.Date = v
+}
+
+// GetPurpose returns the Purpose field value
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetPurpose() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Purpose
+}
+
+// GetPurposeOk returns a tuple with the Purpose field value
+// and a boolean to check if the value has been set.
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetPurposeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Purpose, true
+}
+
+// SetPurpose sets field value
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) SetPurpose(v string) {
+	o.Purpose = v
+}
+
+// GetMiles returns the Miles field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetMiles() float32 {
+	if o == nil || o.Miles.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Miles.Get()
+}
+
+// GetMilesOk returns a tuple with the Miles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetMilesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Miles.Get(), o.Miles.IsSet()
+}
+
+// HasMiles returns a boolean if a field has been set.
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) HasMiles() bool {
+	if o != nil && o.Miles.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMiles gets a reference to the given NullableFloat32 and assigns it to the Miles field.
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) SetMiles(v float32) {
+	o.Miles.Set(&v)
+}
+// SetMilesNil sets the value for Miles to be an explicit nil
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) SetMilesNil() {
+	o.Miles.Set(nil)
+}
+
+// UnsetMiles ensures that no value is present for Miles, not even an explicit nil
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) UnsetMiles() {
+	o.Miles.Unset()
+}
+
+// GetRoundTrip returns the RoundTrip field value
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetRoundTrip() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.RoundTrip
+}
+
+// GetRoundTripOk returns a tuple with the RoundTrip field value
+// and a boolean to check if the value has been set.
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetRoundTripOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RoundTrip, true
+}
+
+// SetRoundTrip sets field value
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) SetRoundTrip(v bool) {
+	o.RoundTrip = v
+}
+
+// GetFromPlaceId returns the FromPlaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetFromPlaceId() string {
+	if o == nil || o.FromPlaceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FromPlaceId.Get()
+}
+
+// GetFromPlaceIdOk returns a tuple with the FromPlaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetFromPlaceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FromPlaceId.Get(), o.FromPlaceId.IsSet()
+}
+
+// HasFromPlaceId returns a boolean if a field has been set.
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) HasFromPlaceId() bool {
+	if o != nil && o.FromPlaceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFromPlaceId gets a reference to the given NullableString and assigns it to the FromPlaceId field.
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) SetFromPlaceId(v string) {
+	o.FromPlaceId.Set(&v)
+}
+// SetFromPlaceIdNil sets the value for FromPlaceId to be an explicit nil
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) SetFromPlaceIdNil() {
+	o.FromPlaceId.Set(nil)
+}
+
+// UnsetFromPlaceId ensures that no value is present for FromPlaceId, not even an explicit nil
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) UnsetFromPlaceId() {
+	o.FromPlaceId.Unset()
+}
+
+// GetToPlaceId returns the ToPlaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetToPlaceId() string {
+	if o == nil || o.ToPlaceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ToPlaceId.Get()
+}
+
+// GetToPlaceIdOk returns a tuple with the ToPlaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetToPlaceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ToPlaceId.Get(), o.ToPlaceId.IsSet()
+}
+
+// HasToPlaceId returns a boolean if a field has been set.
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) HasToPlaceId() bool {
+	if o != nil && o.ToPlaceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetToPlaceId gets a reference to the given NullableString and assigns it to the ToPlaceId field.
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) SetToPlaceId(v string) {
+	o.ToPlaceId.Set(&v)
+}
+// SetToPlaceIdNil sets the value for ToPlaceId to be an explicit nil
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) SetToPlaceIdNil() {
+	o.ToPlaceId.Set(nil)
+}
+
+// UnsetToPlaceId ensures that no value is present for ToPlaceId, not even an explicit nil
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) UnsetToPlaceId() {
+	o.ToPlaceId.Unset()
+}
+
+// GetEndLocation returns the EndLocation field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetEndLocation() string {
+	if o == nil || o.EndLocation.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EndLocation.Get()
+}
+
+// GetEndLocationOk returns a tuple with the EndLocation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetEndLocationOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EndLocation.Get(), o.EndLocation.IsSet()
+}
+
+// HasEndLocation returns a boolean if a field has been set.
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) HasEndLocation() bool {
+	if o != nil && o.EndLocation.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndLocation gets a reference to the given NullableString and assigns it to the EndLocation field.
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) SetEndLocation(v string) {
+	o.EndLocation.Set(&v)
+}
+// SetEndLocationNil sets the value for EndLocation to be an explicit nil
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) SetEndLocationNil() {
+	o.EndLocation.Set(nil)
+}
+
+// UnsetEndLocation ensures that no value is present for EndLocation, not even an explicit nil
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) UnsetEndLocation() {
+	o.EndLocation.Unset()
+}
+
+// GetSourcingLogRef returns the SourcingLogRef field value
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetSourcingLogRef() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SourcingLogRef
+}
+
+// GetSourcingLogRefOk returns a tuple with the SourcingLogRef field value
+// and a boolean to check if the value has been set.
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) GetSourcingLogRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SourcingLogRef, true
+}
+
+// SetSourcingLogRef sets field value
+func (o *CreateMileageFromSourcingResponseSuggestionsDraft) SetSourcingLogRef(v string) {
+	o.SourcingLogRef = v
+}
+
+func (o CreateMileageFromSourcingResponseSuggestionsDraft) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["date"] = o.Date
+	}
+	if true {
+		toSerialize["purpose"] = o.Purpose
+	}
+	if o.Miles.IsSet() {
+		toSerialize["miles"] = o.Miles.Get()
+	}
+	if true {
+		toSerialize["roundTrip"] = o.RoundTrip
+	}
+	if o.FromPlaceId.IsSet() {
+		toSerialize["fromPlaceId"] = o.FromPlaceId.Get()
+	}
+	if o.ToPlaceId.IsSet() {
+		toSerialize["toPlaceId"] = o.ToPlaceId.Get()
+	}
+	if o.EndLocation.IsSet() {
+		toSerialize["endLocation"] = o.EndLocation.Get()
+	}
+	if true {
+		toSerialize["sourcingLogRef"] = o.SourcingLogRef
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMileageFromSourcingResponseSuggestionsDraft struct {
+	value *CreateMileageFromSourcingResponseSuggestionsDraft
+	isSet bool
+}
+
+func (v NullableCreateMileageFromSourcingResponseSuggestionsDraft) Get() *CreateMileageFromSourcingResponseSuggestionsDraft {
+	return v.value
+}
+
+func (v *NullableCreateMileageFromSourcingResponseSuggestionsDraft) Set(val *CreateMileageFromSourcingResponseSuggestionsDraft) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMileageFromSourcingResponseSuggestionsDraft) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMileageFromSourcingResponseSuggestionsDraft) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMileageFromSourcingResponseSuggestionsDraft(val *CreateMileageFromSourcingResponseSuggestionsDraft) *NullableCreateMileageFromSourcingResponseSuggestionsDraft {
+	return &NullableCreateMileageFromSourcingResponseSuggestionsDraft{value: val, isSet: true}
+}
+
+func (v NullableCreateMileageFromSourcingResponseSuggestionsDraft) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMileageFromSourcingResponseSuggestionsDraft) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateMileagePlaceRequest struct for CreateMileagePlaceRequest
+type CreateMileagePlaceRequest struct {
+	Name string `json:"name"`
+	Address NullableString `json:"address,omitempty"`
+	Lat interface{} `json:"lat,omitempty"`
+	Lng interface{} `json:"lng,omitempty"`
+	IsHome *bool `json:"isHome,omitempty"`
+}
+
+// NewCreateMileagePlaceRequest instantiates a new CreateMileagePlaceRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMileagePlaceRequest(name string) *CreateMileagePlaceRequest {
+	this := CreateMileagePlaceRequest{}
+	this.Name = name
+	return &this
+}
+
+// NewCreateMileagePlaceRequestWithDefaults instantiates a new CreateMileagePlaceRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMileagePlaceRequestWithDefaults() *CreateMileagePlaceRequest {
+	this := CreateMileagePlaceRequest{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateMileagePlaceRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateMileagePlaceRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateMileagePlaceRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetAddress returns the Address field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileagePlaceRequest) GetAddress() string {
+	if o == nil || o.Address.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Address.Get()
+}
+
+// GetAddressOk returns a tuple with the Address field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileagePlaceRequest) GetAddressOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Address.Get(), o.Address.IsSet()
+}
+
+// HasAddress returns a boolean if a field has been set.
+func (o *CreateMileagePlaceRequest) HasAddress() bool {
+	if o != nil && o.Address.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAddress gets a reference to the given NullableString and assigns it to the Address field.
+func (o *CreateMileagePlaceRequest) SetAddress(v string) {
+	o.Address.Set(&v)
+}
+// SetAddressNil sets the value for Address to be an explicit nil
+func (o *CreateMileagePlaceRequest) SetAddressNil() {
+	o.Address.Set(nil)
+}
+
+// UnsetAddress ensures that no value is present for Address, not even an explicit nil
+func (o *CreateMileagePlaceRequest) UnsetAddress() {
+	o.Address.Unset()
+}
+
+// GetLat returns the Lat field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileagePlaceRequest) GetLat() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.Lat
+}
+
+// GetLatOk returns a tuple with the Lat field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileagePlaceRequest) GetLatOk() (*interface{}, bool) {
+	if o == nil || o.Lat == nil {
+		return nil, false
+	}
+	return &o.Lat, true
+}
+
+// HasLat returns a boolean if a field has been set.
+func (o *CreateMileagePlaceRequest) HasLat() bool {
+	if o != nil && o.Lat != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLat gets a reference to the given interface{} and assigns it to the Lat field.
+func (o *CreateMileagePlaceRequest) SetLat(v interface{}) {
+	o.Lat = v
+}
+
+// GetLng returns the Lng field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileagePlaceRequest) GetLng() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.Lng
+}
+
+// GetLngOk returns a tuple with the Lng field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileagePlaceRequest) GetLngOk() (*interface{}, bool) {
+	if o == nil || o.Lng == nil {
+		return nil, false
+	}
+	return &o.Lng, true
+}
+
+// HasLng returns a boolean if a field has been set.
+func (o *CreateMileagePlaceRequest) HasLng() bool {
+	if o != nil && o.Lng != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLng gets a reference to the given interface{} and assigns it to the Lng field.
+func (o *CreateMileagePlaceRequest) SetLng(v interface{}) {
+	o.Lng = v
+}
+
+// GetIsHome returns the IsHome field value if set, zero value otherwise.
+func (o *CreateMileagePlaceRequest) GetIsHome() bool {
+	if o == nil || o.IsHome == nil {
+		var ret bool
+		return ret
+	}
+	return *o.IsHome
+}
+
+// GetIsHomeOk returns a tuple with the IsHome field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMileagePlaceRequest) GetIsHomeOk() (*bool, bool) {
+	if o == nil || o.IsHome == nil {
+		return nil, false
+	}
+	return o.IsHome, true
+}
+
+// HasIsHome returns a boolean if a field has been set.
+func (o *CreateMileagePlaceRequest) HasIsHome() bool {
+	if o != nil && o.IsHome != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIsHome gets a reference to the given bool and assigns it to the IsHome field.
+func (o *CreateMileagePlaceRequest) SetIsHome(v bool) {
+	o.IsHome = &v
+}
+
+func (o CreateMileagePlaceRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.Address.IsSet() {
+		toSerialize["address"] = o.Address.Get()
+	}
+	if o.Lat != nil {
+		toSerialize["lat"] = o.Lat
+	}
+	if o.Lng != nil {
+		toSerialize["lng"] = o.Lng
+	}
+	if o.IsHome != nil {
+		toSerialize["isHome"] = o.IsHome
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMileagePlaceRequest struct {
+	value *CreateMileagePlaceRequest
+	isSet bool
+}
+
+func (v NullableCreateMileagePlaceRequest) Get() *CreateMileagePlaceRequest {
+	return v.value
+}
+
+func (v *NullableCreateMileagePlaceRequest) Set(val *CreateMileagePlaceRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMileagePlaceRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMileagePlaceRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMileagePlaceRequest(val *CreateMileagePlaceRequest) *NullableCreateMileagePlaceRequest {
+	return &NullableCreateMileagePlaceRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateMileagePlaceRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMileagePlaceRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateMileageRequest struct for CreateMileageRequest
 type CreateMileageRequest struct {
 	Date string `json:"date"`
-	Miles interface{} `json:"miles"`
 	Purpose string `json:"purpose"`
+	Miles interface{} `json:"miles,omitempty"`
+	RepeatWeeklyUntil NullableString `json:"repeatWeeklyUntil,omitempty"`
+	ClientEntryId *string `json:"clientEntryId,omitempty"`
 	StartLocation NullableString `json:"startLocation,omitempty"`
 	EndLocation NullableString `json:"endLocation,omitempty"`
 	Notes NullableString `json:"notes,omitempty"`
+	RoundTrip *bool `json:"roundTrip,omitempty"`
+	FromPlaceId NullableString `json:"fromPlaceId,omitempty"`
+	ToPlaceId NullableString `json:"toPlaceId,omitempty"`
+	SourcingLogRef NullableString `json:"sourcingLogRef,omitempty"`
 }
 
 // NewCreateMileageRequest instantiates a new CreateMileageRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateMileageRequest(date string, miles interface{}, purpose string) *CreateMileageRequest {
+func NewCreateMileageRequest(date string, purpose string) *CreateMileageRequest {
 	this := CreateMileageRequest{}
 	this.Date = date
-	this.Miles = miles
 	this.Purpose = purpose
 	return &this
 }
@@ -69,32 +1098,6 @@ func (o *CreateMileageRequest) SetDate(v string) {
 	o.Date = v
 }
 
-// GetMiles returns the Miles field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *CreateMileageRequest) GetMiles() interface{} {
-	if o == nil {
-		var ret interface{}
-		return ret
-	}
-
-	return o.Miles
-}
-
-// GetMilesOk returns a tuple with the Miles field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateMileageRequest) GetMilesOk() (*interface{}, bool) {
-	if o == nil || o.Miles == nil {
-		return nil, false
-	}
-	return &o.Miles, true
-}
-
-// SetMiles sets field value
-func (o *CreateMileageRequest) SetMiles(v interface{}) {
-	o.Miles = v
-}
-
 // GetPurpose returns the Purpose field value
 func (o *CreateMileageRequest) GetPurpose() string {
 	if o == nil {
@@ -117,6 +1120,113 @@ func (o *CreateMileageRequest) GetPurposeOk() (*string, bool) {
 // SetPurpose sets field value
 func (o *CreateMileageRequest) SetPurpose(v string) {
 	o.Purpose = v
+}
+
+// GetMiles returns the Miles field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageRequest) GetMiles() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.Miles
+}
+
+// GetMilesOk returns a tuple with the Miles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageRequest) GetMilesOk() (*interface{}, bool) {
+	if o == nil || o.Miles == nil {
+		return nil, false
+	}
+	return &o.Miles, true
+}
+
+// HasMiles returns a boolean if a field has been set.
+func (o *CreateMileageRequest) HasMiles() bool {
+	if o != nil && o.Miles != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMiles gets a reference to the given interface{} and assigns it to the Miles field.
+func (o *CreateMileageRequest) SetMiles(v interface{}) {
+	o.Miles = v
+}
+
+// GetRepeatWeeklyUntil returns the RepeatWeeklyUntil field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageRequest) GetRepeatWeeklyUntil() string {
+	if o == nil || o.RepeatWeeklyUntil.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RepeatWeeklyUntil.Get()
+}
+
+// GetRepeatWeeklyUntilOk returns a tuple with the RepeatWeeklyUntil field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageRequest) GetRepeatWeeklyUntilOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RepeatWeeklyUntil.Get(), o.RepeatWeeklyUntil.IsSet()
+}
+
+// HasRepeatWeeklyUntil returns a boolean if a field has been set.
+func (o *CreateMileageRequest) HasRepeatWeeklyUntil() bool {
+	if o != nil && o.RepeatWeeklyUntil.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRepeatWeeklyUntil gets a reference to the given NullableString and assigns it to the RepeatWeeklyUntil field.
+func (o *CreateMileageRequest) SetRepeatWeeklyUntil(v string) {
+	o.RepeatWeeklyUntil.Set(&v)
+}
+// SetRepeatWeeklyUntilNil sets the value for RepeatWeeklyUntil to be an explicit nil
+func (o *CreateMileageRequest) SetRepeatWeeklyUntilNil() {
+	o.RepeatWeeklyUntil.Set(nil)
+}
+
+// UnsetRepeatWeeklyUntil ensures that no value is present for RepeatWeeklyUntil, not even an explicit nil
+func (o *CreateMileageRequest) UnsetRepeatWeeklyUntil() {
+	o.RepeatWeeklyUntil.Unset()
+}
+
+// GetClientEntryId returns the ClientEntryId field value if set, zero value otherwise.
+func (o *CreateMileageRequest) GetClientEntryId() string {
+	if o == nil || o.ClientEntryId == nil {
+		var ret string
+		return ret
+	}
+	return *o.ClientEntryId
+}
+
+// GetClientEntryIdOk returns a tuple with the ClientEntryId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMileageRequest) GetClientEntryIdOk() (*string, bool) {
+	if o == nil || o.ClientEntryId == nil {
+		return nil, false
+	}
+	return o.ClientEntryId, true
+}
+
+// HasClientEntryId returns a boolean if a field has been set.
+func (o *CreateMileageRequest) HasClientEntryId() bool {
+	if o != nil && o.ClientEntryId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetClientEntryId gets a reference to the given string and assigns it to the ClientEntryId field.
+func (o *CreateMileageRequest) SetClientEntryId(v string) {
+	o.ClientEntryId = &v
 }
 
 // GetStartLocation returns the StartLocation field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -245,16 +1355,180 @@ func (o *CreateMileageRequest) UnsetNotes() {
 	o.Notes.Unset()
 }
 
+// GetRoundTrip returns the RoundTrip field value if set, zero value otherwise.
+func (o *CreateMileageRequest) GetRoundTrip() bool {
+	if o == nil || o.RoundTrip == nil {
+		var ret bool
+		return ret
+	}
+	return *o.RoundTrip
+}
+
+// GetRoundTripOk returns a tuple with the RoundTrip field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMileageRequest) GetRoundTripOk() (*bool, bool) {
+	if o == nil || o.RoundTrip == nil {
+		return nil, false
+	}
+	return o.RoundTrip, true
+}
+
+// HasRoundTrip returns a boolean if a field has been set.
+func (o *CreateMileageRequest) HasRoundTrip() bool {
+	if o != nil && o.RoundTrip != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRoundTrip gets a reference to the given bool and assigns it to the RoundTrip field.
+func (o *CreateMileageRequest) SetRoundTrip(v bool) {
+	o.RoundTrip = &v
+}
+
+// GetFromPlaceId returns the FromPlaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageRequest) GetFromPlaceId() string {
+	if o == nil || o.FromPlaceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FromPlaceId.Get()
+}
+
+// GetFromPlaceIdOk returns a tuple with the FromPlaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageRequest) GetFromPlaceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FromPlaceId.Get(), o.FromPlaceId.IsSet()
+}
+
+// HasFromPlaceId returns a boolean if a field has been set.
+func (o *CreateMileageRequest) HasFromPlaceId() bool {
+	if o != nil && o.FromPlaceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFromPlaceId gets a reference to the given NullableString and assigns it to the FromPlaceId field.
+func (o *CreateMileageRequest) SetFromPlaceId(v string) {
+	o.FromPlaceId.Set(&v)
+}
+// SetFromPlaceIdNil sets the value for FromPlaceId to be an explicit nil
+func (o *CreateMileageRequest) SetFromPlaceIdNil() {
+	o.FromPlaceId.Set(nil)
+}
+
+// UnsetFromPlaceId ensures that no value is present for FromPlaceId, not even an explicit nil
+func (o *CreateMileageRequest) UnsetFromPlaceId() {
+	o.FromPlaceId.Unset()
+}
+
+// GetToPlaceId returns the ToPlaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageRequest) GetToPlaceId() string {
+	if o == nil || o.ToPlaceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ToPlaceId.Get()
+}
+
+// GetToPlaceIdOk returns a tuple with the ToPlaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageRequest) GetToPlaceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ToPlaceId.Get(), o.ToPlaceId.IsSet()
+}
+
+// HasToPlaceId returns a boolean if a field has been set.
+func (o *CreateMileageRequest) HasToPlaceId() bool {
+	if o != nil && o.ToPlaceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetToPlaceId gets a reference to the given NullableString and assigns it to the ToPlaceId field.
+func (o *CreateMileageRequest) SetToPlaceId(v string) {
+	o.ToPlaceId.Set(&v)
+}
+// SetToPlaceIdNil sets the value for ToPlaceId to be an explicit nil
+func (o *CreateMileageRequest) SetToPlaceIdNil() {
+	o.ToPlaceId.Set(nil)
+}
+
+// UnsetToPlaceId ensures that no value is present for ToPlaceId, not even an explicit nil
+func (o *CreateMileageRequest) UnsetToPlaceId() {
+	o.ToPlaceId.Unset()
+}
+
+// GetSourcingLogRef returns the SourcingLogRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageRequest) GetSourcingLogRef() string {
+	if o == nil || o.SourcingLogRef.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SourcingLogRef.Get()
+}
+
+// GetSourcingLogRefOk returns a tuple with the SourcingLogRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageRequest) GetSourcingLogRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SourcingLogRef.Get(), o.SourcingLogRef.IsSet()
+}
+
+// HasSourcingLogRef returns a boolean if a field has been set.
+func (o *CreateMileageRequest) HasSourcingLogRef() bool {
+	if o != nil && o.SourcingLogRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourcingLogRef gets a reference to the given NullableString and assigns it to the SourcingLogRef field.
+func (o *CreateMileageRequest) SetSourcingLogRef(v string) {
+	o.SourcingLogRef.Set(&v)
+}
+// SetSourcingLogRefNil sets the value for SourcingLogRef to be an explicit nil
+func (o *CreateMileageRequest) SetSourcingLogRefNil() {
+	o.SourcingLogRef.Set(nil)
+}
+
+// UnsetSourcingLogRef ensures that no value is present for SourcingLogRef, not even an explicit nil
+func (o *CreateMileageRequest) UnsetSourcingLogRef() {
+	o.SourcingLogRef.Unset()
+}
+
 func (o CreateMileageRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["date"] = o.Date
 	}
+	if true {
+		toSerialize["purpose"] = o.Purpose
+	}
 	if o.Miles != nil {
 		toSerialize["miles"] = o.Miles
 	}
-	if true {
-		toSerialize["purpose"] = o.Purpose
+	if o.RepeatWeeklyUntil.IsSet() {
+		toSerialize["repeatWeeklyUntil"] = o.RepeatWeeklyUntil.Get()
+	}
+	if o.ClientEntryId != nil {
+		toSerialize["clientEntryId"] = o.ClientEntryId
 	}
 	if o.StartLocation.IsSet() {
 		toSerialize["startLocation"] = o.StartLocation.Get()
@@ -264,6 +1538,18 @@ func (o CreateMileageRequest) MarshalJSON() ([]byte, error) {
 	}
 	if o.Notes.IsSet() {
 		toSerialize["notes"] = o.Notes.Get()
+	}
+	if o.RoundTrip != nil {
+		toSerialize["roundTrip"] = o.RoundTrip
+	}
+	if o.FromPlaceId.IsSet() {
+		toSerialize["fromPlaceId"] = o.FromPlaceId.Get()
+	}
+	if o.ToPlaceId.IsSet() {
+		toSerialize["toPlaceId"] = o.ToPlaceId.Get()
+	}
+	if o.SourcingLogRef.IsSet() {
+		toSerialize["sourcingLogRef"] = o.SourcingLogRef.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -307,6 +1593,7 @@ func (v *NullableCreateMileageRequest) UnmarshalJSON(src []byte) error {
 // CreateMileageResponse struct for CreateMileageResponse
 type CreateMileageResponse struct {
 	Miles float32 `json:"miles"`
+	LegMiles float32 `json:"legMiles"`
 	Date string `json:"date"`
 	Id string `json:"id"`
 	CreatedAt time.Time `json:"createdAt"`
@@ -315,20 +1602,30 @@ type CreateMileageResponse struct {
 	Purpose string `json:"purpose"`
 	StartLocation NullableString `json:"startLocation,omitempty"`
 	EndLocation NullableString `json:"endLocation,omitempty"`
+	ClientEntryId NullableString `json:"clientEntryId,omitempty"`
+	RoundTrip bool `json:"roundTrip"`
+	FromPlaceId NullableString `json:"fromPlaceId,omitempty"`
+	ToPlaceId NullableString `json:"toPlaceId,omitempty"`
+	SourcingLogRef NullableString `json:"sourcingLogRef,omitempty"`
+	SeriesId NullableString `json:"seriesId,omitempty"`
+	Occurrences float32 `json:"occurrences"`
 }
 
 // NewCreateMileageResponse instantiates a new CreateMileageResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateMileageResponse(miles float32, date string, id string, createdAt time.Time, userId string, purpose string) *CreateMileageResponse {
+func NewCreateMileageResponse(miles float32, legMiles float32, date string, id string, createdAt time.Time, userId string, purpose string, roundTrip bool, occurrences float32) *CreateMileageResponse {
 	this := CreateMileageResponse{}
 	this.Miles = miles
+	this.LegMiles = legMiles
 	this.Date = date
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.UserId = userId
 	this.Purpose = purpose
+	this.RoundTrip = roundTrip
+	this.Occurrences = occurrences
 	return &this
 }
 
@@ -362,6 +1659,30 @@ func (o *CreateMileageResponse) GetMilesOk() (*float32, bool) {
 // SetMiles sets field value
 func (o *CreateMileageResponse) SetMiles(v float32) {
 	o.Miles = v
+}
+
+// GetLegMiles returns the LegMiles field value
+func (o *CreateMileageResponse) GetLegMiles() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.LegMiles
+}
+
+// GetLegMilesOk returns a tuple with the LegMiles field value
+// and a boolean to check if the value has been set.
+func (o *CreateMileageResponse) GetLegMilesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LegMiles, true
+}
+
+// SetLegMiles sets field value
+func (o *CreateMileageResponse) SetLegMiles(v float32) {
+	o.LegMiles = v
 }
 
 // GetDate returns the Date field value
@@ -610,10 +1931,271 @@ func (o *CreateMileageResponse) UnsetEndLocation() {
 	o.EndLocation.Unset()
 }
 
+// GetClientEntryId returns the ClientEntryId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageResponse) GetClientEntryId() string {
+	if o == nil || o.ClientEntryId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ClientEntryId.Get()
+}
+
+// GetClientEntryIdOk returns a tuple with the ClientEntryId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageResponse) GetClientEntryIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ClientEntryId.Get(), o.ClientEntryId.IsSet()
+}
+
+// HasClientEntryId returns a boolean if a field has been set.
+func (o *CreateMileageResponse) HasClientEntryId() bool {
+	if o != nil && o.ClientEntryId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetClientEntryId gets a reference to the given NullableString and assigns it to the ClientEntryId field.
+func (o *CreateMileageResponse) SetClientEntryId(v string) {
+	o.ClientEntryId.Set(&v)
+}
+// SetClientEntryIdNil sets the value for ClientEntryId to be an explicit nil
+func (o *CreateMileageResponse) SetClientEntryIdNil() {
+	o.ClientEntryId.Set(nil)
+}
+
+// UnsetClientEntryId ensures that no value is present for ClientEntryId, not even an explicit nil
+func (o *CreateMileageResponse) UnsetClientEntryId() {
+	o.ClientEntryId.Unset()
+}
+
+// GetRoundTrip returns the RoundTrip field value
+func (o *CreateMileageResponse) GetRoundTrip() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.RoundTrip
+}
+
+// GetRoundTripOk returns a tuple with the RoundTrip field value
+// and a boolean to check if the value has been set.
+func (o *CreateMileageResponse) GetRoundTripOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RoundTrip, true
+}
+
+// SetRoundTrip sets field value
+func (o *CreateMileageResponse) SetRoundTrip(v bool) {
+	o.RoundTrip = v
+}
+
+// GetFromPlaceId returns the FromPlaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageResponse) GetFromPlaceId() string {
+	if o == nil || o.FromPlaceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FromPlaceId.Get()
+}
+
+// GetFromPlaceIdOk returns a tuple with the FromPlaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageResponse) GetFromPlaceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FromPlaceId.Get(), o.FromPlaceId.IsSet()
+}
+
+// HasFromPlaceId returns a boolean if a field has been set.
+func (o *CreateMileageResponse) HasFromPlaceId() bool {
+	if o != nil && o.FromPlaceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFromPlaceId gets a reference to the given NullableString and assigns it to the FromPlaceId field.
+func (o *CreateMileageResponse) SetFromPlaceId(v string) {
+	o.FromPlaceId.Set(&v)
+}
+// SetFromPlaceIdNil sets the value for FromPlaceId to be an explicit nil
+func (o *CreateMileageResponse) SetFromPlaceIdNil() {
+	o.FromPlaceId.Set(nil)
+}
+
+// UnsetFromPlaceId ensures that no value is present for FromPlaceId, not even an explicit nil
+func (o *CreateMileageResponse) UnsetFromPlaceId() {
+	o.FromPlaceId.Unset()
+}
+
+// GetToPlaceId returns the ToPlaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageResponse) GetToPlaceId() string {
+	if o == nil || o.ToPlaceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ToPlaceId.Get()
+}
+
+// GetToPlaceIdOk returns a tuple with the ToPlaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageResponse) GetToPlaceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ToPlaceId.Get(), o.ToPlaceId.IsSet()
+}
+
+// HasToPlaceId returns a boolean if a field has been set.
+func (o *CreateMileageResponse) HasToPlaceId() bool {
+	if o != nil && o.ToPlaceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetToPlaceId gets a reference to the given NullableString and assigns it to the ToPlaceId field.
+func (o *CreateMileageResponse) SetToPlaceId(v string) {
+	o.ToPlaceId.Set(&v)
+}
+// SetToPlaceIdNil sets the value for ToPlaceId to be an explicit nil
+func (o *CreateMileageResponse) SetToPlaceIdNil() {
+	o.ToPlaceId.Set(nil)
+}
+
+// UnsetToPlaceId ensures that no value is present for ToPlaceId, not even an explicit nil
+func (o *CreateMileageResponse) UnsetToPlaceId() {
+	o.ToPlaceId.Unset()
+}
+
+// GetSourcingLogRef returns the SourcingLogRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageResponse) GetSourcingLogRef() string {
+	if o == nil || o.SourcingLogRef.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SourcingLogRef.Get()
+}
+
+// GetSourcingLogRefOk returns a tuple with the SourcingLogRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageResponse) GetSourcingLogRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SourcingLogRef.Get(), o.SourcingLogRef.IsSet()
+}
+
+// HasSourcingLogRef returns a boolean if a field has been set.
+func (o *CreateMileageResponse) HasSourcingLogRef() bool {
+	if o != nil && o.SourcingLogRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourcingLogRef gets a reference to the given NullableString and assigns it to the SourcingLogRef field.
+func (o *CreateMileageResponse) SetSourcingLogRef(v string) {
+	o.SourcingLogRef.Set(&v)
+}
+// SetSourcingLogRefNil sets the value for SourcingLogRef to be an explicit nil
+func (o *CreateMileageResponse) SetSourcingLogRefNil() {
+	o.SourcingLogRef.Set(nil)
+}
+
+// UnsetSourcingLogRef ensures that no value is present for SourcingLogRef, not even an explicit nil
+func (o *CreateMileageResponse) UnsetSourcingLogRef() {
+	o.SourcingLogRef.Unset()
+}
+
+// GetSeriesId returns the SeriesId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMileageResponse) GetSeriesId() string {
+	if o == nil || o.SeriesId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SeriesId.Get()
+}
+
+// GetSeriesIdOk returns a tuple with the SeriesId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMileageResponse) GetSeriesIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SeriesId.Get(), o.SeriesId.IsSet()
+}
+
+// HasSeriesId returns a boolean if a field has been set.
+func (o *CreateMileageResponse) HasSeriesId() bool {
+	if o != nil && o.SeriesId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSeriesId gets a reference to the given NullableString and assigns it to the SeriesId field.
+func (o *CreateMileageResponse) SetSeriesId(v string) {
+	o.SeriesId.Set(&v)
+}
+// SetSeriesIdNil sets the value for SeriesId to be an explicit nil
+func (o *CreateMileageResponse) SetSeriesIdNil() {
+	o.SeriesId.Set(nil)
+}
+
+// UnsetSeriesId ensures that no value is present for SeriesId, not even an explicit nil
+func (o *CreateMileageResponse) UnsetSeriesId() {
+	o.SeriesId.Unset()
+}
+
+// GetOccurrences returns the Occurrences field value
+func (o *CreateMileageResponse) GetOccurrences() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Occurrences
+}
+
+// GetOccurrencesOk returns a tuple with the Occurrences field value
+// and a boolean to check if the value has been set.
+func (o *CreateMileageResponse) GetOccurrencesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Occurrences, true
+}
+
+// SetOccurrences sets field value
+func (o *CreateMileageResponse) SetOccurrences(v float32) {
+	o.Occurrences = v
+}
+
 func (o CreateMileageResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["miles"] = o.Miles
+	}
+	if true {
+		toSerialize["legMiles"] = o.LegMiles
 	}
 	if true {
 		toSerialize["date"] = o.Date
@@ -638,6 +2220,27 @@ func (o CreateMileageResponse) MarshalJSON() ([]byte, error) {
 	}
 	if o.EndLocation.IsSet() {
 		toSerialize["endLocation"] = o.EndLocation.Get()
+	}
+	if o.ClientEntryId.IsSet() {
+		toSerialize["clientEntryId"] = o.ClientEntryId.Get()
+	}
+	if true {
+		toSerialize["roundTrip"] = o.RoundTrip
+	}
+	if o.FromPlaceId.IsSet() {
+		toSerialize["fromPlaceId"] = o.FromPlaceId.Get()
+	}
+	if o.ToPlaceId.IsSet() {
+		toSerialize["toPlaceId"] = o.ToPlaceId.Get()
+	}
+	if o.SourcingLogRef.IsSet() {
+		toSerialize["sourcingLogRef"] = o.SourcingLogRef.Get()
+	}
+	if o.SeriesId.IsSet() {
+		toSerialize["seriesId"] = o.SeriesId.Get()
+	}
+	if true {
+		toSerialize["occurrences"] = o.Occurrences
 	}
 	return json.Marshal(toSerialize)
 }
@@ -674,6 +2277,114 @@ func (v NullableCreateMileageResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateMileageResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetMileagePlaceRouteResponse struct for GetMileagePlaceRouteResponse
+type GetMileagePlaceRouteResponse struct {
+	LegMiles NullableFloat32 `json:"legMiles,omitempty"`
+}
+
+// NewGetMileagePlaceRouteResponse instantiates a new GetMileagePlaceRouteResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetMileagePlaceRouteResponse() *GetMileagePlaceRouteResponse {
+	this := GetMileagePlaceRouteResponse{}
+	return &this
+}
+
+// NewGetMileagePlaceRouteResponseWithDefaults instantiates a new GetMileagePlaceRouteResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetMileagePlaceRouteResponseWithDefaults() *GetMileagePlaceRouteResponse {
+	this := GetMileagePlaceRouteResponse{}
+	return &this
+}
+
+// GetLegMiles returns the LegMiles field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetMileagePlaceRouteResponse) GetLegMiles() float32 {
+	if o == nil || o.LegMiles.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.LegMiles.Get()
+}
+
+// GetLegMilesOk returns a tuple with the LegMiles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetMileagePlaceRouteResponse) GetLegMilesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LegMiles.Get(), o.LegMiles.IsSet()
+}
+
+// HasLegMiles returns a boolean if a field has been set.
+func (o *GetMileagePlaceRouteResponse) HasLegMiles() bool {
+	if o != nil && o.LegMiles.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLegMiles gets a reference to the given NullableFloat32 and assigns it to the LegMiles field.
+func (o *GetMileagePlaceRouteResponse) SetLegMiles(v float32) {
+	o.LegMiles.Set(&v)
+}
+// SetLegMilesNil sets the value for LegMiles to be an explicit nil
+func (o *GetMileagePlaceRouteResponse) SetLegMilesNil() {
+	o.LegMiles.Set(nil)
+}
+
+// UnsetLegMiles ensures that no value is present for LegMiles, not even an explicit nil
+func (o *GetMileagePlaceRouteResponse) UnsetLegMiles() {
+	o.LegMiles.Unset()
+}
+
+func (o GetMileagePlaceRouteResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.LegMiles.IsSet() {
+		toSerialize["legMiles"] = o.LegMiles.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetMileagePlaceRouteResponse struct {
+	value *GetMileagePlaceRouteResponse
+	isSet bool
+}
+
+func (v NullableGetMileagePlaceRouteResponse) Get() *GetMileagePlaceRouteResponse {
+	return v.value
+}
+
+func (v *NullableGetMileagePlaceRouteResponse) Set(val *GetMileagePlaceRouteResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetMileagePlaceRouteResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetMileagePlaceRouteResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetMileagePlaceRouteResponse(val *GetMileagePlaceRouteResponse) *NullableGetMileagePlaceRouteResponse {
+	return &NullableGetMileagePlaceRouteResponse{value: val, isSet: true}
+}
+
+func (v NullableGetMileagePlaceRouteResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetMileagePlaceRouteResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1071,24 +2782,31 @@ type ListMileageItem struct {
 	CreatedAt time.Time `json:"createdAt"`
 	UserId string `json:"userId"`
 	Notes NullableString `json:"notes,omitempty"`
-	Miles string `json:"miles"`
 	Purpose string `json:"purpose"`
+	Miles string `json:"miles"`
 	StartLocation NullableString `json:"startLocation,omitempty"`
 	EndLocation NullableString `json:"endLocation,omitempty"`
+	ClientEntryId NullableString `json:"clientEntryId,omitempty"`
+	RoundTrip bool `json:"roundTrip"`
+	FromPlaceId NullableString `json:"fromPlaceId,omitempty"`
+	ToPlaceId NullableString `json:"toPlaceId,omitempty"`
+	SourcingLogRef NullableString `json:"sourcingLogRef,omitempty"`
+	SeriesId NullableString `json:"seriesId,omitempty"`
 }
 
 // NewListMileageItem instantiates a new ListMileageItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListMileageItem(date string, id string, createdAt time.Time, userId string, miles string, purpose string) *ListMileageItem {
+func NewListMileageItem(date string, id string, createdAt time.Time, userId string, purpose string, miles string, roundTrip bool) *ListMileageItem {
 	this := ListMileageItem{}
 	this.Date = date
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.UserId = userId
-	this.Miles = miles
 	this.Purpose = purpose
+	this.Miles = miles
+	this.RoundTrip = roundTrip
 	return &this
 }
 
@@ -1238,30 +2956,6 @@ func (o *ListMileageItem) UnsetNotes() {
 	o.Notes.Unset()
 }
 
-// GetMiles returns the Miles field value
-func (o *ListMileageItem) GetMiles() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Miles
-}
-
-// GetMilesOk returns a tuple with the Miles field value
-// and a boolean to check if the value has been set.
-func (o *ListMileageItem) GetMilesOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Miles, true
-}
-
-// SetMiles sets field value
-func (o *ListMileageItem) SetMiles(v string) {
-	o.Miles = v
-}
-
 // GetPurpose returns the Purpose field value
 func (o *ListMileageItem) GetPurpose() string {
 	if o == nil {
@@ -1284,6 +2978,30 @@ func (o *ListMileageItem) GetPurposeOk() (*string, bool) {
 // SetPurpose sets field value
 func (o *ListMileageItem) SetPurpose(v string) {
 	o.Purpose = v
+}
+
+// GetMiles returns the Miles field value
+func (o *ListMileageItem) GetMiles() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Miles
+}
+
+// GetMilesOk returns a tuple with the Miles field value
+// and a boolean to check if the value has been set.
+func (o *ListMileageItem) GetMilesOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Miles, true
+}
+
+// SetMiles sets field value
+func (o *ListMileageItem) SetMiles(v string) {
+	o.Miles = v
 }
 
 // GetStartLocation returns the StartLocation field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1370,6 +3088,240 @@ func (o *ListMileageItem) UnsetEndLocation() {
 	o.EndLocation.Unset()
 }
 
+// GetClientEntryId returns the ClientEntryId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListMileageItem) GetClientEntryId() string {
+	if o == nil || o.ClientEntryId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ClientEntryId.Get()
+}
+
+// GetClientEntryIdOk returns a tuple with the ClientEntryId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListMileageItem) GetClientEntryIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ClientEntryId.Get(), o.ClientEntryId.IsSet()
+}
+
+// HasClientEntryId returns a boolean if a field has been set.
+func (o *ListMileageItem) HasClientEntryId() bool {
+	if o != nil && o.ClientEntryId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetClientEntryId gets a reference to the given NullableString and assigns it to the ClientEntryId field.
+func (o *ListMileageItem) SetClientEntryId(v string) {
+	o.ClientEntryId.Set(&v)
+}
+// SetClientEntryIdNil sets the value for ClientEntryId to be an explicit nil
+func (o *ListMileageItem) SetClientEntryIdNil() {
+	o.ClientEntryId.Set(nil)
+}
+
+// UnsetClientEntryId ensures that no value is present for ClientEntryId, not even an explicit nil
+func (o *ListMileageItem) UnsetClientEntryId() {
+	o.ClientEntryId.Unset()
+}
+
+// GetRoundTrip returns the RoundTrip field value
+func (o *ListMileageItem) GetRoundTrip() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.RoundTrip
+}
+
+// GetRoundTripOk returns a tuple with the RoundTrip field value
+// and a boolean to check if the value has been set.
+func (o *ListMileageItem) GetRoundTripOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RoundTrip, true
+}
+
+// SetRoundTrip sets field value
+func (o *ListMileageItem) SetRoundTrip(v bool) {
+	o.RoundTrip = v
+}
+
+// GetFromPlaceId returns the FromPlaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListMileageItem) GetFromPlaceId() string {
+	if o == nil || o.FromPlaceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FromPlaceId.Get()
+}
+
+// GetFromPlaceIdOk returns a tuple with the FromPlaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListMileageItem) GetFromPlaceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FromPlaceId.Get(), o.FromPlaceId.IsSet()
+}
+
+// HasFromPlaceId returns a boolean if a field has been set.
+func (o *ListMileageItem) HasFromPlaceId() bool {
+	if o != nil && o.FromPlaceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFromPlaceId gets a reference to the given NullableString and assigns it to the FromPlaceId field.
+func (o *ListMileageItem) SetFromPlaceId(v string) {
+	o.FromPlaceId.Set(&v)
+}
+// SetFromPlaceIdNil sets the value for FromPlaceId to be an explicit nil
+func (o *ListMileageItem) SetFromPlaceIdNil() {
+	o.FromPlaceId.Set(nil)
+}
+
+// UnsetFromPlaceId ensures that no value is present for FromPlaceId, not even an explicit nil
+func (o *ListMileageItem) UnsetFromPlaceId() {
+	o.FromPlaceId.Unset()
+}
+
+// GetToPlaceId returns the ToPlaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListMileageItem) GetToPlaceId() string {
+	if o == nil || o.ToPlaceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ToPlaceId.Get()
+}
+
+// GetToPlaceIdOk returns a tuple with the ToPlaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListMileageItem) GetToPlaceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ToPlaceId.Get(), o.ToPlaceId.IsSet()
+}
+
+// HasToPlaceId returns a boolean if a field has been set.
+func (o *ListMileageItem) HasToPlaceId() bool {
+	if o != nil && o.ToPlaceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetToPlaceId gets a reference to the given NullableString and assigns it to the ToPlaceId field.
+func (o *ListMileageItem) SetToPlaceId(v string) {
+	o.ToPlaceId.Set(&v)
+}
+// SetToPlaceIdNil sets the value for ToPlaceId to be an explicit nil
+func (o *ListMileageItem) SetToPlaceIdNil() {
+	o.ToPlaceId.Set(nil)
+}
+
+// UnsetToPlaceId ensures that no value is present for ToPlaceId, not even an explicit nil
+func (o *ListMileageItem) UnsetToPlaceId() {
+	o.ToPlaceId.Unset()
+}
+
+// GetSourcingLogRef returns the SourcingLogRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListMileageItem) GetSourcingLogRef() string {
+	if o == nil || o.SourcingLogRef.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SourcingLogRef.Get()
+}
+
+// GetSourcingLogRefOk returns a tuple with the SourcingLogRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListMileageItem) GetSourcingLogRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SourcingLogRef.Get(), o.SourcingLogRef.IsSet()
+}
+
+// HasSourcingLogRef returns a boolean if a field has been set.
+func (o *ListMileageItem) HasSourcingLogRef() bool {
+	if o != nil && o.SourcingLogRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourcingLogRef gets a reference to the given NullableString and assigns it to the SourcingLogRef field.
+func (o *ListMileageItem) SetSourcingLogRef(v string) {
+	o.SourcingLogRef.Set(&v)
+}
+// SetSourcingLogRefNil sets the value for SourcingLogRef to be an explicit nil
+func (o *ListMileageItem) SetSourcingLogRefNil() {
+	o.SourcingLogRef.Set(nil)
+}
+
+// UnsetSourcingLogRef ensures that no value is present for SourcingLogRef, not even an explicit nil
+func (o *ListMileageItem) UnsetSourcingLogRef() {
+	o.SourcingLogRef.Unset()
+}
+
+// GetSeriesId returns the SeriesId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListMileageItem) GetSeriesId() string {
+	if o == nil || o.SeriesId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SeriesId.Get()
+}
+
+// GetSeriesIdOk returns a tuple with the SeriesId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListMileageItem) GetSeriesIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SeriesId.Get(), o.SeriesId.IsSet()
+}
+
+// HasSeriesId returns a boolean if a field has been set.
+func (o *ListMileageItem) HasSeriesId() bool {
+	if o != nil && o.SeriesId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSeriesId gets a reference to the given NullableString and assigns it to the SeriesId field.
+func (o *ListMileageItem) SetSeriesId(v string) {
+	o.SeriesId.Set(&v)
+}
+// SetSeriesIdNil sets the value for SeriesId to be an explicit nil
+func (o *ListMileageItem) SetSeriesIdNil() {
+	o.SeriesId.Set(nil)
+}
+
+// UnsetSeriesId ensures that no value is present for SeriesId, not even an explicit nil
+func (o *ListMileageItem) UnsetSeriesId() {
+	o.SeriesId.Unset()
+}
+
 func (o ListMileageItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -1388,16 +3340,34 @@ func (o ListMileageItem) MarshalJSON() ([]byte, error) {
 		toSerialize["notes"] = o.Notes.Get()
 	}
 	if true {
-		toSerialize["miles"] = o.Miles
+		toSerialize["purpose"] = o.Purpose
 	}
 	if true {
-		toSerialize["purpose"] = o.Purpose
+		toSerialize["miles"] = o.Miles
 	}
 	if o.StartLocation.IsSet() {
 		toSerialize["startLocation"] = o.StartLocation.Get()
 	}
 	if o.EndLocation.IsSet() {
 		toSerialize["endLocation"] = o.EndLocation.Get()
+	}
+	if o.ClientEntryId.IsSet() {
+		toSerialize["clientEntryId"] = o.ClientEntryId.Get()
+	}
+	if true {
+		toSerialize["roundTrip"] = o.RoundTrip
+	}
+	if o.FromPlaceId.IsSet() {
+		toSerialize["fromPlaceId"] = o.FromPlaceId.Get()
+	}
+	if o.ToPlaceId.IsSet() {
+		toSerialize["toPlaceId"] = o.ToPlaceId.Get()
+	}
+	if o.SourcingLogRef.IsSet() {
+		toSerialize["sourcingLogRef"] = o.SourcingLogRef.Get()
+	}
+	if o.SeriesId.IsSet() {
+		toSerialize["seriesId"] = o.SeriesId.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -1434,6 +3404,545 @@ func (v NullableListMileageItem) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListMileageItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListMileagePlacesItem struct for ListMileagePlacesItem
+type ListMileagePlacesItem struct {
+	Lat NullableFloat32 `json:"lat,omitempty"`
+	Lng NullableFloat32 `json:"lng,omitempty"`
+	Id string `json:"id"`
+	Name string `json:"name"`
+	CreatedAt time.Time `json:"createdAt"`
+	UpdatedAt time.Time `json:"updatedAt"`
+	UserId string `json:"userId"`
+	IsHome bool `json:"isHome"`
+	Address NullableString `json:"address,omitempty"`
+}
+
+// NewListMileagePlacesItem instantiates a new ListMileagePlacesItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListMileagePlacesItem(id string, name string, createdAt time.Time, updatedAt time.Time, userId string, isHome bool) *ListMileagePlacesItem {
+	this := ListMileagePlacesItem{}
+	this.Id = id
+	this.Name = name
+	this.CreatedAt = createdAt
+	this.UpdatedAt = updatedAt
+	this.UserId = userId
+	this.IsHome = isHome
+	return &this
+}
+
+// NewListMileagePlacesItemWithDefaults instantiates a new ListMileagePlacesItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListMileagePlacesItemWithDefaults() *ListMileagePlacesItem {
+	this := ListMileagePlacesItem{}
+	return &this
+}
+
+// GetLat returns the Lat field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListMileagePlacesItem) GetLat() float32 {
+	if o == nil || o.Lat.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Lat.Get()
+}
+
+// GetLatOk returns a tuple with the Lat field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListMileagePlacesItem) GetLatOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Lat.Get(), o.Lat.IsSet()
+}
+
+// HasLat returns a boolean if a field has been set.
+func (o *ListMileagePlacesItem) HasLat() bool {
+	if o != nil && o.Lat.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLat gets a reference to the given NullableFloat32 and assigns it to the Lat field.
+func (o *ListMileagePlacesItem) SetLat(v float32) {
+	o.Lat.Set(&v)
+}
+// SetLatNil sets the value for Lat to be an explicit nil
+func (o *ListMileagePlacesItem) SetLatNil() {
+	o.Lat.Set(nil)
+}
+
+// UnsetLat ensures that no value is present for Lat, not even an explicit nil
+func (o *ListMileagePlacesItem) UnsetLat() {
+	o.Lat.Unset()
+}
+
+// GetLng returns the Lng field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListMileagePlacesItem) GetLng() float32 {
+	if o == nil || o.Lng.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Lng.Get()
+}
+
+// GetLngOk returns a tuple with the Lng field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListMileagePlacesItem) GetLngOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Lng.Get(), o.Lng.IsSet()
+}
+
+// HasLng returns a boolean if a field has been set.
+func (o *ListMileagePlacesItem) HasLng() bool {
+	if o != nil && o.Lng.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLng gets a reference to the given NullableFloat32 and assigns it to the Lng field.
+func (o *ListMileagePlacesItem) SetLng(v float32) {
+	o.Lng.Set(&v)
+}
+// SetLngNil sets the value for Lng to be an explicit nil
+func (o *ListMileagePlacesItem) SetLngNil() {
+	o.Lng.Set(nil)
+}
+
+// UnsetLng ensures that no value is present for Lng, not even an explicit nil
+func (o *ListMileagePlacesItem) UnsetLng() {
+	o.Lng.Unset()
+}
+
+// GetId returns the Id field value
+func (o *ListMileagePlacesItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListMileagePlacesItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListMileagePlacesItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetName returns the Name field value
+func (o *ListMileagePlacesItem) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *ListMileagePlacesItem) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *ListMileagePlacesItem) SetName(v string) {
+	o.Name = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListMileagePlacesItem) GetCreatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListMileagePlacesItem) GetCreatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListMileagePlacesItem) SetCreatedAt(v time.Time) {
+	o.CreatedAt = v
+}
+
+// GetUpdatedAt returns the UpdatedAt field value
+func (o *ListMileagePlacesItem) GetUpdatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.UpdatedAt
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListMileagePlacesItem) GetUpdatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UpdatedAt, true
+}
+
+// SetUpdatedAt sets field value
+func (o *ListMileagePlacesItem) SetUpdatedAt(v time.Time) {
+	o.UpdatedAt = v
+}
+
+// GetUserId returns the UserId field value
+func (o *ListMileagePlacesItem) GetUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UserId
+}
+
+// GetUserIdOk returns a tuple with the UserId field value
+// and a boolean to check if the value has been set.
+func (o *ListMileagePlacesItem) GetUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UserId, true
+}
+
+// SetUserId sets field value
+func (o *ListMileagePlacesItem) SetUserId(v string) {
+	o.UserId = v
+}
+
+// GetIsHome returns the IsHome field value
+func (o *ListMileagePlacesItem) GetIsHome() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsHome
+}
+
+// GetIsHomeOk returns a tuple with the IsHome field value
+// and a boolean to check if the value has been set.
+func (o *ListMileagePlacesItem) GetIsHomeOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.IsHome, true
+}
+
+// SetIsHome sets field value
+func (o *ListMileagePlacesItem) SetIsHome(v bool) {
+	o.IsHome = v
+}
+
+// GetAddress returns the Address field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListMileagePlacesItem) GetAddress() string {
+	if o == nil || o.Address.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Address.Get()
+}
+
+// GetAddressOk returns a tuple with the Address field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListMileagePlacesItem) GetAddressOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Address.Get(), o.Address.IsSet()
+}
+
+// HasAddress returns a boolean if a field has been set.
+func (o *ListMileagePlacesItem) HasAddress() bool {
+	if o != nil && o.Address.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAddress gets a reference to the given NullableString and assigns it to the Address field.
+func (o *ListMileagePlacesItem) SetAddress(v string) {
+	o.Address.Set(&v)
+}
+// SetAddressNil sets the value for Address to be an explicit nil
+func (o *ListMileagePlacesItem) SetAddressNil() {
+	o.Address.Set(nil)
+}
+
+// UnsetAddress ensures that no value is present for Address, not even an explicit nil
+func (o *ListMileagePlacesItem) UnsetAddress() {
+	o.Address.Unset()
+}
+
+func (o ListMileagePlacesItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Lat.IsSet() {
+		toSerialize["lat"] = o.Lat.Get()
+	}
+	if o.Lng.IsSet() {
+		toSerialize["lng"] = o.Lng.Get()
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["updatedAt"] = o.UpdatedAt
+	}
+	if true {
+		toSerialize["userId"] = o.UserId
+	}
+	if true {
+		toSerialize["isHome"] = o.IsHome
+	}
+	if o.Address.IsSet() {
+		toSerialize["address"] = o.Address.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListMileagePlacesItem struct {
+	value *ListMileagePlacesItem
+	isSet bool
+}
+
+func (v NullableListMileagePlacesItem) Get() *ListMileagePlacesItem {
+	return v.value
+}
+
+func (v *NullableListMileagePlacesItem) Set(val *ListMileagePlacesItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListMileagePlacesItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListMileagePlacesItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListMileagePlacesItem(val *ListMileagePlacesItem) *NullableListMileagePlacesItem {
+	return &NullableListMileagePlacesItem{value: val, isSet: true}
+}
+
+func (v NullableListMileagePlacesItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListMileagePlacesItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListMileagePlacesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListMileagePlacesResponse struct {
+	// The rows.
+	Data []ListMileagePlacesItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListMileagePlacesResponse instantiates a new ListMileagePlacesResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListMileagePlacesResponse(data []ListMileagePlacesItem) *ListMileagePlacesResponse {
+	this := ListMileagePlacesResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListMileagePlacesResponseWithDefaults instantiates a new ListMileagePlacesResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListMileagePlacesResponseWithDefaults() *ListMileagePlacesResponse {
+	this := ListMileagePlacesResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListMileagePlacesResponse) GetData() []ListMileagePlacesItem {
+	if o == nil {
+		var ret []ListMileagePlacesItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListMileagePlacesResponse) GetDataOk() ([]ListMileagePlacesItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListMileagePlacesResponse) SetData(v []ListMileagePlacesItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListMileagePlacesResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListMileagePlacesResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListMileagePlacesResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListMileagePlacesResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListMileagePlacesResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListMileagePlacesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListMileagePlacesResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListMileagePlacesResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListMileagePlacesResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListMileagePlacesResponse struct {
+	value *ListMileagePlacesResponse
+	isSet bool
+}
+
+func (v NullableListMileagePlacesResponse) Get() *ListMileagePlacesResponse {
+	return v.value
+}
+
+func (v *NullableListMileagePlacesResponse) Set(val *ListMileagePlacesResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListMileagePlacesResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListMileagePlacesResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListMileagePlacesResponse(val *ListMileagePlacesResponse) *NullableListMileagePlacesResponse {
+	return &NullableListMileagePlacesResponse{value: val, isSet: true}
+}
+
+func (v NullableListMileagePlacesResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListMileagePlacesResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1603,14 +4112,273 @@ func (v *NullableListMileageResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// UpdateMileagePlaceRequest struct for UpdateMileagePlaceRequest
+type UpdateMileagePlaceRequest struct {
+	Name *string `json:"name,omitempty"`
+	Address NullableString `json:"address,omitempty"`
+	Lat interface{} `json:"lat,omitempty"`
+	Lng interface{} `json:"lng,omitempty"`
+	IsHome *bool `json:"isHome,omitempty"`
+}
+
+// NewUpdateMileagePlaceRequest instantiates a new UpdateMileagePlaceRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateMileagePlaceRequest() *UpdateMileagePlaceRequest {
+	this := UpdateMileagePlaceRequest{}
+	return &this
+}
+
+// NewUpdateMileagePlaceRequestWithDefaults instantiates a new UpdateMileagePlaceRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateMileagePlaceRequestWithDefaults() *UpdateMileagePlaceRequest {
+	this := UpdateMileagePlaceRequest{}
+	return &this
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *UpdateMileagePlaceRequest) GetName() string {
+	if o == nil || o.Name == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateMileagePlaceRequest) GetNameOk() (*string, bool) {
+	if o == nil || o.Name == nil {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *UpdateMileagePlaceRequest) HasName() bool {
+	if o != nil && o.Name != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *UpdateMileagePlaceRequest) SetName(v string) {
+	o.Name = &v
+}
+
+// GetAddress returns the Address field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateMileagePlaceRequest) GetAddress() string {
+	if o == nil || o.Address.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Address.Get()
+}
+
+// GetAddressOk returns a tuple with the Address field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateMileagePlaceRequest) GetAddressOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Address.Get(), o.Address.IsSet()
+}
+
+// HasAddress returns a boolean if a field has been set.
+func (o *UpdateMileagePlaceRequest) HasAddress() bool {
+	if o != nil && o.Address.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAddress gets a reference to the given NullableString and assigns it to the Address field.
+func (o *UpdateMileagePlaceRequest) SetAddress(v string) {
+	o.Address.Set(&v)
+}
+// SetAddressNil sets the value for Address to be an explicit nil
+func (o *UpdateMileagePlaceRequest) SetAddressNil() {
+	o.Address.Set(nil)
+}
+
+// UnsetAddress ensures that no value is present for Address, not even an explicit nil
+func (o *UpdateMileagePlaceRequest) UnsetAddress() {
+	o.Address.Unset()
+}
+
+// GetLat returns the Lat field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateMileagePlaceRequest) GetLat() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.Lat
+}
+
+// GetLatOk returns a tuple with the Lat field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateMileagePlaceRequest) GetLatOk() (*interface{}, bool) {
+	if o == nil || o.Lat == nil {
+		return nil, false
+	}
+	return &o.Lat, true
+}
+
+// HasLat returns a boolean if a field has been set.
+func (o *UpdateMileagePlaceRequest) HasLat() bool {
+	if o != nil && o.Lat != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLat gets a reference to the given interface{} and assigns it to the Lat field.
+func (o *UpdateMileagePlaceRequest) SetLat(v interface{}) {
+	o.Lat = v
+}
+
+// GetLng returns the Lng field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateMileagePlaceRequest) GetLng() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.Lng
+}
+
+// GetLngOk returns a tuple with the Lng field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateMileagePlaceRequest) GetLngOk() (*interface{}, bool) {
+	if o == nil || o.Lng == nil {
+		return nil, false
+	}
+	return &o.Lng, true
+}
+
+// HasLng returns a boolean if a field has been set.
+func (o *UpdateMileagePlaceRequest) HasLng() bool {
+	if o != nil && o.Lng != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLng gets a reference to the given interface{} and assigns it to the Lng field.
+func (o *UpdateMileagePlaceRequest) SetLng(v interface{}) {
+	o.Lng = v
+}
+
+// GetIsHome returns the IsHome field value if set, zero value otherwise.
+func (o *UpdateMileagePlaceRequest) GetIsHome() bool {
+	if o == nil || o.IsHome == nil {
+		var ret bool
+		return ret
+	}
+	return *o.IsHome
+}
+
+// GetIsHomeOk returns a tuple with the IsHome field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateMileagePlaceRequest) GetIsHomeOk() (*bool, bool) {
+	if o == nil || o.IsHome == nil {
+		return nil, false
+	}
+	return o.IsHome, true
+}
+
+// HasIsHome returns a boolean if a field has been set.
+func (o *UpdateMileagePlaceRequest) HasIsHome() bool {
+	if o != nil && o.IsHome != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIsHome gets a reference to the given bool and assigns it to the IsHome field.
+func (o *UpdateMileagePlaceRequest) SetIsHome(v bool) {
+	o.IsHome = &v
+}
+
+func (o UpdateMileagePlaceRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Name != nil {
+		toSerialize["name"] = o.Name
+	}
+	if o.Address.IsSet() {
+		toSerialize["address"] = o.Address.Get()
+	}
+	if o.Lat != nil {
+		toSerialize["lat"] = o.Lat
+	}
+	if o.Lng != nil {
+		toSerialize["lng"] = o.Lng
+	}
+	if o.IsHome != nil {
+		toSerialize["isHome"] = o.IsHome
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateMileagePlaceRequest struct {
+	value *UpdateMileagePlaceRequest
+	isSet bool
+}
+
+func (v NullableUpdateMileagePlaceRequest) Get() *UpdateMileagePlaceRequest {
+	return v.value
+}
+
+func (v *NullableUpdateMileagePlaceRequest) Set(val *UpdateMileagePlaceRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateMileagePlaceRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateMileagePlaceRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateMileagePlaceRequest(val *UpdateMileagePlaceRequest) *NullableUpdateMileagePlaceRequest {
+	return &NullableUpdateMileagePlaceRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateMileagePlaceRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateMileagePlaceRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // UpdateMileageRequest struct for UpdateMileageRequest
 type UpdateMileageRequest struct {
 	Date *string `json:"date,omitempty"`
+	// One way when `roundTrip`; the trip's total otherwise. Optional when both places are given and driven before.
 	Miles interface{} `json:"miles,omitempty"`
 	Purpose *string `json:"purpose,omitempty"`
 	StartLocation NullableString `json:"startLocation,omitempty"`
 	EndLocation NullableString `json:"endLocation,omitempty"`
 	Notes NullableString `json:"notes,omitempty"`
+	RoundTrip *bool `json:"roundTrip,omitempty"`
+	FromPlaceId NullableString `json:"fromPlaceId,omitempty"`
+	ToPlaceId NullableString `json:"toPlaceId,omitempty"`
+	SourcingLogRef NullableString `json:"sourcingLogRef,omitempty"`
 }
 
 // NewUpdateMileageRequest instantiates a new UpdateMileageRequest object
@@ -1853,6 +4621,164 @@ func (o *UpdateMileageRequest) UnsetNotes() {
 	o.Notes.Unset()
 }
 
+// GetRoundTrip returns the RoundTrip field value if set, zero value otherwise.
+func (o *UpdateMileageRequest) GetRoundTrip() bool {
+	if o == nil || o.RoundTrip == nil {
+		var ret bool
+		return ret
+	}
+	return *o.RoundTrip
+}
+
+// GetRoundTripOk returns a tuple with the RoundTrip field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateMileageRequest) GetRoundTripOk() (*bool, bool) {
+	if o == nil || o.RoundTrip == nil {
+		return nil, false
+	}
+	return o.RoundTrip, true
+}
+
+// HasRoundTrip returns a boolean if a field has been set.
+func (o *UpdateMileageRequest) HasRoundTrip() bool {
+	if o != nil && o.RoundTrip != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRoundTrip gets a reference to the given bool and assigns it to the RoundTrip field.
+func (o *UpdateMileageRequest) SetRoundTrip(v bool) {
+	o.RoundTrip = &v
+}
+
+// GetFromPlaceId returns the FromPlaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateMileageRequest) GetFromPlaceId() string {
+	if o == nil || o.FromPlaceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FromPlaceId.Get()
+}
+
+// GetFromPlaceIdOk returns a tuple with the FromPlaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateMileageRequest) GetFromPlaceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FromPlaceId.Get(), o.FromPlaceId.IsSet()
+}
+
+// HasFromPlaceId returns a boolean if a field has been set.
+func (o *UpdateMileageRequest) HasFromPlaceId() bool {
+	if o != nil && o.FromPlaceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFromPlaceId gets a reference to the given NullableString and assigns it to the FromPlaceId field.
+func (o *UpdateMileageRequest) SetFromPlaceId(v string) {
+	o.FromPlaceId.Set(&v)
+}
+// SetFromPlaceIdNil sets the value for FromPlaceId to be an explicit nil
+func (o *UpdateMileageRequest) SetFromPlaceIdNil() {
+	o.FromPlaceId.Set(nil)
+}
+
+// UnsetFromPlaceId ensures that no value is present for FromPlaceId, not even an explicit nil
+func (o *UpdateMileageRequest) UnsetFromPlaceId() {
+	o.FromPlaceId.Unset()
+}
+
+// GetToPlaceId returns the ToPlaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateMileageRequest) GetToPlaceId() string {
+	if o == nil || o.ToPlaceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ToPlaceId.Get()
+}
+
+// GetToPlaceIdOk returns a tuple with the ToPlaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateMileageRequest) GetToPlaceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ToPlaceId.Get(), o.ToPlaceId.IsSet()
+}
+
+// HasToPlaceId returns a boolean if a field has been set.
+func (o *UpdateMileageRequest) HasToPlaceId() bool {
+	if o != nil && o.ToPlaceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetToPlaceId gets a reference to the given NullableString and assigns it to the ToPlaceId field.
+func (o *UpdateMileageRequest) SetToPlaceId(v string) {
+	o.ToPlaceId.Set(&v)
+}
+// SetToPlaceIdNil sets the value for ToPlaceId to be an explicit nil
+func (o *UpdateMileageRequest) SetToPlaceIdNil() {
+	o.ToPlaceId.Set(nil)
+}
+
+// UnsetToPlaceId ensures that no value is present for ToPlaceId, not even an explicit nil
+func (o *UpdateMileageRequest) UnsetToPlaceId() {
+	o.ToPlaceId.Unset()
+}
+
+// GetSourcingLogRef returns the SourcingLogRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateMileageRequest) GetSourcingLogRef() string {
+	if o == nil || o.SourcingLogRef.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SourcingLogRef.Get()
+}
+
+// GetSourcingLogRefOk returns a tuple with the SourcingLogRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateMileageRequest) GetSourcingLogRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SourcingLogRef.Get(), o.SourcingLogRef.IsSet()
+}
+
+// HasSourcingLogRef returns a boolean if a field has been set.
+func (o *UpdateMileageRequest) HasSourcingLogRef() bool {
+	if o != nil && o.SourcingLogRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourcingLogRef gets a reference to the given NullableString and assigns it to the SourcingLogRef field.
+func (o *UpdateMileageRequest) SetSourcingLogRef(v string) {
+	o.SourcingLogRef.Set(&v)
+}
+// SetSourcingLogRefNil sets the value for SourcingLogRef to be an explicit nil
+func (o *UpdateMileageRequest) SetSourcingLogRefNil() {
+	o.SourcingLogRef.Set(nil)
+}
+
+// UnsetSourcingLogRef ensures that no value is present for SourcingLogRef, not even an explicit nil
+func (o *UpdateMileageRequest) UnsetSourcingLogRef() {
+	o.SourcingLogRef.Unset()
+}
+
 func (o UpdateMileageRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.Date != nil {
@@ -1872,6 +4798,18 @@ func (o UpdateMileageRequest) MarshalJSON() ([]byte, error) {
 	}
 	if o.Notes.IsSet() {
 		toSerialize["notes"] = o.Notes.Get()
+	}
+	if o.RoundTrip != nil {
+		toSerialize["roundTrip"] = o.RoundTrip
+	}
+	if o.FromPlaceId.IsSet() {
+		toSerialize["fromPlaceId"] = o.FromPlaceId.Get()
+	}
+	if o.ToPlaceId.IsSet() {
+		toSerialize["toPlaceId"] = o.ToPlaceId.Get()
+	}
+	if o.SourcingLogRef.IsSet() {
+		toSerialize["sourcingLogRef"] = o.SourcingLogRef.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -1908,6 +4846,668 @@ func (v NullableUpdateMileageRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableUpdateMileageRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateMileageResponse struct for UpdateMileageResponse
+type UpdateMileageResponse struct {
+	Miles float32 `json:"miles"`
+	LegMiles float32 `json:"legMiles"`
+	Date string `json:"date"`
+	Id string `json:"id"`
+	CreatedAt time.Time `json:"createdAt"`
+	UserId string `json:"userId"`
+	Notes NullableString `json:"notes,omitempty"`
+	Purpose string `json:"purpose"`
+	StartLocation NullableString `json:"startLocation,omitempty"`
+	EndLocation NullableString `json:"endLocation,omitempty"`
+	ClientEntryId NullableString `json:"clientEntryId,omitempty"`
+	RoundTrip bool `json:"roundTrip"`
+	FromPlaceId NullableString `json:"fromPlaceId,omitempty"`
+	ToPlaceId NullableString `json:"toPlaceId,omitempty"`
+	SourcingLogRef NullableString `json:"sourcingLogRef,omitempty"`
+	SeriesId NullableString `json:"seriesId,omitempty"`
+}
+
+// NewUpdateMileageResponse instantiates a new UpdateMileageResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateMileageResponse(miles float32, legMiles float32, date string, id string, createdAt time.Time, userId string, purpose string, roundTrip bool) *UpdateMileageResponse {
+	this := UpdateMileageResponse{}
+	this.Miles = miles
+	this.LegMiles = legMiles
+	this.Date = date
+	this.Id = id
+	this.CreatedAt = createdAt
+	this.UserId = userId
+	this.Purpose = purpose
+	this.RoundTrip = roundTrip
+	return &this
+}
+
+// NewUpdateMileageResponseWithDefaults instantiates a new UpdateMileageResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateMileageResponseWithDefaults() *UpdateMileageResponse {
+	this := UpdateMileageResponse{}
+	return &this
+}
+
+// GetMiles returns the Miles field value
+func (o *UpdateMileageResponse) GetMiles() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Miles
+}
+
+// GetMilesOk returns a tuple with the Miles field value
+// and a boolean to check if the value has been set.
+func (o *UpdateMileageResponse) GetMilesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Miles, true
+}
+
+// SetMiles sets field value
+func (o *UpdateMileageResponse) SetMiles(v float32) {
+	o.Miles = v
+}
+
+// GetLegMiles returns the LegMiles field value
+func (o *UpdateMileageResponse) GetLegMiles() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.LegMiles
+}
+
+// GetLegMilesOk returns a tuple with the LegMiles field value
+// and a boolean to check if the value has been set.
+func (o *UpdateMileageResponse) GetLegMilesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LegMiles, true
+}
+
+// SetLegMiles sets field value
+func (o *UpdateMileageResponse) SetLegMiles(v float32) {
+	o.LegMiles = v
+}
+
+// GetDate returns the Date field value
+func (o *UpdateMileageResponse) GetDate() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Date
+}
+
+// GetDateOk returns a tuple with the Date field value
+// and a boolean to check if the value has been set.
+func (o *UpdateMileageResponse) GetDateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Date, true
+}
+
+// SetDate sets field value
+func (o *UpdateMileageResponse) SetDate(v string) {
+	o.Date = v
+}
+
+// GetId returns the Id field value
+func (o *UpdateMileageResponse) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *UpdateMileageResponse) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *UpdateMileageResponse) SetId(v string) {
+	o.Id = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *UpdateMileageResponse) GetCreatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *UpdateMileageResponse) GetCreatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *UpdateMileageResponse) SetCreatedAt(v time.Time) {
+	o.CreatedAt = v
+}
+
+// GetUserId returns the UserId field value
+func (o *UpdateMileageResponse) GetUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UserId
+}
+
+// GetUserIdOk returns a tuple with the UserId field value
+// and a boolean to check if the value has been set.
+func (o *UpdateMileageResponse) GetUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UserId, true
+}
+
+// SetUserId sets field value
+func (o *UpdateMileageResponse) SetUserId(v string) {
+	o.UserId = v
+}
+
+// GetNotes returns the Notes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateMileageResponse) GetNotes() string {
+	if o == nil || o.Notes.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Notes.Get()
+}
+
+// GetNotesOk returns a tuple with the Notes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateMileageResponse) GetNotesOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Notes.Get(), o.Notes.IsSet()
+}
+
+// HasNotes returns a boolean if a field has been set.
+func (o *UpdateMileageResponse) HasNotes() bool {
+	if o != nil && o.Notes.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNotes gets a reference to the given NullableString and assigns it to the Notes field.
+func (o *UpdateMileageResponse) SetNotes(v string) {
+	o.Notes.Set(&v)
+}
+// SetNotesNil sets the value for Notes to be an explicit nil
+func (o *UpdateMileageResponse) SetNotesNil() {
+	o.Notes.Set(nil)
+}
+
+// UnsetNotes ensures that no value is present for Notes, not even an explicit nil
+func (o *UpdateMileageResponse) UnsetNotes() {
+	o.Notes.Unset()
+}
+
+// GetPurpose returns the Purpose field value
+func (o *UpdateMileageResponse) GetPurpose() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Purpose
+}
+
+// GetPurposeOk returns a tuple with the Purpose field value
+// and a boolean to check if the value has been set.
+func (o *UpdateMileageResponse) GetPurposeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Purpose, true
+}
+
+// SetPurpose sets field value
+func (o *UpdateMileageResponse) SetPurpose(v string) {
+	o.Purpose = v
+}
+
+// GetStartLocation returns the StartLocation field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateMileageResponse) GetStartLocation() string {
+	if o == nil || o.StartLocation.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StartLocation.Get()
+}
+
+// GetStartLocationOk returns a tuple with the StartLocation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateMileageResponse) GetStartLocationOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StartLocation.Get(), o.StartLocation.IsSet()
+}
+
+// HasStartLocation returns a boolean if a field has been set.
+func (o *UpdateMileageResponse) HasStartLocation() bool {
+	if o != nil && o.StartLocation.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStartLocation gets a reference to the given NullableString and assigns it to the StartLocation field.
+func (o *UpdateMileageResponse) SetStartLocation(v string) {
+	o.StartLocation.Set(&v)
+}
+// SetStartLocationNil sets the value for StartLocation to be an explicit nil
+func (o *UpdateMileageResponse) SetStartLocationNil() {
+	o.StartLocation.Set(nil)
+}
+
+// UnsetStartLocation ensures that no value is present for StartLocation, not even an explicit nil
+func (o *UpdateMileageResponse) UnsetStartLocation() {
+	o.StartLocation.Unset()
+}
+
+// GetEndLocation returns the EndLocation field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateMileageResponse) GetEndLocation() string {
+	if o == nil || o.EndLocation.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EndLocation.Get()
+}
+
+// GetEndLocationOk returns a tuple with the EndLocation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateMileageResponse) GetEndLocationOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EndLocation.Get(), o.EndLocation.IsSet()
+}
+
+// HasEndLocation returns a boolean if a field has been set.
+func (o *UpdateMileageResponse) HasEndLocation() bool {
+	if o != nil && o.EndLocation.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndLocation gets a reference to the given NullableString and assigns it to the EndLocation field.
+func (o *UpdateMileageResponse) SetEndLocation(v string) {
+	o.EndLocation.Set(&v)
+}
+// SetEndLocationNil sets the value for EndLocation to be an explicit nil
+func (o *UpdateMileageResponse) SetEndLocationNil() {
+	o.EndLocation.Set(nil)
+}
+
+// UnsetEndLocation ensures that no value is present for EndLocation, not even an explicit nil
+func (o *UpdateMileageResponse) UnsetEndLocation() {
+	o.EndLocation.Unset()
+}
+
+// GetClientEntryId returns the ClientEntryId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateMileageResponse) GetClientEntryId() string {
+	if o == nil || o.ClientEntryId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ClientEntryId.Get()
+}
+
+// GetClientEntryIdOk returns a tuple with the ClientEntryId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateMileageResponse) GetClientEntryIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ClientEntryId.Get(), o.ClientEntryId.IsSet()
+}
+
+// HasClientEntryId returns a boolean if a field has been set.
+func (o *UpdateMileageResponse) HasClientEntryId() bool {
+	if o != nil && o.ClientEntryId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetClientEntryId gets a reference to the given NullableString and assigns it to the ClientEntryId field.
+func (o *UpdateMileageResponse) SetClientEntryId(v string) {
+	o.ClientEntryId.Set(&v)
+}
+// SetClientEntryIdNil sets the value for ClientEntryId to be an explicit nil
+func (o *UpdateMileageResponse) SetClientEntryIdNil() {
+	o.ClientEntryId.Set(nil)
+}
+
+// UnsetClientEntryId ensures that no value is present for ClientEntryId, not even an explicit nil
+func (o *UpdateMileageResponse) UnsetClientEntryId() {
+	o.ClientEntryId.Unset()
+}
+
+// GetRoundTrip returns the RoundTrip field value
+func (o *UpdateMileageResponse) GetRoundTrip() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.RoundTrip
+}
+
+// GetRoundTripOk returns a tuple with the RoundTrip field value
+// and a boolean to check if the value has been set.
+func (o *UpdateMileageResponse) GetRoundTripOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RoundTrip, true
+}
+
+// SetRoundTrip sets field value
+func (o *UpdateMileageResponse) SetRoundTrip(v bool) {
+	o.RoundTrip = v
+}
+
+// GetFromPlaceId returns the FromPlaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateMileageResponse) GetFromPlaceId() string {
+	if o == nil || o.FromPlaceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FromPlaceId.Get()
+}
+
+// GetFromPlaceIdOk returns a tuple with the FromPlaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateMileageResponse) GetFromPlaceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FromPlaceId.Get(), o.FromPlaceId.IsSet()
+}
+
+// HasFromPlaceId returns a boolean if a field has been set.
+func (o *UpdateMileageResponse) HasFromPlaceId() bool {
+	if o != nil && o.FromPlaceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFromPlaceId gets a reference to the given NullableString and assigns it to the FromPlaceId field.
+func (o *UpdateMileageResponse) SetFromPlaceId(v string) {
+	o.FromPlaceId.Set(&v)
+}
+// SetFromPlaceIdNil sets the value for FromPlaceId to be an explicit nil
+func (o *UpdateMileageResponse) SetFromPlaceIdNil() {
+	o.FromPlaceId.Set(nil)
+}
+
+// UnsetFromPlaceId ensures that no value is present for FromPlaceId, not even an explicit nil
+func (o *UpdateMileageResponse) UnsetFromPlaceId() {
+	o.FromPlaceId.Unset()
+}
+
+// GetToPlaceId returns the ToPlaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateMileageResponse) GetToPlaceId() string {
+	if o == nil || o.ToPlaceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ToPlaceId.Get()
+}
+
+// GetToPlaceIdOk returns a tuple with the ToPlaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateMileageResponse) GetToPlaceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ToPlaceId.Get(), o.ToPlaceId.IsSet()
+}
+
+// HasToPlaceId returns a boolean if a field has been set.
+func (o *UpdateMileageResponse) HasToPlaceId() bool {
+	if o != nil && o.ToPlaceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetToPlaceId gets a reference to the given NullableString and assigns it to the ToPlaceId field.
+func (o *UpdateMileageResponse) SetToPlaceId(v string) {
+	o.ToPlaceId.Set(&v)
+}
+// SetToPlaceIdNil sets the value for ToPlaceId to be an explicit nil
+func (o *UpdateMileageResponse) SetToPlaceIdNil() {
+	o.ToPlaceId.Set(nil)
+}
+
+// UnsetToPlaceId ensures that no value is present for ToPlaceId, not even an explicit nil
+func (o *UpdateMileageResponse) UnsetToPlaceId() {
+	o.ToPlaceId.Unset()
+}
+
+// GetSourcingLogRef returns the SourcingLogRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateMileageResponse) GetSourcingLogRef() string {
+	if o == nil || o.SourcingLogRef.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SourcingLogRef.Get()
+}
+
+// GetSourcingLogRefOk returns a tuple with the SourcingLogRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateMileageResponse) GetSourcingLogRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SourcingLogRef.Get(), o.SourcingLogRef.IsSet()
+}
+
+// HasSourcingLogRef returns a boolean if a field has been set.
+func (o *UpdateMileageResponse) HasSourcingLogRef() bool {
+	if o != nil && o.SourcingLogRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourcingLogRef gets a reference to the given NullableString and assigns it to the SourcingLogRef field.
+func (o *UpdateMileageResponse) SetSourcingLogRef(v string) {
+	o.SourcingLogRef.Set(&v)
+}
+// SetSourcingLogRefNil sets the value for SourcingLogRef to be an explicit nil
+func (o *UpdateMileageResponse) SetSourcingLogRefNil() {
+	o.SourcingLogRef.Set(nil)
+}
+
+// UnsetSourcingLogRef ensures that no value is present for SourcingLogRef, not even an explicit nil
+func (o *UpdateMileageResponse) UnsetSourcingLogRef() {
+	o.SourcingLogRef.Unset()
+}
+
+// GetSeriesId returns the SeriesId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateMileageResponse) GetSeriesId() string {
+	if o == nil || o.SeriesId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SeriesId.Get()
+}
+
+// GetSeriesIdOk returns a tuple with the SeriesId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateMileageResponse) GetSeriesIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SeriesId.Get(), o.SeriesId.IsSet()
+}
+
+// HasSeriesId returns a boolean if a field has been set.
+func (o *UpdateMileageResponse) HasSeriesId() bool {
+	if o != nil && o.SeriesId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSeriesId gets a reference to the given NullableString and assigns it to the SeriesId field.
+func (o *UpdateMileageResponse) SetSeriesId(v string) {
+	o.SeriesId.Set(&v)
+}
+// SetSeriesIdNil sets the value for SeriesId to be an explicit nil
+func (o *UpdateMileageResponse) SetSeriesIdNil() {
+	o.SeriesId.Set(nil)
+}
+
+// UnsetSeriesId ensures that no value is present for SeriesId, not even an explicit nil
+func (o *UpdateMileageResponse) UnsetSeriesId() {
+	o.SeriesId.Unset()
+}
+
+func (o UpdateMileageResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["miles"] = o.Miles
+	}
+	if true {
+		toSerialize["legMiles"] = o.LegMiles
+	}
+	if true {
+		toSerialize["date"] = o.Date
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["userId"] = o.UserId
+	}
+	if o.Notes.IsSet() {
+		toSerialize["notes"] = o.Notes.Get()
+	}
+	if true {
+		toSerialize["purpose"] = o.Purpose
+	}
+	if o.StartLocation.IsSet() {
+		toSerialize["startLocation"] = o.StartLocation.Get()
+	}
+	if o.EndLocation.IsSet() {
+		toSerialize["endLocation"] = o.EndLocation.Get()
+	}
+	if o.ClientEntryId.IsSet() {
+		toSerialize["clientEntryId"] = o.ClientEntryId.Get()
+	}
+	if true {
+		toSerialize["roundTrip"] = o.RoundTrip
+	}
+	if o.FromPlaceId.IsSet() {
+		toSerialize["fromPlaceId"] = o.FromPlaceId.Get()
+	}
+	if o.ToPlaceId.IsSet() {
+		toSerialize["toPlaceId"] = o.ToPlaceId.Get()
+	}
+	if o.SourcingLogRef.IsSet() {
+		toSerialize["sourcingLogRef"] = o.SourcingLogRef.Get()
+	}
+	if o.SeriesId.IsSet() {
+		toSerialize["seriesId"] = o.SeriesId.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateMileageResponse struct {
+	value *UpdateMileageResponse
+	isSet bool
+}
+
+func (v NullableUpdateMileageResponse) Get() *UpdateMileageResponse {
+	return v.value
+}
+
+func (v *NullableUpdateMileageResponse) Set(val *UpdateMileageResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateMileageResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateMileageResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateMileageResponse(val *UpdateMileageResponse) *NullableUpdateMileageResponse {
+	return &NullableUpdateMileageResponse{value: val, isSet: true}
+}
+
+func (v NullableUpdateMileageResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateMileageResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

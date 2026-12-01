@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -5289,8 +5289,8 @@ const (
 	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTGROUPBYITEM_title GetSpatialPublicResponseDataProfileDefaultGroupByItem = "title"
 	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTGROUPBYITEM_valueOption GetSpatialPublicResponseDataProfileDefaultGroupByItem = "value"
 	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTGROUPBYITEM_set GetSpatialPublicResponseDataProfileDefaultGroupByItem = "set"
-	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTGROUPBYITEM_team GetSpatialPublicResponseDataProfileDefaultGroupByItem = "team"
 	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTGROUPBYITEM_year GetSpatialPublicResponseDataProfileDefaultGroupByItem = "year"
+	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTGROUPBYITEM_team GetSpatialPublicResponseDataProfileDefaultGroupByItem = "team"
 	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTGROUPBYITEM_grade GetSpatialPublicResponseDataProfileDefaultGroupByItem = "grade"
 	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTGROUPBYITEM_game GetSpatialPublicResponseDataProfileDefaultGroupByItem = "game"
 	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTGROUPBYITEM_franchise GetSpatialPublicResponseDataProfileDefaultGroupByItem = "franchise"
@@ -5311,8 +5311,8 @@ var AllowedGetSpatialPublicResponseDataProfileDefaultGroupByItemEnumValues = []G
 	"title",
 	"value",
 	"set",
-	"team",
 	"year",
+	"team",
 	"grade",
 	"game",
 	"franchise",
@@ -5415,8 +5415,8 @@ const (
 	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTSORTBYITEM_title GetSpatialPublicResponseDataProfileDefaultSortByItem = "title"
 	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTSORTBYITEM_valueOption GetSpatialPublicResponseDataProfileDefaultSortByItem = "value"
 	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTSORTBYITEM_set GetSpatialPublicResponseDataProfileDefaultSortByItem = "set"
-	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTSORTBYITEM_team GetSpatialPublicResponseDataProfileDefaultSortByItem = "team"
 	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTSORTBYITEM_year GetSpatialPublicResponseDataProfileDefaultSortByItem = "year"
+	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTSORTBYITEM_team GetSpatialPublicResponseDataProfileDefaultSortByItem = "team"
 	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTSORTBYITEM_grade GetSpatialPublicResponseDataProfileDefaultSortByItem = "grade"
 	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTSORTBYITEM_game GetSpatialPublicResponseDataProfileDefaultSortByItem = "game"
 	GETSPATIALPUBLICRESPONSEDATAPROFILEDEFAULTSORTBYITEM_franchise GetSpatialPublicResponseDataProfileDefaultSortByItem = "franchise"
@@ -5437,8 +5437,8 @@ var AllowedGetSpatialPublicResponseDataProfileDefaultSortByItemEnumValues = []Ge
 	"title",
 	"value",
 	"set",
-	"team",
 	"year",
+	"team",
 	"grade",
 	"game",
 	"franchise",

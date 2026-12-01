@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -2492,8 +2492,8 @@ const (
 	GETSPATIALSPACERESPONSEDATASPACESFACETSITEM_title GetSpatialSpaceResponseDataSpacesFacetsItem = "title"
 	GETSPATIALSPACERESPONSEDATASPACESFACETSITEM_valueOption GetSpatialSpaceResponseDataSpacesFacetsItem = "value"
 	GETSPATIALSPACERESPONSEDATASPACESFACETSITEM_set GetSpatialSpaceResponseDataSpacesFacetsItem = "set"
-	GETSPATIALSPACERESPONSEDATASPACESFACETSITEM_team GetSpatialSpaceResponseDataSpacesFacetsItem = "team"
 	GETSPATIALSPACERESPONSEDATASPACESFACETSITEM_year GetSpatialSpaceResponseDataSpacesFacetsItem = "year"
+	GETSPATIALSPACERESPONSEDATASPACESFACETSITEM_team GetSpatialSpaceResponseDataSpacesFacetsItem = "team"
 	GETSPATIALSPACERESPONSEDATASPACESFACETSITEM_grade GetSpatialSpaceResponseDataSpacesFacetsItem = "grade"
 	GETSPATIALSPACERESPONSEDATASPACESFACETSITEM_game GetSpatialSpaceResponseDataSpacesFacetsItem = "game"
 	GETSPATIALSPACERESPONSEDATASPACESFACETSITEM_franchise GetSpatialSpaceResponseDataSpacesFacetsItem = "franchise"
@@ -2514,8 +2514,8 @@ var AllowedGetSpatialSpaceResponseDataSpacesFacetsItemEnumValues = []GetSpatialS
 	"title",
 	"value",
 	"set",
-	"team",
 	"year",
+	"team",
 	"grade",
 	"game",
 	"franchise",

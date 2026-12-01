@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -6712,7 +6712,7 @@ func (v *NullableListToolboxMineResponse) UnmarshalJSON(src []byte) error {
 // ListToolboxSalesItem struct for ListToolboxSalesItem
 type ListToolboxSalesItem struct {
 	PurchaseId string `json:"purchaseId"`
-	Asset IdName `json:"asset"`
+	Asset ListIntegrationQuickbookTaxCodesItem `json:"asset"`
 	GrossCents float32 `json:"grossCents"`
 	NetCents float32 `json:"netCents"`
 	AuthorCents float32 `json:"authorCents"`
@@ -6724,7 +6724,7 @@ type ListToolboxSalesItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListToolboxSalesItem(purchaseId string, asset IdName, grossCents float32, netCents float32, authorCents float32, status string) *ListToolboxSalesItem {
+func NewListToolboxSalesItem(purchaseId string, asset ListIntegrationQuickbookTaxCodesItem, grossCents float32, netCents float32, authorCents float32, status string) *ListToolboxSalesItem {
 	this := ListToolboxSalesItem{}
 	this.PurchaseId = purchaseId
 	this.Asset = asset
@@ -6768,9 +6768,9 @@ func (o *ListToolboxSalesItem) SetPurchaseId(v string) {
 }
 
 // GetAsset returns the Asset field value
-func (o *ListToolboxSalesItem) GetAsset() IdName {
+func (o *ListToolboxSalesItem) GetAsset() ListIntegrationQuickbookTaxCodesItem {
 	if o == nil {
-		var ret IdName
+		var ret ListIntegrationQuickbookTaxCodesItem
 		return ret
 	}
 
@@ -6779,7 +6779,7 @@ func (o *ListToolboxSalesItem) GetAsset() IdName {
 
 // GetAssetOk returns a tuple with the Asset field value
 // and a boolean to check if the value has been set.
-func (o *ListToolboxSalesItem) GetAssetOk() (*IdName, bool) {
+func (o *ListToolboxSalesItem) GetAssetOk() (*ListIntegrationQuickbookTaxCodesItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -6787,7 +6787,7 @@ func (o *ListToolboxSalesItem) GetAssetOk() (*IdName, bool) {
 }
 
 // SetAsset sets field value
-func (o *ListToolboxSalesItem) SetAsset(v IdName) {
+func (o *ListToolboxSalesItem) SetAsset(v ListIntegrationQuickbookTaxCodesItem) {
 	o.Asset = v
 }
 

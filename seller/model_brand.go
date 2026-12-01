@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1826,17 +1826,16 @@ type ListBrandDropsItem struct {
 	StorefrontId NullableString `json:"storefrontId,omitempty"`
 	Published bool `json:"published"`
 	EndsAt NullableTime `json:"endsAt,omitempty"`
-	EventId NullableString `json:"eventId,omitempty"`
+	SupplierName NullableString `json:"supplierName,omitempty"`
+	SellerUserId string `json:"sellerUserId"`
 	Format string `json:"format"`
 	Config map[string]interface{} `json:"config"`
-	SellerUserId string `json:"sellerUserId"`
 	CoverImageUrl NullableString `json:"coverImageUrl,omitempty"`
 	PlatformListingIds []string `json:"platformListingIds,omitempty"`
 	DropAt time.Time `json:"dropAt"`
 	PartnerId NullableString `json:"partnerId,omitempty"`
 	WholesaleUnitCostCents NullableFloat32 `json:"wholesaleUnitCostCents,omitempty"`
 	UnitsPurchased NullableFloat32 `json:"unitsPurchased,omitempty"`
-	SupplierName NullableString `json:"supplierName,omitempty"`
 	PoReference NullableString `json:"poReference,omitempty"`
 	RetailUnitPriceCents NullableFloat32 `json:"retailUnitPriceCents,omitempty"`
 	BuyerApiEnabled bool `json:"buyerApiEnabled"`
@@ -1850,6 +1849,7 @@ type ListBrandDropsItem struct {
 	CountdownAt NullableTime `json:"countdownAt,omitempty"`
 	PausedAt NullableTime `json:"pausedAt,omitempty"`
 	LiveStreamId NullableString `json:"liveStreamId,omitempty"`
+	EventId NullableString `json:"eventId,omitempty"`
 	SpatialDropId NullableString `json:"spatialDropId,omitempty"`
 	Timezone NullableString `json:"timezone,omitempty"`
 	FeaturedStatus NullableString `json:"featuredStatus,omitempty"`
@@ -1866,7 +1866,7 @@ type ListBrandDropsItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListBrandDropsItem(id string, name string, createdAt time.Time, updatedAt time.Time, status string, published bool, format string, config map[string]interface{}, sellerUserId string, dropAt time.Time, buyerApiEnabled bool, placements []string, audience string, dropKind string, listingCount float32) *ListBrandDropsItem {
+func NewListBrandDropsItem(id string, name string, createdAt time.Time, updatedAt time.Time, status string, published bool, sellerUserId string, format string, config map[string]interface{}, dropAt time.Time, buyerApiEnabled bool, placements []string, audience string, dropKind string, listingCount float32) *ListBrandDropsItem {
 	this := ListBrandDropsItem{}
 	this.Id = id
 	this.Name = name
@@ -1874,9 +1874,9 @@ func NewListBrandDropsItem(id string, name string, createdAt time.Time, updatedA
 	this.UpdatedAt = updatedAt
 	this.Status = status
 	this.Published = published
+	this.SellerUserId = sellerUserId
 	this.Format = format
 	this.Config = config
-	this.SellerUserId = sellerUserId
 	this.DropAt = dropAt
 	this.BuyerApiEnabled = buyerApiEnabled
 	this.Placements = placements
@@ -2206,46 +2206,70 @@ func (o *ListBrandDropsItem) UnsetEndsAt() {
 	o.EndsAt.Unset()
 }
 
-// GetEventId returns the EventId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListBrandDropsItem) GetEventId() string {
-	if o == nil || o.EventId.Get() == nil {
+// GetSupplierName returns the SupplierName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListBrandDropsItem) GetSupplierName() string {
+	if o == nil || o.SupplierName.Get() == nil {
 		var ret string
 		return ret
 	}
-	return *o.EventId.Get()
+	return *o.SupplierName.Get()
 }
 
-// GetEventIdOk returns a tuple with the EventId field value if set, nil otherwise
+// GetSupplierNameOk returns a tuple with the SupplierName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListBrandDropsItem) GetEventIdOk() (*string, bool) {
+func (o *ListBrandDropsItem) GetSupplierNameOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.EventId.Get(), o.EventId.IsSet()
+	return o.SupplierName.Get(), o.SupplierName.IsSet()
 }
 
-// HasEventId returns a boolean if a field has been set.
-func (o *ListBrandDropsItem) HasEventId() bool {
-	if o != nil && o.EventId.IsSet() {
+// HasSupplierName returns a boolean if a field has been set.
+func (o *ListBrandDropsItem) HasSupplierName() bool {
+	if o != nil && o.SupplierName.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetEventId gets a reference to the given NullableString and assigns it to the EventId field.
-func (o *ListBrandDropsItem) SetEventId(v string) {
-	o.EventId.Set(&v)
+// SetSupplierName gets a reference to the given NullableString and assigns it to the SupplierName field.
+func (o *ListBrandDropsItem) SetSupplierName(v string) {
+	o.SupplierName.Set(&v)
 }
-// SetEventIdNil sets the value for EventId to be an explicit nil
-func (o *ListBrandDropsItem) SetEventIdNil() {
-	o.EventId.Set(nil)
+// SetSupplierNameNil sets the value for SupplierName to be an explicit nil
+func (o *ListBrandDropsItem) SetSupplierNameNil() {
+	o.SupplierName.Set(nil)
 }
 
-// UnsetEventId ensures that no value is present for EventId, not even an explicit nil
-func (o *ListBrandDropsItem) UnsetEventId() {
-	o.EventId.Unset()
+// UnsetSupplierName ensures that no value is present for SupplierName, not even an explicit nil
+func (o *ListBrandDropsItem) UnsetSupplierName() {
+	o.SupplierName.Unset()
+}
+
+// GetSellerUserId returns the SellerUserId field value
+func (o *ListBrandDropsItem) GetSellerUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SellerUserId
+}
+
+// GetSellerUserIdOk returns a tuple with the SellerUserId field value
+// and a boolean to check if the value has been set.
+func (o *ListBrandDropsItem) GetSellerUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SellerUserId, true
+}
+
+// SetSellerUserId sets field value
+func (o *ListBrandDropsItem) SetSellerUserId(v string) {
+	o.SellerUserId = v
 }
 
 // GetFormat returns the Format field value
@@ -2294,30 +2318,6 @@ func (o *ListBrandDropsItem) GetConfigOk() (map[string]interface{}, bool) {
 // SetConfig sets field value
 func (o *ListBrandDropsItem) SetConfig(v map[string]interface{}) {
 	o.Config = v
-}
-
-// GetSellerUserId returns the SellerUserId field value
-func (o *ListBrandDropsItem) GetSellerUserId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SellerUserId
-}
-
-// GetSellerUserIdOk returns a tuple with the SellerUserId field value
-// and a boolean to check if the value has been set.
-func (o *ListBrandDropsItem) GetSellerUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SellerUserId, true
-}
-
-// SetSellerUserId sets field value
-func (o *ListBrandDropsItem) SetSellerUserId(v string) {
-	o.SellerUserId = v
 }
 
 // GetCoverImageUrl returns the CoverImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -2543,48 +2543,6 @@ func (o *ListBrandDropsItem) SetUnitsPurchasedNil() {
 // UnsetUnitsPurchased ensures that no value is present for UnitsPurchased, not even an explicit nil
 func (o *ListBrandDropsItem) UnsetUnitsPurchased() {
 	o.UnitsPurchased.Unset()
-}
-
-// GetSupplierName returns the SupplierName field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListBrandDropsItem) GetSupplierName() string {
-	if o == nil || o.SupplierName.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.SupplierName.Get()
-}
-
-// GetSupplierNameOk returns a tuple with the SupplierName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListBrandDropsItem) GetSupplierNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SupplierName.Get(), o.SupplierName.IsSet()
-}
-
-// HasSupplierName returns a boolean if a field has been set.
-func (o *ListBrandDropsItem) HasSupplierName() bool {
-	if o != nil && o.SupplierName.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSupplierName gets a reference to the given NullableString and assigns it to the SupplierName field.
-func (o *ListBrandDropsItem) SetSupplierName(v string) {
-	o.SupplierName.Set(&v)
-}
-// SetSupplierNameNil sets the value for SupplierName to be an explicit nil
-func (o *ListBrandDropsItem) SetSupplierNameNil() {
-	o.SupplierName.Set(nil)
-}
-
-// UnsetSupplierName ensures that no value is present for SupplierName, not even an explicit nil
-func (o *ListBrandDropsItem) UnsetSupplierName() {
-	o.SupplierName.Unset()
 }
 
 // GetPoReference returns the PoReference field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -3097,6 +3055,48 @@ func (o *ListBrandDropsItem) UnsetLiveStreamId() {
 	o.LiveStreamId.Unset()
 }
 
+// GetEventId returns the EventId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListBrandDropsItem) GetEventId() string {
+	if o == nil || o.EventId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EventId.Get()
+}
+
+// GetEventIdOk returns a tuple with the EventId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListBrandDropsItem) GetEventIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EventId.Get(), o.EventId.IsSet()
+}
+
+// HasEventId returns a boolean if a field has been set.
+func (o *ListBrandDropsItem) HasEventId() bool {
+	if o != nil && o.EventId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEventId gets a reference to the given NullableString and assigns it to the EventId field.
+func (o *ListBrandDropsItem) SetEventId(v string) {
+	o.EventId.Set(&v)
+}
+// SetEventIdNil sets the value for EventId to be an explicit nil
+func (o *ListBrandDropsItem) SetEventIdNil() {
+	o.EventId.Set(nil)
+}
+
+// UnsetEventId ensures that no value is present for EventId, not even an explicit nil
+func (o *ListBrandDropsItem) UnsetEventId() {
+	o.EventId.Unset()
+}
+
 // GetSpatialDropId returns the SpatialDropId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ListBrandDropsItem) GetSpatialDropId() string {
 	if o == nil || o.SpatialDropId.Get() == nil {
@@ -3495,17 +3495,17 @@ func (o ListBrandDropsItem) MarshalJSON() ([]byte, error) {
 	if o.EndsAt.IsSet() {
 		toSerialize["endsAt"] = o.EndsAt.Get()
 	}
-	if o.EventId.IsSet() {
-		toSerialize["eventId"] = o.EventId.Get()
+	if o.SupplierName.IsSet() {
+		toSerialize["supplierName"] = o.SupplierName.Get()
+	}
+	if true {
+		toSerialize["sellerUserId"] = o.SellerUserId
 	}
 	if true {
 		toSerialize["format"] = o.Format
 	}
 	if true {
 		toSerialize["config"] = o.Config
-	}
-	if true {
-		toSerialize["sellerUserId"] = o.SellerUserId
 	}
 	if o.CoverImageUrl.IsSet() {
 		toSerialize["coverImageUrl"] = o.CoverImageUrl.Get()
@@ -3524,9 +3524,6 @@ func (o ListBrandDropsItem) MarshalJSON() ([]byte, error) {
 	}
 	if o.UnitsPurchased.IsSet() {
 		toSerialize["unitsPurchased"] = o.UnitsPurchased.Get()
-	}
-	if o.SupplierName.IsSet() {
-		toSerialize["supplierName"] = o.SupplierName.Get()
 	}
 	if o.PoReference.IsSet() {
 		toSerialize["poReference"] = o.PoReference.Get()
@@ -3566,6 +3563,9 @@ func (o ListBrandDropsItem) MarshalJSON() ([]byte, error) {
 	}
 	if o.LiveStreamId.IsSet() {
 		toSerialize["liveStreamId"] = o.LiveStreamId.Get()
+	}
+	if o.EventId.IsSet() {
+		toSerialize["eventId"] = o.EventId.Get()
 	}
 	if o.SpatialDropId.IsSet() {
 		toSerialize["spatialDropId"] = o.SpatialDropId.Get()

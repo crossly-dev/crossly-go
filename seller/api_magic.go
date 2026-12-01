@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1670,11 +1670,11 @@ func (a *MagicApiService) ListMagicRecentExecute(r ApiListMagicRecentRequest) (*
 type ApiUpdateMagicAutoSettingRequest struct {
 	ctx context.Context
 	ApiService *MagicApiService
-	updateMagicAutoSettingRequest *UpdateMagicAutoSettingRequest
+	getMagicAutoSettingResponse *GetMagicAutoSettingResponse
 }
 
-func (r ApiUpdateMagicAutoSettingRequest) UpdateMagicAutoSettingRequest(updateMagicAutoSettingRequest UpdateMagicAutoSettingRequest) ApiUpdateMagicAutoSettingRequest {
-	r.updateMagicAutoSettingRequest = &updateMagicAutoSettingRequest
+func (r ApiUpdateMagicAutoSettingRequest) GetMagicAutoSettingResponse(getMagicAutoSettingResponse GetMagicAutoSettingResponse) ApiUpdateMagicAutoSettingRequest {
+	r.getMagicAutoSettingResponse = &getMagicAutoSettingResponse
 	return r
 }
 
@@ -1715,8 +1715,8 @@ func (a *MagicApiService) UpdateMagicAutoSettingExecute(r ApiUpdateMagicAutoSett
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.updateMagicAutoSettingRequest == nil {
-		return localVarReturnValue, nil, reportError("updateMagicAutoSettingRequest is required and must be specified")
+	if r.getMagicAutoSettingResponse == nil {
+		return localVarReturnValue, nil, reportError("getMagicAutoSettingResponse is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1737,7 +1737,7 @@ func (a *MagicApiService) UpdateMagicAutoSettingExecute(r ApiUpdateMagicAutoSett
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.updateMagicAutoSettingRequest
+	localVarPostBody = r.getMagicAutoSettingResponse
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

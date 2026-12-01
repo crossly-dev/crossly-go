@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -420,19 +420,19 @@ type CreateCrmIntegrationRequestSyncSourcesItem string
 // List of CreateCrmIntegrationRequestSyncSourcesItem
 const (
 	CREATECRMINTEGRATIONREQUESTSYNCSOURCESITEM_ORDERS CreateCrmIntegrationRequestSyncSourcesItem = "orders"
+	CREATECRMINTEGRATIONREQUESTSYNCSOURCESITEM_LOYALTY CreateCrmIntegrationRequestSyncSourcesItem = "loyalty"
 	CREATECRMINTEGRATIONREQUESTSYNCSOURCESITEM_WHOLESALE_BUYERS CreateCrmIntegrationRequestSyncSourcesItem = "wholesale_buyers"
 	CREATECRMINTEGRATIONREQUESTSYNCSOURCESITEM_LOOKBOOK_OPTINS CreateCrmIntegrationRequestSyncSourcesItem = "lookbook_optins"
 	CREATECRMINTEGRATIONREQUESTSYNCSOURCESITEM_GROUP_BUYS CreateCrmIntegrationRequestSyncSourcesItem = "group_buys"
-	CREATECRMINTEGRATIONREQUESTSYNCSOURCESITEM_LOYALTY CreateCrmIntegrationRequestSyncSourcesItem = "loyalty"
 )
 
 // All allowed values of CreateCrmIntegrationRequestSyncSourcesItem enum
 var AllowedCreateCrmIntegrationRequestSyncSourcesItemEnumValues = []CreateCrmIntegrationRequestSyncSourcesItem{
 	"orders",
+	"loyalty",
 	"wholesale_buyers",
 	"lookbook_optins",
 	"group_buys",
-	"loyalty",
 }
 
 func (v *CreateCrmIntegrationRequestSyncSourcesItem) UnmarshalJSON(src []byte) error {
@@ -2314,19 +2314,19 @@ type ListCrmIntegrationsItemSyncSourcesItem string
 // List of ListCrmIntegrationsItemSyncSourcesItem
 const (
 	LISTCRMINTEGRATIONSITEMSYNCSOURCESITEM_ORDERS ListCrmIntegrationsItemSyncSourcesItem = "orders"
+	LISTCRMINTEGRATIONSITEMSYNCSOURCESITEM_LOYALTY ListCrmIntegrationsItemSyncSourcesItem = "loyalty"
 	LISTCRMINTEGRATIONSITEMSYNCSOURCESITEM_WHOLESALE_BUYERS ListCrmIntegrationsItemSyncSourcesItem = "wholesale_buyers"
 	LISTCRMINTEGRATIONSITEMSYNCSOURCESITEM_LOOKBOOK_OPTINS ListCrmIntegrationsItemSyncSourcesItem = "lookbook_optins"
 	LISTCRMINTEGRATIONSITEMSYNCSOURCESITEM_GROUP_BUYS ListCrmIntegrationsItemSyncSourcesItem = "group_buys"
-	LISTCRMINTEGRATIONSITEMSYNCSOURCESITEM_LOYALTY ListCrmIntegrationsItemSyncSourcesItem = "loyalty"
 )
 
 // All allowed values of ListCrmIntegrationsItemSyncSourcesItem enum
 var AllowedListCrmIntegrationsItemSyncSourcesItemEnumValues = []ListCrmIntegrationsItemSyncSourcesItem{
 	"orders",
+	"loyalty",
 	"wholesale_buyers",
 	"lookbook_optins",
 	"group_buys",
-	"loyalty",
 }
 
 func (v *ListCrmIntegrationsItemSyncSourcesItem) UnmarshalJSON(src []byte) error {

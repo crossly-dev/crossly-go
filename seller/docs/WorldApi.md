@@ -2810,7 +2810,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldConventionPaid
 
-> UpdateGroupBuyResponse CreateWorldConventionPaid(ctx, id).CreateWorldConventionPaidRequest(createWorldConventionPaidRequest).Execute()
+> DeleteLiveClipResponse CreateWorldConventionPaid(ctx, id).CreateWorldConventionPaidRequest(createWorldConventionPaidRequest).Execute()
 
 As host, record that a seller (username) paid their table fee off-platform. Moves no money.
 
@@ -2837,7 +2837,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldConventionPaid``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `CreateWorldConventionPaid`: UpdateGroupBuyResponse
+    // response from `CreateWorldConventionPaid`: DeleteLiveClipResponse
     fmt.Fprintf(os.Stdout, "Response from `WorldApi.CreateWorldConventionPaid`: %v\n", resp)
 }
 ```
@@ -2862,7 +2862,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -3017,7 +3017,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldConventionWithdraw
 
-> UpdateGroupBuyResponse CreateWorldConventionWithdraw(ctx, id).CreateWorldConventionWithdrawRequest(createWorldConventionWithdrawRequest).Execute()
+> DeleteLiveClipResponse CreateWorldConventionWithdraw(ctx, id).CreateWorldConventionWithdrawRequest(createWorldConventionWithdrawRequest).Execute()
 
 Withdraw your table or decline your invitation; as host, decline someone (username).
 
@@ -3044,7 +3044,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldConventionWithdraw``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `CreateWorldConventionWithdraw`: UpdateGroupBuyResponse
+    // response from `CreateWorldConventionWithdraw`: DeleteLiveClipResponse
     fmt.Fprintf(os.Stdout, "Response from `WorldApi.CreateWorldConventionWithdraw`: %v\n", resp)
 }
 ```
@@ -3069,7 +3069,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 

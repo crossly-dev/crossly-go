@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1663,21 +1663,21 @@ type ApiListLookbookCampaignRecipientsRequest struct {
 	ctx context.Context
 	ApiService *LookbooksApiService
 	id string
-	status *string
 	page *float32
 	limit *float32
+	status *string
 }
 
-func (r ApiListLookbookCampaignRecipientsRequest) Status(status string) ApiListLookbookCampaignRecipientsRequest {
-	r.status = &status
-	return r
-}
 func (r ApiListLookbookCampaignRecipientsRequest) Page(page float32) ApiListLookbookCampaignRecipientsRequest {
 	r.page = &page
 	return r
 }
 func (r ApiListLookbookCampaignRecipientsRequest) Limit(limit float32) ApiListLookbookCampaignRecipientsRequest {
 	r.limit = &limit
+	return r
+}
+func (r ApiListLookbookCampaignRecipientsRequest) Status(status string) ApiListLookbookCampaignRecipientsRequest {
+	r.status = &status
 	return r
 }
 
@@ -1722,14 +1722,14 @@ func (a *LookbooksApiService) ListLookbookCampaignRecipientsExecute(r ApiListLoo
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
-	if r.status != nil {
-		localVarQueryParams.Add("status", parameterToString(*r.status, ""))
-	}
 	if r.page != nil {
 		localVarQueryParams.Add("page", parameterToString(*r.page, ""))
 	}
 	if r.limit != nil {
 		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
+	if r.status != nil {
+		localVarQueryParams.Add("status", parameterToString(*r.status, ""))
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -2900,10 +2900,10 @@ type CreateWholesaleCatalogResponseData struct {
 	ListedAt NullableTime `json:"listedAt,omitempty"`
 	MinOrderQuantity NullableFloat32 `json:"minOrderQuantity,omitempty"`
 	SellerUserId string `json:"sellerUserId"`
+	Visibility string `json:"visibility"`
 	CoverImageUrl NullableString `json:"coverImageUrl,omitempty"`
 	MinOrderCents NullableFloat32 `json:"minOrderCents,omitempty"`
 	Listed bool `json:"listed"`
-	Visibility string `json:"visibility"`
 	ShippingPresetId NullableString `json:"shippingPresetId,omitempty"`
 	ReturnPresetId NullableString `json:"returnPresetId,omitempty"`
 	PaymentPresetId NullableString `json:"paymentPresetId,omitempty"`
@@ -2926,7 +2926,7 @@ type CreateWholesaleCatalogResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateWholesaleCatalogResponseData(id string, name string, active bool, createdAt time.Time, updatedAt time.Time, slug string, sellerUserId string, listed bool, visibility string, autoApprove string, requiresBusinessVerification bool, directoryCategories []string) *CreateWholesaleCatalogResponseData {
+func NewCreateWholesaleCatalogResponseData(id string, name string, active bool, createdAt time.Time, updatedAt time.Time, slug string, sellerUserId string, visibility string, listed bool, autoApprove string, requiresBusinessVerification bool, directoryCategories []string) *CreateWholesaleCatalogResponseData {
 	this := CreateWholesaleCatalogResponseData{}
 	this.Id = id
 	this.Name = name
@@ -2935,8 +2935,8 @@ func NewCreateWholesaleCatalogResponseData(id string, name string, active bool, 
 	this.UpdatedAt = updatedAt
 	this.Slug = slug
 	this.SellerUserId = sellerUserId
-	this.Listed = listed
 	this.Visibility = visibility
+	this.Listed = listed
 	this.AutoApprove = autoApprove
 	this.RequiresBusinessVerification = requiresBusinessVerification
 	this.DirectoryCategories = directoryCategories
@@ -3287,6 +3287,30 @@ func (o *CreateWholesaleCatalogResponseData) SetSellerUserId(v string) {
 	o.SellerUserId = v
 }
 
+// GetVisibility returns the Visibility field value
+func (o *CreateWholesaleCatalogResponseData) GetVisibility() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Visibility
+}
+
+// GetVisibilityOk returns a tuple with the Visibility field value
+// and a boolean to check if the value has been set.
+func (o *CreateWholesaleCatalogResponseData) GetVisibilityOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Visibility, true
+}
+
+// SetVisibility sets field value
+func (o *CreateWholesaleCatalogResponseData) SetVisibility(v string) {
+	o.Visibility = v
+}
+
 // GetCoverImageUrl returns the CoverImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateWholesaleCatalogResponseData) GetCoverImageUrl() string {
 	if o == nil || o.CoverImageUrl.Get() == nil {
@@ -3393,30 +3417,6 @@ func (o *CreateWholesaleCatalogResponseData) GetListedOk() (*bool, bool) {
 // SetListed sets field value
 func (o *CreateWholesaleCatalogResponseData) SetListed(v bool) {
 	o.Listed = v
-}
-
-// GetVisibility returns the Visibility field value
-func (o *CreateWholesaleCatalogResponseData) GetVisibility() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Visibility
-}
-
-// GetVisibilityOk returns a tuple with the Visibility field value
-// and a boolean to check if the value has been set.
-func (o *CreateWholesaleCatalogResponseData) GetVisibilityOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Visibility, true
-}
-
-// SetVisibility sets field value
-func (o *CreateWholesaleCatalogResponseData) SetVisibility(v string) {
-	o.Visibility = v
 }
 
 // GetShippingPresetId returns the ShippingPresetId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -4072,6 +4072,9 @@ func (o CreateWholesaleCatalogResponseData) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["sellerUserId"] = o.SellerUserId
 	}
+	if true {
+		toSerialize["visibility"] = o.Visibility
+	}
 	if o.CoverImageUrl.IsSet() {
 		toSerialize["coverImageUrl"] = o.CoverImageUrl.Get()
 	}
@@ -4080,9 +4083,6 @@ func (o CreateWholesaleCatalogResponseData) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["listed"] = o.Listed
-	}
-	if true {
-		toSerialize["visibility"] = o.Visibility
 	}
 	if o.ShippingPresetId.IsSet() {
 		toSerialize["shippingPresetId"] = o.ShippingPresetId.Get()
@@ -5141,17 +5141,16 @@ type CreateWholesaleDropResponseData struct {
 	StorefrontId NullableString `json:"storefrontId,omitempty"`
 	Published bool `json:"published"`
 	EndsAt NullableTime `json:"endsAt,omitempty"`
-	EventId NullableString `json:"eventId,omitempty"`
+	SupplierName NullableString `json:"supplierName,omitempty"`
+	SellerUserId string `json:"sellerUserId"`
 	Format string `json:"format"`
 	Config map[string]interface{} `json:"config"`
-	SellerUserId string `json:"sellerUserId"`
 	CoverImageUrl NullableString `json:"coverImageUrl,omitempty"`
 	PlatformListingIds []string `json:"platformListingIds,omitempty"`
 	DropAt time.Time `json:"dropAt"`
 	PartnerId NullableString `json:"partnerId,omitempty"`
 	WholesaleUnitCostCents NullableFloat32 `json:"wholesaleUnitCostCents,omitempty"`
 	UnitsPurchased NullableFloat32 `json:"unitsPurchased,omitempty"`
-	SupplierName NullableString `json:"supplierName,omitempty"`
 	PoReference NullableString `json:"poReference,omitempty"`
 	RetailUnitPriceCents NullableFloat32 `json:"retailUnitPriceCents,omitempty"`
 	BuyerApiEnabled bool `json:"buyerApiEnabled"`
@@ -5165,6 +5164,7 @@ type CreateWholesaleDropResponseData struct {
 	CountdownAt NullableTime `json:"countdownAt,omitempty"`
 	PausedAt NullableTime `json:"pausedAt,omitempty"`
 	LiveStreamId NullableString `json:"liveStreamId,omitempty"`
+	EventId NullableString `json:"eventId,omitempty"`
 	SpatialDropId NullableString `json:"spatialDropId,omitempty"`
 	Timezone NullableString `json:"timezone,omitempty"`
 	FeaturedStatus NullableString `json:"featuredStatus,omitempty"`
@@ -5182,7 +5182,7 @@ type CreateWholesaleDropResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateWholesaleDropResponseData(id string, name string, createdAt time.Time, updatedAt time.Time, status string, published bool, format string, config map[string]interface{}, sellerUserId string, dropAt time.Time, buyerApiEnabled bool, placements []string, audience string, dropKind string, listingCount float32) *CreateWholesaleDropResponseData {
+func NewCreateWholesaleDropResponseData(id string, name string, createdAt time.Time, updatedAt time.Time, status string, published bool, sellerUserId string, format string, config map[string]interface{}, dropAt time.Time, buyerApiEnabled bool, placements []string, audience string, dropKind string, listingCount float32) *CreateWholesaleDropResponseData {
 	this := CreateWholesaleDropResponseData{}
 	this.Id = id
 	this.Name = name
@@ -5190,9 +5190,9 @@ func NewCreateWholesaleDropResponseData(id string, name string, createdAt time.T
 	this.UpdatedAt = updatedAt
 	this.Status = status
 	this.Published = published
+	this.SellerUserId = sellerUserId
 	this.Format = format
 	this.Config = config
-	this.SellerUserId = sellerUserId
 	this.DropAt = dropAt
 	this.BuyerApiEnabled = buyerApiEnabled
 	this.Placements = placements
@@ -5522,46 +5522,70 @@ func (o *CreateWholesaleDropResponseData) UnsetEndsAt() {
 	o.EndsAt.Unset()
 }
 
-// GetEventId returns the EventId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWholesaleDropResponseData) GetEventId() string {
-	if o == nil || o.EventId.Get() == nil {
+// GetSupplierName returns the SupplierName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWholesaleDropResponseData) GetSupplierName() string {
+	if o == nil || o.SupplierName.Get() == nil {
 		var ret string
 		return ret
 	}
-	return *o.EventId.Get()
+	return *o.SupplierName.Get()
 }
 
-// GetEventIdOk returns a tuple with the EventId field value if set, nil otherwise
+// GetSupplierNameOk returns a tuple with the SupplierName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWholesaleDropResponseData) GetEventIdOk() (*string, bool) {
+func (o *CreateWholesaleDropResponseData) GetSupplierNameOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.EventId.Get(), o.EventId.IsSet()
+	return o.SupplierName.Get(), o.SupplierName.IsSet()
 }
 
-// HasEventId returns a boolean if a field has been set.
-func (o *CreateWholesaleDropResponseData) HasEventId() bool {
-	if o != nil && o.EventId.IsSet() {
+// HasSupplierName returns a boolean if a field has been set.
+func (o *CreateWholesaleDropResponseData) HasSupplierName() bool {
+	if o != nil && o.SupplierName.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetEventId gets a reference to the given NullableString and assigns it to the EventId field.
-func (o *CreateWholesaleDropResponseData) SetEventId(v string) {
-	o.EventId.Set(&v)
+// SetSupplierName gets a reference to the given NullableString and assigns it to the SupplierName field.
+func (o *CreateWholesaleDropResponseData) SetSupplierName(v string) {
+	o.SupplierName.Set(&v)
 }
-// SetEventIdNil sets the value for EventId to be an explicit nil
-func (o *CreateWholesaleDropResponseData) SetEventIdNil() {
-	o.EventId.Set(nil)
+// SetSupplierNameNil sets the value for SupplierName to be an explicit nil
+func (o *CreateWholesaleDropResponseData) SetSupplierNameNil() {
+	o.SupplierName.Set(nil)
 }
 
-// UnsetEventId ensures that no value is present for EventId, not even an explicit nil
-func (o *CreateWholesaleDropResponseData) UnsetEventId() {
-	o.EventId.Unset()
+// UnsetSupplierName ensures that no value is present for SupplierName, not even an explicit nil
+func (o *CreateWholesaleDropResponseData) UnsetSupplierName() {
+	o.SupplierName.Unset()
+}
+
+// GetSellerUserId returns the SellerUserId field value
+func (o *CreateWholesaleDropResponseData) GetSellerUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SellerUserId
+}
+
+// GetSellerUserIdOk returns a tuple with the SellerUserId field value
+// and a boolean to check if the value has been set.
+func (o *CreateWholesaleDropResponseData) GetSellerUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SellerUserId, true
+}
+
+// SetSellerUserId sets field value
+func (o *CreateWholesaleDropResponseData) SetSellerUserId(v string) {
+	o.SellerUserId = v
 }
 
 // GetFormat returns the Format field value
@@ -5610,30 +5634,6 @@ func (o *CreateWholesaleDropResponseData) GetConfigOk() (map[string]interface{},
 // SetConfig sets field value
 func (o *CreateWholesaleDropResponseData) SetConfig(v map[string]interface{}) {
 	o.Config = v
-}
-
-// GetSellerUserId returns the SellerUserId field value
-func (o *CreateWholesaleDropResponseData) GetSellerUserId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SellerUserId
-}
-
-// GetSellerUserIdOk returns a tuple with the SellerUserId field value
-// and a boolean to check if the value has been set.
-func (o *CreateWholesaleDropResponseData) GetSellerUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SellerUserId, true
-}
-
-// SetSellerUserId sets field value
-func (o *CreateWholesaleDropResponseData) SetSellerUserId(v string) {
-	o.SellerUserId = v
 }
 
 // GetCoverImageUrl returns the CoverImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -5859,48 +5859,6 @@ func (o *CreateWholesaleDropResponseData) SetUnitsPurchasedNil() {
 // UnsetUnitsPurchased ensures that no value is present for UnitsPurchased, not even an explicit nil
 func (o *CreateWholesaleDropResponseData) UnsetUnitsPurchased() {
 	o.UnitsPurchased.Unset()
-}
-
-// GetSupplierName returns the SupplierName field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWholesaleDropResponseData) GetSupplierName() string {
-	if o == nil || o.SupplierName.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.SupplierName.Get()
-}
-
-// GetSupplierNameOk returns a tuple with the SupplierName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWholesaleDropResponseData) GetSupplierNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SupplierName.Get(), o.SupplierName.IsSet()
-}
-
-// HasSupplierName returns a boolean if a field has been set.
-func (o *CreateWholesaleDropResponseData) HasSupplierName() bool {
-	if o != nil && o.SupplierName.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSupplierName gets a reference to the given NullableString and assigns it to the SupplierName field.
-func (o *CreateWholesaleDropResponseData) SetSupplierName(v string) {
-	o.SupplierName.Set(&v)
-}
-// SetSupplierNameNil sets the value for SupplierName to be an explicit nil
-func (o *CreateWholesaleDropResponseData) SetSupplierNameNil() {
-	o.SupplierName.Set(nil)
-}
-
-// UnsetSupplierName ensures that no value is present for SupplierName, not even an explicit nil
-func (o *CreateWholesaleDropResponseData) UnsetSupplierName() {
-	o.SupplierName.Unset()
 }
 
 // GetPoReference returns the PoReference field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -6413,6 +6371,48 @@ func (o *CreateWholesaleDropResponseData) UnsetLiveStreamId() {
 	o.LiveStreamId.Unset()
 }
 
+// GetEventId returns the EventId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWholesaleDropResponseData) GetEventId() string {
+	if o == nil || o.EventId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EventId.Get()
+}
+
+// GetEventIdOk returns a tuple with the EventId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWholesaleDropResponseData) GetEventIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EventId.Get(), o.EventId.IsSet()
+}
+
+// HasEventId returns a boolean if a field has been set.
+func (o *CreateWholesaleDropResponseData) HasEventId() bool {
+	if o != nil && o.EventId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEventId gets a reference to the given NullableString and assigns it to the EventId field.
+func (o *CreateWholesaleDropResponseData) SetEventId(v string) {
+	o.EventId.Set(&v)
+}
+// SetEventIdNil sets the value for EventId to be an explicit nil
+func (o *CreateWholesaleDropResponseData) SetEventIdNil() {
+	o.EventId.Set(nil)
+}
+
+// UnsetEventId ensures that no value is present for EventId, not even an explicit nil
+func (o *CreateWholesaleDropResponseData) UnsetEventId() {
+	o.EventId.Unset()
+}
+
 // GetSpatialDropId returns the SpatialDropId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateWholesaleDropResponseData) GetSpatialDropId() string {
 	if o == nil || o.SpatialDropId.Get() == nil {
@@ -6853,17 +6853,17 @@ func (o CreateWholesaleDropResponseData) MarshalJSON() ([]byte, error) {
 	if o.EndsAt.IsSet() {
 		toSerialize["endsAt"] = o.EndsAt.Get()
 	}
-	if o.EventId.IsSet() {
-		toSerialize["eventId"] = o.EventId.Get()
+	if o.SupplierName.IsSet() {
+		toSerialize["supplierName"] = o.SupplierName.Get()
+	}
+	if true {
+		toSerialize["sellerUserId"] = o.SellerUserId
 	}
 	if true {
 		toSerialize["format"] = o.Format
 	}
 	if true {
 		toSerialize["config"] = o.Config
-	}
-	if true {
-		toSerialize["sellerUserId"] = o.SellerUserId
 	}
 	if o.CoverImageUrl.IsSet() {
 		toSerialize["coverImageUrl"] = o.CoverImageUrl.Get()
@@ -6882,9 +6882,6 @@ func (o CreateWholesaleDropResponseData) MarshalJSON() ([]byte, error) {
 	}
 	if o.UnitsPurchased.IsSet() {
 		toSerialize["unitsPurchased"] = o.UnitsPurchased.Get()
-	}
-	if o.SupplierName.IsSet() {
-		toSerialize["supplierName"] = o.SupplierName.Get()
 	}
 	if o.PoReference.IsSet() {
 		toSerialize["poReference"] = o.PoReference.Get()
@@ -6924,6 +6921,9 @@ func (o CreateWholesaleDropResponseData) MarshalJSON() ([]byte, error) {
 	}
 	if o.LiveStreamId.IsSet() {
 		toSerialize["liveStreamId"] = o.LiveStreamId.Get()
+	}
+	if o.EventId.IsSet() {
+		toSerialize["eventId"] = o.EventId.Get()
 	}
 	if o.SpatialDropId.IsSet() {
 		toSerialize["spatialDropId"] = o.SpatialDropId.Get()
@@ -8921,25 +8921,25 @@ type CreateWholesaleInvoiceCreditNoteResponseDataCreditNote struct {
 	InvoiceId string `json:"invoiceId"`
 	Note NullableString `json:"note,omitempty"`
 	CreatedByUserId NullableString `json:"createdByUserId,omitempty"`
+	SellerUserId string `json:"sellerUserId"`
+	AmountCents float32 `json:"amountCents"`
 	BuyerUserId string `json:"buyerUserId"`
 	Reason NullableString `json:"reason,omitempty"`
-	AmountCents float32 `json:"amountCents"`
-	SellerUserId string `json:"sellerUserId"`
 }
 
 // NewCreateWholesaleInvoiceCreditNoteResponseDataCreditNote instantiates a new CreateWholesaleInvoiceCreditNoteResponseDataCreditNote object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateWholesaleInvoiceCreditNoteResponseDataCreditNote(id string, createdAt time.Time, kind string, invoiceId string, buyerUserId string, amountCents float32, sellerUserId string) *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
+func NewCreateWholesaleInvoiceCreditNoteResponseDataCreditNote(id string, createdAt time.Time, kind string, invoiceId string, sellerUserId string, amountCents float32, buyerUserId string) *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
 	this := CreateWholesaleInvoiceCreditNoteResponseDataCreditNote{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.Kind = kind
 	this.InvoiceId = invoiceId
-	this.BuyerUserId = buyerUserId
-	this.AmountCents = amountCents
 	this.SellerUserId = sellerUserId
+	this.AmountCents = amountCents
+	this.BuyerUserId = buyerUserId
 	return &this
 }
 
@@ -9173,6 +9173,54 @@ func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) UnsetCreatedByU
 	o.CreatedByUserId.Unset()
 }
 
+// GetSellerUserId returns the SellerUserId field value
+func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) GetSellerUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SellerUserId
+}
+
+// GetSellerUserIdOk returns a tuple with the SellerUserId field value
+// and a boolean to check if the value has been set.
+func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) GetSellerUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SellerUserId, true
+}
+
+// SetSellerUserId sets field value
+func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) SetSellerUserId(v string) {
+	o.SellerUserId = v
+}
+
+// GetAmountCents returns the AmountCents field value
+func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) GetAmountCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AmountCents
+}
+
+// GetAmountCentsOk returns a tuple with the AmountCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) GetAmountCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AmountCents, true
+}
+
+// SetAmountCents sets field value
+func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) SetAmountCents(v float32) {
+	o.AmountCents = v
+}
+
 // GetBuyerUserId returns the BuyerUserId field value
 func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) GetBuyerUserId() string {
 	if o == nil {
@@ -9239,54 +9287,6 @@ func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) UnsetReason() {
 	o.Reason.Unset()
 }
 
-// GetAmountCents returns the AmountCents field value
-func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) GetAmountCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.AmountCents
-}
-
-// GetAmountCentsOk returns a tuple with the AmountCents field value
-// and a boolean to check if the value has been set.
-func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) GetAmountCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AmountCents, true
-}
-
-// SetAmountCents sets field value
-func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) SetAmountCents(v float32) {
-	o.AmountCents = v
-}
-
-// GetSellerUserId returns the SellerUserId field value
-func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) GetSellerUserId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SellerUserId
-}
-
-// GetSellerUserIdOk returns a tuple with the SellerUserId field value
-// and a boolean to check if the value has been set.
-func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) GetSellerUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SellerUserId, true
-}
-
-// SetSellerUserId sets field value
-func (o *CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) SetSellerUserId(v string) {
-	o.SellerUserId = v
-}
-
 func (o CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.Number.IsSet() {
@@ -9311,16 +9311,16 @@ func (o CreateWholesaleInvoiceCreditNoteResponseDataCreditNote) MarshalJSON() ([
 		toSerialize["createdByUserId"] = o.CreatedByUserId.Get()
 	}
 	if true {
-		toSerialize["buyerUserId"] = o.BuyerUserId
-	}
-	if o.Reason.IsSet() {
-		toSerialize["reason"] = o.Reason.Get()
+		toSerialize["sellerUserId"] = o.SellerUserId
 	}
 	if true {
 		toSerialize["amountCents"] = o.AmountCents
 	}
 	if true {
-		toSerialize["sellerUserId"] = o.SellerUserId
+		toSerialize["buyerUserId"] = o.BuyerUserId
+	}
+	if o.Reason.IsSet() {
+		toSerialize["reason"] = o.Reason.Get()
 	}
 	return json.Marshal(toSerialize)
 }

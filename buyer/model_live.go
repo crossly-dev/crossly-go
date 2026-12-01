@@ -1124,19 +1124,21 @@ type ListBuyerLiveStreamLineupItem struct {
 	ImageUrl NullableString `json:"imageUrl,omitempty"`
 	Available bool `json:"available"`
 	Pinned bool `json:"pinned"`
+	FromVault bool `json:"fromVault"`
 }
 
 // NewListBuyerLiveStreamLineupItem instantiates a new ListBuyerLiveStreamLineupItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListBuyerLiveStreamLineupItem(platformListingId string, position float32, priceCents float32, available bool, pinned bool) *ListBuyerLiveStreamLineupItem {
+func NewListBuyerLiveStreamLineupItem(platformListingId string, position float32, priceCents float32, available bool, pinned bool, fromVault bool) *ListBuyerLiveStreamLineupItem {
 	this := ListBuyerLiveStreamLineupItem{}
 	this.PlatformListingId = platformListingId
 	this.Position = position
 	this.PriceCents = priceCents
 	this.Available = available
 	this.Pinned = pinned
+	this.FromVault = fromVault
 	return &this
 }
 
@@ -1394,6 +1396,30 @@ func (o *ListBuyerLiveStreamLineupItem) SetPinned(v bool) {
 	o.Pinned = v
 }
 
+// GetFromVault returns the FromVault field value
+func (o *ListBuyerLiveStreamLineupItem) GetFromVault() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.FromVault
+}
+
+// GetFromVaultOk returns a tuple with the FromVault field value
+// and a boolean to check if the value has been set.
+func (o *ListBuyerLiveStreamLineupItem) GetFromVaultOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FromVault, true
+}
+
+// SetFromVault sets field value
+func (o *ListBuyerLiveStreamLineupItem) SetFromVault(v bool) {
+	o.FromVault = v
+}
+
 func (o ListBuyerLiveStreamLineupItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -1419,6 +1445,9 @@ func (o ListBuyerLiveStreamLineupItem) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["pinned"] = o.Pinned
+	}
+	if true {
+		toSerialize["fromVault"] = o.FromVault
 	}
 	return json.Marshal(toSerialize)
 }

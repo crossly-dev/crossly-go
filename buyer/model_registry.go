@@ -687,9 +687,9 @@ type CreateBuyerRegistryResponseData struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 	OwnerUserId string `json:"ownerUserId"`
 	Kind string `json:"kind"`
+	Token string `json:"token"`
 	Message NullableString `json:"message,omitempty"`
 	WishlistId string `json:"wishlistId"`
-	Token string `json:"token"`
 	EventDate NullableString `json:"eventDate,omitempty"`
 	ShipAddressId NullableString `json:"shipAddressId,omitempty"`
 }
@@ -698,15 +698,15 @@ type CreateBuyerRegistryResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateBuyerRegistryResponseData(id string, createdAt time.Time, updatedAt time.Time, ownerUserId string, kind string, wishlistId string, token string) *CreateBuyerRegistryResponseData {
+func NewCreateBuyerRegistryResponseData(id string, createdAt time.Time, updatedAt time.Time, ownerUserId string, kind string, token string, wishlistId string) *CreateBuyerRegistryResponseData {
 	this := CreateBuyerRegistryResponseData{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	this.OwnerUserId = ownerUserId
 	this.Kind = kind
-	this.WishlistId = wishlistId
 	this.Token = token
+	this.WishlistId = wishlistId
 	return &this
 }
 
@@ -838,6 +838,30 @@ func (o *CreateBuyerRegistryResponseData) SetKind(v string) {
 	o.Kind = v
 }
 
+// GetToken returns the Token field value
+func (o *CreateBuyerRegistryResponseData) GetToken() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Token
+}
+
+// GetTokenOk returns a tuple with the Token field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerRegistryResponseData) GetTokenOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Token, true
+}
+
+// SetToken sets field value
+func (o *CreateBuyerRegistryResponseData) SetToken(v string) {
+	o.Token = v
+}
+
 // GetMessage returns the Message field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateBuyerRegistryResponseData) GetMessage() string {
 	if o == nil || o.Message.Get() == nil {
@@ -902,30 +926,6 @@ func (o *CreateBuyerRegistryResponseData) GetWishlistIdOk() (*string, bool) {
 // SetWishlistId sets field value
 func (o *CreateBuyerRegistryResponseData) SetWishlistId(v string) {
 	o.WishlistId = v
-}
-
-// GetToken returns the Token field value
-func (o *CreateBuyerRegistryResponseData) GetToken() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Token
-}
-
-// GetTokenOk returns a tuple with the Token field value
-// and a boolean to check if the value has been set.
-func (o *CreateBuyerRegistryResponseData) GetTokenOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Token, true
-}
-
-// SetToken sets field value
-func (o *CreateBuyerRegistryResponseData) SetToken(v string) {
-	o.Token = v
 }
 
 // GetEventDate returns the EventDate field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1029,14 +1029,14 @@ func (o CreateBuyerRegistryResponseData) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["kind"] = o.Kind
 	}
+	if true {
+		toSerialize["token"] = o.Token
+	}
 	if o.Message.IsSet() {
 		toSerialize["message"] = o.Message.Get()
 	}
 	if true {
 		toSerialize["wishlistId"] = o.WishlistId
-	}
-	if true {
-		toSerialize["token"] = o.Token
 	}
 	if o.EventDate.IsSet() {
 		toSerialize["eventDate"] = o.EventDate.Get()

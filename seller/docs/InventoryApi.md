@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**CreateCatalogMatchConfirm**](InventoryApi.md#CreateCatalogMatchConfirm) | **Post** /v1/catalog-matches/{id}/confirm | Confirm a catalog-match suggestion: links the item to the catalog product (sets its market_sku_id), so sold comps and market pricing apply to it.
 [**CreateCatalogMatchDismiss**](InventoryApi.md#CreateCatalogMatchDismiss) | **Post** /v1/catalog-matches/{id}/dismiss | Dismiss a catalog-match suggestion. That product is never suggested for this item again.
 [**CreateInventory**](InventoryApi.md#CreateInventory) | **Post** /v1/inventory | Create a new inventory item.
+[**CreateInventoryAdjust**](InventoryApi.md#CreateInventoryAdjust) | **Post** /v1/inventory/{id}/adjust | Adjust stock with a reason.
 [**CreateInventoryBulkArchive**](InventoryApi.md#CreateInventoryBulkArchive) | **Post** /v1/inventory/bulk-archive | Bulk archive inventory items (soft).
 [**CreateInventoryBulkDelete**](InventoryApi.md#CreateInventoryBulkDelete) | **Post** /v1/inventory/bulk-delete | Bulk delete inventory items (delinks listings).
 [**CreateInventoryBulkLabel**](InventoryApi.md#CreateInventoryBulkLabel) | **Post** /v1/inventory/bulk-labels | Bulk add/remove labels on inventory items.
@@ -16,10 +17,17 @@ Method | HTTP request | Description
 [**CreateInventoryCsvExport**](InventoryApi.md#CreateInventoryCsvExport) | **Post** /v1/inventory/csv/export | Export inventory as CSV. Round-trips back through csv/import.
 [**CreateInventoryCsvImport**](InventoryApi.md#CreateInventoryCsvImport) | **Post** /v1/inventory/csv/import | Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
 [**CreateInventoryHoldRelease**](InventoryApi.md#CreateInventoryHoldRelease) | **Post** /v1/inventory/holds/{holdId}/release | Release an inventory hold.
+[**CreateInventoryLabelPrint**](InventoryApi.md#CreateInventoryLabelPrint) | **Post** /v1/inventory/labels/print | Print inventory labels: SKU / QR labels for items, or bin labels for locations.
 [**CreateInventoryLabelRename**](InventoryApi.md#CreateInventoryLabelRename) | **Post** /v1/inventory/labels/rename | Rename a label across every inventory item.
 [**CreateInventoryMerge**](InventoryApi.md#CreateInventoryMerge) | **Post** /v1/inventory/merge | Merge inventory items that are the same physical item into one (stock is not summed).
+[**CreateInventoryMove**](InventoryApi.md#CreateInventoryMove) | **Post** /v1/inventory/move | Move inventory items to a location.
+[**CreateInventoryStockCountApply**](InventoryApi.md#CreateInventoryStockCountApply) | **Post** /v1/inventory/stock-counts/{id}/apply | Apply a stock count as a recount.
 [**CreateInventoryUnitIdentifier**](InventoryApi.md#CreateInventoryUnitIdentifier) | **Post** /v1/inventory/{id}/units/identifiers | Record a serial, IMEI, or licence key against an inventory item.
-[**CreateInventoryUnitLookup**](InventoryApi.md#CreateInventoryUnitLookup) | **Post** /v1/inventory/units/lookup | Find a unit by identifier.
+[**CreateInventoryUnitLookup**](InventoryApi.md#CreateInventoryUnitLookup) | **Post** /v1/inventory/units/lookup | Find a unit by identifier, or by any scanned code.
+[**CreateLocation**](InventoryApi.md#CreateLocation) | **Post** /v1/locations | Create an inventory location.
+[**CreateRestockOrder**](InventoryApi.md#CreateRestockOrder) | **Post** /v1/restock-orders | Create a restock purchase order.
+[**CreateRestockOrderPayWithFunding**](InventoryApi.md#CreateRestockOrderPayWithFunding) | **Post** /v1/restock-orders/{id}/pay-with-funding | Pay a restock purchase order with Crossly Funding.
+[**CreateRestockOrderReceive**](InventoryApi.md#CreateRestockOrderReceive) | **Post** /v1/restock-orders/{id}/receive | Receive units of a restock purchase order into stock.
 [**CreateSpatialPropertyDeedLease**](InventoryApi.md#CreateSpatialPropertyDeedLease) | **Post** /v1/spatial/property/deeds/{id}/lease | Offer your plot for lease.
 [**CreateSpatialPropertyDeedList**](InventoryApi.md#CreateSpatialPropertyDeedList) | **Post** /v1/spatial/property/deeds/{id}/list | List your plot for resale.
 [**CreateSpatialPropertyDeedMaintenance**](InventoryApi.md#CreateSpatialPropertyDeedMaintenance) | **Post** /v1/spatial/property/deeds/{id}/maintenance | Pay a plot&#39;s maintenance forward.
@@ -35,6 +43,8 @@ Method | HTTP request | Description
 [**CreateSpatialStreetRequest**](InventoryApi.md#CreateSpatialStreetRequest) | **Post** /v1/spatial/streets/requests | Ask to found a street.
 [**CreateSpatialStreetRequestFound**](InventoryApi.md#CreateSpatialStreetRequestFound) | **Post** /v1/spatial/streets/requests/{id}/found | Found an approved street, in CBX.
 [**DeleteInventory**](InventoryApi.md#DeleteInventory) | **Delete** /v1/inventory/{id} | Soft-archive an inventory item.
+[**DeleteLocation**](InventoryApi.md#DeleteLocation) | **Delete** /v1/locations/{id} | Archive an inventory location.
+[**DeleteRestockOrder**](InventoryApi.md#DeleteRestockOrder) | **Delete** /v1/restock-orders/{id} | Delete a draft restock purchase order.
 [**DeleteSpatialStreetPlot**](InventoryApi.md#DeleteSpatialStreetPlot) | **Delete** /v1/spatial/streets/{slug}/plot | Take your shop off a street.
 [**GetGameEventSummary**](InventoryApi.md#GetGameEventSummary) | **Get** /v1/games/events/{eventId}/summary | The results of one of your metaverse events (a Branding event of type scavenger_hunt or pack_break): for a hunt -- status, place, coins and clues, players, finishers, winners (place, masked name, when) and the rewards paid or failed per kind; for a pack break -- status, whether it is live on the stage, spots, spots sold and hits revealed. 404 for an event that is not a World event of yours.
 [**GetGameHuntBuild**](InventoryApi.md#GetGameHuntBuild) | **Get** /v1/games/hunts/{id}/build | One of your scavenger hunts as the in-world builder sees it: place, rules (days, time limit, hints, winners, ordered), rewards, the build document (coins and clue signs with positions), what still blocks publishing, and buildLink -- the Worlds app link that opens the builder. Read-only: coins are placed in the World.
@@ -45,15 +55,22 @@ Method | HTTP request | Description
 [**GetInventoryAging**](InventoryApi.md#GetInventoryAging) | **Get** /v1/inventory/aging | Unsold stock by days since first listed (unlisted, 0-7, 7-30, 30-90, 90+), each bucket with items, units, known cost (items without a cost counted separately) and listed value.
 [**GetInventoryCatalogMatch**](InventoryApi.md#GetInventoryCatalogMatch) | **Get** /v1/inventory/{id}/catalog-matches | One inventory item&#39;s catalog binding (if confirmed) and its pending match suggestions.
 [**GetInventoryFacet**](InventoryApi.md#GetInventoryFacet) | **Get** /v1/inventory/facets | Distinct brands + categories across this user&#39;s inventory.
+[**GetInventoryKit**](InventoryApi.md#GetInventoryKit) | **Get** /v1/inventory/{id}/kit | Get an inventory kit&#39;s contents.
 [**GetInventoryLabel**](InventoryApi.md#GetInventoryLabel) | **Get** /v1/inventory/labels | List every distinct label across this user&#39;s inventory.
+[**GetInventoryLabelPrintSetting**](InventoryApi.md#GetInventoryLabelPrintSetting) | **Get** /v1/inventory/labels/print-settings | The store&#39;s default label template and fields, and every template.
 [**GetInventoryLabelStat**](InventoryApi.md#GetInventoryLabelStat) | **Get** /v1/inventory/labels/stats | List distinct labels with usage counts + colors.
 [**GetInventorySellThrough**](InventoryApi.md#GetInventorySellThrough) | **Get** /v1/inventory/sell-through | Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
 [**GetInventorySkuExist**](InventoryApi.md#GetInventorySkuExist) | **Get** /v1/inventory/sku-exists | Check whether a SKU is already in use on this user&#39;s inventory.
+[**GetInventoryStale**](InventoryApi.md#GetInventoryStale) | **Get** /v1/inventory/stale | Stale listings: active listings live at least &#x60;days&#x60; (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+[**GetInventoryStockCount**](InventoryApi.md#GetInventoryStockCount) | **Get** /v1/inventory/stock-counts/{id} | Get a stock count with its lines.
+[**GetInventoryStockCountVariance**](InventoryApi.md#GetInventoryStockCountVariance) | **Get** /v1/inventory/stock-counts/{id}/variance | Get what a stock count found against the books.
 [**GetInventoryValueHistory**](InventoryApi.md#GetInventoryValueHistory) | **Get** /v1/inventory/value-history | Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
+[**GetLocationContent**](InventoryApi.md#GetLocationContent) | **Get** /v1/locations/{id}/contents | Get what is stored in one inventory location.
 [**GetMainStage**](InventoryApi.md#GetMainStage) | **Get** /v1/main-stage | The Crossly World Main Stage right now: the live show (title, kind, host lineup), the stream on its big screen while a lineup host is on air, how many people are there (it holds 64 per copy and opens copies as it fills) and what is on next.
 [**GetPetMine**](InventoryApi.md#GetPetMine) | **Get** /v1/pets/mine | Your Crossly World pets: every kind (cat, dog, slab bot) with whether you own it, when it was earned and the ways to earn it (a quest or a reputation level -- pets are never sold), plus the pet walking beside you and the one greeting visitors at your shop door.
 [**GetReputation**](InventoryApi.md#GetReputation) | **Get** /v1/reputation/{profile} | Somebody&#39;s public reputation levels by their storefront handle: the level on each track and their nameplate badge. 404 for an unknown handle.
 [**GetReputationMine**](InventoryApi.md#GetReputationMine) | **Get** /v1/reputation/mine | Your Crossly World reputation: four tracks (trader, collector, seller, host) with points, level, what each level has unlocked and the next unlock, and how the points were earned (recency-weighted; a lost dispute or a failed authentication costs points). Earned from real activity only; nothing buys a level.
+[**GetRestockOrder**](InventoryApi.md#GetRestockOrder) | **Get** /v1/restock-orders/{id} | Get a restock purchase order with its lines and receipts.
 [**GetSpatialAddress**](InventoryApi.md#GetSpatialAddress) | **Get** /v1/spatial/address/{street}/{number} | The shop at an address.
 [**GetSpatialAuctionPublic**](InventoryApi.md#GetSpatialAuctionPublic) | **Get** /v1/spatial/auction/public/{slug} | A shared saleroom, opened by its public share handle.
 [**GetSpatialAuctionRoom**](InventoryApi.md#GetSpatialAuctionRoom) | **Get** /v1/spatial/auction/rooms/{sceneId} | What the rostrum says in this room, right now.
@@ -82,13 +99,18 @@ Method | HTTP request | Description
 [**ListHomeOfTheWeek**](InventoryApi.md#ListHomeOfTheWeek) | **Get** /v1/homes/of-the-week | Home of the week: open homes by how many different people signed their guestbook in the last 7 days, most first.
 [**ListInventory**](InventoryApi.md#ListInventory) | **Get** /v1/inventory | List inventory items.
 [**ListInventoryActivity**](InventoryApi.md#ListInventoryActivity) | **Get** /v1/inventory/{id}/activity | Activity log for an inventory item (created/sold/edited/etc.).
+[**ListInventoryAdjustments**](InventoryApi.md#ListInventoryAdjustments) | **Get** /v1/inventory/adjustments | List stock adjustments (the adjustments ledger).
 [**ListInventoryHoldIssues**](InventoryApi.md#ListInventoryHoldIssues) | **Get** /v1/inventory/holds/issues | List the stock problems the holds ledger finds.
 [**ListInventoryHolds**](InventoryApi.md#ListInventoryHolds) | **Get** /v1/inventory/{id}/holds | List the holds on an inventory item.
 [**ListInventoryIds**](InventoryApi.md#ListInventoryIds) | **Get** /v1/inventory/ids | Filter inventory → return matching id list.
+[**ListInventoryReorder**](InventoryApi.md#ListInventoryReorder) | **Get** /v1/inventory/reorder | List items due a restock (at or below their reorder point).
+[**ListInventoryStockCounts**](InventoryApi.md#ListInventoryStockCounts) | **Get** /v1/inventory/stock-counts | List stock counts.
 [**ListInventoryUnits**](InventoryApi.md#ListInventoryUnits) | **Get** /v1/inventory/{id}/units | List the individually identified units of an inventory item.
 [**ListJobAppraisals**](InventoryApi.md#ListJobAppraisals) | **Get** /v1/jobs/appraisals | Open price checks appraisers can answer (Collector level 3+ holding 3+ pieces in the category), newest first, optionally one market category. Each has its bounty; meta.payOn says whether bounties are paid yet.
 [**ListJobShifts**](InventoryApi.md#ListJobShifts) | **Get** /v1/jobs/shifts | Open shifts on the Crossly World Jobs board, soonest first: shop staff shifts in boutiques and grading-desk helper shifts, each with its window, place and pay. meta.payOn says whether Crossly is paying jobs yet.
+[**ListLocations**](InventoryApi.md#ListLocations) | **Get** /v1/locations | List the store&#39;s inventory locations (warehouses, zones, shelves, bins).
 [**ListMainStageEvents**](InventoryApi.md#ListMainStageEvents) | **Get** /v1/main-stage/events | Live and upcoming Main Stage events, soonest first: brand launches, creator meetups, talks, live sales and festival shows, each with its window and host lineup.
+[**ListRestockOrders**](InventoryApi.md#ListRestockOrders) | **Get** /v1/restock-orders | List restock purchase orders.
 [**ListSpatialAuctionRoomLots**](InventoryApi.md#ListSpatialAuctionRoomLots) | **Get** /v1/spatial/auction/rooms/{sceneId}/lots | The catalogue: every lot in the session this room is hosting.
 [**ListSpatialAuctionRooms**](InventoryApi.md#ListSpatialAuctionRooms) | **Get** /v1/spatial/auction/rooms | Rooms of yours that are hosting an auction.
 [**ListSpatialDeedListings**](InventoryApi.md#ListSpatialDeedListings) | **Get** /v1/spatial/deeds/listings | Plots for resale.
@@ -107,9 +129,14 @@ Method | HTTP request | Description
 [**ListWorldBlocks**](InventoryApi.md#ListWorldBlocks) | **Get** /v1/world/blocks | The people you blocked in Crossly World, as you saw them (label, never the account behind a pseudonym), oldest first. Blocks are made in a room, on the person.
 [**ListWorldItemSearch**](InventoryApi.md#ListWorldItemSearch) | **Get** /v1/world/items/search | Find an item on a shelf anywhere in Crossly World: what public rooms have for sale now, by title or catalogue name (q, 2+ characters). Each hit names the room (roomSlug) and the item (itemId); /c/&lt;roomSlug&gt;?item&#x3D;&lt;itemId&gt; opens it there.
 [**ListWorldRoomWants**](InventoryApi.md#ListWorldRoomWants) | **Get** /v1/world/rooms/{sceneId}/wants | Items your room shows but does not sell that visitors said they would buy (\&quot;I&#39;d buy this\&quot;), most wanted first: itemId and how many people.
+[**SearchInventoryUnits**](InventoryApi.md#SearchInventoryUnits) | **Get** /v1/inventory/units | Search the identified units of your store (serials, IMEIs) across every item.
 [**UpdateInventory**](InventoryApi.md#UpdateInventory) | **Patch** /v1/inventory/{id} | Update an inventory item (partial).
 [**UpdateInventoryAssignee**](InventoryApi.md#UpdateInventoryAssignee) | **Patch** /v1/inventory/assignee | Assign many inventory items to a teammate, round robin across several, or unassign them (null).
 [**UpdateInventoryAssigneeById**](InventoryApi.md#UpdateInventoryAssigneeById) | **Patch** /v1/inventory/{id}/assignee | Assign one inventory item to a teammate, or unassign it (null).
+[**UpdateInventoryKit**](InventoryApi.md#UpdateInventoryKit) | **Put** /v1/inventory/{id}/kit | Set an inventory kit&#39;s contents.
+[**UpdateInventoryLabelPrintSetting**](InventoryApi.md#UpdateInventoryLabelPrintSetting) | **Put** /v1/inventory/labels/print-settings | Set the store&#39;s default label template and fields.
+[**UpdateLocation**](InventoryApi.md#UpdateLocation) | **Patch** /v1/locations/{id} | Change an inventory location.
+[**UpdateRestockOrder**](InventoryApi.md#UpdateRestockOrder) | **Patch** /v1/restock-orders/{id} | Update a restock purchase order, send it or close it.
 [**UpdateSpatialEmployeeConfig**](InventoryApi.md#UpdateSpatialEmployeeConfig) | **Put** /v1/spatial/employee/config | Create or replace the shop employee in one of your rooms.
 [**UpdateSpatialShopStaffWage**](InventoryApi.md#UpdateSpatialShopStaffWage) | **Put** /v1/spatial/shop/staff/{grantId}/wage | Set a staff member&#39;s weekly wage.
 
@@ -312,9 +339,80 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CreateInventoryAdjust
+
+> CreateInventoryAdjustResponse CreateInventoryAdjust(ctx, id).CreateInventoryAdjustRequest(createInventoryAdjustRequest).Execute()
+
+Adjust stock with a reason.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+    createInventoryAdjustRequest := *openapiclient.NewCreateInventoryAdjustRequest("Reason_example") // CreateInventoryAdjustRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.CreateInventoryAdjust(context.Background(), id).CreateInventoryAdjustRequest(createInventoryAdjustRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.CreateInventoryAdjust``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateInventoryAdjust`: CreateInventoryAdjustResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.CreateInventoryAdjust`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateInventoryAdjustRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **createInventoryAdjustRequest** | **CreateInventoryAdjustRequest** |  | 
+
+### Return type
+
+**CreateInventoryAdjustResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## CreateInventoryBulkArchive
 
-> CreateInventoryBulkArchiveResponse CreateInventoryBulkArchive(ctx).CreateListingByIdRequest(createListingByIdRequest).Execute()
+> CreateInventoryBulkArchiveResponse CreateInventoryBulkArchive(ctx).CreateSaleBulkDeleteRequest(createSaleBulkDeleteRequest).Execute()
 
 Bulk archive inventory items (soft).
 
@@ -331,11 +429,11 @@ import (
 )
 
 func main() {
-    createListingByIdRequest := *openapiclient.NewCreateListingByIdRequest([]string{"Ids_example"}) // CreateListingByIdRequest | 
+    createSaleBulkDeleteRequest := *openapiclient.NewCreateSaleBulkDeleteRequest([]string{"Ids_example"}) // CreateSaleBulkDeleteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InventoryApi.CreateInventoryBulkArchive(context.Background()).CreateListingByIdRequest(createListingByIdRequest).Execute()
+    resp, r, err := apiClient.InventoryApi.CreateInventoryBulkArchive(context.Background()).CreateSaleBulkDeleteRequest(createSaleBulkDeleteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.CreateInventoryBulkArchive``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -356,7 +454,7 @@ Other parameters are passed through a pointer to a apiCreateInventoryBulkArchive
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **createListingByIdRequest** | **CreateListingByIdRequest** |  | 
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest** |  | 
 
 ### Return type
 
@@ -440,7 +538,7 @@ Name | Type | Description  | Notes
 
 ## CreateInventoryBulkLabel
 
-> CreateListingBulkUpdateResponse CreateInventoryBulkLabel(ctx).CreateInventoryBulkLabelRequest(createInventoryBulkLabelRequest).Execute()
+> CreateInventoryBulkLabelResponse CreateInventoryBulkLabel(ctx).CreateInventoryBulkLabelRequest(createInventoryBulkLabelRequest).Execute()
 
 Bulk add/remove labels on inventory items.
 
@@ -466,7 +564,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.CreateInventoryBulkLabel``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `CreateInventoryBulkLabel`: CreateListingBulkUpdateResponse
+    // response from `CreateInventoryBulkLabel`: CreateInventoryBulkLabelResponse
     fmt.Fprintf(os.Stdout, "Response from `InventoryApi.CreateInventoryBulkLabel`: %v\n", resp)
 }
 ```
@@ -486,7 +584,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateListingBulkUpdateResponse**
+**CreateInventoryBulkLabelResponse**
 
 ### Authorization
 
@@ -563,7 +661,7 @@ Other parameters are passed through a pointer to a apiCreateInventoryBulkQuantit
 
 ## CreateInventoryBulkRestore
 
-> CreateInventoryBulkRestoreResponse CreateInventoryBulkRestore(ctx).CreateListingByIdRequest(createListingByIdRequest).Execute()
+> CreateInventoryBulkRestoreResponse CreateInventoryBulkRestore(ctx).CreateSaleBulkDeleteRequest(createSaleBulkDeleteRequest).Execute()
 
 Restore archived inventory items (status returns to active, or sold_out when no stock).
 
@@ -580,11 +678,11 @@ import (
 )
 
 func main() {
-    createListingByIdRequest := *openapiclient.NewCreateListingByIdRequest([]string{"Ids_example"}) // CreateListingByIdRequest | 
+    createSaleBulkDeleteRequest := *openapiclient.NewCreateSaleBulkDeleteRequest([]string{"Ids_example"}) // CreateSaleBulkDeleteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InventoryApi.CreateInventoryBulkRestore(context.Background()).CreateListingByIdRequest(createListingByIdRequest).Execute()
+    resp, r, err := apiClient.InventoryApi.CreateInventoryBulkRestore(context.Background()).CreateSaleBulkDeleteRequest(createSaleBulkDeleteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.CreateInventoryBulkRestore``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -605,7 +703,7 @@ Other parameters are passed through a pointer to a apiCreateInventoryBulkRestore
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **createListingByIdRequest** | **CreateListingByIdRequest** |  | 
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest** |  | 
 
 ### Return type
 
@@ -748,7 +846,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: text/csv, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to README]](../README.md)
@@ -874,6 +972,71 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateInventoryHoldReleaseResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateInventoryLabelPrint
+
+> CreateInventoryLabelPrintResponse CreateInventoryLabelPrint(ctx).CreateInventoryLabelPrintRequest(createInventoryLabelPrintRequest).Execute()
+
+Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createInventoryLabelPrintRequest := *openapiclient.NewCreateInventoryLabelPrintRequest() // CreateInventoryLabelPrintRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.CreateInventoryLabelPrint(context.Background()).CreateInventoryLabelPrintRequest(createInventoryLabelPrintRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.CreateInventoryLabelPrint``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateInventoryLabelPrint`: CreateInventoryLabelPrintResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.CreateInventoryLabelPrint`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateInventoryLabelPrintRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryLabelPrintRequest** | **CreateInventoryLabelPrintRequest** |  | 
+
+### Return type
+
+**CreateInventoryLabelPrintResponse**
 
 ### Authorization
 
@@ -1014,6 +1177,142 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CreateInventoryMove
+
+> CreateInventoryMoveResponse CreateInventoryMove(ctx).CreateInventoryMoveRequest(createInventoryMoveRequest).Execute()
+
+Move inventory items to a location.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createInventoryMoveRequest := *openapiclient.NewCreateInventoryMoveRequest("LocationId_example") // CreateInventoryMoveRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.CreateInventoryMove(context.Background()).CreateInventoryMoveRequest(createInventoryMoveRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.CreateInventoryMove``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateInventoryMove`: CreateInventoryMoveResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.CreateInventoryMove`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateInventoryMoveRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryMoveRequest** | **CreateInventoryMoveRequest** |  | 
+
+### Return type
+
+**CreateInventoryMoveResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateInventoryStockCountApply
+
+> CreateInventoryStockCountApplyResponse CreateInventoryStockCountApply(ctx, id).CreateInventoryStockCountApplyRequest(createInventoryStockCountApplyRequest).Execute()
+
+Apply a stock count as a recount.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+    createInventoryStockCountApplyRequest := *openapiclient.NewCreateInventoryStockCountApplyRequest() // CreateInventoryStockCountApplyRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.CreateInventoryStockCountApply(context.Background(), id).CreateInventoryStockCountApplyRequest(createInventoryStockCountApplyRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.CreateInventoryStockCountApply``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateInventoryStockCountApply`: CreateInventoryStockCountApplyResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.CreateInventoryStockCountApply`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateInventoryStockCountApplyRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **createInventoryStockCountApplyRequest** | **CreateInventoryStockCountApplyRequest** |  | 
+
+### Return type
+
+**CreateInventoryStockCountApplyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## CreateInventoryUnitIdentifier
 
 > CreateInventoryUnitIdentifierResponse CreateInventoryUnitIdentifier(ctx, id).CreateInventoryUnitIdentifierRequest(createInventoryUnitIdentifierRequest).Execute()
@@ -1089,7 +1388,7 @@ Name | Type | Description  | Notes
 
 > CreateInventoryUnitLookupResponse CreateInventoryUnitLookup(ctx).CreateInventoryUnitLookupRequest(createInventoryUnitLookupRequest).Execute()
 
-Find a unit by identifier.
+Find a unit by identifier, or by any scanned code.
 
 
 
@@ -1106,7 +1405,7 @@ import (
 )
 
 func main() {
-    createInventoryUnitLookupRequest := *openapiclient.NewCreateInventoryUnitLookupRequest("Value_example") // CreateInventoryUnitLookupRequest | 
+    createInventoryUnitLookupRequest := *openapiclient.NewCreateInventoryUnitLookupRequest() // CreateInventoryUnitLookupRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -1136,6 +1435,278 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateInventoryUnitLookupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateLocation
+
+> LocationResponse CreateLocation(ctx).CreateLocationRequest(createLocationRequest).Execute()
+
+Create an inventory location.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createLocationRequest := *openapiclient.NewCreateLocationRequest("Code_example") // CreateLocationRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.CreateLocation(context.Background()).CreateLocationRequest(createLocationRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.CreateLocation``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateLocation`: LocationResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.CreateLocation`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateLocationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLocationRequest** | **CreateLocationRequest** |  | 
+
+### Return type
+
+**LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateRestockOrder
+
+> CreateRestockOrderResponse CreateRestockOrder(ctx).CreateRestockOrderRequest(createRestockOrderRequest).Execute()
+
+Create a restock purchase order.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createRestockOrderRequest := *openapiclient.NewCreateRestockOrderRequest([]openapiclient.CreateRestockOrderRequestLines{*openapiclient.NewCreateRestockOrderRequestLines(float32(123), float32(123))}, "SupplierName_example") // CreateRestockOrderRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.CreateRestockOrder(context.Background()).CreateRestockOrderRequest(createRestockOrderRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.CreateRestockOrder``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateRestockOrder`: CreateRestockOrderResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.CreateRestockOrder`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateRestockOrderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createRestockOrderRequest** | **CreateRestockOrderRequest** |  | 
+
+### Return type
+
+**CreateRestockOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateRestockOrderPayWithFunding
+
+> CreateRestockOrderPayWithFundingResponse CreateRestockOrderPayWithFunding(ctx, id).CreateRestockOrderPayWithFundingRequest(createRestockOrderPayWithFundingRequest).Execute()
+
+Pay a restock purchase order with Crossly Funding.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+    createRestockOrderPayWithFundingRequest := *openapiclient.NewCreateRestockOrderPayWithFundingRequest(float32(123)) // CreateRestockOrderPayWithFundingRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.CreateRestockOrderPayWithFunding(context.Background(), id).CreateRestockOrderPayWithFundingRequest(createRestockOrderPayWithFundingRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.CreateRestockOrderPayWithFunding``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateRestockOrderPayWithFunding`: CreateRestockOrderPayWithFundingResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.CreateRestockOrderPayWithFunding`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateRestockOrderPayWithFundingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **createRestockOrderPayWithFundingRequest** | **CreateRestockOrderPayWithFundingRequest** |  | 
+
+### Return type
+
+**CreateRestockOrderPayWithFundingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateRestockOrderReceive
+
+> CreateRestockOrderReceiveResponse CreateRestockOrderReceive(ctx, id).CreateRestockOrderReceiveRequest(createRestockOrderReceiveRequest).Execute()
+
+Receive units of a restock purchase order into stock.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+    createRestockOrderReceiveRequest := *openapiclient.NewCreateRestockOrderReceiveRequest([]openapiclient.CreateRestockOrderReceiveRequestLines{*openapiclient.NewCreateRestockOrderReceiveRequestLines("LineId_example", float32(123))}) // CreateRestockOrderReceiveRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.CreateRestockOrderReceive(context.Background(), id).CreateRestockOrderReceiveRequest(createRestockOrderReceiveRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.CreateRestockOrderReceive``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateRestockOrderReceive`: CreateRestockOrderReceiveResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.CreateRestockOrderReceive`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateRestockOrderReceiveRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **createRestockOrderReceiveRequest** | **CreateRestockOrderReceiveRequest** |  | 
+
+### Return type
+
+**CreateRestockOrderReceiveResponse**
 
 ### Authorization
 
@@ -2177,6 +2748,144 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## DeleteLocation
+
+> LocationResponse DeleteLocation(ctx, id).Execute()
+
+Archive an inventory location.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.DeleteLocation(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.DeleteLocation``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `DeleteLocation`: LocationResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.DeleteLocation`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteLocationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## DeleteRestockOrder
+
+> DeleteWorldOutfitResponse DeleteRestockOrder(ctx, id).Execute()
+
+Delete a draft restock purchase order.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.DeleteRestockOrder(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.DeleteRestockOrder``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `DeleteRestockOrder`: DeleteWorldOutfitResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.DeleteRestockOrder`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteRestockOrderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**DeleteWorldOutfitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## DeleteSpatialStreetPlot
 
 > CreateWorldCrewLeaveResponse DeleteSpatialStreetPlot(ctx, slug).Execute()
@@ -2813,6 +3522,75 @@ Other parameters are passed through a pointer to a apiGetInventoryFacetRequest s
 [[Back to README]](../README.md)
 
 
+## GetInventoryKit
+
+> GetInventoryKitResponse GetInventoryKit(ctx, id).Execute()
+
+Get an inventory kit's contents.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.GetInventoryKit(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.GetInventoryKit``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetInventoryKit`: GetInventoryKitResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.GetInventoryKit`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetInventoryKitRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetInventoryKitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## GetInventoryLabel
 
 > GetInventoryLabelResponse GetInventoryLabel(ctx).Execute()
@@ -2857,6 +3635,66 @@ Other parameters are passed through a pointer to a apiGetInventoryLabelRequest s
 ### Return type
 
 **GetInventoryLabelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetInventoryLabelPrintSetting
+
+> GetInventoryLabelPrintSettingResponse GetInventoryLabelPrintSetting(ctx).Execute()
+
+The store's default label template and fields, and every template.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.GetInventoryLabelPrintSetting(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.GetInventoryLabelPrintSetting``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetInventoryLabelPrintSetting`: GetInventoryLabelPrintSettingResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.GetInventoryLabelPrintSetting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetInventoryLabelPrintSettingRequest struct via the builder pattern
+
+
+### Return type
+
+**GetInventoryLabelPrintSettingResponse**
 
 ### Authorization
 
@@ -3057,6 +3895,211 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetInventoryStale
+
+> GetInventoryStaleResponse GetInventoryStale(ctx).Days(days).Page(page).PageSize(pageSize).Execute()
+
+Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    days := float32(8.14) // float32 |  (optional)
+    page := float32(8.14) // float32 |  (optional)
+    pageSize := float32(8.14) // float32 |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.GetInventoryStale(context.Background()).Days(days).Page(page).PageSize(pageSize).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.GetInventoryStale``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetInventoryStale`: GetInventoryStaleResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.GetInventoryStale`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetInventoryStaleRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **days** | **float32** |  | 
+ **page** | **float32** |  | 
+ **pageSize** | **float32** |  | 
+
+### Return type
+
+**GetInventoryStaleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetInventoryStockCount
+
+> GetInventoryStockCountResponse GetInventoryStockCount(ctx, id).Execute()
+
+Get a stock count with its lines.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.GetInventoryStockCount(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.GetInventoryStockCount``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetInventoryStockCount`: GetInventoryStockCountResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.GetInventoryStockCount`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetInventoryStockCountRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetInventoryStockCountResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetInventoryStockCountVariance
+
+> GetInventoryStockCountVarianceResponse GetInventoryStockCountVariance(ctx, id).Execute()
+
+Get what a stock count found against the books.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.GetInventoryStockCountVariance(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.GetInventoryStockCountVariance``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetInventoryStockCountVariance`: GetInventoryStockCountVarianceResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.GetInventoryStockCountVariance`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetInventoryStockCountVarianceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetInventoryStockCountVarianceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## GetInventoryValueHistory
 
 > GetInventoryValueHistoryResponse GetInventoryValueHistory(ctx).Days(days).Execute()
@@ -3106,6 +4149,75 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetInventoryValueHistoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetLocationContent
+
+> GetLocationContentResponse GetLocationContent(ctx, id).Execute()
+
+Get what is stored in one inventory location.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.GetLocationContent(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.GetLocationContent``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetLocationContent`: GetLocationContentResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.GetLocationContent`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetLocationContentRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetLocationContentResponse**
 
 ### Authorization
 
@@ -3347,6 +4459,75 @@ Other parameters are passed through a pointer to a apiGetReputationMineRequest s
 ### Return type
 
 **GetReputationMineResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetRestockOrder
+
+> GetRestockOrderResponse GetRestockOrder(ctx, id).Execute()
+
+Get a restock purchase order with its lines and receipts.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.GetRestockOrder(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.GetRestockOrder``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetRestockOrder`: GetRestockOrderResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.GetRestockOrder`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetRestockOrderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetRestockOrderResponse**
 
 ### Authorization
 
@@ -5020,7 +6201,7 @@ Other parameters are passed through a pointer to a apiListHomeOfTheWeekRequest s
 
 ## ListInventory
 
-> ListInventoryResponse ListInventory(ctx).Page(page).Limit(limit).Search(search).Status(status).Kind(kind).Platforms(platforms).PlatformMode(platformMode).Assignee(assignee).Sku(sku).UpdatedSince(updatedSince).Execute()
+> ListInventoryResponse ListInventory(ctx).Page(page).Limit(limit).Search(search).Status(status).Kind(kind).Platforms(platforms).PlatformMode(platformMode).Kits(kits).Assignee(assignee).Sku(sku).UpdatedSince(updatedSince).Execute()
 
 List inventory items.
 
@@ -5045,13 +6226,14 @@ func main() {
     kind := "kind_example" // string | Physical goods or Web3 assets (NFTs). Omit for both. (optional)
     platforms := "platforms_example" // string | Comma-separated marketplaces, e.g. \"ebay,vinted\". Items live (an active listing) on any of them. (optional)
     platformMode := "platformMode_example" // string | \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\". (optional)
+    kits := "kits_example" // string | \"true\" = only kits (items made of other items), \"false\" = only plain items. Omit for both. (optional)
     assignee := "assignee_example" // string | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. (optional)
     sku := "sku_example" // string | Exact SKU match: look up the row a supplier product maps to. (optional)
     updatedSince := time.Now() // time.Time | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InventoryApi.ListInventory(context.Background()).Page(page).Limit(limit).Search(search).Status(status).Kind(kind).Platforms(platforms).PlatformMode(platformMode).Assignee(assignee).Sku(sku).UpdatedSince(updatedSince).Execute()
+    resp, r, err := apiClient.InventoryApi.ListInventory(context.Background()).Page(page).Limit(limit).Search(search).Status(status).Kind(kind).Platforms(platforms).PlatformMode(platformMode).Kits(kits).Assignee(assignee).Sku(sku).UpdatedSince(updatedSince).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.ListInventory``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5079,6 +6261,7 @@ Name | Type | Description  | Notes
  **kind** | **string** | Physical goods or Web3 assets (NFTs). Omit for both. | 
  **platforms** | **string** | Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. | 
  **platformMode** | **string** | \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. | 
+ **kits** | **string** | \&quot;true\&quot; &#x3D; only kits (items made of other items), \&quot;false\&quot; &#x3D; only plain items. Omit for both. | 
  **assignee** | **string** | Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | 
  **sku** | **string** | Exact SKU match: look up the row a supplier product maps to. | 
  **updatedSince** | **time.Time** | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. | 
@@ -5155,6 +6338,81 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListInventoryActivityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListInventoryAdjustments
+
+> ListInventoryAdjustmentsResponse ListInventoryAdjustments(ctx).Reason(reason).From(from).To(to).ItemId(itemId).Limit(limit).Before(before).Execute()
+
+List stock adjustments (the adjustments ledger).
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    reason := "reason_example" // string |  (optional)
+    from := "from_example" // string |  (optional)
+    to := "to_example" // string |  (optional)
+    itemId := "itemId_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+    before := "before_example" // string |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.ListInventoryAdjustments(context.Background()).Reason(reason).From(from).To(to).ItemId(itemId).Limit(limit).Before(before).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.ListInventoryAdjustments``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListInventoryAdjustments`: ListInventoryAdjustmentsResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.ListInventoryAdjustments`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListInventoryAdjustmentsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **reason** | **string** |  | 
+ **from** | **string** |  | 
+ **to** | **string** |  | 
+ **itemId** | **string** |  | 
+ **limit** | **float32** |  | 
+ **before** | **string** |  | 
+
+### Return type
+
+**ListInventoryAdjustmentsResponse**
 
 ### Authorization
 
@@ -5251,7 +6509,7 @@ import (
 
 func main() {
     id := "id_example" // string | 
-    history := "history_example" // string |  (optional)
+    history := true // bool |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -5281,7 +6539,7 @@ Other parameters are passed through a pointer to a apiListInventoryHoldsRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **history** | **string** |  | 
+ **history** | **bool** |  | 
 
 ### Return type
 
@@ -5302,7 +6560,7 @@ Name | Type | Description  | Notes
 
 ## ListInventoryIds
 
-> ListListingIdsResponse ListInventoryIds(ctx).Execute()
+> ListListingIdsResponse ListInventoryIds(ctx).Status(status).Search(search).Category(category).Platform(platform).Labels(labels).Kind(kind).Assignee(assignee).Execute()
 
 Filter inventory → return matching id list.
 
@@ -5319,10 +6577,17 @@ import (
 )
 
 func main() {
+    status := "status_example" // string | Exact inventory status (e.g. active, archived). (optional)
+    search := "search_example" // string | Matches the title or brand (case-insensitive substring). (optional)
+    category := "category_example" // string | Top-level category of a listing the item is on (category.main). (optional)
+    platform := "platform_example" // string | Only items with a platform listing on this platform. (optional)
+    labels := "labels_example" // string | Comma-separated labels; an item needs at least one of them. (optional)
+    kind := "kind_example" // string | 'physical' or 'web3' (NFTs). Omit, or any other value, for both. (optional)
+    assignee := "assignee_example" // string | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InventoryApi.ListInventoryIds(context.Background()).Execute()
+    resp, r, err := apiClient.InventoryApi.ListInventoryIds(context.Background()).Status(status).Search(search).Category(category).Platform(platform).Labels(labels).Kind(kind).Assignee(assignee).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.ListInventoryIds``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5334,16 +6599,158 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListInventoryIdsRequest struct via the builder pattern
 
 
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string** | Exact inventory status (e.g. active, archived). | 
+ **search** | **string** | Matches the title or brand (case-insensitive substring). | 
+ **category** | **string** | Top-level category of a listing the item is on (category.main). | 
+ **platform** | **string** | Only items with a platform listing on this platform. | 
+ **labels** | **string** | Comma-separated labels; an item needs at least one of them. | 
+ **kind** | **string** | &#39;physical&#39; or &#39;web3&#39; (NFTs). Omit, or any other value, for both. | 
+ **assignee** | **string** | Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | 
+
 ### Return type
 
 **ListListingIdsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListInventoryReorder
+
+> ListInventoryReorderResponse ListInventoryReorder(ctx).Limit(limit).Execute()
+
+List items due a restock (at or below their reorder point).
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    limit := float32(8.14) // float32 |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.ListInventoryReorder(context.Background()).Limit(limit).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.ListInventoryReorder``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListInventoryReorder`: ListInventoryReorderResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.ListInventoryReorder`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListInventoryReorderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **float32** |  | 
+
+### Return type
+
+**ListInventoryReorderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListInventoryStockCounts
+
+> ListInventoryStockCountsResponse ListInventoryStockCounts(ctx).Status(status).Limit(limit).Execute()
+
+List stock counts.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    status := "status_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.ListInventoryStockCounts(context.Background()).Status(status).Limit(limit).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.ListInventoryStockCounts``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListInventoryStockCounts`: ListInventoryStockCountsResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.ListInventoryStockCounts`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListInventoryStockCountsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string** |  | 
+ **limit** | **float32** |  | 
+
+### Return type
+
+**ListInventoryStockCountsResponse**
 
 ### Authorization
 
@@ -5555,6 +6962,71 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ListLocations
+
+> ListLocationsResponse ListLocations(ctx).Archived(archived).Execute()
+
+List the store's inventory locations (warehouses, zones, shelves, bins).
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    archived := true // bool | true = archived locations too. (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.ListLocations(context.Background()).Archived(archived).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.ListLocations``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListLocations`: ListLocationsResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.ListLocations`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListLocationsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archived** | **bool** | true &#x3D; archived locations too. | 
+
+### Return type
+
+**ListLocationsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## ListMainStageEvents
 
 > ListMainStageEventsResponse ListMainStageEvents(ctx).Execute()
@@ -5599,6 +7071,73 @@ Other parameters are passed through a pointer to a apiListMainStageEventsRequest
 ### Return type
 
 **ListMainStageEventsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListRestockOrders
+
+> ListRestockOrdersResponse ListRestockOrders(ctx).Status(status).Limit(limit).Execute()
+
+List restock purchase orders.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    status := "status_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.ListRestockOrders(context.Background()).Status(status).Limit(limit).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.ListRestockOrders``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListRestockOrders`: ListRestockOrdersResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.ListRestockOrders`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListRestockOrdersRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string** |  | 
+ **limit** | **float32** |  | 
+
+### Return type
+
+**ListRestockOrdersResponse**
 
 ### Authorization
 
@@ -6755,6 +8294,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## SearchInventoryUnits
+
+> SearchInventoryUnitsResponse SearchInventoryUnits(ctx).Q(q).Status(status).LocationId(locationId).ItemId(itemId).Limit(limit).Offset(offset).Execute()
+
+Search the identified units of your store (serials, IMEIs) across every item.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    q := "q_example" // string |  (optional)
+    status := "status_example" // string |  (optional)
+    locationId := "locationId_example" // string |  (optional)
+    itemId := "itemId_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+    offset := float32(8.14) // float32 |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.SearchInventoryUnits(context.Background()).Q(q).Status(status).LocationId(locationId).ItemId(itemId).Limit(limit).Offset(offset).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.SearchInventoryUnits``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `SearchInventoryUnits`: SearchInventoryUnitsResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.SearchInventoryUnits`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiSearchInventoryUnitsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string** |  | 
+ **status** | **string** |  | 
+ **locationId** | **string** |  | 
+ **itemId** | **string** |  | 
+ **limit** | **float32** |  | 
+ **offset** | **float32** |  | 
+
+### Return type
+
+**SearchInventoryUnitsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## UpdateInventory
 
 > CreateInventoryResponse UpdateInventory(ctx, id).UpdateInventoryRequest(updateInventoryRequest).Execute()
@@ -6943,6 +8557,279 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateInventoryKit
+
+> UpdateInventoryKitResponse UpdateInventoryKit(ctx, id).UpdateInventoryKitRequest(updateInventoryKitRequest).Execute()
+
+Set an inventory kit's contents.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+    updateInventoryKitRequest := *openapiclient.NewUpdateInventoryKitRequest([]openapiclient.UpdateInventoryKitRequestComponents{*openapiclient.NewUpdateInventoryKitRequestComponents("ComponentItemId_example", float32(123))}) // UpdateInventoryKitRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.UpdateInventoryKit(context.Background(), id).UpdateInventoryKitRequest(updateInventoryKitRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.UpdateInventoryKit``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateInventoryKit`: UpdateInventoryKitResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.UpdateInventoryKit`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateInventoryKitRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateInventoryKitRequest** | **UpdateInventoryKitRequest** |  | 
+
+### Return type
+
+**UpdateInventoryKitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateInventoryLabelPrintSetting
+
+> GetInventoryLabelPrintSettingResponse UpdateInventoryLabelPrintSetting(ctx).Execute()
+
+Set the store's default label template and fields.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.UpdateInventoryLabelPrintSetting(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.UpdateInventoryLabelPrintSetting``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateInventoryLabelPrintSetting`: GetInventoryLabelPrintSettingResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.UpdateInventoryLabelPrintSetting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateInventoryLabelPrintSettingRequest struct via the builder pattern
+
+
+### Return type
+
+**GetInventoryLabelPrintSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateLocation
+
+> LocationResponse UpdateLocation(ctx, id).UpdateLocationRequest(updateLocationRequest).Execute()
+
+Change an inventory location.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateLocationRequest := *openapiclient.NewUpdateLocationRequest() // UpdateLocationRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.UpdateLocation(context.Background(), id).UpdateLocationRequest(updateLocationRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.UpdateLocation``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateLocation`: LocationResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.UpdateLocation`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateLocationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateLocationRequest** | **UpdateLocationRequest** |  | 
+
+### Return type
+
+**LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateRestockOrder
+
+> CreateRestockOrderResponse UpdateRestockOrder(ctx, id).UpdateRestockOrderRequest(updateRestockOrderRequest).Execute()
+
+Update a restock purchase order, send it or close it.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+    updateRestockOrderRequest := *openapiclient.NewUpdateRestockOrderRequest() // UpdateRestockOrderRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.InventoryApi.UpdateRestockOrder(context.Background(), id).UpdateRestockOrderRequest(updateRestockOrderRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `InventoryApi.UpdateRestockOrder``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateRestockOrder`: CreateRestockOrderResponse
+    fmt.Fprintf(os.Stdout, "Response from `InventoryApi.UpdateRestockOrder`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateRestockOrderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateRestockOrderRequest** | **UpdateRestockOrderRequest** |  | 
+
+### Return type
+
+**CreateRestockOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

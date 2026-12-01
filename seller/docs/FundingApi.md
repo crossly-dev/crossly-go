@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**CreateFundingPoolUnstakeCancel**](FundingApi.md#CreateFundingPoolUnstakeCancel) | **Post** /v1/funding/pool/unstake/{id}/cancel | Cancel a queued unstake that has not been paid yet.
 [**CreateFundingPoolWaitlist**](FundingApi.md#CreateFundingPoolWaitlist) | **Post** /v1/funding/pool/waitlist | Join the staker waitlist: told the moment staking into the funding pool opens.
 [**CreateFundingRepay**](FundingApi.md#CreateFundingRepay) | **Post** /v1/funding/repay | Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
+[**CreateFundingWaitlist**](FundingApi.md#CreateFundingWaitlist) | **Post** /v1/funding/waitlist | Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
 [**DeleteFundingMember**](FundingApi.md#DeleteFundingMember) | **Delete** /v1/funding/members/{memberUserId} | Remove a team member’s funding limit: they can no longer draw.
 [**GetFundingControl**](FundingApi.md#GetFundingControl) | **Get** /v1/funding/controls | Your funding spend controls: approved uses, supplier allow/block lists, the approval threshold, the two-person rule and each team member’s funding limit.
 [**GetFundingDraw**](FundingApi.md#GetFundingDraw) | **Get** /v1/funding/draws/{id} | One draw: amount, use, supplier, stage and its timeline (requested → approved → disbursed → spent → repaid).
@@ -982,6 +983,69 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateFundingRepayResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateFundingWaitlist
+
+> CreateFundingWaitlistResponse CreateFundingWaitlist(ctx).CreateFundingWaitlistRequest(createFundingWaitlistRequest).Execute()
+
+Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createFundingWaitlistRequest := *openapiclient.NewCreateFundingWaitlistRequest() // CreateFundingWaitlistRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.FundingApi.CreateFundingWaitlist(context.Background()).CreateFundingWaitlistRequest(createFundingWaitlistRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `FundingApi.CreateFundingWaitlist``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateFundingWaitlist`: CreateFundingWaitlistResponse
+    fmt.Fprintf(os.Stdout, "Response from `FundingApi.CreateFundingWaitlist`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateFundingWaitlistRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingWaitlistRequest** | **CreateFundingWaitlistRequest** |  | 
+
+### Return type
+
+**CreateFundingWaitlistResponse**
 
 ### Authorization
 

@@ -5,6 +5,7 @@ All URIs are relative to *https://crossly.net/api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateImport**](ImportsApi.md#CreateImport) | **Post** /v1/imports | Start a bulk-import job for an existing platform connection.
+[**CreateImportCompetitor**](ImportsApi.md#CreateImportCompetitor) | **Post** /v1/imports/competitor | Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
 [**GetImport**](ImportsApi.md#GetImport) | **Get** /v1/imports/{id} | Get one import job.
 [**GetImportSite**](ImportsApi.md#GetImportSite) | **Get** /v1/imports/sites | Which sites (eBay marketplaces) an account&#39;s listings are on, with counts — to choose what an import brings in.
 [**ListImports**](ImportsApi.md#ListImports) | **Get** /v1/imports | List bulk-import jobs.
@@ -60,6 +61,69 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateImportResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateImportCompetitor
+
+> CreateImportCompetitorResponse CreateImportCompetitor(ctx).CreateImportCompetitorRequest(createImportCompetitorRequest).Execute()
+
+Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createImportCompetitorRequest := *openapiclient.NewCreateImportCompetitorRequest("Csv_example") // CreateImportCompetitorRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.ImportsApi.CreateImportCompetitor(context.Background()).CreateImportCompetitorRequest(createImportCompetitorRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `ImportsApi.CreateImportCompetitor``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateImportCompetitor`: CreateImportCompetitorResponse
+    fmt.Fprintf(os.Stdout, "Response from `ImportsApi.CreateImportCompetitor`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateImportCompetitorRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createImportCompetitorRequest** | **CreateImportCompetitorRequest** |  | 
+
+### Return type
+
+**CreateImportCompetitorResponse**
 
 ### Authorization
 

@@ -674,7 +674,7 @@ Other parameters are passed through a pointer to a apiListEmailProvidersRequest 
 
 ## ListLookbookCampaignRecipients
 
-> ListLookbookCampaignRecipientsResponse ListLookbookCampaignRecipients(ctx, id).Status(status).Page(page).Limit(limit).Execute()
+> ListLookbookCampaignRecipientsResponse ListLookbookCampaignRecipients(ctx, id).Page(page).Limit(limit).Status(status).Execute()
 
 Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
 
@@ -692,13 +692,13 @@ import (
 
 func main() {
     id := "id_example" // string | 
-    status := "status_example" // string |  (optional)
     page := float32(8.14) // float32 |  (optional)
     limit := float32(8.14) // float32 |  (optional)
+    status := "status_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.LookbooksApi.ListLookbookCampaignRecipients(context.Background(), id).Status(status).Page(page).Limit(limit).Execute()
+    resp, r, err := apiClient.LookbooksApi.ListLookbookCampaignRecipients(context.Background(), id).Page(page).Limit(limit).Status(status).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `LookbooksApi.ListLookbookCampaignRecipients``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -724,9 +724,9 @@ Other parameters are passed through a pointer to a apiListLookbookCampaignRecipi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **status** | **string** |  | 
  **page** | **float32** |  | 
  **limit** | **float32** |  | 
+ **status** | **string** |  | 
 
 ### Return type
 

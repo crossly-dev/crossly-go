@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -16,321 +16,12 @@ import (
 	"time"
 )
 
-// GetWorldAvatarBasicResponseDataGarments struct for GetWorldAvatarBasicResponseDataGarments
-type GetWorldAvatarBasicResponseDataGarments struct {
-	Key string `json:"key"`
-	Label string `json:"label"`
-	// The kit mesh it is drawn with -- the same rigged garment a listing of one wears.
-	Model string `json:"model"`
-	Slot string `json:"slot"`
-	// The colourways it comes in, first is its default.
-	Colours []string `json:"colours"`
-}
-
-// NewGetWorldAvatarBasicResponseDataGarments instantiates a new GetWorldAvatarBasicResponseDataGarments object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWorldAvatarBasicResponseDataGarments(key string, label string, model string, slot string, colours []string) *GetWorldAvatarBasicResponseDataGarments {
-	this := GetWorldAvatarBasicResponseDataGarments{}
-	this.Key = key
-	this.Label = label
-	this.Model = model
-	this.Slot = slot
-	this.Colours = colours
-	return &this
-}
-
-// NewGetWorldAvatarBasicResponseDataGarmentsWithDefaults instantiates a new GetWorldAvatarBasicResponseDataGarments object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWorldAvatarBasicResponseDataGarmentsWithDefaults() *GetWorldAvatarBasicResponseDataGarments {
-	this := GetWorldAvatarBasicResponseDataGarments{}
-	return &this
-}
-
-// GetKey returns the Key field value
-func (o *GetWorldAvatarBasicResponseDataGarments) GetKey() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Key
-}
-
-// GetKeyOk returns a tuple with the Key field value
-// and a boolean to check if the value has been set.
-func (o *GetWorldAvatarBasicResponseDataGarments) GetKeyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Key, true
-}
-
-// SetKey sets field value
-func (o *GetWorldAvatarBasicResponseDataGarments) SetKey(v string) {
-	o.Key = v
-}
-
-// GetLabel returns the Label field value
-func (o *GetWorldAvatarBasicResponseDataGarments) GetLabel() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Label
-}
-
-// GetLabelOk returns a tuple with the Label field value
-// and a boolean to check if the value has been set.
-func (o *GetWorldAvatarBasicResponseDataGarments) GetLabelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Label, true
-}
-
-// SetLabel sets field value
-func (o *GetWorldAvatarBasicResponseDataGarments) SetLabel(v string) {
-	o.Label = v
-}
-
-// GetModel returns the Model field value
-func (o *GetWorldAvatarBasicResponseDataGarments) GetModel() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Model
-}
-
-// GetModelOk returns a tuple with the Model field value
-// and a boolean to check if the value has been set.
-func (o *GetWorldAvatarBasicResponseDataGarments) GetModelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Model, true
-}
-
-// SetModel sets field value
-func (o *GetWorldAvatarBasicResponseDataGarments) SetModel(v string) {
-	o.Model = v
-}
-
-// GetSlot returns the Slot field value
-func (o *GetWorldAvatarBasicResponseDataGarments) GetSlot() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Slot
-}
-
-// GetSlotOk returns a tuple with the Slot field value
-// and a boolean to check if the value has been set.
-func (o *GetWorldAvatarBasicResponseDataGarments) GetSlotOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Slot, true
-}
-
-// SetSlot sets field value
-func (o *GetWorldAvatarBasicResponseDataGarments) SetSlot(v string) {
-	o.Slot = v
-}
-
-// GetColours returns the Colours field value
-func (o *GetWorldAvatarBasicResponseDataGarments) GetColours() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Colours
-}
-
-// GetColoursOk returns a tuple with the Colours field value
-// and a boolean to check if the value has been set.
-func (o *GetWorldAvatarBasicResponseDataGarments) GetColoursOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Colours, true
-}
-
-// SetColours sets field value
-func (o *GetWorldAvatarBasicResponseDataGarments) SetColours(v []string) {
-	o.Colours = v
-}
-
-func (o GetWorldAvatarBasicResponseDataGarments) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["key"] = o.Key
-	}
-	if true {
-		toSerialize["label"] = o.Label
-	}
-	if true {
-		toSerialize["model"] = o.Model
-	}
-	if true {
-		toSerialize["slot"] = o.Slot
-	}
-	if true {
-		toSerialize["colours"] = o.Colours
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWorldAvatarBasicResponseDataGarments struct {
-	value *GetWorldAvatarBasicResponseDataGarments
-	isSet bool
-}
-
-func (v NullableGetWorldAvatarBasicResponseDataGarments) Get() *GetWorldAvatarBasicResponseDataGarments {
-	return v.value
-}
-
-func (v *NullableGetWorldAvatarBasicResponseDataGarments) Set(val *GetWorldAvatarBasicResponseDataGarments) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWorldAvatarBasicResponseDataGarments) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWorldAvatarBasicResponseDataGarments) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWorldAvatarBasicResponseDataGarments(val *GetWorldAvatarBasicResponseDataGarments) *NullableGetWorldAvatarBasicResponseDataGarments {
-	return &NullableGetWorldAvatarBasicResponseDataGarments{value: val, isSet: true}
-}
-
-func (v NullableGetWorldAvatarBasicResponseDataGarments) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWorldAvatarBasicResponseDataGarments) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWorldAvatarBasicResponseDataOptionalItem the model 'GetWorldAvatarBasicResponseDataOptionalItem'
-type GetWorldAvatarBasicResponseDataOptionalItem string
-
-// List of GetWorldAvatarBasicResponseDataOptionalItem
-const (
-	GETWORLDAVATARBASICRESPONSEDATAOPTIONALITEM_TOP GetWorldAvatarBasicResponseDataOptionalItem = "top"
-	GETWORLDAVATARBASICRESPONSEDATAOPTIONALITEM_SHOES GetWorldAvatarBasicResponseDataOptionalItem = "shoes"
-	GETWORLDAVATARBASICRESPONSEDATAOPTIONALITEM_OUTER GetWorldAvatarBasicResponseDataOptionalItem = "outer"
-	GETWORLDAVATARBASICRESPONSEDATAOPTIONALITEM_BOTTOM GetWorldAvatarBasicResponseDataOptionalItem = "bottom"
-	GETWORLDAVATARBASICRESPONSEDATAOPTIONALITEM_HAT GetWorldAvatarBasicResponseDataOptionalItem = "hat"
-)
-
-// All allowed values of GetWorldAvatarBasicResponseDataOptionalItem enum
-var AllowedGetWorldAvatarBasicResponseDataOptionalItemEnumValues = []GetWorldAvatarBasicResponseDataOptionalItem{
-	"top",
-	"shoes",
-	"outer",
-	"bottom",
-	"hat",
-}
-
-func (v *GetWorldAvatarBasicResponseDataOptionalItem) UnmarshalJSON(src []byte) error {
-	var value string
-	err := json.Unmarshal(src, &value)
-	if err != nil {
-		return err
-	}
-	enumTypeValue := GetWorldAvatarBasicResponseDataOptionalItem(value)
-	for _, existing := range AllowedGetWorldAvatarBasicResponseDataOptionalItemEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid GetWorldAvatarBasicResponseDataOptionalItem", value)
-}
-
-// NewGetWorldAvatarBasicResponseDataOptionalItemFromValue returns a pointer to a valid GetWorldAvatarBasicResponseDataOptionalItem
-// for the value passed as argument, or an error if the value passed is not allowed by the enum
-func NewGetWorldAvatarBasicResponseDataOptionalItemFromValue(v string) (*GetWorldAvatarBasicResponseDataOptionalItem, error) {
-	ev := GetWorldAvatarBasicResponseDataOptionalItem(v)
-	if ev.IsValid() {
-		return &ev, nil
-	} else {
-		return nil, fmt.Errorf("invalid value '%v' for GetWorldAvatarBasicResponseDataOptionalItem: valid values are %v", v, AllowedGetWorldAvatarBasicResponseDataOptionalItemEnumValues)
-	}
-}
-
-// IsValid return true if the value is valid for the enum, false otherwise
-func (v GetWorldAvatarBasicResponseDataOptionalItem) IsValid() bool {
-	for _, existing := range AllowedGetWorldAvatarBasicResponseDataOptionalItemEnumValues {
-		if existing == v {
-			return true
-		}
-	}
-	return false
-}
-
-// Ptr returns reference to GetWorldAvatarBasicResponseDataOptionalItem value
-func (v GetWorldAvatarBasicResponseDataOptionalItem) Ptr() *GetWorldAvatarBasicResponseDataOptionalItem {
-	return &v
-}
-
-type NullableGetWorldAvatarBasicResponseDataOptionalItem struct {
-	value *GetWorldAvatarBasicResponseDataOptionalItem
-	isSet bool
-}
-
-func (v NullableGetWorldAvatarBasicResponseDataOptionalItem) Get() *GetWorldAvatarBasicResponseDataOptionalItem {
-	return v.value
-}
-
-func (v *NullableGetWorldAvatarBasicResponseDataOptionalItem) Set(val *GetWorldAvatarBasicResponseDataOptionalItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWorldAvatarBasicResponseDataOptionalItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWorldAvatarBasicResponseDataOptionalItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWorldAvatarBasicResponseDataOptionalItem(val *GetWorldAvatarBasicResponseDataOptionalItem) *NullableGetWorldAvatarBasicResponseDataOptionalItem {
-	return &NullableGetWorldAvatarBasicResponseDataOptionalItem{value: val, isSet: true}
-}
-
-func (v NullableGetWorldAvatarBasicResponseDataOptionalItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWorldAvatarBasicResponseDataOptionalItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
 // GetWorldAvatarBasicResponseDataWornSlot struct for GetWorldAvatarBasicResponseDataWornSlot
 type GetWorldAvatarBasicResponseDataWornSlot struct {
 	Top string `json:"top"`
+	Bottom string `json:"bottom"`
 	Shoes string `json:"shoes"`
 	Outer string `json:"outer"`
-	Bottom string `json:"bottom"`
 	Hat string `json:"hat"`
 }
 
@@ -338,12 +29,12 @@ type GetWorldAvatarBasicResponseDataWornSlot struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetWorldAvatarBasicResponseDataWornSlot(top string, shoes string, outer string, bottom string, hat string) *GetWorldAvatarBasicResponseDataWornSlot {
+func NewGetWorldAvatarBasicResponseDataWornSlot(top string, bottom string, shoes string, outer string, hat string) *GetWorldAvatarBasicResponseDataWornSlot {
 	this := GetWorldAvatarBasicResponseDataWornSlot{}
 	this.Top = top
+	this.Bottom = bottom
 	this.Shoes = shoes
 	this.Outer = outer
-	this.Bottom = bottom
 	this.Hat = hat
 	return &this
 }
@@ -378,6 +69,30 @@ func (o *GetWorldAvatarBasicResponseDataWornSlot) GetTopOk() (*string, bool) {
 // SetTop sets field value
 func (o *GetWorldAvatarBasicResponseDataWornSlot) SetTop(v string) {
 	o.Top = v
+}
+
+// GetBottom returns the Bottom field value
+func (o *GetWorldAvatarBasicResponseDataWornSlot) GetBottom() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Bottom
+}
+
+// GetBottomOk returns a tuple with the Bottom field value
+// and a boolean to check if the value has been set.
+func (o *GetWorldAvatarBasicResponseDataWornSlot) GetBottomOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Bottom, true
+}
+
+// SetBottom sets field value
+func (o *GetWorldAvatarBasicResponseDataWornSlot) SetBottom(v string) {
+	o.Bottom = v
 }
 
 // GetShoes returns the Shoes field value
@@ -428,30 +143,6 @@ func (o *GetWorldAvatarBasicResponseDataWornSlot) SetOuter(v string) {
 	o.Outer = v
 }
 
-// GetBottom returns the Bottom field value
-func (o *GetWorldAvatarBasicResponseDataWornSlot) GetBottom() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Bottom
-}
-
-// GetBottomOk returns a tuple with the Bottom field value
-// and a boolean to check if the value has been set.
-func (o *GetWorldAvatarBasicResponseDataWornSlot) GetBottomOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Bottom, true
-}
-
-// SetBottom sets field value
-func (o *GetWorldAvatarBasicResponseDataWornSlot) SetBottom(v string) {
-	o.Bottom = v
-}
-
 // GetHat returns the Hat field value
 func (o *GetWorldAvatarBasicResponseDataWornSlot) GetHat() string {
 	if o == nil {
@@ -482,13 +173,13 @@ func (o GetWorldAvatarBasicResponseDataWornSlot) MarshalJSON() ([]byte, error) {
 		toSerialize["top"] = o.Top
 	}
 	if true {
+		toSerialize["bottom"] = o.Bottom
+	}
+	if true {
 		toSerialize["shoes"] = o.Shoes
 	}
 	if true {
 		toSerialize["outer"] = o.Outer
-	}
-	if true {
-		toSerialize["bottom"] = o.Bottom
 	}
 	if true {
 		toSerialize["hat"] = o.Hat
@@ -12721,6 +12412,559 @@ func (v NullableGetWorldConventionManageResponseConvention) MarshalJSON() ([]byt
 }
 
 func (v *NullableGetWorldConventionManageResponseConvention) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetWorldConventionManageResponseSellers struct for GetWorldConventionManageResponseSellers
+type GetWorldConventionManageResponseSellers struct {
+	ExhibitorId string `json:"exhibitorId"`
+	UserId string `json:"userId"`
+	Name string `json:"name"`
+	Status string `json:"status"`
+	TierId NullableString `json:"tierId,omitempty"`
+	BoothKey NullableString `json:"boothKey,omitempty"`
+	FeeCents float32 `json:"feeCents"`
+	PaidCents float32 `json:"paidCents"`
+	Paid bool `json:"paid"`
+	PaymentRail NullableString `json:"paymentRail,omitempty"`
+	CheckedInAt NullableString `json:"checkedInAt,omitempty"`
+	ListingIds []string `json:"listingIds"`
+	Note NullableString `json:"note,omitempty"`
+	AppliedAt string `json:"appliedAt"`
+}
+
+// NewGetWorldConventionManageResponseSellers instantiates a new GetWorldConventionManageResponseSellers object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetWorldConventionManageResponseSellers(exhibitorId string, userId string, name string, status string, feeCents float32, paidCents float32, paid bool, listingIds []string, appliedAt string) *GetWorldConventionManageResponseSellers {
+	this := GetWorldConventionManageResponseSellers{}
+	this.ExhibitorId = exhibitorId
+	this.UserId = userId
+	this.Name = name
+	this.Status = status
+	this.FeeCents = feeCents
+	this.PaidCents = paidCents
+	this.Paid = paid
+	this.ListingIds = listingIds
+	this.AppliedAt = appliedAt
+	return &this
+}
+
+// NewGetWorldConventionManageResponseSellersWithDefaults instantiates a new GetWorldConventionManageResponseSellers object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetWorldConventionManageResponseSellersWithDefaults() *GetWorldConventionManageResponseSellers {
+	this := GetWorldConventionManageResponseSellers{}
+	return &this
+}
+
+// GetExhibitorId returns the ExhibitorId field value
+func (o *GetWorldConventionManageResponseSellers) GetExhibitorId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ExhibitorId
+}
+
+// GetExhibitorIdOk returns a tuple with the ExhibitorId field value
+// and a boolean to check if the value has been set.
+func (o *GetWorldConventionManageResponseSellers) GetExhibitorIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ExhibitorId, true
+}
+
+// SetExhibitorId sets field value
+func (o *GetWorldConventionManageResponseSellers) SetExhibitorId(v string) {
+	o.ExhibitorId = v
+}
+
+// GetUserId returns the UserId field value
+func (o *GetWorldConventionManageResponseSellers) GetUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UserId
+}
+
+// GetUserIdOk returns a tuple with the UserId field value
+// and a boolean to check if the value has been set.
+func (o *GetWorldConventionManageResponseSellers) GetUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UserId, true
+}
+
+// SetUserId sets field value
+func (o *GetWorldConventionManageResponseSellers) SetUserId(v string) {
+	o.UserId = v
+}
+
+// GetName returns the Name field value
+func (o *GetWorldConventionManageResponseSellers) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *GetWorldConventionManageResponseSellers) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *GetWorldConventionManageResponseSellers) SetName(v string) {
+	o.Name = v
+}
+
+// GetStatus returns the Status field value
+func (o *GetWorldConventionManageResponseSellers) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *GetWorldConventionManageResponseSellers) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *GetWorldConventionManageResponseSellers) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetTierId returns the TierId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWorldConventionManageResponseSellers) GetTierId() string {
+	if o == nil || o.TierId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.TierId.Get()
+}
+
+// GetTierIdOk returns a tuple with the TierId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWorldConventionManageResponseSellers) GetTierIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TierId.Get(), o.TierId.IsSet()
+}
+
+// HasTierId returns a boolean if a field has been set.
+func (o *GetWorldConventionManageResponseSellers) HasTierId() bool {
+	if o != nil && o.TierId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTierId gets a reference to the given NullableString and assigns it to the TierId field.
+func (o *GetWorldConventionManageResponseSellers) SetTierId(v string) {
+	o.TierId.Set(&v)
+}
+// SetTierIdNil sets the value for TierId to be an explicit nil
+func (o *GetWorldConventionManageResponseSellers) SetTierIdNil() {
+	o.TierId.Set(nil)
+}
+
+// UnsetTierId ensures that no value is present for TierId, not even an explicit nil
+func (o *GetWorldConventionManageResponseSellers) UnsetTierId() {
+	o.TierId.Unset()
+}
+
+// GetBoothKey returns the BoothKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWorldConventionManageResponseSellers) GetBoothKey() string {
+	if o == nil || o.BoothKey.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BoothKey.Get()
+}
+
+// GetBoothKeyOk returns a tuple with the BoothKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWorldConventionManageResponseSellers) GetBoothKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BoothKey.Get(), o.BoothKey.IsSet()
+}
+
+// HasBoothKey returns a boolean if a field has been set.
+func (o *GetWorldConventionManageResponseSellers) HasBoothKey() bool {
+	if o != nil && o.BoothKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBoothKey gets a reference to the given NullableString and assigns it to the BoothKey field.
+func (o *GetWorldConventionManageResponseSellers) SetBoothKey(v string) {
+	o.BoothKey.Set(&v)
+}
+// SetBoothKeyNil sets the value for BoothKey to be an explicit nil
+func (o *GetWorldConventionManageResponseSellers) SetBoothKeyNil() {
+	o.BoothKey.Set(nil)
+}
+
+// UnsetBoothKey ensures that no value is present for BoothKey, not even an explicit nil
+func (o *GetWorldConventionManageResponseSellers) UnsetBoothKey() {
+	o.BoothKey.Unset()
+}
+
+// GetFeeCents returns the FeeCents field value
+func (o *GetWorldConventionManageResponseSellers) GetFeeCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.FeeCents
+}
+
+// GetFeeCentsOk returns a tuple with the FeeCents field value
+// and a boolean to check if the value has been set.
+func (o *GetWorldConventionManageResponseSellers) GetFeeCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FeeCents, true
+}
+
+// SetFeeCents sets field value
+func (o *GetWorldConventionManageResponseSellers) SetFeeCents(v float32) {
+	o.FeeCents = v
+}
+
+// GetPaidCents returns the PaidCents field value
+func (o *GetWorldConventionManageResponseSellers) GetPaidCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PaidCents
+}
+
+// GetPaidCentsOk returns a tuple with the PaidCents field value
+// and a boolean to check if the value has been set.
+func (o *GetWorldConventionManageResponseSellers) GetPaidCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PaidCents, true
+}
+
+// SetPaidCents sets field value
+func (o *GetWorldConventionManageResponseSellers) SetPaidCents(v float32) {
+	o.PaidCents = v
+}
+
+// GetPaid returns the Paid field value
+func (o *GetWorldConventionManageResponseSellers) GetPaid() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Paid
+}
+
+// GetPaidOk returns a tuple with the Paid field value
+// and a boolean to check if the value has been set.
+func (o *GetWorldConventionManageResponseSellers) GetPaidOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Paid, true
+}
+
+// SetPaid sets field value
+func (o *GetWorldConventionManageResponseSellers) SetPaid(v bool) {
+	o.Paid = v
+}
+
+// GetPaymentRail returns the PaymentRail field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWorldConventionManageResponseSellers) GetPaymentRail() string {
+	if o == nil || o.PaymentRail.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PaymentRail.Get()
+}
+
+// GetPaymentRailOk returns a tuple with the PaymentRail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWorldConventionManageResponseSellers) GetPaymentRailOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PaymentRail.Get(), o.PaymentRail.IsSet()
+}
+
+// HasPaymentRail returns a boolean if a field has been set.
+func (o *GetWorldConventionManageResponseSellers) HasPaymentRail() bool {
+	if o != nil && o.PaymentRail.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPaymentRail gets a reference to the given NullableString and assigns it to the PaymentRail field.
+func (o *GetWorldConventionManageResponseSellers) SetPaymentRail(v string) {
+	o.PaymentRail.Set(&v)
+}
+// SetPaymentRailNil sets the value for PaymentRail to be an explicit nil
+func (o *GetWorldConventionManageResponseSellers) SetPaymentRailNil() {
+	o.PaymentRail.Set(nil)
+}
+
+// UnsetPaymentRail ensures that no value is present for PaymentRail, not even an explicit nil
+func (o *GetWorldConventionManageResponseSellers) UnsetPaymentRail() {
+	o.PaymentRail.Unset()
+}
+
+// GetCheckedInAt returns the CheckedInAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWorldConventionManageResponseSellers) GetCheckedInAt() string {
+	if o == nil || o.CheckedInAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CheckedInAt.Get()
+}
+
+// GetCheckedInAtOk returns a tuple with the CheckedInAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWorldConventionManageResponseSellers) GetCheckedInAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CheckedInAt.Get(), o.CheckedInAt.IsSet()
+}
+
+// HasCheckedInAt returns a boolean if a field has been set.
+func (o *GetWorldConventionManageResponseSellers) HasCheckedInAt() bool {
+	if o != nil && o.CheckedInAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCheckedInAt gets a reference to the given NullableString and assigns it to the CheckedInAt field.
+func (o *GetWorldConventionManageResponseSellers) SetCheckedInAt(v string) {
+	o.CheckedInAt.Set(&v)
+}
+// SetCheckedInAtNil sets the value for CheckedInAt to be an explicit nil
+func (o *GetWorldConventionManageResponseSellers) SetCheckedInAtNil() {
+	o.CheckedInAt.Set(nil)
+}
+
+// UnsetCheckedInAt ensures that no value is present for CheckedInAt, not even an explicit nil
+func (o *GetWorldConventionManageResponseSellers) UnsetCheckedInAt() {
+	o.CheckedInAt.Unset()
+}
+
+// GetListingIds returns the ListingIds field value
+func (o *GetWorldConventionManageResponseSellers) GetListingIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.ListingIds
+}
+
+// GetListingIdsOk returns a tuple with the ListingIds field value
+// and a boolean to check if the value has been set.
+func (o *GetWorldConventionManageResponseSellers) GetListingIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ListingIds, true
+}
+
+// SetListingIds sets field value
+func (o *GetWorldConventionManageResponseSellers) SetListingIds(v []string) {
+	o.ListingIds = v
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWorldConventionManageResponseSellers) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWorldConventionManageResponseSellers) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *GetWorldConventionManageResponseSellers) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *GetWorldConventionManageResponseSellers) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *GetWorldConventionManageResponseSellers) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *GetWorldConventionManageResponseSellers) UnsetNote() {
+	o.Note.Unset()
+}
+
+// GetAppliedAt returns the AppliedAt field value
+func (o *GetWorldConventionManageResponseSellers) GetAppliedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AppliedAt
+}
+
+// GetAppliedAtOk returns a tuple with the AppliedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetWorldConventionManageResponseSellers) GetAppliedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AppliedAt, true
+}
+
+// SetAppliedAt sets field value
+func (o *GetWorldConventionManageResponseSellers) SetAppliedAt(v string) {
+	o.AppliedAt = v
+}
+
+func (o GetWorldConventionManageResponseSellers) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["exhibitorId"] = o.ExhibitorId
+	}
+	if true {
+		toSerialize["userId"] = o.UserId
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if o.TierId.IsSet() {
+		toSerialize["tierId"] = o.TierId.Get()
+	}
+	if o.BoothKey.IsSet() {
+		toSerialize["boothKey"] = o.BoothKey.Get()
+	}
+	if true {
+		toSerialize["feeCents"] = o.FeeCents
+	}
+	if true {
+		toSerialize["paidCents"] = o.PaidCents
+	}
+	if true {
+		toSerialize["paid"] = o.Paid
+	}
+	if o.PaymentRail.IsSet() {
+		toSerialize["paymentRail"] = o.PaymentRail.Get()
+	}
+	if o.CheckedInAt.IsSet() {
+		toSerialize["checkedInAt"] = o.CheckedInAt.Get()
+	}
+	if true {
+		toSerialize["listingIds"] = o.ListingIds
+	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	if true {
+		toSerialize["appliedAt"] = o.AppliedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetWorldConventionManageResponseSellers struct {
+	value *GetWorldConventionManageResponseSellers
+	isSet bool
+}
+
+func (v NullableGetWorldConventionManageResponseSellers) Get() *GetWorldConventionManageResponseSellers {
+	return v.value
+}
+
+func (v *NullableGetWorldConventionManageResponseSellers) Set(val *GetWorldConventionManageResponseSellers) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetWorldConventionManageResponseSellers) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetWorldConventionManageResponseSellers) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetWorldConventionManageResponseSellers(val *GetWorldConventionManageResponseSellers) *NullableGetWorldConventionManageResponseSellers {
+	return &NullableGetWorldConventionManageResponseSellers{value: val, isSet: true}
+}
+
+func (v NullableGetWorldConventionManageResponseSellers) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetWorldConventionManageResponseSellers) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -23,6 +23,7 @@ Method | HTTP request | Description
 [**DeleteAiKey**](AIApi.md#DeleteAiKey) | **Delete** /v1/ai/key | Remove the store&#39;s BYO-key for a provider.
 [**DeleteAiKeyById**](AIApi.md#DeleteAiKeyById) | **Delete** /v1/ai/keys/{id} | Disconnect an AI provider key.
 [**GetAiKey**](AIApi.md#GetAiKey) | **Get** /v1/ai/keys | The store&#39;s AI provider keys with their scopes and priority (never the key).
+[**GetAiKeyResolution**](AIApi.md#GetAiKeyResolution) | **Get** /v1/ai/keys/resolution | Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
 [**GetAiProvider**](AIApi.md#GetAiProvider) | **Get** /v1/ai/providers | Static catalog of supported AI providers.
 [**GetAiRouting**](AIApi.md#GetAiRouting) | **Get** /v1/ai/routing | Which AI provider serves each feature of the store, in order, and whether it is on.
 [**GetAiStatus**](AIApi.md#GetAiStatus) | **Get** /v1/ai/status | BYO-key state for the calling user.
@@ -1219,6 +1220,64 @@ Other parameters are passed through a pointer to a apiGetAiKeyRequest struct via
 ### Return type
 
 **GetAiKeyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetAiKeyResolution
+
+> GetAiKeyResolutionResponse GetAiKeyResolution(ctx).Execute()
+
+Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AIApi.GetAiKeyResolution(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AIApi.GetAiKeyResolution``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetAiKeyResolution`: GetAiKeyResolutionResponse
+    fmt.Fprintf(os.Stdout, "Response from `AIApi.GetAiKeyResolution`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetAiKeyResolutionRequest struct via the builder pattern
+
+
+### Return type
+
+**GetAiKeyResolutionResponse**
 
 ### Authorization
 

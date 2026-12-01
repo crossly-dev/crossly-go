@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -30,8 +30,13 @@ type DeveloperAppsApiService service
 type ApiCreateDeveloperAppRequest struct {
 	ctx context.Context
 	ApiService *DeveloperAppsApiService
+	createDeveloperAppRequest *CreateDeveloperAppRequest
 }
 
+func (r ApiCreateDeveloperAppRequest) CreateDeveloperAppRequest(createDeveloperAppRequest CreateDeveloperAppRequest) ApiCreateDeveloperAppRequest {
+	r.createDeveloperAppRequest = &createDeveloperAppRequest
+	return r
+}
 
 func (r ApiCreateDeveloperAppRequest) Execute() (*CreateDeveloperAppResponse, *http.Response, error) {
 	return r.ApiService.CreateDeveloperAppExecute(r)
@@ -70,9 +75,12 @@ func (a *DeveloperAppsApiService) CreateDeveloperAppExecute(r ApiCreateDeveloper
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createDeveloperAppRequest == nil {
+		return localVarReturnValue, nil, reportError("createDeveloperAppRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *DeveloperAppsApiService) CreateDeveloperAppExecute(r ApiCreateDeveloper
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createDeveloperAppRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3460,8 +3470,13 @@ type ApiUpdateDeveloperAppRequest struct {
 	ctx context.Context
 	ApiService *DeveloperAppsApiService
 	appId string
+	updateDeveloperAppRequest *UpdateDeveloperAppRequest
 }
 
+func (r ApiUpdateDeveloperAppRequest) UpdateDeveloperAppRequest(updateDeveloperAppRequest UpdateDeveloperAppRequest) ApiUpdateDeveloperAppRequest {
+	r.updateDeveloperAppRequest = &updateDeveloperAppRequest
+	return r
+}
 
 func (r ApiUpdateDeveloperAppRequest) Execute() (*UpdateDeveloperAppResponse, *http.Response, error) {
 	return r.ApiService.UpdateDeveloperAppExecute(r)
@@ -3503,9 +3518,12 @@ func (a *DeveloperAppsApiService) UpdateDeveloperAppExecute(r ApiUpdateDeveloper
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateDeveloperAppRequest == nil {
+		return localVarReturnValue, nil, reportError("updateDeveloperAppRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3521,6 +3539,8 @@ func (a *DeveloperAppsApiService) UpdateDeveloperAppExecute(r ApiUpdateDeveloper
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateDeveloperAppRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

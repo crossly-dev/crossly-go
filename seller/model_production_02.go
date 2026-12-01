@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -830,8 +830,8 @@ type UpdateProductionPoResponsePo struct {
 	Status string `json:"status"`
 	Notes NullableString `json:"notes,omitempty"`
 	SupplierName NullableString `json:"supplierName,omitempty"`
-	TrackingCode NullableString `json:"trackingCode,omitempty"`
 	MerchantId string `json:"merchantId"`
+	TrackingCode NullableString `json:"trackingCode,omitempty"`
 	CandidateId string `json:"candidateId"`
 	SupplierContact NullableString `json:"supplierContact,omitempty"`
 	FreightMode NullableString `json:"freightMode,omitempty"`
@@ -1053,6 +1053,30 @@ func (o *UpdateProductionPoResponsePo) UnsetSupplierName() {
 	o.SupplierName.Unset()
 }
 
+// GetMerchantId returns the MerchantId field value
+func (o *UpdateProductionPoResponsePo) GetMerchantId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MerchantId
+}
+
+// GetMerchantIdOk returns a tuple with the MerchantId field value
+// and a boolean to check if the value has been set.
+func (o *UpdateProductionPoResponsePo) GetMerchantIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MerchantId, true
+}
+
+// SetMerchantId sets field value
+func (o *UpdateProductionPoResponsePo) SetMerchantId(v string) {
+	o.MerchantId = v
+}
+
 // GetTrackingCode returns the TrackingCode field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *UpdateProductionPoResponsePo) GetTrackingCode() string {
 	if o == nil || o.TrackingCode.Get() == nil {
@@ -1093,30 +1117,6 @@ func (o *UpdateProductionPoResponsePo) SetTrackingCodeNil() {
 // UnsetTrackingCode ensures that no value is present for TrackingCode, not even an explicit nil
 func (o *UpdateProductionPoResponsePo) UnsetTrackingCode() {
 	o.TrackingCode.Unset()
-}
-
-// GetMerchantId returns the MerchantId field value
-func (o *UpdateProductionPoResponsePo) GetMerchantId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.MerchantId
-}
-
-// GetMerchantIdOk returns a tuple with the MerchantId field value
-// and a boolean to check if the value has been set.
-func (o *UpdateProductionPoResponsePo) GetMerchantIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MerchantId, true
-}
-
-// SetMerchantId sets field value
-func (o *UpdateProductionPoResponsePo) SetMerchantId(v string) {
-	o.MerchantId = v
 }
 
 // GetCandidateId returns the CandidateId field value
@@ -1733,11 +1733,11 @@ func (o UpdateProductionPoResponsePo) MarshalJSON() ([]byte, error) {
 	if o.SupplierName.IsSet() {
 		toSerialize["supplierName"] = o.SupplierName.Get()
 	}
-	if o.TrackingCode.IsSet() {
-		toSerialize["trackingCode"] = o.TrackingCode.Get()
-	}
 	if true {
 		toSerialize["merchantId"] = o.MerchantId
+	}
+	if o.TrackingCode.IsSet() {
+		toSerialize["trackingCode"] = o.TrackingCode.Get()
 	}
 	if true {
 		toSerialize["candidateId"] = o.CandidateId

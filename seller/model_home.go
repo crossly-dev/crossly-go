@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1318,7 +1318,7 @@ func (v *NullableGetHomeResponseGiftShelfItems) UnmarshalJSON(src []byte) error 
 // GetHomeResponseGuestbook struct for GetHomeResponseGuestbook
 type GetHomeResponseGuestbook struct {
 	Id string `json:"id"`
-	Author GetHomeResponseGuestbookAuthor `json:"author"`
+	Author NameObject `json:"author"`
 	Body string `json:"body"`
 	CreatedAt string `json:"createdAt"`
 	// You wrote it (so you are not offered \"report\" on your own words).
@@ -1331,7 +1331,7 @@ type GetHomeResponseGuestbook struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetHomeResponseGuestbook(id string, author GetHomeResponseGuestbookAuthor, body string, createdAt string, mine bool) *GetHomeResponseGuestbook {
+func NewGetHomeResponseGuestbook(id string, author NameObject, body string, createdAt string, mine bool) *GetHomeResponseGuestbook {
 	this := GetHomeResponseGuestbook{}
 	this.Id = id
 	this.Author = author
@@ -1374,9 +1374,9 @@ func (o *GetHomeResponseGuestbook) SetId(v string) {
 }
 
 // GetAuthor returns the Author field value
-func (o *GetHomeResponseGuestbook) GetAuthor() GetHomeResponseGuestbookAuthor {
+func (o *GetHomeResponseGuestbook) GetAuthor() NameObject {
 	if o == nil {
-		var ret GetHomeResponseGuestbookAuthor
+		var ret NameObject
 		return ret
 	}
 
@@ -1385,7 +1385,7 @@ func (o *GetHomeResponseGuestbook) GetAuthor() GetHomeResponseGuestbookAuthor {
 
 // GetAuthorOk returns a tuple with the Author field value
 // and a boolean to check if the value has been set.
-func (o *GetHomeResponseGuestbook) GetAuthorOk() (*GetHomeResponseGuestbookAuthor, bool) {
+func (o *GetHomeResponseGuestbook) GetAuthorOk() (*NameObject, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1393,7 +1393,7 @@ func (o *GetHomeResponseGuestbook) GetAuthorOk() (*GetHomeResponseGuestbookAutho
 }
 
 // SetAuthor sets field value
-func (o *GetHomeResponseGuestbook) SetAuthor(v GetHomeResponseGuestbookAuthor) {
+func (o *GetHomeResponseGuestbook) SetAuthor(v NameObject) {
 	o.Author = v
 }
 
@@ -1566,97 +1566,6 @@ func (v NullableGetHomeResponseGuestbook) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableGetHomeResponseGuestbook) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetHomeResponseGuestbookAuthor struct for GetHomeResponseGuestbookAuthor
-type GetHomeResponseGuestbookAuthor struct {
-	Name string `json:"name"`
-}
-
-// NewGetHomeResponseGuestbookAuthor instantiates a new GetHomeResponseGuestbookAuthor object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetHomeResponseGuestbookAuthor(name string) *GetHomeResponseGuestbookAuthor {
-	this := GetHomeResponseGuestbookAuthor{}
-	this.Name = name
-	return &this
-}
-
-// NewGetHomeResponseGuestbookAuthorWithDefaults instantiates a new GetHomeResponseGuestbookAuthor object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetHomeResponseGuestbookAuthorWithDefaults() *GetHomeResponseGuestbookAuthor {
-	this := GetHomeResponseGuestbookAuthor{}
-	return &this
-}
-
-// GetName returns the Name field value
-func (o *GetHomeResponseGuestbookAuthor) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *GetHomeResponseGuestbookAuthor) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *GetHomeResponseGuestbookAuthor) SetName(v string) {
-	o.Name = v
-}
-
-func (o GetHomeResponseGuestbookAuthor) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetHomeResponseGuestbookAuthor struct {
-	value *GetHomeResponseGuestbookAuthor
-	isSet bool
-}
-
-func (v NullableGetHomeResponseGuestbookAuthor) Get() *GetHomeResponseGuestbookAuthor {
-	return v.value
-}
-
-func (v *NullableGetHomeResponseGuestbookAuthor) Set(val *GetHomeResponseGuestbookAuthor) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetHomeResponseGuestbookAuthor) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetHomeResponseGuestbookAuthor) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetHomeResponseGuestbookAuthor(val *GetHomeResponseGuestbookAuthor) *NullableGetHomeResponseGuestbookAuthor {
-	return &NullableGetHomeResponseGuestbookAuthor{value: val, isSet: true}
-}
-
-func (v NullableGetHomeResponseGuestbookAuthor) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetHomeResponseGuestbookAuthor) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

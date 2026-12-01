@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -865,11 +865,11 @@ type ApiUpdateWorldExperienceGalleryOrderRequest struct {
 	ctx context.Context
 	ApiService *WorldsGalleryApiService
 	experienceId string
-	createListingByIdRequest *CreateListingByIdRequest
+	createSaleBulkDeleteRequest *CreateSaleBulkDeleteRequest
 }
 
-func (r ApiUpdateWorldExperienceGalleryOrderRequest) CreateListingByIdRequest(createListingByIdRequest CreateListingByIdRequest) ApiUpdateWorldExperienceGalleryOrderRequest {
-	r.createListingByIdRequest = &createListingByIdRequest
+func (r ApiUpdateWorldExperienceGalleryOrderRequest) CreateSaleBulkDeleteRequest(createSaleBulkDeleteRequest CreateSaleBulkDeleteRequest) ApiUpdateWorldExperienceGalleryOrderRequest {
+	r.createSaleBulkDeleteRequest = &createSaleBulkDeleteRequest
 	return r
 }
 
@@ -932,7 +932,7 @@ func (a *WorldsGalleryApiService) UpdateWorldExperienceGalleryOrderExecute(r Api
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.createListingByIdRequest
+	localVarPostBody = r.createSaleBulkDeleteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

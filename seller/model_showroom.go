@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -2183,21 +2183,21 @@ type GetShowroomCatalogResponseDataHoldersFitsItem string
 // List of GetShowroomCatalogResponseDataHoldersFitsItem
 const (
 	GETSHOWROOMCATALOGRESPONSEDATAHOLDERSFITSITEM_TABLE GetShowroomCatalogResponseDataHoldersFitsItem = "table"
-	GETSHOWROOMCATALOGRESPONSEDATAHOLDERSFITSITEM_CASE GetShowroomCatalogResponseDataHoldersFitsItem = "case"
-	GETSHOWROOMCATALOGRESPONSEDATAHOLDERSFITSITEM_WALL GetShowroomCatalogResponseDataHoldersFitsItem = "wall"
-	GETSHOWROOMCATALOGRESPONSEDATAHOLDERSFITSITEM_SHELF GetShowroomCatalogResponseDataHoldersFitsItem = "shelf"
-	GETSHOWROOMCATALOGRESPONSEDATAHOLDERSFITSITEM_RACK GetShowroomCatalogResponseDataHoldersFitsItem = "rack"
 	GETSHOWROOMCATALOGRESPONSEDATAHOLDERSFITSITEM_BIN GetShowroomCatalogResponseDataHoldersFitsItem = "bin"
+	GETSHOWROOMCATALOGRESPONSEDATAHOLDERSFITSITEM_CASE GetShowroomCatalogResponseDataHoldersFitsItem = "case"
+	GETSHOWROOMCATALOGRESPONSEDATAHOLDERSFITSITEM_SHELF GetShowroomCatalogResponseDataHoldersFitsItem = "shelf"
+	GETSHOWROOMCATALOGRESPONSEDATAHOLDERSFITSITEM_WALL GetShowroomCatalogResponseDataHoldersFitsItem = "wall"
+	GETSHOWROOMCATALOGRESPONSEDATAHOLDERSFITSITEM_RACK GetShowroomCatalogResponseDataHoldersFitsItem = "rack"
 )
 
 // All allowed values of GetShowroomCatalogResponseDataHoldersFitsItem enum
 var AllowedGetShowroomCatalogResponseDataHoldersFitsItemEnumValues = []GetShowroomCatalogResponseDataHoldersFitsItem{
 	"table",
-	"case",
-	"wall",
-	"shelf",
-	"rack",
 	"bin",
+	"case",
+	"shelf",
+	"wall",
+	"rack",
 }
 
 func (v *GetShowroomCatalogResponseDataHoldersFitsItem) UnmarshalJSON(src []byte) error {
@@ -6984,8 +6984,8 @@ const (
 	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_title UpdateShowroomRequestSettingsGroupByItem = "title"
 	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_valueOption UpdateShowroomRequestSettingsGroupByItem = "value"
 	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_set UpdateShowroomRequestSettingsGroupByItem = "set"
-	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_team UpdateShowroomRequestSettingsGroupByItem = "team"
 	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_year UpdateShowroomRequestSettingsGroupByItem = "year"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_team UpdateShowroomRequestSettingsGroupByItem = "team"
 	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_grade UpdateShowroomRequestSettingsGroupByItem = "grade"
 	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_game UpdateShowroomRequestSettingsGroupByItem = "game"
 	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_franchise UpdateShowroomRequestSettingsGroupByItem = "franchise"
@@ -7005,8 +7005,8 @@ var AllowedUpdateShowroomRequestSettingsGroupByItemEnumValues = []UpdateShowroom
 	"title",
 	"value",
 	"set",
-	"team",
 	"year",
+	"team",
 	"grade",
 	"game",
 	"franchise",
@@ -7108,8 +7108,8 @@ const (
 	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_title UpdateShowroomRequestSettingsSortByItem = "title"
 	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_valueOption UpdateShowroomRequestSettingsSortByItem = "value"
 	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_set UpdateShowroomRequestSettingsSortByItem = "set"
-	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_team UpdateShowroomRequestSettingsSortByItem = "team"
 	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_year UpdateShowroomRequestSettingsSortByItem = "year"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_team UpdateShowroomRequestSettingsSortByItem = "team"
 	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_grade UpdateShowroomRequestSettingsSortByItem = "grade"
 	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_game UpdateShowroomRequestSettingsSortByItem = "game"
 	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_franchise UpdateShowroomRequestSettingsSortByItem = "franchise"
@@ -7129,8 +7129,8 @@ var AllowedUpdateShowroomRequestSettingsSortByItemEnumValues = []UpdateShowroomR
 	"title",
 	"value",
 	"set",
-	"team",
 	"year",
+	"team",
 	"grade",
 	"game",
 	"franchise",

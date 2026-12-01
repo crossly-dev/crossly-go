@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -943,7 +943,7 @@ type CreateProfilePublishResponseDataDocument struct {
 	Contact GetProfileResponseDataDraftContact `json:"contact"`
 	Sources GetProfileResponseDataDraftSources `json:"sources"`
 	Share GetProfileResponseDataDraftShare `json:"share"`
-	Seo TitleDescription `json:"seo"`
+	Seo TitleDescription2 `json:"seo"`
 	Privacy GetProfileResponseDataDraftPrivacy `json:"privacy"`
 }
 
@@ -951,7 +951,7 @@ type CreateProfilePublishResponseDataDocument struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateProfilePublishResponseDataDocument(version float32, theme GetProfileResponseDataDraftTheme, hero GetProfileResponseDataDraftHero, sections []interface{}, socials []GetProfileResponseDataDraftSocials, contact GetProfileResponseDataDraftContact, sources GetProfileResponseDataDraftSources, share GetProfileResponseDataDraftShare, seo TitleDescription, privacy GetProfileResponseDataDraftPrivacy) *CreateProfilePublishResponseDataDocument {
+func NewCreateProfilePublishResponseDataDocument(version float32, theme GetProfileResponseDataDraftTheme, hero GetProfileResponseDataDraftHero, sections []interface{}, socials []GetProfileResponseDataDraftSocials, contact GetProfileResponseDataDraftContact, sources GetProfileResponseDataDraftSources, share GetProfileResponseDataDraftShare, seo TitleDescription2, privacy GetProfileResponseDataDraftPrivacy) *CreateProfilePublishResponseDataDocument {
 	this := CreateProfilePublishResponseDataDocument{}
 	this.Version = version
 	this.Theme = theme
@@ -1167,9 +1167,9 @@ func (o *CreateProfilePublishResponseDataDocument) SetShare(v GetProfileResponse
 }
 
 // GetSeo returns the Seo field value
-func (o *CreateProfilePublishResponseDataDocument) GetSeo() TitleDescription {
+func (o *CreateProfilePublishResponseDataDocument) GetSeo() TitleDescription2 {
 	if o == nil {
-		var ret TitleDescription
+		var ret TitleDescription2
 		return ret
 	}
 
@@ -1178,7 +1178,7 @@ func (o *CreateProfilePublishResponseDataDocument) GetSeo() TitleDescription {
 
 // GetSeoOk returns a tuple with the Seo field value
 // and a boolean to check if the value has been set.
-func (o *CreateProfilePublishResponseDataDocument) GetSeoOk() (*TitleDescription, bool) {
+func (o *CreateProfilePublishResponseDataDocument) GetSeoOk() (*TitleDescription2, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1186,7 +1186,7 @@ func (o *CreateProfilePublishResponseDataDocument) GetSeoOk() (*TitleDescription
 }
 
 // SetSeo sets field value
-func (o *CreateProfilePublishResponseDataDocument) SetSeo(v TitleDescription) {
+func (o *CreateProfilePublishResponseDataDocument) SetSeo(v TitleDescription2) {
 	o.Seo = v
 }
 
@@ -3341,7 +3341,7 @@ type GetProfileResponseDataDraft struct {
 	Contact GetProfileResponseDataDraftContact `json:"contact"`
 	Sources GetProfileResponseDataDraftSources `json:"sources"`
 	Share GetProfileResponseDataDraftShare `json:"share"`
-	Seo TitleDescription `json:"seo"`
+	Seo TitleDescription2 `json:"seo"`
 	Privacy GetProfileResponseDataDraftPrivacy `json:"privacy"`
 }
 
@@ -3349,7 +3349,7 @@ type GetProfileResponseDataDraft struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetProfileResponseDataDraft(version float32, theme GetProfileResponseDataDraftTheme, hero GetProfileResponseDataDraftHero, sections []interface{}, socials []GetProfileResponseDataDraftSocials, contact GetProfileResponseDataDraftContact, sources GetProfileResponseDataDraftSources, share GetProfileResponseDataDraftShare, seo TitleDescription, privacy GetProfileResponseDataDraftPrivacy) *GetProfileResponseDataDraft {
+func NewGetProfileResponseDataDraft(version float32, theme GetProfileResponseDataDraftTheme, hero GetProfileResponseDataDraftHero, sections []interface{}, socials []GetProfileResponseDataDraftSocials, contact GetProfileResponseDataDraftContact, sources GetProfileResponseDataDraftSources, share GetProfileResponseDataDraftShare, seo TitleDescription2, privacy GetProfileResponseDataDraftPrivacy) *GetProfileResponseDataDraft {
 	this := GetProfileResponseDataDraft{}
 	this.Version = version
 	this.Theme = theme
@@ -3565,9 +3565,9 @@ func (o *GetProfileResponseDataDraft) SetShare(v GetProfileResponseDataDraftShar
 }
 
 // GetSeo returns the Seo field value
-func (o *GetProfileResponseDataDraft) GetSeo() TitleDescription {
+func (o *GetProfileResponseDataDraft) GetSeo() TitleDescription2 {
 	if o == nil {
-		var ret TitleDescription
+		var ret TitleDescription2
 		return ret
 	}
 
@@ -3576,7 +3576,7 @@ func (o *GetProfileResponseDataDraft) GetSeo() TitleDescription {
 
 // GetSeoOk returns a tuple with the Seo field value
 // and a boolean to check if the value has been set.
-func (o *GetProfileResponseDataDraft) GetSeoOk() (*TitleDescription, bool) {
+func (o *GetProfileResponseDataDraft) GetSeoOk() (*TitleDescription2, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -3584,7 +3584,7 @@ func (o *GetProfileResponseDataDraft) GetSeoOk() (*TitleDescription, bool) {
 }
 
 // SetSeo sets field value
-func (o *GetProfileResponseDataDraft) SetSeo(v TitleDescription) {
+func (o *GetProfileResponseDataDraft) SetSeo(v TitleDescription2) {
 	o.Seo = v
 }
 

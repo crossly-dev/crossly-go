@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -14,6 +14,1612 @@ import (
 	"encoding/json"
 	"time"
 )
+
+// CreateImportCompetitorRequest struct for CreateImportCompetitorRequest
+type CreateImportCompetitorRequest struct {
+	// The export file's text, header row included.
+	Csv string `json:"csv"`
+	// The tool it came from; omit to read it from the header (400 tool_unknown when the header names none).
+	Tool *string `json:"tool,omitempty"`
+	DryRun *bool `json:"dryRun,omitempty"`
+}
+
+// NewCreateImportCompetitorRequest instantiates a new CreateImportCompetitorRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateImportCompetitorRequest(csv string) *CreateImportCompetitorRequest {
+	this := CreateImportCompetitorRequest{}
+	this.Csv = csv
+	return &this
+}
+
+// NewCreateImportCompetitorRequestWithDefaults instantiates a new CreateImportCompetitorRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateImportCompetitorRequestWithDefaults() *CreateImportCompetitorRequest {
+	this := CreateImportCompetitorRequest{}
+	return &this
+}
+
+// GetCsv returns the Csv field value
+func (o *CreateImportCompetitorRequest) GetCsv() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Csv
+}
+
+// GetCsvOk returns a tuple with the Csv field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorRequest) GetCsvOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Csv, true
+}
+
+// SetCsv sets field value
+func (o *CreateImportCompetitorRequest) SetCsv(v string) {
+	o.Csv = v
+}
+
+// GetTool returns the Tool field value if set, zero value otherwise.
+func (o *CreateImportCompetitorRequest) GetTool() string {
+	if o == nil || o.Tool == nil {
+		var ret string
+		return ret
+	}
+	return *o.Tool
+}
+
+// GetToolOk returns a tuple with the Tool field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorRequest) GetToolOk() (*string, bool) {
+	if o == nil || o.Tool == nil {
+		return nil, false
+	}
+	return o.Tool, true
+}
+
+// HasTool returns a boolean if a field has been set.
+func (o *CreateImportCompetitorRequest) HasTool() bool {
+	if o != nil && o.Tool != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTool gets a reference to the given string and assigns it to the Tool field.
+func (o *CreateImportCompetitorRequest) SetTool(v string) {
+	o.Tool = &v
+}
+
+// GetDryRun returns the DryRun field value if set, zero value otherwise.
+func (o *CreateImportCompetitorRequest) GetDryRun() bool {
+	if o == nil || o.DryRun == nil {
+		var ret bool
+		return ret
+	}
+	return *o.DryRun
+}
+
+// GetDryRunOk returns a tuple with the DryRun field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorRequest) GetDryRunOk() (*bool, bool) {
+	if o == nil || o.DryRun == nil {
+		return nil, false
+	}
+	return o.DryRun, true
+}
+
+// HasDryRun returns a boolean if a field has been set.
+func (o *CreateImportCompetitorRequest) HasDryRun() bool {
+	if o != nil && o.DryRun != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDryRun gets a reference to the given bool and assigns it to the DryRun field.
+func (o *CreateImportCompetitorRequest) SetDryRun(v bool) {
+	o.DryRun = &v
+}
+
+func (o CreateImportCompetitorRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["csv"] = o.Csv
+	}
+	if o.Tool != nil {
+		toSerialize["tool"] = o.Tool
+	}
+	if o.DryRun != nil {
+		toSerialize["dryRun"] = o.DryRun
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateImportCompetitorRequest struct {
+	value *CreateImportCompetitorRequest
+	isSet bool
+}
+
+func (v NullableCreateImportCompetitorRequest) Get() *CreateImportCompetitorRequest {
+	return v.value
+}
+
+func (v *NullableCreateImportCompetitorRequest) Set(val *CreateImportCompetitorRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateImportCompetitorRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateImportCompetitorRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateImportCompetitorRequest(val *CreateImportCompetitorRequest) *NullableCreateImportCompetitorRequest {
+	return &NullableCreateImportCompetitorRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateImportCompetitorRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateImportCompetitorRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateImportCompetitorResponse struct for CreateImportCompetitorResponse
+type CreateImportCompetitorResponse struct {
+	Tool string `json:"tool"`
+	ToolName string `json:"toolName"`
+	// True when the tool was read from the header rather than given.
+	Detected bool `json:"detected"`
+	DryRun bool `json:"dryRun"`
+	TotalRows float32 `json:"totalRows"`
+	// Rows past `maxRows`, not read: split the file and import the rest.
+	RowsNotRead float32 `json:"rowsNotRead"`
+	Counts CreateImportCompetitorResponseCounts `json:"counts"`
+	// Marketplace links registered as \"already listed there\" (0 on a dry run).
+	LinksRegistered float32 `json:"linksRegistered"`
+	ListingsCreated float32 `json:"listingsCreated"`
+	Capacity CreateImportCompetitorResponseCapacity `json:"capacity"`
+	Columns CreateImportCompetitorResponseColumns `json:"columns"`
+	Rows []CreateImportCompetitorResponseRows `json:"rows"`
+	MaxRows float32 `json:"maxRows"`
+}
+
+// NewCreateImportCompetitorResponse instantiates a new CreateImportCompetitorResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateImportCompetitorResponse(tool string, toolName string, detected bool, dryRun bool, totalRows float32, rowsNotRead float32, counts CreateImportCompetitorResponseCounts, linksRegistered float32, listingsCreated float32, capacity CreateImportCompetitorResponseCapacity, columns CreateImportCompetitorResponseColumns, rows []CreateImportCompetitorResponseRows, maxRows float32) *CreateImportCompetitorResponse {
+	this := CreateImportCompetitorResponse{}
+	this.Tool = tool
+	this.ToolName = toolName
+	this.Detected = detected
+	this.DryRun = dryRun
+	this.TotalRows = totalRows
+	this.RowsNotRead = rowsNotRead
+	this.Counts = counts
+	this.LinksRegistered = linksRegistered
+	this.ListingsCreated = listingsCreated
+	this.Capacity = capacity
+	this.Columns = columns
+	this.Rows = rows
+	this.MaxRows = maxRows
+	return &this
+}
+
+// NewCreateImportCompetitorResponseWithDefaults instantiates a new CreateImportCompetitorResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateImportCompetitorResponseWithDefaults() *CreateImportCompetitorResponse {
+	this := CreateImportCompetitorResponse{}
+	return &this
+}
+
+// GetTool returns the Tool field value
+func (o *CreateImportCompetitorResponse) GetTool() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Tool
+}
+
+// GetToolOk returns a tuple with the Tool field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponse) GetToolOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Tool, true
+}
+
+// SetTool sets field value
+func (o *CreateImportCompetitorResponse) SetTool(v string) {
+	o.Tool = v
+}
+
+// GetToolName returns the ToolName field value
+func (o *CreateImportCompetitorResponse) GetToolName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ToolName
+}
+
+// GetToolNameOk returns a tuple with the ToolName field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponse) GetToolNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ToolName, true
+}
+
+// SetToolName sets field value
+func (o *CreateImportCompetitorResponse) SetToolName(v string) {
+	o.ToolName = v
+}
+
+// GetDetected returns the Detected field value
+func (o *CreateImportCompetitorResponse) GetDetected() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Detected
+}
+
+// GetDetectedOk returns a tuple with the Detected field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponse) GetDetectedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Detected, true
+}
+
+// SetDetected sets field value
+func (o *CreateImportCompetitorResponse) SetDetected(v bool) {
+	o.Detected = v
+}
+
+// GetDryRun returns the DryRun field value
+func (o *CreateImportCompetitorResponse) GetDryRun() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.DryRun
+}
+
+// GetDryRunOk returns a tuple with the DryRun field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponse) GetDryRunOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DryRun, true
+}
+
+// SetDryRun sets field value
+func (o *CreateImportCompetitorResponse) SetDryRun(v bool) {
+	o.DryRun = v
+}
+
+// GetTotalRows returns the TotalRows field value
+func (o *CreateImportCompetitorResponse) GetTotalRows() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.TotalRows
+}
+
+// GetTotalRowsOk returns a tuple with the TotalRows field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponse) GetTotalRowsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TotalRows, true
+}
+
+// SetTotalRows sets field value
+func (o *CreateImportCompetitorResponse) SetTotalRows(v float32) {
+	o.TotalRows = v
+}
+
+// GetRowsNotRead returns the RowsNotRead field value
+func (o *CreateImportCompetitorResponse) GetRowsNotRead() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.RowsNotRead
+}
+
+// GetRowsNotReadOk returns a tuple with the RowsNotRead field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponse) GetRowsNotReadOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RowsNotRead, true
+}
+
+// SetRowsNotRead sets field value
+func (o *CreateImportCompetitorResponse) SetRowsNotRead(v float32) {
+	o.RowsNotRead = v
+}
+
+// GetCounts returns the Counts field value
+func (o *CreateImportCompetitorResponse) GetCounts() CreateImportCompetitorResponseCounts {
+	if o == nil {
+		var ret CreateImportCompetitorResponseCounts
+		return ret
+	}
+
+	return o.Counts
+}
+
+// GetCountsOk returns a tuple with the Counts field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponse) GetCountsOk() (*CreateImportCompetitorResponseCounts, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Counts, true
+}
+
+// SetCounts sets field value
+func (o *CreateImportCompetitorResponse) SetCounts(v CreateImportCompetitorResponseCounts) {
+	o.Counts = v
+}
+
+// GetLinksRegistered returns the LinksRegistered field value
+func (o *CreateImportCompetitorResponse) GetLinksRegistered() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.LinksRegistered
+}
+
+// GetLinksRegisteredOk returns a tuple with the LinksRegistered field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponse) GetLinksRegisteredOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LinksRegistered, true
+}
+
+// SetLinksRegistered sets field value
+func (o *CreateImportCompetitorResponse) SetLinksRegistered(v float32) {
+	o.LinksRegistered = v
+}
+
+// GetListingsCreated returns the ListingsCreated field value
+func (o *CreateImportCompetitorResponse) GetListingsCreated() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ListingsCreated
+}
+
+// GetListingsCreatedOk returns a tuple with the ListingsCreated field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponse) GetListingsCreatedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ListingsCreated, true
+}
+
+// SetListingsCreated sets field value
+func (o *CreateImportCompetitorResponse) SetListingsCreated(v float32) {
+	o.ListingsCreated = v
+}
+
+// GetCapacity returns the Capacity field value
+func (o *CreateImportCompetitorResponse) GetCapacity() CreateImportCompetitorResponseCapacity {
+	if o == nil {
+		var ret CreateImportCompetitorResponseCapacity
+		return ret
+	}
+
+	return o.Capacity
+}
+
+// GetCapacityOk returns a tuple with the Capacity field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponse) GetCapacityOk() (*CreateImportCompetitorResponseCapacity, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Capacity, true
+}
+
+// SetCapacity sets field value
+func (o *CreateImportCompetitorResponse) SetCapacity(v CreateImportCompetitorResponseCapacity) {
+	o.Capacity = v
+}
+
+// GetColumns returns the Columns field value
+func (o *CreateImportCompetitorResponse) GetColumns() CreateImportCompetitorResponseColumns {
+	if o == nil {
+		var ret CreateImportCompetitorResponseColumns
+		return ret
+	}
+
+	return o.Columns
+}
+
+// GetColumnsOk returns a tuple with the Columns field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponse) GetColumnsOk() (*CreateImportCompetitorResponseColumns, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Columns, true
+}
+
+// SetColumns sets field value
+func (o *CreateImportCompetitorResponse) SetColumns(v CreateImportCompetitorResponseColumns) {
+	o.Columns = v
+}
+
+// GetRows returns the Rows field value
+func (o *CreateImportCompetitorResponse) GetRows() []CreateImportCompetitorResponseRows {
+	if o == nil {
+		var ret []CreateImportCompetitorResponseRows
+		return ret
+	}
+
+	return o.Rows
+}
+
+// GetRowsOk returns a tuple with the Rows field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponse) GetRowsOk() ([]CreateImportCompetitorResponseRows, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Rows, true
+}
+
+// SetRows sets field value
+func (o *CreateImportCompetitorResponse) SetRows(v []CreateImportCompetitorResponseRows) {
+	o.Rows = v
+}
+
+// GetMaxRows returns the MaxRows field value
+func (o *CreateImportCompetitorResponse) GetMaxRows() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MaxRows
+}
+
+// GetMaxRowsOk returns a tuple with the MaxRows field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponse) GetMaxRowsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MaxRows, true
+}
+
+// SetMaxRows sets field value
+func (o *CreateImportCompetitorResponse) SetMaxRows(v float32) {
+	o.MaxRows = v
+}
+
+func (o CreateImportCompetitorResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["tool"] = o.Tool
+	}
+	if true {
+		toSerialize["toolName"] = o.ToolName
+	}
+	if true {
+		toSerialize["detected"] = o.Detected
+	}
+	if true {
+		toSerialize["dryRun"] = o.DryRun
+	}
+	if true {
+		toSerialize["totalRows"] = o.TotalRows
+	}
+	if true {
+		toSerialize["rowsNotRead"] = o.RowsNotRead
+	}
+	if true {
+		toSerialize["counts"] = o.Counts
+	}
+	if true {
+		toSerialize["linksRegistered"] = o.LinksRegistered
+	}
+	if true {
+		toSerialize["listingsCreated"] = o.ListingsCreated
+	}
+	if true {
+		toSerialize["capacity"] = o.Capacity
+	}
+	if true {
+		toSerialize["columns"] = o.Columns
+	}
+	if true {
+		toSerialize["rows"] = o.Rows
+	}
+	if true {
+		toSerialize["maxRows"] = o.MaxRows
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateImportCompetitorResponse struct {
+	value *CreateImportCompetitorResponse
+	isSet bool
+}
+
+func (v NullableCreateImportCompetitorResponse) Get() *CreateImportCompetitorResponse {
+	return v.value
+}
+
+func (v *NullableCreateImportCompetitorResponse) Set(val *CreateImportCompetitorResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateImportCompetitorResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateImportCompetitorResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateImportCompetitorResponse(val *CreateImportCompetitorResponse) *NullableCreateImportCompetitorResponse {
+	return &NullableCreateImportCompetitorResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateImportCompetitorResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateImportCompetitorResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateImportCompetitorResponseCapacity struct for CreateImportCompetitorResponseCapacity
+type CreateImportCompetitorResponseCapacity struct {
+	// Items the plan allows per calendar month. `null` = unlimited.
+	Limit NullableFloat32 `json:"limit,omitempty"`
+	// Items already created this month, before this import.
+	Used float32 `json:"used"`
+	// New items this import may still add. `null` = unlimited.
+	Remaining NullableFloat32 `json:"remaining,omitempty"`
+	Tier string `json:"tier"`
+}
+
+// NewCreateImportCompetitorResponseCapacity instantiates a new CreateImportCompetitorResponseCapacity object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateImportCompetitorResponseCapacity(used float32, tier string) *CreateImportCompetitorResponseCapacity {
+	this := CreateImportCompetitorResponseCapacity{}
+	this.Used = used
+	this.Tier = tier
+	return &this
+}
+
+// NewCreateImportCompetitorResponseCapacityWithDefaults instantiates a new CreateImportCompetitorResponseCapacity object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateImportCompetitorResponseCapacityWithDefaults() *CreateImportCompetitorResponseCapacity {
+	this := CreateImportCompetitorResponseCapacity{}
+	return &this
+}
+
+// GetLimit returns the Limit field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateImportCompetitorResponseCapacity) GetLimit() float32 {
+	if o == nil || o.Limit.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Limit.Get()
+}
+
+// GetLimitOk returns a tuple with the Limit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateImportCompetitorResponseCapacity) GetLimitOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Limit.Get(), o.Limit.IsSet()
+}
+
+// HasLimit returns a boolean if a field has been set.
+func (o *CreateImportCompetitorResponseCapacity) HasLimit() bool {
+	if o != nil && o.Limit.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLimit gets a reference to the given NullableFloat32 and assigns it to the Limit field.
+func (o *CreateImportCompetitorResponseCapacity) SetLimit(v float32) {
+	o.Limit.Set(&v)
+}
+// SetLimitNil sets the value for Limit to be an explicit nil
+func (o *CreateImportCompetitorResponseCapacity) SetLimitNil() {
+	o.Limit.Set(nil)
+}
+
+// UnsetLimit ensures that no value is present for Limit, not even an explicit nil
+func (o *CreateImportCompetitorResponseCapacity) UnsetLimit() {
+	o.Limit.Unset()
+}
+
+// GetUsed returns the Used field value
+func (o *CreateImportCompetitorResponseCapacity) GetUsed() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Used
+}
+
+// GetUsedOk returns a tuple with the Used field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponseCapacity) GetUsedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Used, true
+}
+
+// SetUsed sets field value
+func (o *CreateImportCompetitorResponseCapacity) SetUsed(v float32) {
+	o.Used = v
+}
+
+// GetRemaining returns the Remaining field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateImportCompetitorResponseCapacity) GetRemaining() float32 {
+	if o == nil || o.Remaining.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Remaining.Get()
+}
+
+// GetRemainingOk returns a tuple with the Remaining field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateImportCompetitorResponseCapacity) GetRemainingOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Remaining.Get(), o.Remaining.IsSet()
+}
+
+// HasRemaining returns a boolean if a field has been set.
+func (o *CreateImportCompetitorResponseCapacity) HasRemaining() bool {
+	if o != nil && o.Remaining.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRemaining gets a reference to the given NullableFloat32 and assigns it to the Remaining field.
+func (o *CreateImportCompetitorResponseCapacity) SetRemaining(v float32) {
+	o.Remaining.Set(&v)
+}
+// SetRemainingNil sets the value for Remaining to be an explicit nil
+func (o *CreateImportCompetitorResponseCapacity) SetRemainingNil() {
+	o.Remaining.Set(nil)
+}
+
+// UnsetRemaining ensures that no value is present for Remaining, not even an explicit nil
+func (o *CreateImportCompetitorResponseCapacity) UnsetRemaining() {
+	o.Remaining.Unset()
+}
+
+// GetTier returns the Tier field value
+func (o *CreateImportCompetitorResponseCapacity) GetTier() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Tier
+}
+
+// GetTierOk returns a tuple with the Tier field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponseCapacity) GetTierOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Tier, true
+}
+
+// SetTier sets field value
+func (o *CreateImportCompetitorResponseCapacity) SetTier(v string) {
+	o.Tier = v
+}
+
+func (o CreateImportCompetitorResponseCapacity) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Limit.IsSet() {
+		toSerialize["limit"] = o.Limit.Get()
+	}
+	if true {
+		toSerialize["used"] = o.Used
+	}
+	if o.Remaining.IsSet() {
+		toSerialize["remaining"] = o.Remaining.Get()
+	}
+	if true {
+		toSerialize["tier"] = o.Tier
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateImportCompetitorResponseCapacity struct {
+	value *CreateImportCompetitorResponseCapacity
+	isSet bool
+}
+
+func (v NullableCreateImportCompetitorResponseCapacity) Get() *CreateImportCompetitorResponseCapacity {
+	return v.value
+}
+
+func (v *NullableCreateImportCompetitorResponseCapacity) Set(val *CreateImportCompetitorResponseCapacity) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateImportCompetitorResponseCapacity) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateImportCompetitorResponseCapacity) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateImportCompetitorResponseCapacity(val *CreateImportCompetitorResponseCapacity) *NullableCreateImportCompetitorResponseCapacity {
+	return &NullableCreateImportCompetitorResponseCapacity{value: val, isSet: true}
+}
+
+func (v NullableCreateImportCompetitorResponseCapacity) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateImportCompetitorResponseCapacity) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateImportCompetitorResponseColumns What the file's headers fed, and what nothing read.
+type CreateImportCompetitorResponseColumns struct {
+	Mapped map[string]interface{} `json:"mapped"`
+	LinkHeaders []string `json:"linkHeaders"`
+	Unmapped []string `json:"unmapped"`
+}
+
+// NewCreateImportCompetitorResponseColumns instantiates a new CreateImportCompetitorResponseColumns object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateImportCompetitorResponseColumns(mapped map[string]interface{}, linkHeaders []string, unmapped []string) *CreateImportCompetitorResponseColumns {
+	this := CreateImportCompetitorResponseColumns{}
+	this.Mapped = mapped
+	this.LinkHeaders = linkHeaders
+	this.Unmapped = unmapped
+	return &this
+}
+
+// NewCreateImportCompetitorResponseColumnsWithDefaults instantiates a new CreateImportCompetitorResponseColumns object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateImportCompetitorResponseColumnsWithDefaults() *CreateImportCompetitorResponseColumns {
+	this := CreateImportCompetitorResponseColumns{}
+	return &this
+}
+
+// GetMapped returns the Mapped field value
+func (o *CreateImportCompetitorResponseColumns) GetMapped() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Mapped
+}
+
+// GetMappedOk returns a tuple with the Mapped field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponseColumns) GetMappedOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Mapped, true
+}
+
+// SetMapped sets field value
+func (o *CreateImportCompetitorResponseColumns) SetMapped(v map[string]interface{}) {
+	o.Mapped = v
+}
+
+// GetLinkHeaders returns the LinkHeaders field value
+func (o *CreateImportCompetitorResponseColumns) GetLinkHeaders() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.LinkHeaders
+}
+
+// GetLinkHeadersOk returns a tuple with the LinkHeaders field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponseColumns) GetLinkHeadersOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LinkHeaders, true
+}
+
+// SetLinkHeaders sets field value
+func (o *CreateImportCompetitorResponseColumns) SetLinkHeaders(v []string) {
+	o.LinkHeaders = v
+}
+
+// GetUnmapped returns the Unmapped field value
+func (o *CreateImportCompetitorResponseColumns) GetUnmapped() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Unmapped
+}
+
+// GetUnmappedOk returns a tuple with the Unmapped field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponseColumns) GetUnmappedOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Unmapped, true
+}
+
+// SetUnmapped sets field value
+func (o *CreateImportCompetitorResponseColumns) SetUnmapped(v []string) {
+	o.Unmapped = v
+}
+
+func (o CreateImportCompetitorResponseColumns) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["mapped"] = o.Mapped
+	}
+	if true {
+		toSerialize["linkHeaders"] = o.LinkHeaders
+	}
+	if true {
+		toSerialize["unmapped"] = o.Unmapped
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateImportCompetitorResponseColumns struct {
+	value *CreateImportCompetitorResponseColumns
+	isSet bool
+}
+
+func (v NullableCreateImportCompetitorResponseColumns) Get() *CreateImportCompetitorResponseColumns {
+	return v.value
+}
+
+func (v *NullableCreateImportCompetitorResponseColumns) Set(val *CreateImportCompetitorResponseColumns) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateImportCompetitorResponseColumns) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateImportCompetitorResponseColumns) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateImportCompetitorResponseColumns(val *CreateImportCompetitorResponseColumns) *NullableCreateImportCompetitorResponseColumns {
+	return &NullableCreateImportCompetitorResponseColumns{value: val, isSet: true}
+}
+
+func (v NullableCreateImportCompetitorResponseColumns) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateImportCompetitorResponseColumns) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateImportCompetitorResponseCounts struct for CreateImportCompetitorResponseCounts
+type CreateImportCompetitorResponseCounts struct {
+	Problem float32 `json:"problem"`
+	WillCreate float32 `json:"will_create"`
+	WillMerge float32 `json:"will_merge"`
+	AlreadyIn float32 `json:"already_in"`
+	OverLimit float32 `json:"over_limit"`
+}
+
+// NewCreateImportCompetitorResponseCounts instantiates a new CreateImportCompetitorResponseCounts object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateImportCompetitorResponseCounts(problem float32, willCreate float32, willMerge float32, alreadyIn float32, overLimit float32) *CreateImportCompetitorResponseCounts {
+	this := CreateImportCompetitorResponseCounts{}
+	this.Problem = problem
+	this.WillCreate = willCreate
+	this.WillMerge = willMerge
+	this.AlreadyIn = alreadyIn
+	this.OverLimit = overLimit
+	return &this
+}
+
+// NewCreateImportCompetitorResponseCountsWithDefaults instantiates a new CreateImportCompetitorResponseCounts object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateImportCompetitorResponseCountsWithDefaults() *CreateImportCompetitorResponseCounts {
+	this := CreateImportCompetitorResponseCounts{}
+	return &this
+}
+
+// GetProblem returns the Problem field value
+func (o *CreateImportCompetitorResponseCounts) GetProblem() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Problem
+}
+
+// GetProblemOk returns a tuple with the Problem field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponseCounts) GetProblemOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Problem, true
+}
+
+// SetProblem sets field value
+func (o *CreateImportCompetitorResponseCounts) SetProblem(v float32) {
+	o.Problem = v
+}
+
+// GetWillCreate returns the WillCreate field value
+func (o *CreateImportCompetitorResponseCounts) GetWillCreate() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.WillCreate
+}
+
+// GetWillCreateOk returns a tuple with the WillCreate field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponseCounts) GetWillCreateOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.WillCreate, true
+}
+
+// SetWillCreate sets field value
+func (o *CreateImportCompetitorResponseCounts) SetWillCreate(v float32) {
+	o.WillCreate = v
+}
+
+// GetWillMerge returns the WillMerge field value
+func (o *CreateImportCompetitorResponseCounts) GetWillMerge() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.WillMerge
+}
+
+// GetWillMergeOk returns a tuple with the WillMerge field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponseCounts) GetWillMergeOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.WillMerge, true
+}
+
+// SetWillMerge sets field value
+func (o *CreateImportCompetitorResponseCounts) SetWillMerge(v float32) {
+	o.WillMerge = v
+}
+
+// GetAlreadyIn returns the AlreadyIn field value
+func (o *CreateImportCompetitorResponseCounts) GetAlreadyIn() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AlreadyIn
+}
+
+// GetAlreadyInOk returns a tuple with the AlreadyIn field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponseCounts) GetAlreadyInOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AlreadyIn, true
+}
+
+// SetAlreadyIn sets field value
+func (o *CreateImportCompetitorResponseCounts) SetAlreadyIn(v float32) {
+	o.AlreadyIn = v
+}
+
+// GetOverLimit returns the OverLimit field value
+func (o *CreateImportCompetitorResponseCounts) GetOverLimit() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.OverLimit
+}
+
+// GetOverLimitOk returns a tuple with the OverLimit field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponseCounts) GetOverLimitOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OverLimit, true
+}
+
+// SetOverLimit sets field value
+func (o *CreateImportCompetitorResponseCounts) SetOverLimit(v float32) {
+	o.OverLimit = v
+}
+
+func (o CreateImportCompetitorResponseCounts) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["problem"] = o.Problem
+	}
+	if true {
+		toSerialize["will_create"] = o.WillCreate
+	}
+	if true {
+		toSerialize["will_merge"] = o.WillMerge
+	}
+	if true {
+		toSerialize["already_in"] = o.AlreadyIn
+	}
+	if true {
+		toSerialize["over_limit"] = o.OverLimit
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateImportCompetitorResponseCounts struct {
+	value *CreateImportCompetitorResponseCounts
+	isSet bool
+}
+
+func (v NullableCreateImportCompetitorResponseCounts) Get() *CreateImportCompetitorResponseCounts {
+	return v.value
+}
+
+func (v *NullableCreateImportCompetitorResponseCounts) Set(val *CreateImportCompetitorResponseCounts) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateImportCompetitorResponseCounts) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateImportCompetitorResponseCounts) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateImportCompetitorResponseCounts(val *CreateImportCompetitorResponseCounts) *NullableCreateImportCompetitorResponseCounts {
+	return &NullableCreateImportCompetitorResponseCounts{value: val, isSet: true}
+}
+
+func (v NullableCreateImportCompetitorResponseCounts) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateImportCompetitorResponseCounts) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateImportCompetitorResponseRows struct for CreateImportCompetitorResponseRows
+type CreateImportCompetitorResponseRows struct {
+	Line float32 `json:"line"`
+	State string `json:"state"`
+	Title NullableString `json:"title,omitempty"`
+	Sku NullableString `json:"sku,omitempty"`
+	// The price cell as the file wrote it.
+	Price NullableString `json:"price,omitempty"`
+	Links []map[string]interface{} `json:"links"`
+	Message NullableString `json:"message,omitempty"`
+	// The item written (after a commit) or matched (a merge, an already-in row).
+	ItemId NullableString `json:"itemId,omitempty"`
+	// The draft listing created, or the listing the row is already in.
+	ListingId NullableString `json:"listingId,omitempty"`
+}
+
+// NewCreateImportCompetitorResponseRows instantiates a new CreateImportCompetitorResponseRows object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateImportCompetitorResponseRows(line float32, state string, links []map[string]interface{}) *CreateImportCompetitorResponseRows {
+	this := CreateImportCompetitorResponseRows{}
+	this.Line = line
+	this.State = state
+	this.Links = links
+	return &this
+}
+
+// NewCreateImportCompetitorResponseRowsWithDefaults instantiates a new CreateImportCompetitorResponseRows object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateImportCompetitorResponseRowsWithDefaults() *CreateImportCompetitorResponseRows {
+	this := CreateImportCompetitorResponseRows{}
+	return &this
+}
+
+// GetLine returns the Line field value
+func (o *CreateImportCompetitorResponseRows) GetLine() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Line
+}
+
+// GetLineOk returns a tuple with the Line field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponseRows) GetLineOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Line, true
+}
+
+// SetLine sets field value
+func (o *CreateImportCompetitorResponseRows) SetLine(v float32) {
+	o.Line = v
+}
+
+// GetState returns the State field value
+func (o *CreateImportCompetitorResponseRows) GetState() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.State
+}
+
+// GetStateOk returns a tuple with the State field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponseRows) GetStateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.State, true
+}
+
+// SetState sets field value
+func (o *CreateImportCompetitorResponseRows) SetState(v string) {
+	o.State = v
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateImportCompetitorResponseRows) GetTitle() string {
+	if o == nil || o.Title.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title.Get()
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateImportCompetitorResponseRows) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Title.Get(), o.Title.IsSet()
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *CreateImportCompetitorResponseRows) HasTitle() bool {
+	if o != nil && o.Title.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
+func (o *CreateImportCompetitorResponseRows) SetTitle(v string) {
+	o.Title.Set(&v)
+}
+// SetTitleNil sets the value for Title to be an explicit nil
+func (o *CreateImportCompetitorResponseRows) SetTitleNil() {
+	o.Title.Set(nil)
+}
+
+// UnsetTitle ensures that no value is present for Title, not even an explicit nil
+func (o *CreateImportCompetitorResponseRows) UnsetTitle() {
+	o.Title.Unset()
+}
+
+// GetSku returns the Sku field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateImportCompetitorResponseRows) GetSku() string {
+	if o == nil || o.Sku.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Sku.Get()
+}
+
+// GetSkuOk returns a tuple with the Sku field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateImportCompetitorResponseRows) GetSkuOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Sku.Get(), o.Sku.IsSet()
+}
+
+// HasSku returns a boolean if a field has been set.
+func (o *CreateImportCompetitorResponseRows) HasSku() bool {
+	if o != nil && o.Sku.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSku gets a reference to the given NullableString and assigns it to the Sku field.
+func (o *CreateImportCompetitorResponseRows) SetSku(v string) {
+	o.Sku.Set(&v)
+}
+// SetSkuNil sets the value for Sku to be an explicit nil
+func (o *CreateImportCompetitorResponseRows) SetSkuNil() {
+	o.Sku.Set(nil)
+}
+
+// UnsetSku ensures that no value is present for Sku, not even an explicit nil
+func (o *CreateImportCompetitorResponseRows) UnsetSku() {
+	o.Sku.Unset()
+}
+
+// GetPrice returns the Price field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateImportCompetitorResponseRows) GetPrice() string {
+	if o == nil || o.Price.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Price.Get()
+}
+
+// GetPriceOk returns a tuple with the Price field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateImportCompetitorResponseRows) GetPriceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Price.Get(), o.Price.IsSet()
+}
+
+// HasPrice returns a boolean if a field has been set.
+func (o *CreateImportCompetitorResponseRows) HasPrice() bool {
+	if o != nil && o.Price.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrice gets a reference to the given NullableString and assigns it to the Price field.
+func (o *CreateImportCompetitorResponseRows) SetPrice(v string) {
+	o.Price.Set(&v)
+}
+// SetPriceNil sets the value for Price to be an explicit nil
+func (o *CreateImportCompetitorResponseRows) SetPriceNil() {
+	o.Price.Set(nil)
+}
+
+// UnsetPrice ensures that no value is present for Price, not even an explicit nil
+func (o *CreateImportCompetitorResponseRows) UnsetPrice() {
+	o.Price.Unset()
+}
+
+// GetLinks returns the Links field value
+func (o *CreateImportCompetitorResponseRows) GetLinks() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+
+	return o.Links
+}
+
+// GetLinksOk returns a tuple with the Links field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportCompetitorResponseRows) GetLinksOk() ([]map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Links, true
+}
+
+// SetLinks sets field value
+func (o *CreateImportCompetitorResponseRows) SetLinks(v []map[string]interface{}) {
+	o.Links = v
+}
+
+// GetMessage returns the Message field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateImportCompetitorResponseRows) GetMessage() string {
+	if o == nil || o.Message.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Message.Get()
+}
+
+// GetMessageOk returns a tuple with the Message field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateImportCompetitorResponseRows) GetMessageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Message.Get(), o.Message.IsSet()
+}
+
+// HasMessage returns a boolean if a field has been set.
+func (o *CreateImportCompetitorResponseRows) HasMessage() bool {
+	if o != nil && o.Message.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMessage gets a reference to the given NullableString and assigns it to the Message field.
+func (o *CreateImportCompetitorResponseRows) SetMessage(v string) {
+	o.Message.Set(&v)
+}
+// SetMessageNil sets the value for Message to be an explicit nil
+func (o *CreateImportCompetitorResponseRows) SetMessageNil() {
+	o.Message.Set(nil)
+}
+
+// UnsetMessage ensures that no value is present for Message, not even an explicit nil
+func (o *CreateImportCompetitorResponseRows) UnsetMessage() {
+	o.Message.Unset()
+}
+
+// GetItemId returns the ItemId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateImportCompetitorResponseRows) GetItemId() string {
+	if o == nil || o.ItemId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ItemId.Get()
+}
+
+// GetItemIdOk returns a tuple with the ItemId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateImportCompetitorResponseRows) GetItemIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ItemId.Get(), o.ItemId.IsSet()
+}
+
+// HasItemId returns a boolean if a field has been set.
+func (o *CreateImportCompetitorResponseRows) HasItemId() bool {
+	if o != nil && o.ItemId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetItemId gets a reference to the given NullableString and assigns it to the ItemId field.
+func (o *CreateImportCompetitorResponseRows) SetItemId(v string) {
+	o.ItemId.Set(&v)
+}
+// SetItemIdNil sets the value for ItemId to be an explicit nil
+func (o *CreateImportCompetitorResponseRows) SetItemIdNil() {
+	o.ItemId.Set(nil)
+}
+
+// UnsetItemId ensures that no value is present for ItemId, not even an explicit nil
+func (o *CreateImportCompetitorResponseRows) UnsetItemId() {
+	o.ItemId.Unset()
+}
+
+// GetListingId returns the ListingId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateImportCompetitorResponseRows) GetListingId() string {
+	if o == nil || o.ListingId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ListingId.Get()
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateImportCompetitorResponseRows) GetListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ListingId.Get(), o.ListingId.IsSet()
+}
+
+// HasListingId returns a boolean if a field has been set.
+func (o *CreateImportCompetitorResponseRows) HasListingId() bool {
+	if o != nil && o.ListingId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetListingId gets a reference to the given NullableString and assigns it to the ListingId field.
+func (o *CreateImportCompetitorResponseRows) SetListingId(v string) {
+	o.ListingId.Set(&v)
+}
+// SetListingIdNil sets the value for ListingId to be an explicit nil
+func (o *CreateImportCompetitorResponseRows) SetListingIdNil() {
+	o.ListingId.Set(nil)
+}
+
+// UnsetListingId ensures that no value is present for ListingId, not even an explicit nil
+func (o *CreateImportCompetitorResponseRows) UnsetListingId() {
+	o.ListingId.Unset()
+}
+
+func (o CreateImportCompetitorResponseRows) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["line"] = o.Line
+	}
+	if true {
+		toSerialize["state"] = o.State
+	}
+	if o.Title.IsSet() {
+		toSerialize["title"] = o.Title.Get()
+	}
+	if o.Sku.IsSet() {
+		toSerialize["sku"] = o.Sku.Get()
+	}
+	if o.Price.IsSet() {
+		toSerialize["price"] = o.Price.Get()
+	}
+	if true {
+		toSerialize["links"] = o.Links
+	}
+	if o.Message.IsSet() {
+		toSerialize["message"] = o.Message.Get()
+	}
+	if o.ItemId.IsSet() {
+		toSerialize["itemId"] = o.ItemId.Get()
+	}
+	if o.ListingId.IsSet() {
+		toSerialize["listingId"] = o.ListingId.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateImportCompetitorResponseRows struct {
+	value *CreateImportCompetitorResponseRows
+	isSet bool
+}
+
+func (v NullableCreateImportCompetitorResponseRows) Get() *CreateImportCompetitorResponseRows {
+	return v.value
+}
+
+func (v *NullableCreateImportCompetitorResponseRows) Set(val *CreateImportCompetitorResponseRows) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateImportCompetitorResponseRows) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateImportCompetitorResponseRows) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateImportCompetitorResponseRows(val *CreateImportCompetitorResponseRows) *NullableCreateImportCompetitorResponseRows {
+	return &NullableCreateImportCompetitorResponseRows{value: val, isSet: true}
+}
+
+func (v NullableCreateImportCompetitorResponseRows) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateImportCompetitorResponseRows) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
 
 // CreateImportRequest struct for CreateImportRequest
 type CreateImportRequest struct {

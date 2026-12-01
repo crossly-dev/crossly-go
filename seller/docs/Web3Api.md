@@ -6761,7 +6761,7 @@ Other parameters are passed through a pointer to a apiListWeb3LaunchesRequest st
 
 ## ListWeb3Listings
 
-> ListWeb3ListingsResponse ListWeb3Listings(ctx).Chain(chain).Contract(contract).Sort(sort).Page(page).Limit(limit).Execute()
+> ListWeb3ListingsResponse ListWeb3Listings(ctx).Page(page).Limit(limit).Chain(chain).Contract(contract).Sort(sort).Execute()
 
 Open NFT listings in the Crossly book — the cheapest per token.
 
@@ -6778,15 +6778,15 @@ import (
 )
 
 func main() {
+    page := float32(8.14) // float32 |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
     chain := "chain_example" // string |  (optional)
     contract := "contract_example" // string |  (optional)
     sort := "sort_example" // string |  (optional)
-    page := float32(8.14) // float32 |  (optional)
-    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.ListWeb3Listings(context.Background()).Chain(chain).Contract(contract).Sort(sort).Page(page).Limit(limit).Execute()
+    resp, r, err := apiClient.Web3Api.ListWeb3Listings(context.Background()).Page(page).Limit(limit).Chain(chain).Contract(contract).Sort(sort).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.ListWeb3Listings``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6807,11 +6807,11 @@ Other parameters are passed through a pointer to a apiListWeb3ListingsRequest st
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **page** | **float32** |  | 
+ **limit** | **float32** |  | 
  **chain** | **string** |  | 
  **contract** | **string** |  | 
  **sort** | **string** |  | 
- **page** | **float32** |  | 
- **limit** | **float32** |  | 
 
 ### Return type
 

@@ -296,9 +296,9 @@ type CreateBuyerWholesaleFreightRequestResponseData struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 	Status string `json:"status"`
 	Note NullableString `json:"note,omitempty"`
-	BuyerUserId string `json:"buyerUserId"`
 	SellerUserId string `json:"sellerUserId"`
 	Lines []CreateBuyerWholesaleFreightRequestResponseDataLines `json:"lines"`
+	BuyerUserId string `json:"buyerUserId"`
 	ShipTo map[string]interface{} `json:"shipTo,omitempty"`
 	SellerNote NullableString `json:"sellerNote,omitempty"`
 	QuotedCents NullableFloat32 `json:"quotedCents,omitempty"`
@@ -309,15 +309,15 @@ type CreateBuyerWholesaleFreightRequestResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateBuyerWholesaleFreightRequestResponseData(id string, createdAt time.Time, updatedAt time.Time, status string, buyerUserId string, sellerUserId string, lines []CreateBuyerWholesaleFreightRequestResponseDataLines) *CreateBuyerWholesaleFreightRequestResponseData {
+func NewCreateBuyerWholesaleFreightRequestResponseData(id string, createdAt time.Time, updatedAt time.Time, status string, sellerUserId string, lines []CreateBuyerWholesaleFreightRequestResponseDataLines, buyerUserId string) *CreateBuyerWholesaleFreightRequestResponseData {
 	this := CreateBuyerWholesaleFreightRequestResponseData{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	this.Status = status
-	this.BuyerUserId = buyerUserId
 	this.SellerUserId = sellerUserId
 	this.Lines = lines
+	this.BuyerUserId = buyerUserId
 	return &this
 }
 
@@ -467,30 +467,6 @@ func (o *CreateBuyerWholesaleFreightRequestResponseData) UnsetNote() {
 	o.Note.Unset()
 }
 
-// GetBuyerUserId returns the BuyerUserId field value
-func (o *CreateBuyerWholesaleFreightRequestResponseData) GetBuyerUserId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.BuyerUserId
-}
-
-// GetBuyerUserIdOk returns a tuple with the BuyerUserId field value
-// and a boolean to check if the value has been set.
-func (o *CreateBuyerWholesaleFreightRequestResponseData) GetBuyerUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.BuyerUserId, true
-}
-
-// SetBuyerUserId sets field value
-func (o *CreateBuyerWholesaleFreightRequestResponseData) SetBuyerUserId(v string) {
-	o.BuyerUserId = v
-}
-
 // GetSellerUserId returns the SellerUserId field value
 func (o *CreateBuyerWholesaleFreightRequestResponseData) GetSellerUserId() string {
 	if o == nil {
@@ -537,6 +513,30 @@ func (o *CreateBuyerWholesaleFreightRequestResponseData) GetLinesOk() ([]CreateB
 // SetLines sets field value
 func (o *CreateBuyerWholesaleFreightRequestResponseData) SetLines(v []CreateBuyerWholesaleFreightRequestResponseDataLines) {
 	o.Lines = v
+}
+
+// GetBuyerUserId returns the BuyerUserId field value
+func (o *CreateBuyerWholesaleFreightRequestResponseData) GetBuyerUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BuyerUserId
+}
+
+// GetBuyerUserIdOk returns a tuple with the BuyerUserId field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerWholesaleFreightRequestResponseData) GetBuyerUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BuyerUserId, true
+}
+
+// SetBuyerUserId sets field value
+func (o *CreateBuyerWholesaleFreightRequestResponseData) SetBuyerUserId(v string) {
+	o.BuyerUserId = v
 }
 
 // GetShipTo returns the ShipTo field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -716,13 +716,13 @@ func (o CreateBuyerWholesaleFreightRequestResponseData) MarshalJSON() ([]byte, e
 		toSerialize["note"] = o.Note.Get()
 	}
 	if true {
-		toSerialize["buyerUserId"] = o.BuyerUserId
-	}
-	if true {
 		toSerialize["sellerUserId"] = o.SellerUserId
 	}
 	if true {
 		toSerialize["lines"] = o.Lines
+	}
+	if true {
+		toSerialize["buyerUserId"] = o.BuyerUserId
 	}
 	if o.ShipTo != nil {
 		toSerialize["shipTo"] = o.ShipTo

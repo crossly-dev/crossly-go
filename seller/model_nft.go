@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -643,11 +643,11 @@ type CreateNftMarketListingResponseListing struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 	Status string `json:"status"`
 	SoldAt NullableTime `json:"soldAt,omitempty"`
+	SellerUserId NullableString `json:"sellerUserId,omitempty"`
+	MerchantId string `json:"merchantId"`
 	BuyerUserId NullableString `json:"buyerUserId,omitempty"`
 	PriceCents float32 `json:"priceCents"`
-	SellerUserId NullableString `json:"sellerUserId,omitempty"`
 	CosmeticId string `json:"cosmeticId"`
-	MerchantId string `json:"merchantId"`
 	OwnershipId string `json:"ownershipId"`
 	SellerSubjectId string `json:"sellerSubjectId"`
 	TxSig NullableString `json:"txSig,omitempty"`
@@ -657,15 +657,15 @@ type CreateNftMarketListingResponseListing struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateNftMarketListingResponseListing(id string, createdAt time.Time, updatedAt time.Time, status string, priceCents float32, cosmeticId string, merchantId string, ownershipId string, sellerSubjectId string) *CreateNftMarketListingResponseListing {
+func NewCreateNftMarketListingResponseListing(id string, createdAt time.Time, updatedAt time.Time, status string, merchantId string, priceCents float32, cosmeticId string, ownershipId string, sellerSubjectId string) *CreateNftMarketListingResponseListing {
 	this := CreateNftMarketListingResponseListing{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	this.Status = status
+	this.MerchantId = merchantId
 	this.PriceCents = priceCents
 	this.CosmeticId = cosmeticId
-	this.MerchantId = merchantId
 	this.OwnershipId = ownershipId
 	this.SellerSubjectId = sellerSubjectId
 	return &this
@@ -817,6 +817,72 @@ func (o *CreateNftMarketListingResponseListing) UnsetSoldAt() {
 	o.SoldAt.Unset()
 }
 
+// GetSellerUserId returns the SellerUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateNftMarketListingResponseListing) GetSellerUserId() string {
+	if o == nil || o.SellerUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SellerUserId.Get()
+}
+
+// GetSellerUserIdOk returns a tuple with the SellerUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateNftMarketListingResponseListing) GetSellerUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SellerUserId.Get(), o.SellerUserId.IsSet()
+}
+
+// HasSellerUserId returns a boolean if a field has been set.
+func (o *CreateNftMarketListingResponseListing) HasSellerUserId() bool {
+	if o != nil && o.SellerUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSellerUserId gets a reference to the given NullableString and assigns it to the SellerUserId field.
+func (o *CreateNftMarketListingResponseListing) SetSellerUserId(v string) {
+	o.SellerUserId.Set(&v)
+}
+// SetSellerUserIdNil sets the value for SellerUserId to be an explicit nil
+func (o *CreateNftMarketListingResponseListing) SetSellerUserIdNil() {
+	o.SellerUserId.Set(nil)
+}
+
+// UnsetSellerUserId ensures that no value is present for SellerUserId, not even an explicit nil
+func (o *CreateNftMarketListingResponseListing) UnsetSellerUserId() {
+	o.SellerUserId.Unset()
+}
+
+// GetMerchantId returns the MerchantId field value
+func (o *CreateNftMarketListingResponseListing) GetMerchantId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MerchantId
+}
+
+// GetMerchantIdOk returns a tuple with the MerchantId field value
+// and a boolean to check if the value has been set.
+func (o *CreateNftMarketListingResponseListing) GetMerchantIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MerchantId, true
+}
+
+// SetMerchantId sets field value
+func (o *CreateNftMarketListingResponseListing) SetMerchantId(v string) {
+	o.MerchantId = v
+}
+
 // GetBuyerUserId returns the BuyerUserId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateNftMarketListingResponseListing) GetBuyerUserId() string {
 	if o == nil || o.BuyerUserId.Get() == nil {
@@ -883,48 +949,6 @@ func (o *CreateNftMarketListingResponseListing) SetPriceCents(v float32) {
 	o.PriceCents = v
 }
 
-// GetSellerUserId returns the SellerUserId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateNftMarketListingResponseListing) GetSellerUserId() string {
-	if o == nil || o.SellerUserId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.SellerUserId.Get()
-}
-
-// GetSellerUserIdOk returns a tuple with the SellerUserId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateNftMarketListingResponseListing) GetSellerUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SellerUserId.Get(), o.SellerUserId.IsSet()
-}
-
-// HasSellerUserId returns a boolean if a field has been set.
-func (o *CreateNftMarketListingResponseListing) HasSellerUserId() bool {
-	if o != nil && o.SellerUserId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSellerUserId gets a reference to the given NullableString and assigns it to the SellerUserId field.
-func (o *CreateNftMarketListingResponseListing) SetSellerUserId(v string) {
-	o.SellerUserId.Set(&v)
-}
-// SetSellerUserIdNil sets the value for SellerUserId to be an explicit nil
-func (o *CreateNftMarketListingResponseListing) SetSellerUserIdNil() {
-	o.SellerUserId.Set(nil)
-}
-
-// UnsetSellerUserId ensures that no value is present for SellerUserId, not even an explicit nil
-func (o *CreateNftMarketListingResponseListing) UnsetSellerUserId() {
-	o.SellerUserId.Unset()
-}
-
 // GetCosmeticId returns the CosmeticId field value
 func (o *CreateNftMarketListingResponseListing) GetCosmeticId() string {
 	if o == nil {
@@ -947,30 +971,6 @@ func (o *CreateNftMarketListingResponseListing) GetCosmeticIdOk() (*string, bool
 // SetCosmeticId sets field value
 func (o *CreateNftMarketListingResponseListing) SetCosmeticId(v string) {
 	o.CosmeticId = v
-}
-
-// GetMerchantId returns the MerchantId field value
-func (o *CreateNftMarketListingResponseListing) GetMerchantId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.MerchantId
-}
-
-// GetMerchantIdOk returns a tuple with the MerchantId field value
-// and a boolean to check if the value has been set.
-func (o *CreateNftMarketListingResponseListing) GetMerchantIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MerchantId, true
-}
-
-// SetMerchantId sets field value
-func (o *CreateNftMarketListingResponseListing) SetMerchantId(v string) {
-	o.MerchantId = v
 }
 
 // GetOwnershipId returns the OwnershipId field value
@@ -1080,20 +1080,20 @@ func (o CreateNftMarketListingResponseListing) MarshalJSON() ([]byte, error) {
 	if o.SoldAt.IsSet() {
 		toSerialize["soldAt"] = o.SoldAt.Get()
 	}
+	if o.SellerUserId.IsSet() {
+		toSerialize["sellerUserId"] = o.SellerUserId.Get()
+	}
+	if true {
+		toSerialize["merchantId"] = o.MerchantId
+	}
 	if o.BuyerUserId.IsSet() {
 		toSerialize["buyerUserId"] = o.BuyerUserId.Get()
 	}
 	if true {
 		toSerialize["priceCents"] = o.PriceCents
 	}
-	if o.SellerUserId.IsSet() {
-		toSerialize["sellerUserId"] = o.SellerUserId.Get()
-	}
 	if true {
 		toSerialize["cosmeticId"] = o.CosmeticId
-	}
-	if true {
-		toSerialize["merchantId"] = o.MerchantId
 	}
 	if true {
 		toSerialize["ownershipId"] = o.OwnershipId

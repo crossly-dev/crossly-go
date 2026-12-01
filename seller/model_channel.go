@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -15,6 +15,221 @@ import (
 	"fmt"
 	"time"
 )
+
+// GetChannelAccountDefaultResponse struct for GetChannelAccountDefaultResponse
+type GetChannelAccountDefaultResponse struct {
+	// The store these defaults belong to (null = a seller with no store yet).
+	StorefrontId NullableString `json:"storefrontId,omitempty"`
+	// What a manual stock edit does on accounts without their own choice.
+	StockPush string `json:"stockPush"`
+	// No row: the built-in default ('ask').
+	IsDefault bool `json:"isDefault"`
+	UpdatedAt NullableTime `json:"updatedAt,omitempty"`
+}
+
+// NewGetChannelAccountDefaultResponse instantiates a new GetChannelAccountDefaultResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetChannelAccountDefaultResponse(stockPush string, isDefault bool) *GetChannelAccountDefaultResponse {
+	this := GetChannelAccountDefaultResponse{}
+	this.StockPush = stockPush
+	this.IsDefault = isDefault
+	return &this
+}
+
+// NewGetChannelAccountDefaultResponseWithDefaults instantiates a new GetChannelAccountDefaultResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetChannelAccountDefaultResponseWithDefaults() *GetChannelAccountDefaultResponse {
+	this := GetChannelAccountDefaultResponse{}
+	return &this
+}
+
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetChannelAccountDefaultResponse) GetStorefrontId() string {
+	if o == nil || o.StorefrontId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId.Get()
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetChannelAccountDefaultResponse) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *GetChannelAccountDefaultResponse) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
+func (o *GetChannelAccountDefaultResponse) SetStorefrontId(v string) {
+	o.StorefrontId.Set(&v)
+}
+// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
+func (o *GetChannelAccountDefaultResponse) SetStorefrontIdNil() {
+	o.StorefrontId.Set(nil)
+}
+
+// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
+func (o *GetChannelAccountDefaultResponse) UnsetStorefrontId() {
+	o.StorefrontId.Unset()
+}
+
+// GetStockPush returns the StockPush field value
+func (o *GetChannelAccountDefaultResponse) GetStockPush() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StockPush
+}
+
+// GetStockPushOk returns a tuple with the StockPush field value
+// and a boolean to check if the value has been set.
+func (o *GetChannelAccountDefaultResponse) GetStockPushOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StockPush, true
+}
+
+// SetStockPush sets field value
+func (o *GetChannelAccountDefaultResponse) SetStockPush(v string) {
+	o.StockPush = v
+}
+
+// GetIsDefault returns the IsDefault field value
+func (o *GetChannelAccountDefaultResponse) GetIsDefault() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsDefault
+}
+
+// GetIsDefaultOk returns a tuple with the IsDefault field value
+// and a boolean to check if the value has been set.
+func (o *GetChannelAccountDefaultResponse) GetIsDefaultOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.IsDefault, true
+}
+
+// SetIsDefault sets field value
+func (o *GetChannelAccountDefaultResponse) SetIsDefault(v bool) {
+	o.IsDefault = v
+}
+
+// GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetChannelAccountDefaultResponse) GetUpdatedAt() time.Time {
+	if o == nil || o.UpdatedAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.UpdatedAt.Get()
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetChannelAccountDefaultResponse) GetUpdatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UpdatedAt.Get(), o.UpdatedAt.IsSet()
+}
+
+// HasUpdatedAt returns a boolean if a field has been set.
+func (o *GetChannelAccountDefaultResponse) HasUpdatedAt() bool {
+	if o != nil && o.UpdatedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUpdatedAt gets a reference to the given NullableTime and assigns it to the UpdatedAt field.
+func (o *GetChannelAccountDefaultResponse) SetUpdatedAt(v time.Time) {
+	o.UpdatedAt.Set(&v)
+}
+// SetUpdatedAtNil sets the value for UpdatedAt to be an explicit nil
+func (o *GetChannelAccountDefaultResponse) SetUpdatedAtNil() {
+	o.UpdatedAt.Set(nil)
+}
+
+// UnsetUpdatedAt ensures that no value is present for UpdatedAt, not even an explicit nil
+func (o *GetChannelAccountDefaultResponse) UnsetUpdatedAt() {
+	o.UpdatedAt.Unset()
+}
+
+func (o GetChannelAccountDefaultResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.StorefrontId.IsSet() {
+		toSerialize["storefrontId"] = o.StorefrontId.Get()
+	}
+	if true {
+		toSerialize["stockPush"] = o.StockPush
+	}
+	if true {
+		toSerialize["isDefault"] = o.IsDefault
+	}
+	if o.UpdatedAt.IsSet() {
+		toSerialize["updatedAt"] = o.UpdatedAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetChannelAccountDefaultResponse struct {
+	value *GetChannelAccountDefaultResponse
+	isSet bool
+}
+
+func (v NullableGetChannelAccountDefaultResponse) Get() *GetChannelAccountDefaultResponse {
+	return v.value
+}
+
+func (v *NullableGetChannelAccountDefaultResponse) Set(val *GetChannelAccountDefaultResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetChannelAccountDefaultResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetChannelAccountDefaultResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetChannelAccountDefaultResponse(val *GetChannelAccountDefaultResponse) *NullableGetChannelAccountDefaultResponse {
+	return &NullableGetChannelAccountDefaultResponse{value: val, isSet: true}
+}
+
+func (v NullableGetChannelAccountDefaultResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetChannelAccountDefaultResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
 
 // GetChannelAccountHistoryImportResponse struct for GetChannelAccountHistoryImportResponse
 type GetChannelAccountHistoryImportResponse struct {
@@ -441,9 +656,10 @@ type ListChannelAccountsItem struct {
 	Exclusions ListChannelAccountsItemExclusions `json:"exclusions"`
 	Capabilities ListChannelAccountsItemCapabilities `json:"capabilities"`
 	Restock ListChannelAccountsItemRestock `json:"restock"`
+	StockPush ListChannelAccountsItemStockPush `json:"stockPush"`
 	// True when the account has no row of its own (its values are inherited, or the hard defaults).
 	IsDefault bool `json:"isDefault"`
-	// True when, having no row, the account takes the store's existing choice (inherit.ts): the most common settings across the store's accounts of this platform, and the old switch when it was off. Saving writes them as its own.
+	// True when, having no row, the account takes the store's existing choice (inherit.ts): the most common settings across the store's accounts of this platform. Saving writes them as its own.
 	Inherited bool `json:"inherited"`
 	UpdatedAt NullableTime `json:"updatedAt,omitempty"`
 }
@@ -452,7 +668,7 @@ type ListChannelAccountsItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListChannelAccountsItem(platform string, accountSlot float32, connected bool, policy ListChannelAccountsItemPolicy, effectiveOutOfStockAction string, exclusions ListChannelAccountsItemExclusions, capabilities ListChannelAccountsItemCapabilities, restock ListChannelAccountsItemRestock, isDefault bool, inherited bool) *ListChannelAccountsItem {
+func NewListChannelAccountsItem(platform string, accountSlot float32, connected bool, policy ListChannelAccountsItemPolicy, effectiveOutOfStockAction string, exclusions ListChannelAccountsItemExclusions, capabilities ListChannelAccountsItemCapabilities, restock ListChannelAccountsItemRestock, stockPush ListChannelAccountsItemStockPush, isDefault bool, inherited bool) *ListChannelAccountsItem {
 	this := ListChannelAccountsItem{}
 	this.Platform = platform
 	this.AccountSlot = accountSlot
@@ -462,6 +678,7 @@ func NewListChannelAccountsItem(platform string, accountSlot float32, connected 
 	this.Exclusions = exclusions
 	this.Capabilities = capabilities
 	this.Restock = restock
+	this.StockPush = stockPush
 	this.IsDefault = isDefault
 	this.Inherited = inherited
 	return &this
@@ -793,6 +1010,30 @@ func (o *ListChannelAccountsItem) SetRestock(v ListChannelAccountsItemRestock) {
 	o.Restock = v
 }
 
+// GetStockPush returns the StockPush field value
+func (o *ListChannelAccountsItem) GetStockPush() ListChannelAccountsItemStockPush {
+	if o == nil {
+		var ret ListChannelAccountsItemStockPush
+		return ret
+	}
+
+	return o.StockPush
+}
+
+// GetStockPushOk returns a tuple with the StockPush field value
+// and a boolean to check if the value has been set.
+func (o *ListChannelAccountsItem) GetStockPushOk() (*ListChannelAccountsItemStockPush, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StockPush, true
+}
+
+// SetStockPush sets field value
+func (o *ListChannelAccountsItem) SetStockPush(v ListChannelAccountsItemStockPush) {
+	o.StockPush = v
+}
+
 // GetIsDefault returns the IsDefault field value
 func (o *ListChannelAccountsItem) GetIsDefault() bool {
 	if o == nil {
@@ -917,6 +1158,9 @@ func (o ListChannelAccountsItem) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["restock"] = o.Restock
+	}
+	if true {
+		toSerialize["stockPush"] = o.StockPush
 	}
 	if true {
 		toSerialize["isDefault"] = o.IsDefault
@@ -1651,6 +1895,172 @@ func (v *NullableListChannelAccountsItemRestock) UnmarshalJSON(src []byte) error
 	return json.Unmarshal(src, &v.value)
 }
 
+// ListChannelAccountsItemStockPush What a manual stock edit on the item page does here (shared/constants/stock-push.ts): `own` is the account's choice (null = follows the store), `storeDefault` the store's, `effective` the one that applies.
+type ListChannelAccountsItemStockPush struct {
+	Effective string `json:"effective"`
+	Own NullableString `json:"own,omitempty"`
+	StoreDefault string `json:"storeDefault"`
+}
+
+// NewListChannelAccountsItemStockPush instantiates a new ListChannelAccountsItemStockPush object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListChannelAccountsItemStockPush(effective string, storeDefault string) *ListChannelAccountsItemStockPush {
+	this := ListChannelAccountsItemStockPush{}
+	this.Effective = effective
+	this.StoreDefault = storeDefault
+	return &this
+}
+
+// NewListChannelAccountsItemStockPushWithDefaults instantiates a new ListChannelAccountsItemStockPush object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListChannelAccountsItemStockPushWithDefaults() *ListChannelAccountsItemStockPush {
+	this := ListChannelAccountsItemStockPush{}
+	return &this
+}
+
+// GetEffective returns the Effective field value
+func (o *ListChannelAccountsItemStockPush) GetEffective() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Effective
+}
+
+// GetEffectiveOk returns a tuple with the Effective field value
+// and a boolean to check if the value has been set.
+func (o *ListChannelAccountsItemStockPush) GetEffectiveOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Effective, true
+}
+
+// SetEffective sets field value
+func (o *ListChannelAccountsItemStockPush) SetEffective(v string) {
+	o.Effective = v
+}
+
+// GetOwn returns the Own field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListChannelAccountsItemStockPush) GetOwn() string {
+	if o == nil || o.Own.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Own.Get()
+}
+
+// GetOwnOk returns a tuple with the Own field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListChannelAccountsItemStockPush) GetOwnOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Own.Get(), o.Own.IsSet()
+}
+
+// HasOwn returns a boolean if a field has been set.
+func (o *ListChannelAccountsItemStockPush) HasOwn() bool {
+	if o != nil && o.Own.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOwn gets a reference to the given NullableString and assigns it to the Own field.
+func (o *ListChannelAccountsItemStockPush) SetOwn(v string) {
+	o.Own.Set(&v)
+}
+// SetOwnNil sets the value for Own to be an explicit nil
+func (o *ListChannelAccountsItemStockPush) SetOwnNil() {
+	o.Own.Set(nil)
+}
+
+// UnsetOwn ensures that no value is present for Own, not even an explicit nil
+func (o *ListChannelAccountsItemStockPush) UnsetOwn() {
+	o.Own.Unset()
+}
+
+// GetStoreDefault returns the StoreDefault field value
+func (o *ListChannelAccountsItemStockPush) GetStoreDefault() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StoreDefault
+}
+
+// GetStoreDefaultOk returns a tuple with the StoreDefault field value
+// and a boolean to check if the value has been set.
+func (o *ListChannelAccountsItemStockPush) GetStoreDefaultOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StoreDefault, true
+}
+
+// SetStoreDefault sets field value
+func (o *ListChannelAccountsItemStockPush) SetStoreDefault(v string) {
+	o.StoreDefault = v
+}
+
+func (o ListChannelAccountsItemStockPush) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["effective"] = o.Effective
+	}
+	if o.Own.IsSet() {
+		toSerialize["own"] = o.Own.Get()
+	}
+	if true {
+		toSerialize["storeDefault"] = o.StoreDefault
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListChannelAccountsItemStockPush struct {
+	value *ListChannelAccountsItemStockPush
+	isSet bool
+}
+
+func (v NullableListChannelAccountsItemStockPush) Get() *ListChannelAccountsItemStockPush {
+	return v.value
+}
+
+func (v *NullableListChannelAccountsItemStockPush) Set(val *ListChannelAccountsItemStockPush) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListChannelAccountsItemStockPush) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListChannelAccountsItemStockPush) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListChannelAccountsItemStockPush(val *ListChannelAccountsItemStockPush) *NullableListChannelAccountsItemStockPush {
+	return &NullableListChannelAccountsItemStockPush{value: val, isSet: true}
+}
+
+func (v NullableListChannelAccountsItemStockPush) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListChannelAccountsItemStockPush) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // ListChannelAccountsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
 type ListChannelAccountsResponse struct {
 	// The rows.
@@ -1812,6 +2222,97 @@ func (v NullableListChannelAccountsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListChannelAccountsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateChannelAccountDefaultRequest struct for UpdateChannelAccountDefaultRequest
+type UpdateChannelAccountDefaultRequest struct {
+	StockPush string `json:"stockPush"`
+}
+
+// NewUpdateChannelAccountDefaultRequest instantiates a new UpdateChannelAccountDefaultRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateChannelAccountDefaultRequest(stockPush string) *UpdateChannelAccountDefaultRequest {
+	this := UpdateChannelAccountDefaultRequest{}
+	this.StockPush = stockPush
+	return &this
+}
+
+// NewUpdateChannelAccountDefaultRequestWithDefaults instantiates a new UpdateChannelAccountDefaultRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateChannelAccountDefaultRequestWithDefaults() *UpdateChannelAccountDefaultRequest {
+	this := UpdateChannelAccountDefaultRequest{}
+	return &this
+}
+
+// GetStockPush returns the StockPush field value
+func (o *UpdateChannelAccountDefaultRequest) GetStockPush() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StockPush
+}
+
+// GetStockPushOk returns a tuple with the StockPush field value
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelAccountDefaultRequest) GetStockPushOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StockPush, true
+}
+
+// SetStockPush sets field value
+func (o *UpdateChannelAccountDefaultRequest) SetStockPush(v string) {
+	o.StockPush = v
+}
+
+func (o UpdateChannelAccountDefaultRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["stockPush"] = o.StockPush
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateChannelAccountDefaultRequest struct {
+	value *UpdateChannelAccountDefaultRequest
+	isSet bool
+}
+
+func (v NullableUpdateChannelAccountDefaultRequest) Get() *UpdateChannelAccountDefaultRequest {
+	return v.value
+}
+
+func (v *NullableUpdateChannelAccountDefaultRequest) Set(val *UpdateChannelAccountDefaultRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateChannelAccountDefaultRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateChannelAccountDefaultRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateChannelAccountDefaultRequest(val *UpdateChannelAccountDefaultRequest) *NullableUpdateChannelAccountDefaultRequest {
+	return &NullableUpdateChannelAccountDefaultRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateChannelAccountDefaultRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateChannelAccountDefaultRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -2569,6 +3070,8 @@ type UpdateChannelInventoryRequest struct {
 	ExcludedSetIds []string `json:"excludedSetIds,omitempty"`
 	// \"Republish automatically when stock returns\" for this account.
 	AutoRepublish *bool `json:"autoRepublish,omitempty"`
+	// \"Push stock changes\" for a manual stock edit on this account; null = follow the store default.
+	StockPush NullableString `json:"stockPush,omitempty"`
 }
 
 // NewUpdateChannelInventoryRequest instantiates a new UpdateChannelInventoryRequest object
@@ -2854,6 +3357,48 @@ func (o *UpdateChannelInventoryRequest) SetAutoRepublish(v bool) {
 	o.AutoRepublish = &v
 }
 
+// GetStockPush returns the StockPush field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateChannelInventoryRequest) GetStockPush() string {
+	if o == nil || o.StockPush.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StockPush.Get()
+}
+
+// GetStockPushOk returns a tuple with the StockPush field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateChannelInventoryRequest) GetStockPushOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StockPush.Get(), o.StockPush.IsSet()
+}
+
+// HasStockPush returns a boolean if a field has been set.
+func (o *UpdateChannelInventoryRequest) HasStockPush() bool {
+	if o != nil && o.StockPush.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStockPush gets a reference to the given NullableString and assigns it to the StockPush field.
+func (o *UpdateChannelInventoryRequest) SetStockPush(v string) {
+	o.StockPush.Set(&v)
+}
+// SetStockPushNil sets the value for StockPush to be an explicit nil
+func (o *UpdateChannelInventoryRequest) SetStockPushNil() {
+	o.StockPush.Set(nil)
+}
+
+// UnsetStockPush ensures that no value is present for StockPush, not even an explicit nil
+func (o *UpdateChannelInventoryRequest) UnsetStockPush() {
+	o.StockPush.Unset()
+}
+
 func (o UpdateChannelInventoryRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.QuantityCap.IsSet() {
@@ -2879,6 +3424,9 @@ func (o UpdateChannelInventoryRequest) MarshalJSON() ([]byte, error) {
 	}
 	if o.AutoRepublish != nil {
 		toSerialize["autoRepublish"] = o.AutoRepublish
+	}
+	if o.StockPush.IsSet() {
+		toSerialize["stockPush"] = o.StockPush.Get()
 	}
 	return json.Marshal(toSerialize)
 }

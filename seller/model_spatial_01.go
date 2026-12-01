@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1397,10 +1397,10 @@ type CreateSpatialPropertyDeedListResponseData struct {
 	CreatedAt time.Time `json:"createdAt"`
 	Status string `json:"status"`
 	StorefrontId NullableString `json:"storefrontId,omitempty"`
-	BuyerUserId NullableString `json:"buyerUserId,omitempty"`
-	PriceCents float32 `json:"priceCents"`
 	SellerUserId string `json:"sellerUserId"`
 	ClosedAt NullableTime `json:"closedAt,omitempty"`
+	BuyerUserId NullableString `json:"buyerUserId,omitempty"`
+	PriceCents float32 `json:"priceCents"`
 	DeedId string `json:"deedId"`
 }
 
@@ -1408,13 +1408,13 @@ type CreateSpatialPropertyDeedListResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateSpatialPropertyDeedListResponseData(id string, createdAt time.Time, status string, priceCents float32, sellerUserId string, deedId string) *CreateSpatialPropertyDeedListResponseData {
+func NewCreateSpatialPropertyDeedListResponseData(id string, createdAt time.Time, status string, sellerUserId string, priceCents float32, deedId string) *CreateSpatialPropertyDeedListResponseData {
 	this := CreateSpatialPropertyDeedListResponseData{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.Status = status
-	this.PriceCents = priceCents
 	this.SellerUserId = sellerUserId
+	this.PriceCents = priceCents
 	this.DeedId = deedId
 	return &this
 }
@@ -1541,72 +1541,6 @@ func (o *CreateSpatialPropertyDeedListResponseData) UnsetStorefrontId() {
 	o.StorefrontId.Unset()
 }
 
-// GetBuyerUserId returns the BuyerUserId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateSpatialPropertyDeedListResponseData) GetBuyerUserId() string {
-	if o == nil || o.BuyerUserId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.BuyerUserId.Get()
-}
-
-// GetBuyerUserIdOk returns a tuple with the BuyerUserId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateSpatialPropertyDeedListResponseData) GetBuyerUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.BuyerUserId.Get(), o.BuyerUserId.IsSet()
-}
-
-// HasBuyerUserId returns a boolean if a field has been set.
-func (o *CreateSpatialPropertyDeedListResponseData) HasBuyerUserId() bool {
-	if o != nil && o.BuyerUserId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetBuyerUserId gets a reference to the given NullableString and assigns it to the BuyerUserId field.
-func (o *CreateSpatialPropertyDeedListResponseData) SetBuyerUserId(v string) {
-	o.BuyerUserId.Set(&v)
-}
-// SetBuyerUserIdNil sets the value for BuyerUserId to be an explicit nil
-func (o *CreateSpatialPropertyDeedListResponseData) SetBuyerUserIdNil() {
-	o.BuyerUserId.Set(nil)
-}
-
-// UnsetBuyerUserId ensures that no value is present for BuyerUserId, not even an explicit nil
-func (o *CreateSpatialPropertyDeedListResponseData) UnsetBuyerUserId() {
-	o.BuyerUserId.Unset()
-}
-
-// GetPriceCents returns the PriceCents field value
-func (o *CreateSpatialPropertyDeedListResponseData) GetPriceCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.PriceCents
-}
-
-// GetPriceCentsOk returns a tuple with the PriceCents field value
-// and a boolean to check if the value has been set.
-func (o *CreateSpatialPropertyDeedListResponseData) GetPriceCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PriceCents, true
-}
-
-// SetPriceCents sets field value
-func (o *CreateSpatialPropertyDeedListResponseData) SetPriceCents(v float32) {
-	o.PriceCents = v
-}
-
 // GetSellerUserId returns the SellerUserId field value
 func (o *CreateSpatialPropertyDeedListResponseData) GetSellerUserId() string {
 	if o == nil {
@@ -1673,6 +1607,72 @@ func (o *CreateSpatialPropertyDeedListResponseData) UnsetClosedAt() {
 	o.ClosedAt.Unset()
 }
 
+// GetBuyerUserId returns the BuyerUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateSpatialPropertyDeedListResponseData) GetBuyerUserId() string {
+	if o == nil || o.BuyerUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BuyerUserId.Get()
+}
+
+// GetBuyerUserIdOk returns a tuple with the BuyerUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateSpatialPropertyDeedListResponseData) GetBuyerUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BuyerUserId.Get(), o.BuyerUserId.IsSet()
+}
+
+// HasBuyerUserId returns a boolean if a field has been set.
+func (o *CreateSpatialPropertyDeedListResponseData) HasBuyerUserId() bool {
+	if o != nil && o.BuyerUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBuyerUserId gets a reference to the given NullableString and assigns it to the BuyerUserId field.
+func (o *CreateSpatialPropertyDeedListResponseData) SetBuyerUserId(v string) {
+	o.BuyerUserId.Set(&v)
+}
+// SetBuyerUserIdNil sets the value for BuyerUserId to be an explicit nil
+func (o *CreateSpatialPropertyDeedListResponseData) SetBuyerUserIdNil() {
+	o.BuyerUserId.Set(nil)
+}
+
+// UnsetBuyerUserId ensures that no value is present for BuyerUserId, not even an explicit nil
+func (o *CreateSpatialPropertyDeedListResponseData) UnsetBuyerUserId() {
+	o.BuyerUserId.Unset()
+}
+
+// GetPriceCents returns the PriceCents field value
+func (o *CreateSpatialPropertyDeedListResponseData) GetPriceCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PriceCents
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateSpatialPropertyDeedListResponseData) GetPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceCents, true
+}
+
+// SetPriceCents sets field value
+func (o *CreateSpatialPropertyDeedListResponseData) SetPriceCents(v float32) {
+	o.PriceCents = v
+}
+
 // GetDeedId returns the DeedId field value
 func (o *CreateSpatialPropertyDeedListResponseData) GetDeedId() string {
 	if o == nil {
@@ -1711,17 +1711,17 @@ func (o CreateSpatialPropertyDeedListResponseData) MarshalJSON() ([]byte, error)
 	if o.StorefrontId.IsSet() {
 		toSerialize["storefrontId"] = o.StorefrontId.Get()
 	}
-	if o.BuyerUserId.IsSet() {
-		toSerialize["buyerUserId"] = o.BuyerUserId.Get()
-	}
-	if true {
-		toSerialize["priceCents"] = o.PriceCents
-	}
 	if true {
 		toSerialize["sellerUserId"] = o.SellerUserId
 	}
 	if o.ClosedAt.IsSet() {
 		toSerialize["closedAt"] = o.ClosedAt.Get()
+	}
+	if o.BuyerUserId.IsSet() {
+		toSerialize["buyerUserId"] = o.BuyerUserId.Get()
+	}
+	if true {
+		toSerialize["priceCents"] = o.PriceCents
 	}
 	if true {
 		toSerialize["deedId"] = o.DeedId
@@ -4241,8 +4241,8 @@ type CreateSpatialSceneNodeResponseData struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 	Label NullableString `json:"label,omitempty"`
 	Sort float32 `json:"sort"`
-	SceneId string `json:"sceneId"`
 	ParentId NullableString `json:"parentId,omitempty"`
+	SceneId string `json:"sceneId"`
 	UnitKey string `json:"unitKey"`
 	Segment NullableString `json:"segment,omitempty"`
 }
@@ -4433,30 +4433,6 @@ func (o *CreateSpatialSceneNodeResponseData) SetSort(v float32) {
 	o.Sort = v
 }
 
-// GetSceneId returns the SceneId field value
-func (o *CreateSpatialSceneNodeResponseData) GetSceneId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SceneId
-}
-
-// GetSceneIdOk returns a tuple with the SceneId field value
-// and a boolean to check if the value has been set.
-func (o *CreateSpatialSceneNodeResponseData) GetSceneIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SceneId, true
-}
-
-// SetSceneId sets field value
-func (o *CreateSpatialSceneNodeResponseData) SetSceneId(v string) {
-	o.SceneId = v
-}
-
 // GetParentId returns the ParentId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateSpatialSceneNodeResponseData) GetParentId() string {
 	if o == nil || o.ParentId.Get() == nil {
@@ -4497,6 +4473,30 @@ func (o *CreateSpatialSceneNodeResponseData) SetParentIdNil() {
 // UnsetParentId ensures that no value is present for ParentId, not even an explicit nil
 func (o *CreateSpatialSceneNodeResponseData) UnsetParentId() {
 	o.ParentId.Unset()
+}
+
+// GetSceneId returns the SceneId field value
+func (o *CreateSpatialSceneNodeResponseData) GetSceneId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SceneId
+}
+
+// GetSceneIdOk returns a tuple with the SceneId field value
+// and a boolean to check if the value has been set.
+func (o *CreateSpatialSceneNodeResponseData) GetSceneIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SceneId, true
+}
+
+// SetSceneId sets field value
+func (o *CreateSpatialSceneNodeResponseData) SetSceneId(v string) {
+	o.SceneId = v
 }
 
 // GetUnitKey returns the UnitKey field value
@@ -4585,11 +4585,11 @@ func (o CreateSpatialSceneNodeResponseData) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["sort"] = o.Sort
 	}
-	if true {
-		toSerialize["sceneId"] = o.SceneId
-	}
 	if o.ParentId.IsSet() {
 		toSerialize["parentId"] = o.ParentId.Get()
+	}
+	if true {
+		toSerialize["sceneId"] = o.SceneId
 	}
 	if true {
 		toSerialize["unitKey"] = o.UnitKey
@@ -4916,8 +4916,8 @@ type CreateSpatialScenePlaceResponseData struct {
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
 	InventoryItemId string `json:"inventoryItemId"`
-	NodeId string `json:"nodeId"`
 	Pinned bool `json:"pinned"`
+	NodeId string `json:"nodeId"`
 	SceneId string `json:"sceneId"`
 	InventoryUnitId NullableString `json:"inventoryUnitId,omitempty"`
 	SlotIndex float32 `json:"slotIndex"`
@@ -4927,14 +4927,14 @@ type CreateSpatialScenePlaceResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateSpatialScenePlaceResponseData(id string, createdAt time.Time, updatedAt time.Time, inventoryItemId string, nodeId string, pinned bool, sceneId string, slotIndex float32) *CreateSpatialScenePlaceResponseData {
+func NewCreateSpatialScenePlaceResponseData(id string, createdAt time.Time, updatedAt time.Time, inventoryItemId string, pinned bool, nodeId string, sceneId string, slotIndex float32) *CreateSpatialScenePlaceResponseData {
 	this := CreateSpatialScenePlaceResponseData{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	this.InventoryItemId = inventoryItemId
-	this.NodeId = nodeId
 	this.Pinned = pinned
+	this.NodeId = nodeId
 	this.SceneId = sceneId
 	this.SlotIndex = slotIndex
 	return &this
@@ -5044,30 +5044,6 @@ func (o *CreateSpatialScenePlaceResponseData) SetInventoryItemId(v string) {
 	o.InventoryItemId = v
 }
 
-// GetNodeId returns the NodeId field value
-func (o *CreateSpatialScenePlaceResponseData) GetNodeId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.NodeId
-}
-
-// GetNodeIdOk returns a tuple with the NodeId field value
-// and a boolean to check if the value has been set.
-func (o *CreateSpatialScenePlaceResponseData) GetNodeIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.NodeId, true
-}
-
-// SetNodeId sets field value
-func (o *CreateSpatialScenePlaceResponseData) SetNodeId(v string) {
-	o.NodeId = v
-}
-
 // GetPinned returns the Pinned field value
 func (o *CreateSpatialScenePlaceResponseData) GetPinned() bool {
 	if o == nil {
@@ -5090,6 +5066,30 @@ func (o *CreateSpatialScenePlaceResponseData) GetPinnedOk() (*bool, bool) {
 // SetPinned sets field value
 func (o *CreateSpatialScenePlaceResponseData) SetPinned(v bool) {
 	o.Pinned = v
+}
+
+// GetNodeId returns the NodeId field value
+func (o *CreateSpatialScenePlaceResponseData) GetNodeId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.NodeId
+}
+
+// GetNodeIdOk returns a tuple with the NodeId field value
+// and a boolean to check if the value has been set.
+func (o *CreateSpatialScenePlaceResponseData) GetNodeIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NodeId, true
+}
+
+// SetNodeId sets field value
+func (o *CreateSpatialScenePlaceResponseData) SetNodeId(v string) {
+	o.NodeId = v
 }
 
 // GetSceneId returns the SceneId field value
@@ -5197,10 +5197,10 @@ func (o CreateSpatialScenePlaceResponseData) MarshalJSON() ([]byte, error) {
 		toSerialize["inventoryItemId"] = o.InventoryItemId
 	}
 	if true {
-		toSerialize["nodeId"] = o.NodeId
+		toSerialize["pinned"] = o.Pinned
 	}
 	if true {
-		toSerialize["pinned"] = o.Pinned
+		toSerialize["nodeId"] = o.NodeId
 	}
 	if true {
 		toSerialize["sceneId"] = o.SceneId

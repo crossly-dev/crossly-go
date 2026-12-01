@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -2286,6 +2286,133 @@ func (v NullableCreateSandboxSimulateOrderAddressResponseAddress) MarshalJSON() 
 }
 
 func (v *NullableCreateSandboxSimulateOrderAddressResponseAddress) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateSandboxSimulateOrderCancelledRequest struct for CreateSandboxSimulateOrderCancelledRequest
+type CreateSandboxSimulateOrderCancelledRequest struct {
+	OrderId string `json:"orderId"`
+	Reason *string `json:"reason,omitempty"`
+}
+
+// NewCreateSandboxSimulateOrderCancelledRequest instantiates a new CreateSandboxSimulateOrderCancelledRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSandboxSimulateOrderCancelledRequest(orderId string) *CreateSandboxSimulateOrderCancelledRequest {
+	this := CreateSandboxSimulateOrderCancelledRequest{}
+	this.OrderId = orderId
+	return &this
+}
+
+// NewCreateSandboxSimulateOrderCancelledRequestWithDefaults instantiates a new CreateSandboxSimulateOrderCancelledRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSandboxSimulateOrderCancelledRequestWithDefaults() *CreateSandboxSimulateOrderCancelledRequest {
+	this := CreateSandboxSimulateOrderCancelledRequest{}
+	return &this
+}
+
+// GetOrderId returns the OrderId field value
+func (o *CreateSandboxSimulateOrderCancelledRequest) GetOrderId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.OrderId
+}
+
+// GetOrderIdOk returns a tuple with the OrderId field value
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderCancelledRequest) GetOrderIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OrderId, true
+}
+
+// SetOrderId sets field value
+func (o *CreateSandboxSimulateOrderCancelledRequest) SetOrderId(v string) {
+	o.OrderId = v
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderCancelledRequest) GetReason() string {
+	if o == nil || o.Reason == nil {
+		var ret string
+		return ret
+	}
+	return *o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderCancelledRequest) GetReasonOk() (*string, bool) {
+	if o == nil || o.Reason == nil {
+		return nil, false
+	}
+	return o.Reason, true
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderCancelledRequest) HasReason() bool {
+	if o != nil && o.Reason != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given string and assigns it to the Reason field.
+func (o *CreateSandboxSimulateOrderCancelledRequest) SetReason(v string) {
+	o.Reason = &v
+}
+
+func (o CreateSandboxSimulateOrderCancelledRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["orderId"] = o.OrderId
+	}
+	if o.Reason != nil {
+		toSerialize["reason"] = o.Reason
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSandboxSimulateOrderCancelledRequest struct {
+	value *CreateSandboxSimulateOrderCancelledRequest
+	isSet bool
+}
+
+func (v NullableCreateSandboxSimulateOrderCancelledRequest) Get() *CreateSandboxSimulateOrderCancelledRequest {
+	return v.value
+}
+
+func (v *NullableCreateSandboxSimulateOrderCancelledRequest) Set(val *CreateSandboxSimulateOrderCancelledRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSandboxSimulateOrderCancelledRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSandboxSimulateOrderCancelledRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSandboxSimulateOrderCancelledRequest(val *CreateSandboxSimulateOrderCancelledRequest) *NullableCreateSandboxSimulateOrderCancelledRequest {
+	return &NullableCreateSandboxSimulateOrderCancelledRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateSandboxSimulateOrderCancelledRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSandboxSimulateOrderCancelledRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

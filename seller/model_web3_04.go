@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -11592,7 +11592,7 @@ type ListWeb3LaunchesItem struct {
 	RoyaltyBps float32 `json:"royaltyBps"`
 	PlatformBps float32 `json:"platformBps"`
 	Phase string `json:"phase"`
-	Creator NameObject `json:"creator"`
+	Creator NameObject2 `json:"creator"`
 	// Card checkout (Crossmint) is set up and the collection is verified there.
 	Card bool `json:"card"`
 	// The creator set an early-phase allowlist (check a wallet with /launch/:id/allowlist/:address).
@@ -11610,7 +11610,7 @@ type ListWeb3LaunchesItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListWeb3LaunchesItem(id string, chain string, status string, name string, symbol string, maxSupply float32, minted float32, priceWei string, publicStart string, maxPerWallet float32, royaltyBps float32, platformBps float32, phase string, creator NameObject, card bool, allowlist bool, revealed bool) *ListWeb3LaunchesItem {
+func NewListWeb3LaunchesItem(id string, chain string, status string, name string, symbol string, maxSupply float32, minted float32, priceWei string, publicStart string, maxPerWallet float32, royaltyBps float32, platformBps float32, phase string, creator NameObject2, card bool, allowlist bool, revealed bool) *ListWeb3LaunchesItem {
 	this := ListWeb3LaunchesItem{}
 	this.Id = id
 	this.Chain = chain
@@ -12205,9 +12205,9 @@ func (o *ListWeb3LaunchesItem) SetPhase(v string) {
 }
 
 // GetCreator returns the Creator field value
-func (o *ListWeb3LaunchesItem) GetCreator() NameObject {
+func (o *ListWeb3LaunchesItem) GetCreator() NameObject2 {
 	if o == nil {
-		var ret NameObject
+		var ret NameObject2
 		return ret
 	}
 
@@ -12216,7 +12216,7 @@ func (o *ListWeb3LaunchesItem) GetCreator() NameObject {
 
 // GetCreatorOk returns a tuple with the Creator field value
 // and a boolean to check if the value has been set.
-func (o *ListWeb3LaunchesItem) GetCreatorOk() (*NameObject, bool) {
+func (o *ListWeb3LaunchesItem) GetCreatorOk() (*NameObject2, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -12224,7 +12224,7 @@ func (o *ListWeb3LaunchesItem) GetCreatorOk() (*NameObject, bool) {
 }
 
 // SetCreator sets field value
-func (o *ListWeb3LaunchesItem) SetCreator(v NameObject) {
+func (o *ListWeb3LaunchesItem) SetCreator(v NameObject2) {
 	o.Creator = v
 }
 

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -303,7 +303,7 @@ type CreateAutomaticDiscountPreviewRequestDraft struct {
 	Name string `json:"name"`
 	Kind string `json:"kind"`
 	Tiers []MinQtyPercentBps `json:"tiers"`
-	AppliesTo *CreateAutomaticDiscountRequestAppliesTo `json:"appliesTo,omitempty"`
+	AppliesTo *CreatePromoRuleRequestConditionsEligible `json:"appliesTo,omitempty"`
 	Exclusions *CreateAutomaticDiscountRequestExclusions `json:"exclusions,omitempty"`
 	Channels []CreateAutomaticDiscountPreviewRequestDraftChannelsItem `json:"channels,omitempty"`
 	Schedule *CreateDiscountCodeRequestRulesSchedule `json:"schedule,omitempty"`
@@ -404,9 +404,9 @@ func (o *CreateAutomaticDiscountPreviewRequestDraft) SetTiers(v []MinQtyPercentB
 }
 
 // GetAppliesTo returns the AppliesTo field value if set, zero value otherwise.
-func (o *CreateAutomaticDiscountPreviewRequestDraft) GetAppliesTo() CreateAutomaticDiscountRequestAppliesTo {
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetAppliesTo() CreatePromoRuleRequestConditionsEligible {
 	if o == nil || o.AppliesTo == nil {
-		var ret CreateAutomaticDiscountRequestAppliesTo
+		var ret CreatePromoRuleRequestConditionsEligible
 		return ret
 	}
 	return *o.AppliesTo
@@ -414,7 +414,7 @@ func (o *CreateAutomaticDiscountPreviewRequestDraft) GetAppliesTo() CreateAutoma
 
 // GetAppliesToOk returns a tuple with the AppliesTo field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateAutomaticDiscountPreviewRequestDraft) GetAppliesToOk() (*CreateAutomaticDiscountRequestAppliesTo, bool) {
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetAppliesToOk() (*CreatePromoRuleRequestConditionsEligible, bool) {
 	if o == nil || o.AppliesTo == nil {
 		return nil, false
 	}
@@ -430,8 +430,8 @@ func (o *CreateAutomaticDiscountPreviewRequestDraft) HasAppliesTo() bool {
 	return false
 }
 
-// SetAppliesTo gets a reference to the given CreateAutomaticDiscountRequestAppliesTo and assigns it to the AppliesTo field.
-func (o *CreateAutomaticDiscountPreviewRequestDraft) SetAppliesTo(v CreateAutomaticDiscountRequestAppliesTo) {
+// SetAppliesTo gets a reference to the given CreatePromoRuleRequestConditionsEligible and assigns it to the AppliesTo field.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) SetAppliesTo(v CreatePromoRuleRequestConditionsEligible) {
 	o.AppliesTo = &v
 }
 
@@ -668,24 +668,24 @@ type CreateAutomaticDiscountPreviewRequestDraftChannelsItem string
 
 // List of CreateAutomaticDiscountPreviewRequestDraftChannelsItem
 const (
+	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_RENTALS CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "rentals"
 	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_STOREFRONT CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "storefront"
 	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_LIVE CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "live"
 	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_MARKETPLACE CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "marketplace"
-	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_RENTALS CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "rentals"
 	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_WORLD CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "world"
-	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_WEBSITE CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "website"
 	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_POS CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "pos"
+	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_WEBSITE CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "website"
 )
 
 // All allowed values of CreateAutomaticDiscountPreviewRequestDraftChannelsItem enum
 var AllowedCreateAutomaticDiscountPreviewRequestDraftChannelsItemEnumValues = []CreateAutomaticDiscountPreviewRequestDraftChannelsItem{
+	"rentals",
 	"storefront",
 	"live",
 	"marketplace",
-	"rentals",
 	"world",
-	"website",
 	"pos",
+	"website",
 }
 
 func (v *CreateAutomaticDiscountPreviewRequestDraftChannelsItem) UnmarshalJSON(src []byte) error {
@@ -1323,7 +1323,7 @@ type CreateAutomaticDiscountRequest struct {
 	Name string `json:"name"`
 	Kind string `json:"kind"`
 	Tiers []MinQtyPercentBps `json:"tiers"`
-	AppliesTo *CreateAutomaticDiscountRequestAppliesTo `json:"appliesTo,omitempty"`
+	AppliesTo *CreatePromoRuleRequestConditionsEligible `json:"appliesTo,omitempty"`
 	Exclusions *CreateAutomaticDiscountRequestExclusions `json:"exclusions,omitempty"`
 	Channels []CreateAutomaticDiscountRequestChannelsItem `json:"channels,omitempty"`
 	Schedule *CreateAutomaticDiscountRequestSchedule `json:"schedule,omitempty"`
@@ -1424,9 +1424,9 @@ func (o *CreateAutomaticDiscountRequest) SetTiers(v []MinQtyPercentBps) {
 }
 
 // GetAppliesTo returns the AppliesTo field value if set, zero value otherwise.
-func (o *CreateAutomaticDiscountRequest) GetAppliesTo() CreateAutomaticDiscountRequestAppliesTo {
+func (o *CreateAutomaticDiscountRequest) GetAppliesTo() CreatePromoRuleRequestConditionsEligible {
 	if o == nil || o.AppliesTo == nil {
-		var ret CreateAutomaticDiscountRequestAppliesTo
+		var ret CreatePromoRuleRequestConditionsEligible
 		return ret
 	}
 	return *o.AppliesTo
@@ -1434,7 +1434,7 @@ func (o *CreateAutomaticDiscountRequest) GetAppliesTo() CreateAutomaticDiscountR
 
 // GetAppliesToOk returns a tuple with the AppliesTo field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateAutomaticDiscountRequest) GetAppliesToOk() (*CreateAutomaticDiscountRequestAppliesTo, bool) {
+func (o *CreateAutomaticDiscountRequest) GetAppliesToOk() (*CreatePromoRuleRequestConditionsEligible, bool) {
 	if o == nil || o.AppliesTo == nil {
 		return nil, false
 	}
@@ -1450,8 +1450,8 @@ func (o *CreateAutomaticDiscountRequest) HasAppliesTo() bool {
 	return false
 }
 
-// SetAppliesTo gets a reference to the given CreateAutomaticDiscountRequestAppliesTo and assigns it to the AppliesTo field.
-func (o *CreateAutomaticDiscountRequest) SetAppliesTo(v CreateAutomaticDiscountRequestAppliesTo) {
+// SetAppliesTo gets a reference to the given CreatePromoRuleRequestConditionsEligible and assigns it to the AppliesTo field.
+func (o *CreateAutomaticDiscountRequest) SetAppliesTo(v CreatePromoRuleRequestConditionsEligible) {
 	o.AppliesTo = &v
 }
 
@@ -1683,471 +1683,29 @@ func (v *NullableCreateAutomaticDiscountRequest) UnmarshalJSON(src []byte) error
 	return json.Unmarshal(src, &v.value)
 }
 
-// CreateAutomaticDiscountRequestAppliesTo struct for CreateAutomaticDiscountRequestAppliesTo
-type CreateAutomaticDiscountRequestAppliesTo struct {
-	Mode *string `json:"mode,omitempty"`
-	ListingIds []string `json:"listingIds,omitempty"`
-	Categories []string `json:"categories,omitempty"`
-	Tags []string `json:"tags,omitempty"`
-	Brands []string `json:"brands,omitempty"`
-	Conditions []string `json:"conditions,omitempty"`
-	CollectionIds []string `json:"collectionIds,omitempty"`
-	CatalogIds []string `json:"catalogIds,omitempty"`
-	PriceMinCents NullableFloat32 `json:"priceMinCents,omitempty"`
-	PriceMaxCents NullableFloat32 `json:"priceMaxCents,omitempty"`
-}
-
-// NewCreateAutomaticDiscountRequestAppliesTo instantiates a new CreateAutomaticDiscountRequestAppliesTo object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateAutomaticDiscountRequestAppliesTo() *CreateAutomaticDiscountRequestAppliesTo {
-	this := CreateAutomaticDiscountRequestAppliesTo{}
-	return &this
-}
-
-// NewCreateAutomaticDiscountRequestAppliesToWithDefaults instantiates a new CreateAutomaticDiscountRequestAppliesTo object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateAutomaticDiscountRequestAppliesToWithDefaults() *CreateAutomaticDiscountRequestAppliesTo {
-	this := CreateAutomaticDiscountRequestAppliesTo{}
-	return &this
-}
-
-// GetMode returns the Mode field value if set, zero value otherwise.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetMode() string {
-	if o == nil || o.Mode == nil {
-		var ret string
-		return ret
-	}
-	return *o.Mode
-}
-
-// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetModeOk() (*string, bool) {
-	if o == nil || o.Mode == nil {
-		return nil, false
-	}
-	return o.Mode, true
-}
-
-// HasMode returns a boolean if a field has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) HasMode() bool {
-	if o != nil && o.Mode != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMode gets a reference to the given string and assigns it to the Mode field.
-func (o *CreateAutomaticDiscountRequestAppliesTo) SetMode(v string) {
-	o.Mode = &v
-}
-
-// GetListingIds returns the ListingIds field value if set, zero value otherwise.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetListingIds() []string {
-	if o == nil || o.ListingIds == nil {
-		var ret []string
-		return ret
-	}
-	return o.ListingIds
-}
-
-// GetListingIdsOk returns a tuple with the ListingIds field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetListingIdsOk() ([]string, bool) {
-	if o == nil || o.ListingIds == nil {
-		return nil, false
-	}
-	return o.ListingIds, true
-}
-
-// HasListingIds returns a boolean if a field has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) HasListingIds() bool {
-	if o != nil && o.ListingIds != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetListingIds gets a reference to the given []string and assigns it to the ListingIds field.
-func (o *CreateAutomaticDiscountRequestAppliesTo) SetListingIds(v []string) {
-	o.ListingIds = v
-}
-
-// GetCategories returns the Categories field value if set, zero value otherwise.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetCategories() []string {
-	if o == nil || o.Categories == nil {
-		var ret []string
-		return ret
-	}
-	return o.Categories
-}
-
-// GetCategoriesOk returns a tuple with the Categories field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetCategoriesOk() ([]string, bool) {
-	if o == nil || o.Categories == nil {
-		return nil, false
-	}
-	return o.Categories, true
-}
-
-// HasCategories returns a boolean if a field has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) HasCategories() bool {
-	if o != nil && o.Categories != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetCategories gets a reference to the given []string and assigns it to the Categories field.
-func (o *CreateAutomaticDiscountRequestAppliesTo) SetCategories(v []string) {
-	o.Categories = v
-}
-
-// GetTags returns the Tags field value if set, zero value otherwise.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetTags() []string {
-	if o == nil || o.Tags == nil {
-		var ret []string
-		return ret
-	}
-	return o.Tags
-}
-
-// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetTagsOk() ([]string, bool) {
-	if o == nil || o.Tags == nil {
-		return nil, false
-	}
-	return o.Tags, true
-}
-
-// HasTags returns a boolean if a field has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) HasTags() bool {
-	if o != nil && o.Tags != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetTags gets a reference to the given []string and assigns it to the Tags field.
-func (o *CreateAutomaticDiscountRequestAppliesTo) SetTags(v []string) {
-	o.Tags = v
-}
-
-// GetBrands returns the Brands field value if set, zero value otherwise.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetBrands() []string {
-	if o == nil || o.Brands == nil {
-		var ret []string
-		return ret
-	}
-	return o.Brands
-}
-
-// GetBrandsOk returns a tuple with the Brands field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetBrandsOk() ([]string, bool) {
-	if o == nil || o.Brands == nil {
-		return nil, false
-	}
-	return o.Brands, true
-}
-
-// HasBrands returns a boolean if a field has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) HasBrands() bool {
-	if o != nil && o.Brands != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetBrands gets a reference to the given []string and assigns it to the Brands field.
-func (o *CreateAutomaticDiscountRequestAppliesTo) SetBrands(v []string) {
-	o.Brands = v
-}
-
-// GetConditions returns the Conditions field value if set, zero value otherwise.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetConditions() []string {
-	if o == nil || o.Conditions == nil {
-		var ret []string
-		return ret
-	}
-	return o.Conditions
-}
-
-// GetConditionsOk returns a tuple with the Conditions field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetConditionsOk() ([]string, bool) {
-	if o == nil || o.Conditions == nil {
-		return nil, false
-	}
-	return o.Conditions, true
-}
-
-// HasConditions returns a boolean if a field has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) HasConditions() bool {
-	if o != nil && o.Conditions != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetConditions gets a reference to the given []string and assigns it to the Conditions field.
-func (o *CreateAutomaticDiscountRequestAppliesTo) SetConditions(v []string) {
-	o.Conditions = v
-}
-
-// GetCollectionIds returns the CollectionIds field value if set, zero value otherwise.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetCollectionIds() []string {
-	if o == nil || o.CollectionIds == nil {
-		var ret []string
-		return ret
-	}
-	return o.CollectionIds
-}
-
-// GetCollectionIdsOk returns a tuple with the CollectionIds field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetCollectionIdsOk() ([]string, bool) {
-	if o == nil || o.CollectionIds == nil {
-		return nil, false
-	}
-	return o.CollectionIds, true
-}
-
-// HasCollectionIds returns a boolean if a field has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) HasCollectionIds() bool {
-	if o != nil && o.CollectionIds != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetCollectionIds gets a reference to the given []string and assigns it to the CollectionIds field.
-func (o *CreateAutomaticDiscountRequestAppliesTo) SetCollectionIds(v []string) {
-	o.CollectionIds = v
-}
-
-// GetCatalogIds returns the CatalogIds field value if set, zero value otherwise.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetCatalogIds() []string {
-	if o == nil || o.CatalogIds == nil {
-		var ret []string
-		return ret
-	}
-	return o.CatalogIds
-}
-
-// GetCatalogIdsOk returns a tuple with the CatalogIds field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetCatalogIdsOk() ([]string, bool) {
-	if o == nil || o.CatalogIds == nil {
-		return nil, false
-	}
-	return o.CatalogIds, true
-}
-
-// HasCatalogIds returns a boolean if a field has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) HasCatalogIds() bool {
-	if o != nil && o.CatalogIds != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetCatalogIds gets a reference to the given []string and assigns it to the CatalogIds field.
-func (o *CreateAutomaticDiscountRequestAppliesTo) SetCatalogIds(v []string) {
-	o.CatalogIds = v
-}
-
-// GetPriceMinCents returns the PriceMinCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetPriceMinCents() float32 {
-	if o == nil || o.PriceMinCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.PriceMinCents.Get()
-}
-
-// GetPriceMinCentsOk returns a tuple with the PriceMinCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetPriceMinCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PriceMinCents.Get(), o.PriceMinCents.IsSet()
-}
-
-// HasPriceMinCents returns a boolean if a field has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) HasPriceMinCents() bool {
-	if o != nil && o.PriceMinCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPriceMinCents gets a reference to the given NullableFloat32 and assigns it to the PriceMinCents field.
-func (o *CreateAutomaticDiscountRequestAppliesTo) SetPriceMinCents(v float32) {
-	o.PriceMinCents.Set(&v)
-}
-// SetPriceMinCentsNil sets the value for PriceMinCents to be an explicit nil
-func (o *CreateAutomaticDiscountRequestAppliesTo) SetPriceMinCentsNil() {
-	o.PriceMinCents.Set(nil)
-}
-
-// UnsetPriceMinCents ensures that no value is present for PriceMinCents, not even an explicit nil
-func (o *CreateAutomaticDiscountRequestAppliesTo) UnsetPriceMinCents() {
-	o.PriceMinCents.Unset()
-}
-
-// GetPriceMaxCents returns the PriceMaxCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetPriceMaxCents() float32 {
-	if o == nil || o.PriceMaxCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.PriceMaxCents.Get()
-}
-
-// GetPriceMaxCentsOk returns a tuple with the PriceMaxCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateAutomaticDiscountRequestAppliesTo) GetPriceMaxCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PriceMaxCents.Get(), o.PriceMaxCents.IsSet()
-}
-
-// HasPriceMaxCents returns a boolean if a field has been set.
-func (o *CreateAutomaticDiscountRequestAppliesTo) HasPriceMaxCents() bool {
-	if o != nil && o.PriceMaxCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPriceMaxCents gets a reference to the given NullableFloat32 and assigns it to the PriceMaxCents field.
-func (o *CreateAutomaticDiscountRequestAppliesTo) SetPriceMaxCents(v float32) {
-	o.PriceMaxCents.Set(&v)
-}
-// SetPriceMaxCentsNil sets the value for PriceMaxCents to be an explicit nil
-func (o *CreateAutomaticDiscountRequestAppliesTo) SetPriceMaxCentsNil() {
-	o.PriceMaxCents.Set(nil)
-}
-
-// UnsetPriceMaxCents ensures that no value is present for PriceMaxCents, not even an explicit nil
-func (o *CreateAutomaticDiscountRequestAppliesTo) UnsetPriceMaxCents() {
-	o.PriceMaxCents.Unset()
-}
-
-func (o CreateAutomaticDiscountRequestAppliesTo) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if o.Mode != nil {
-		toSerialize["mode"] = o.Mode
-	}
-	if o.ListingIds != nil {
-		toSerialize["listingIds"] = o.ListingIds
-	}
-	if o.Categories != nil {
-		toSerialize["categories"] = o.Categories
-	}
-	if o.Tags != nil {
-		toSerialize["tags"] = o.Tags
-	}
-	if o.Brands != nil {
-		toSerialize["brands"] = o.Brands
-	}
-	if o.Conditions != nil {
-		toSerialize["conditions"] = o.Conditions
-	}
-	if o.CollectionIds != nil {
-		toSerialize["collectionIds"] = o.CollectionIds
-	}
-	if o.CatalogIds != nil {
-		toSerialize["catalogIds"] = o.CatalogIds
-	}
-	if o.PriceMinCents.IsSet() {
-		toSerialize["priceMinCents"] = o.PriceMinCents.Get()
-	}
-	if o.PriceMaxCents.IsSet() {
-		toSerialize["priceMaxCents"] = o.PriceMaxCents.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateAutomaticDiscountRequestAppliesTo struct {
-	value *CreateAutomaticDiscountRequestAppliesTo
-	isSet bool
-}
-
-func (v NullableCreateAutomaticDiscountRequestAppliesTo) Get() *CreateAutomaticDiscountRequestAppliesTo {
-	return v.value
-}
-
-func (v *NullableCreateAutomaticDiscountRequestAppliesTo) Set(val *CreateAutomaticDiscountRequestAppliesTo) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateAutomaticDiscountRequestAppliesTo) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateAutomaticDiscountRequestAppliesTo) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateAutomaticDiscountRequestAppliesTo(val *CreateAutomaticDiscountRequestAppliesTo) *NullableCreateAutomaticDiscountRequestAppliesTo {
-	return &NullableCreateAutomaticDiscountRequestAppliesTo{value: val, isSet: true}
-}
-
-func (v NullableCreateAutomaticDiscountRequestAppliesTo) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateAutomaticDiscountRequestAppliesTo) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
 // CreateAutomaticDiscountRequestChannelsItem the model 'CreateAutomaticDiscountRequestChannelsItem'
 type CreateAutomaticDiscountRequestChannelsItem string
 
 // List of CreateAutomaticDiscountRequestChannelsItem
 const (
+	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_RENTALS CreateAutomaticDiscountRequestChannelsItem = "rentals"
 	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_STOREFRONT CreateAutomaticDiscountRequestChannelsItem = "storefront"
 	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_LIVE CreateAutomaticDiscountRequestChannelsItem = "live"
 	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_MARKETPLACE CreateAutomaticDiscountRequestChannelsItem = "marketplace"
-	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_RENTALS CreateAutomaticDiscountRequestChannelsItem = "rentals"
 	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_WORLD CreateAutomaticDiscountRequestChannelsItem = "world"
-	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_WEBSITE CreateAutomaticDiscountRequestChannelsItem = "website"
 	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_POS CreateAutomaticDiscountRequestChannelsItem = "pos"
+	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_WEBSITE CreateAutomaticDiscountRequestChannelsItem = "website"
 )
 
 // All allowed values of CreateAutomaticDiscountRequestChannelsItem enum
 var AllowedCreateAutomaticDiscountRequestChannelsItemEnumValues = []CreateAutomaticDiscountRequestChannelsItem{
+	"rentals",
 	"storefront",
 	"live",
 	"marketplace",
-	"rentals",
 	"world",
-	"website",
 	"pos",
+	"website",
 }
 
 func (v *CreateAutomaticDiscountRequestChannelsItem) UnmarshalJSON(src []byte) error {
@@ -3134,7 +2692,7 @@ type ListAutomaticDiscountsItem struct {
 	Name string `json:"name"`
 	Kind string `json:"kind"`
 	Tiers []MinQtyPercentBps `json:"tiers"`
-	AppliesTo ListAutomaticDiscountsItemAppliesTo `json:"appliesTo"`
+	AppliesTo ListPromoRulesItemConditionsEligible `json:"appliesTo"`
 	Exclusions ListAutomaticDiscountsItemExclusions `json:"exclusions"`
 	Channels []ListAutomaticDiscountsItemChannelsItem `json:"channels"`
 	Schedule ListAutomaticDiscountsItemSchedule `json:"schedule"`
@@ -3148,7 +2706,7 @@ type ListAutomaticDiscountsItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListAutomaticDiscountsItem(id string, name string, kind string, tiers []MinQtyPercentBps, appliesTo ListAutomaticDiscountsItemAppliesTo, exclusions ListAutomaticDiscountsItemExclusions, channels []ListAutomaticDiscountsItemChannelsItem, schedule ListAutomaticDiscountsItemSchedule, stacking ListAutomaticDiscountsItemStacking, active bool, createdAt string, updatedAt string) *ListAutomaticDiscountsItem {
+func NewListAutomaticDiscountsItem(id string, name string, kind string, tiers []MinQtyPercentBps, appliesTo ListPromoRulesItemConditionsEligible, exclusions ListAutomaticDiscountsItemExclusions, channels []ListAutomaticDiscountsItemChannelsItem, schedule ListAutomaticDiscountsItemSchedule, stacking ListAutomaticDiscountsItemStacking, active bool, createdAt string, updatedAt string) *ListAutomaticDiscountsItem {
 	this := ListAutomaticDiscountsItem{}
 	this.Id = id
 	this.Name = name
@@ -3270,9 +2828,9 @@ func (o *ListAutomaticDiscountsItem) SetTiers(v []MinQtyPercentBps) {
 }
 
 // GetAppliesTo returns the AppliesTo field value
-func (o *ListAutomaticDiscountsItem) GetAppliesTo() ListAutomaticDiscountsItemAppliesTo {
+func (o *ListAutomaticDiscountsItem) GetAppliesTo() ListPromoRulesItemConditionsEligible {
 	if o == nil {
-		var ret ListAutomaticDiscountsItemAppliesTo
+		var ret ListPromoRulesItemConditionsEligible
 		return ret
 	}
 
@@ -3281,7 +2839,7 @@ func (o *ListAutomaticDiscountsItem) GetAppliesTo() ListAutomaticDiscountsItemAp
 
 // GetAppliesToOk returns a tuple with the AppliesTo field value
 // and a boolean to check if the value has been set.
-func (o *ListAutomaticDiscountsItem) GetAppliesToOk() (*ListAutomaticDiscountsItemAppliesTo, bool) {
+func (o *ListAutomaticDiscountsItem) GetAppliesToOk() (*ListPromoRulesItemConditionsEligible, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -3289,7 +2847,7 @@ func (o *ListAutomaticDiscountsItem) GetAppliesToOk() (*ListAutomaticDiscountsIt
 }
 
 // SetAppliesTo sets field value
-func (o *ListAutomaticDiscountsItem) SetAppliesTo(v ListAutomaticDiscountsItemAppliesTo) {
+func (o *ListAutomaticDiscountsItem) SetAppliesTo(v ListPromoRulesItemConditionsEligible) {
 	o.AppliesTo = v
 }
 
@@ -3538,415 +3096,29 @@ func (v *NullableListAutomaticDiscountsItem) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListAutomaticDiscountsItemAppliesTo struct for ListAutomaticDiscountsItemAppliesTo
-type ListAutomaticDiscountsItemAppliesTo struct {
-	Mode string `json:"mode"`
-	ListingIds []string `json:"listingIds"`
-	Categories []string `json:"categories"`
-	Tags []string `json:"tags"`
-	Brands []string `json:"brands"`
-	Conditions []string `json:"conditions"`
-	CollectionIds []string `json:"collectionIds"`
-	CatalogIds []string `json:"catalogIds"`
-	PriceMinCents NullableFloat32 `json:"priceMinCents,omitempty"`
-	PriceMaxCents NullableFloat32 `json:"priceMaxCents,omitempty"`
-}
-
-// NewListAutomaticDiscountsItemAppliesTo instantiates a new ListAutomaticDiscountsItemAppliesTo object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListAutomaticDiscountsItemAppliesTo(mode string, listingIds []string, categories []string, tags []string, brands []string, conditions []string, collectionIds []string, catalogIds []string) *ListAutomaticDiscountsItemAppliesTo {
-	this := ListAutomaticDiscountsItemAppliesTo{}
-	this.Mode = mode
-	this.ListingIds = listingIds
-	this.Categories = categories
-	this.Tags = tags
-	this.Brands = brands
-	this.Conditions = conditions
-	this.CollectionIds = collectionIds
-	this.CatalogIds = catalogIds
-	return &this
-}
-
-// NewListAutomaticDiscountsItemAppliesToWithDefaults instantiates a new ListAutomaticDiscountsItemAppliesTo object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListAutomaticDiscountsItemAppliesToWithDefaults() *ListAutomaticDiscountsItemAppliesTo {
-	this := ListAutomaticDiscountsItemAppliesTo{}
-	return &this
-}
-
-// GetMode returns the Mode field value
-func (o *ListAutomaticDiscountsItemAppliesTo) GetMode() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Mode
-}
-
-// GetModeOk returns a tuple with the Mode field value
-// and a boolean to check if the value has been set.
-func (o *ListAutomaticDiscountsItemAppliesTo) GetModeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Mode, true
-}
-
-// SetMode sets field value
-func (o *ListAutomaticDiscountsItemAppliesTo) SetMode(v string) {
-	o.Mode = v
-}
-
-// GetListingIds returns the ListingIds field value
-func (o *ListAutomaticDiscountsItemAppliesTo) GetListingIds() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.ListingIds
-}
-
-// GetListingIdsOk returns a tuple with the ListingIds field value
-// and a boolean to check if the value has been set.
-func (o *ListAutomaticDiscountsItemAppliesTo) GetListingIdsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ListingIds, true
-}
-
-// SetListingIds sets field value
-func (o *ListAutomaticDiscountsItemAppliesTo) SetListingIds(v []string) {
-	o.ListingIds = v
-}
-
-// GetCategories returns the Categories field value
-func (o *ListAutomaticDiscountsItemAppliesTo) GetCategories() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Categories
-}
-
-// GetCategoriesOk returns a tuple with the Categories field value
-// and a boolean to check if the value has been set.
-func (o *ListAutomaticDiscountsItemAppliesTo) GetCategoriesOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Categories, true
-}
-
-// SetCategories sets field value
-func (o *ListAutomaticDiscountsItemAppliesTo) SetCategories(v []string) {
-	o.Categories = v
-}
-
-// GetTags returns the Tags field value
-func (o *ListAutomaticDiscountsItemAppliesTo) GetTags() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Tags
-}
-
-// GetTagsOk returns a tuple with the Tags field value
-// and a boolean to check if the value has been set.
-func (o *ListAutomaticDiscountsItemAppliesTo) GetTagsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Tags, true
-}
-
-// SetTags sets field value
-func (o *ListAutomaticDiscountsItemAppliesTo) SetTags(v []string) {
-	o.Tags = v
-}
-
-// GetBrands returns the Brands field value
-func (o *ListAutomaticDiscountsItemAppliesTo) GetBrands() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Brands
-}
-
-// GetBrandsOk returns a tuple with the Brands field value
-// and a boolean to check if the value has been set.
-func (o *ListAutomaticDiscountsItemAppliesTo) GetBrandsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Brands, true
-}
-
-// SetBrands sets field value
-func (o *ListAutomaticDiscountsItemAppliesTo) SetBrands(v []string) {
-	o.Brands = v
-}
-
-// GetConditions returns the Conditions field value
-func (o *ListAutomaticDiscountsItemAppliesTo) GetConditions() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Conditions
-}
-
-// GetConditionsOk returns a tuple with the Conditions field value
-// and a boolean to check if the value has been set.
-func (o *ListAutomaticDiscountsItemAppliesTo) GetConditionsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Conditions, true
-}
-
-// SetConditions sets field value
-func (o *ListAutomaticDiscountsItemAppliesTo) SetConditions(v []string) {
-	o.Conditions = v
-}
-
-// GetCollectionIds returns the CollectionIds field value
-func (o *ListAutomaticDiscountsItemAppliesTo) GetCollectionIds() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.CollectionIds
-}
-
-// GetCollectionIdsOk returns a tuple with the CollectionIds field value
-// and a boolean to check if the value has been set.
-func (o *ListAutomaticDiscountsItemAppliesTo) GetCollectionIdsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CollectionIds, true
-}
-
-// SetCollectionIds sets field value
-func (o *ListAutomaticDiscountsItemAppliesTo) SetCollectionIds(v []string) {
-	o.CollectionIds = v
-}
-
-// GetCatalogIds returns the CatalogIds field value
-func (o *ListAutomaticDiscountsItemAppliesTo) GetCatalogIds() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.CatalogIds
-}
-
-// GetCatalogIdsOk returns a tuple with the CatalogIds field value
-// and a boolean to check if the value has been set.
-func (o *ListAutomaticDiscountsItemAppliesTo) GetCatalogIdsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CatalogIds, true
-}
-
-// SetCatalogIds sets field value
-func (o *ListAutomaticDiscountsItemAppliesTo) SetCatalogIds(v []string) {
-	o.CatalogIds = v
-}
-
-// GetPriceMinCents returns the PriceMinCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListAutomaticDiscountsItemAppliesTo) GetPriceMinCents() float32 {
-	if o == nil || o.PriceMinCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.PriceMinCents.Get()
-}
-
-// GetPriceMinCentsOk returns a tuple with the PriceMinCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListAutomaticDiscountsItemAppliesTo) GetPriceMinCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PriceMinCents.Get(), o.PriceMinCents.IsSet()
-}
-
-// HasPriceMinCents returns a boolean if a field has been set.
-func (o *ListAutomaticDiscountsItemAppliesTo) HasPriceMinCents() bool {
-	if o != nil && o.PriceMinCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPriceMinCents gets a reference to the given NullableFloat32 and assigns it to the PriceMinCents field.
-func (o *ListAutomaticDiscountsItemAppliesTo) SetPriceMinCents(v float32) {
-	o.PriceMinCents.Set(&v)
-}
-// SetPriceMinCentsNil sets the value for PriceMinCents to be an explicit nil
-func (o *ListAutomaticDiscountsItemAppliesTo) SetPriceMinCentsNil() {
-	o.PriceMinCents.Set(nil)
-}
-
-// UnsetPriceMinCents ensures that no value is present for PriceMinCents, not even an explicit nil
-func (o *ListAutomaticDiscountsItemAppliesTo) UnsetPriceMinCents() {
-	o.PriceMinCents.Unset()
-}
-
-// GetPriceMaxCents returns the PriceMaxCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListAutomaticDiscountsItemAppliesTo) GetPriceMaxCents() float32 {
-	if o == nil || o.PriceMaxCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.PriceMaxCents.Get()
-}
-
-// GetPriceMaxCentsOk returns a tuple with the PriceMaxCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListAutomaticDiscountsItemAppliesTo) GetPriceMaxCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PriceMaxCents.Get(), o.PriceMaxCents.IsSet()
-}
-
-// HasPriceMaxCents returns a boolean if a field has been set.
-func (o *ListAutomaticDiscountsItemAppliesTo) HasPriceMaxCents() bool {
-	if o != nil && o.PriceMaxCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPriceMaxCents gets a reference to the given NullableFloat32 and assigns it to the PriceMaxCents field.
-func (o *ListAutomaticDiscountsItemAppliesTo) SetPriceMaxCents(v float32) {
-	o.PriceMaxCents.Set(&v)
-}
-// SetPriceMaxCentsNil sets the value for PriceMaxCents to be an explicit nil
-func (o *ListAutomaticDiscountsItemAppliesTo) SetPriceMaxCentsNil() {
-	o.PriceMaxCents.Set(nil)
-}
-
-// UnsetPriceMaxCents ensures that no value is present for PriceMaxCents, not even an explicit nil
-func (o *ListAutomaticDiscountsItemAppliesTo) UnsetPriceMaxCents() {
-	o.PriceMaxCents.Unset()
-}
-
-func (o ListAutomaticDiscountsItemAppliesTo) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["mode"] = o.Mode
-	}
-	if true {
-		toSerialize["listingIds"] = o.ListingIds
-	}
-	if true {
-		toSerialize["categories"] = o.Categories
-	}
-	if true {
-		toSerialize["tags"] = o.Tags
-	}
-	if true {
-		toSerialize["brands"] = o.Brands
-	}
-	if true {
-		toSerialize["conditions"] = o.Conditions
-	}
-	if true {
-		toSerialize["collectionIds"] = o.CollectionIds
-	}
-	if true {
-		toSerialize["catalogIds"] = o.CatalogIds
-	}
-	if o.PriceMinCents.IsSet() {
-		toSerialize["priceMinCents"] = o.PriceMinCents.Get()
-	}
-	if o.PriceMaxCents.IsSet() {
-		toSerialize["priceMaxCents"] = o.PriceMaxCents.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListAutomaticDiscountsItemAppliesTo struct {
-	value *ListAutomaticDiscountsItemAppliesTo
-	isSet bool
-}
-
-func (v NullableListAutomaticDiscountsItemAppliesTo) Get() *ListAutomaticDiscountsItemAppliesTo {
-	return v.value
-}
-
-func (v *NullableListAutomaticDiscountsItemAppliesTo) Set(val *ListAutomaticDiscountsItemAppliesTo) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListAutomaticDiscountsItemAppliesTo) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListAutomaticDiscountsItemAppliesTo) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListAutomaticDiscountsItemAppliesTo(val *ListAutomaticDiscountsItemAppliesTo) *NullableListAutomaticDiscountsItemAppliesTo {
-	return &NullableListAutomaticDiscountsItemAppliesTo{value: val, isSet: true}
-}
-
-func (v NullableListAutomaticDiscountsItemAppliesTo) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListAutomaticDiscountsItemAppliesTo) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
 // ListAutomaticDiscountsItemChannelsItem the model 'ListAutomaticDiscountsItemChannelsItem'
 type ListAutomaticDiscountsItemChannelsItem string
 
 // List of ListAutomaticDiscountsItemChannelsItem
 const (
+	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_RENTALS ListAutomaticDiscountsItemChannelsItem = "rentals"
 	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_STOREFRONT ListAutomaticDiscountsItemChannelsItem = "storefront"
 	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_LIVE ListAutomaticDiscountsItemChannelsItem = "live"
 	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_MARKETPLACE ListAutomaticDiscountsItemChannelsItem = "marketplace"
-	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_RENTALS ListAutomaticDiscountsItemChannelsItem = "rentals"
 	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_WORLD ListAutomaticDiscountsItemChannelsItem = "world"
-	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_WEBSITE ListAutomaticDiscountsItemChannelsItem = "website"
 	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_POS ListAutomaticDiscountsItemChannelsItem = "pos"
+	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_WEBSITE ListAutomaticDiscountsItemChannelsItem = "website"
 )
 
 // All allowed values of ListAutomaticDiscountsItemChannelsItem enum
 var AllowedListAutomaticDiscountsItemChannelsItemEnumValues = []ListAutomaticDiscountsItemChannelsItem{
+	"rentals",
 	"storefront",
 	"live",
 	"marketplace",
-	"rentals",
 	"world",
-	"website",
 	"pos",
+	"website",
 }
 
 func (v *ListAutomaticDiscountsItemChannelsItem) UnmarshalJSON(src []byte) error {

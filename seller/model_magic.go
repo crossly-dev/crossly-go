@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -9207,97 +9207,6 @@ func (v NullableListMagicRecentResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListMagicRecentResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// UpdateMagicAutoSettingRequest struct for UpdateMagicAutoSettingRequest
-type UpdateMagicAutoSettingRequest struct {
-	Mode string `json:"mode"`
-}
-
-// NewUpdateMagicAutoSettingRequest instantiates a new UpdateMagicAutoSettingRequest object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewUpdateMagicAutoSettingRequest(mode string) *UpdateMagicAutoSettingRequest {
-	this := UpdateMagicAutoSettingRequest{}
-	this.Mode = mode
-	return &this
-}
-
-// NewUpdateMagicAutoSettingRequestWithDefaults instantiates a new UpdateMagicAutoSettingRequest object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewUpdateMagicAutoSettingRequestWithDefaults() *UpdateMagicAutoSettingRequest {
-	this := UpdateMagicAutoSettingRequest{}
-	return &this
-}
-
-// GetMode returns the Mode field value
-func (o *UpdateMagicAutoSettingRequest) GetMode() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Mode
-}
-
-// GetModeOk returns a tuple with the Mode field value
-// and a boolean to check if the value has been set.
-func (o *UpdateMagicAutoSettingRequest) GetModeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Mode, true
-}
-
-// SetMode sets field value
-func (o *UpdateMagicAutoSettingRequest) SetMode(v string) {
-	o.Mode = v
-}
-
-func (o UpdateMagicAutoSettingRequest) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["mode"] = o.Mode
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableUpdateMagicAutoSettingRequest struct {
-	value *UpdateMagicAutoSettingRequest
-	isSet bool
-}
-
-func (v NullableUpdateMagicAutoSettingRequest) Get() *UpdateMagicAutoSettingRequest {
-	return v.value
-}
-
-func (v *NullableUpdateMagicAutoSettingRequest) Set(val *UpdateMagicAutoSettingRequest) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableUpdateMagicAutoSettingRequest) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableUpdateMagicAutoSettingRequest) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableUpdateMagicAutoSettingRequest(val *UpdateMagicAutoSettingRequest) *NullableUpdateMagicAutoSettingRequest {
-	return &NullableUpdateMagicAutoSettingRequest{value: val, isSet: true}
-}
-
-func (v NullableUpdateMagicAutoSettingRequest) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableUpdateMagicAutoSettingRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

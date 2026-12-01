@@ -660,7 +660,7 @@ import (
 )
 
 func main() {
-    archived := "archived_example" // string |  (optional)
+    archived := true // bool |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -685,7 +685,7 @@ Other parameters are passed through a pointer to a apiListWorldPackagesRequest s
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **archived** | **string** |  | 
+ **archived** | **bool** |  | 
 
 ### Return type
 

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -19,7 +19,7 @@ import (
 type GetAppEarningResponse struct {
 	Summary GetAppEarningResponseSummary `json:"summary"`
 	Ledger []GetAppEarningResponseLedger `json:"ledger"`
-	Store NullableIdName2 `json:"store,omitempty"`
+	Store NullableIdName `json:"store,omitempty"`
 	// True while the app has no store: earnings keep accruing and wait here, never lost.
 	Held bool `json:"held"`
 }
@@ -93,9 +93,9 @@ func (o *GetAppEarningResponse) SetLedger(v []GetAppEarningResponseLedger) {
 }
 
 // GetStore returns the Store field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAppEarningResponse) GetStore() IdName2 {
+func (o *GetAppEarningResponse) GetStore() IdName {
 	if o == nil || o.Store.Get() == nil {
-		var ret IdName2
+		var ret IdName
 		return ret
 	}
 	return *o.Store.Get()
@@ -104,7 +104,7 @@ func (o *GetAppEarningResponse) GetStore() IdName2 {
 // GetStoreOk returns a tuple with the Store field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAppEarningResponse) GetStoreOk() (*IdName2, bool) {
+func (o *GetAppEarningResponse) GetStoreOk() (*IdName, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -120,8 +120,8 @@ func (o *GetAppEarningResponse) HasStore() bool {
 	return false
 }
 
-// SetStore gets a reference to the given NullableIdName2 and assigns it to the Store field.
-func (o *GetAppEarningResponse) SetStore(v IdName2) {
+// SetStore gets a reference to the given NullableIdName and assigns it to the Store field.
+func (o *GetAppEarningResponse) SetStore(v IdName) {
 	o.Store.Set(&v)
 }
 // SetStoreNil sets the value for Store to be an explicit nil

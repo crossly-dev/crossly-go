@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -12,6 +12,7 @@ package crossly
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // DeleteDeviceResponse struct for DeleteDeviceResponse
@@ -221,6 +222,2197 @@ func (v NullableDeleteDeviceResponseData) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableDeleteDeviceResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceOverviewResponse struct for GetDeviceOverviewResponse
+type GetDeviceOverviewResponse struct {
+	Data GetDeviceOverviewResponseData `json:"data"`
+}
+
+// NewGetDeviceOverviewResponse instantiates a new GetDeviceOverviewResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceOverviewResponse(data GetDeviceOverviewResponseData) *GetDeviceOverviewResponse {
+	this := GetDeviceOverviewResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetDeviceOverviewResponseWithDefaults instantiates a new GetDeviceOverviewResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceOverviewResponseWithDefaults() *GetDeviceOverviewResponse {
+	this := GetDeviceOverviewResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetDeviceOverviewResponse) GetData() GetDeviceOverviewResponseData {
+	if o == nil {
+		var ret GetDeviceOverviewResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponse) GetDataOk() (*GetDeviceOverviewResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetDeviceOverviewResponse) SetData(v GetDeviceOverviewResponseData) {
+	o.Data = v
+}
+
+func (o GetDeviceOverviewResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceOverviewResponse struct {
+	value *GetDeviceOverviewResponse
+	isSet bool
+}
+
+func (v NullableGetDeviceOverviewResponse) Get() *GetDeviceOverviewResponse {
+	return v.value
+}
+
+func (v *NullableGetDeviceOverviewResponse) Set(val *GetDeviceOverviewResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceOverviewResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceOverviewResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceOverviewResponse(val *GetDeviceOverviewResponse) *NullableGetDeviceOverviewResponse {
+	return &NullableGetDeviceOverviewResponse{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceOverviewResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceOverviewResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceOverviewResponseData struct for GetDeviceOverviewResponseData
+type GetDeviceOverviewResponseData struct {
+	Extension GetDeviceOverviewResponseDataExtension `json:"extension"`
+	Desktop GetDeviceOverviewResponseDataDesktop `json:"desktop"`
+	Phones GetDeviceOverviewResponseDataPhones `json:"phones"`
+	Print GetDeviceOverviewResponseDataPrint `json:"print"`
+}
+
+// NewGetDeviceOverviewResponseData instantiates a new GetDeviceOverviewResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceOverviewResponseData(extension GetDeviceOverviewResponseDataExtension, desktop GetDeviceOverviewResponseDataDesktop, phones GetDeviceOverviewResponseDataPhones, print GetDeviceOverviewResponseDataPrint) *GetDeviceOverviewResponseData {
+	this := GetDeviceOverviewResponseData{}
+	this.Extension = extension
+	this.Desktop = desktop
+	this.Phones = phones
+	this.Print = print
+	return &this
+}
+
+// NewGetDeviceOverviewResponseDataWithDefaults instantiates a new GetDeviceOverviewResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceOverviewResponseDataWithDefaults() *GetDeviceOverviewResponseData {
+	this := GetDeviceOverviewResponseData{}
+	return &this
+}
+
+// GetExtension returns the Extension field value
+func (o *GetDeviceOverviewResponseData) GetExtension() GetDeviceOverviewResponseDataExtension {
+	if o == nil {
+		var ret GetDeviceOverviewResponseDataExtension
+		return ret
+	}
+
+	return o.Extension
+}
+
+// GetExtensionOk returns a tuple with the Extension field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseData) GetExtensionOk() (*GetDeviceOverviewResponseDataExtension, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Extension, true
+}
+
+// SetExtension sets field value
+func (o *GetDeviceOverviewResponseData) SetExtension(v GetDeviceOverviewResponseDataExtension) {
+	o.Extension = v
+}
+
+// GetDesktop returns the Desktop field value
+func (o *GetDeviceOverviewResponseData) GetDesktop() GetDeviceOverviewResponseDataDesktop {
+	if o == nil {
+		var ret GetDeviceOverviewResponseDataDesktop
+		return ret
+	}
+
+	return o.Desktop
+}
+
+// GetDesktopOk returns a tuple with the Desktop field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseData) GetDesktopOk() (*GetDeviceOverviewResponseDataDesktop, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Desktop, true
+}
+
+// SetDesktop sets field value
+func (o *GetDeviceOverviewResponseData) SetDesktop(v GetDeviceOverviewResponseDataDesktop) {
+	o.Desktop = v
+}
+
+// GetPhones returns the Phones field value
+func (o *GetDeviceOverviewResponseData) GetPhones() GetDeviceOverviewResponseDataPhones {
+	if o == nil {
+		var ret GetDeviceOverviewResponseDataPhones
+		return ret
+	}
+
+	return o.Phones
+}
+
+// GetPhonesOk returns a tuple with the Phones field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseData) GetPhonesOk() (*GetDeviceOverviewResponseDataPhones, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Phones, true
+}
+
+// SetPhones sets field value
+func (o *GetDeviceOverviewResponseData) SetPhones(v GetDeviceOverviewResponseDataPhones) {
+	o.Phones = v
+}
+
+// GetPrint returns the Print field value
+func (o *GetDeviceOverviewResponseData) GetPrint() GetDeviceOverviewResponseDataPrint {
+	if o == nil {
+		var ret GetDeviceOverviewResponseDataPrint
+		return ret
+	}
+
+	return o.Print
+}
+
+// GetPrintOk returns a tuple with the Print field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseData) GetPrintOk() (*GetDeviceOverviewResponseDataPrint, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Print, true
+}
+
+// SetPrint sets field value
+func (o *GetDeviceOverviewResponseData) SetPrint(v GetDeviceOverviewResponseDataPrint) {
+	o.Print = v
+}
+
+func (o GetDeviceOverviewResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["extension"] = o.Extension
+	}
+	if true {
+		toSerialize["desktop"] = o.Desktop
+	}
+	if true {
+		toSerialize["phones"] = o.Phones
+	}
+	if true {
+		toSerialize["print"] = o.Print
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceOverviewResponseData struct {
+	value *GetDeviceOverviewResponseData
+	isSet bool
+}
+
+func (v NullableGetDeviceOverviewResponseData) Get() *GetDeviceOverviewResponseData {
+	return v.value
+}
+
+func (v *NullableGetDeviceOverviewResponseData) Set(val *GetDeviceOverviewResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceOverviewResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceOverviewResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceOverviewResponseData(val *GetDeviceOverviewResponseData) *NullableGetDeviceOverviewResponseData {
+	return &NullableGetDeviceOverviewResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceOverviewResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceOverviewResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceOverviewResponseDataDesktop struct for GetDeviceOverviewResponseDataDesktop
+type GetDeviceOverviewResponseDataDesktop struct {
+	Computers []GetDeviceOverviewResponseDataDesktopComputers `json:"computers"`
+}
+
+// NewGetDeviceOverviewResponseDataDesktop instantiates a new GetDeviceOverviewResponseDataDesktop object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceOverviewResponseDataDesktop(computers []GetDeviceOverviewResponseDataDesktopComputers) *GetDeviceOverviewResponseDataDesktop {
+	this := GetDeviceOverviewResponseDataDesktop{}
+	this.Computers = computers
+	return &this
+}
+
+// NewGetDeviceOverviewResponseDataDesktopWithDefaults instantiates a new GetDeviceOverviewResponseDataDesktop object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceOverviewResponseDataDesktopWithDefaults() *GetDeviceOverviewResponseDataDesktop {
+	this := GetDeviceOverviewResponseDataDesktop{}
+	return &this
+}
+
+// GetComputers returns the Computers field value
+func (o *GetDeviceOverviewResponseDataDesktop) GetComputers() []GetDeviceOverviewResponseDataDesktopComputers {
+	if o == nil {
+		var ret []GetDeviceOverviewResponseDataDesktopComputers
+		return ret
+	}
+
+	return o.Computers
+}
+
+// GetComputersOk returns a tuple with the Computers field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataDesktop) GetComputersOk() ([]GetDeviceOverviewResponseDataDesktopComputers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Computers, true
+}
+
+// SetComputers sets field value
+func (o *GetDeviceOverviewResponseDataDesktop) SetComputers(v []GetDeviceOverviewResponseDataDesktopComputers) {
+	o.Computers = v
+}
+
+func (o GetDeviceOverviewResponseDataDesktop) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["computers"] = o.Computers
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceOverviewResponseDataDesktop struct {
+	value *GetDeviceOverviewResponseDataDesktop
+	isSet bool
+}
+
+func (v NullableGetDeviceOverviewResponseDataDesktop) Get() *GetDeviceOverviewResponseDataDesktop {
+	return v.value
+}
+
+func (v *NullableGetDeviceOverviewResponseDataDesktop) Set(val *GetDeviceOverviewResponseDataDesktop) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceOverviewResponseDataDesktop) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceOverviewResponseDataDesktop) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceOverviewResponseDataDesktop(val *GetDeviceOverviewResponseDataDesktop) *NullableGetDeviceOverviewResponseDataDesktop {
+	return &NullableGetDeviceOverviewResponseDataDesktop{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceOverviewResponseDataDesktop) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceOverviewResponseDataDesktop) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceOverviewResponseDataDesktopComputers struct for GetDeviceOverviewResponseDataDesktopComputers
+type GetDeviceOverviewResponseDataDesktopComputers struct {
+	Id string `json:"id"`
+	Name string `json:"name"`
+	Os NullableString `json:"os,omitempty"`
+	Capabilities []string `json:"capabilities"`
+	Printers []string `json:"printers"`
+	DefaultPrinter NullableString `json:"defaultPrinter,omitempty"`
+	LastSeenAt NullableString `json:"lastSeenAt,omitempty"`
+	Online bool `json:"online"`
+}
+
+// NewGetDeviceOverviewResponseDataDesktopComputers instantiates a new GetDeviceOverviewResponseDataDesktopComputers object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceOverviewResponseDataDesktopComputers(id string, name string, capabilities []string, printers []string, online bool) *GetDeviceOverviewResponseDataDesktopComputers {
+	this := GetDeviceOverviewResponseDataDesktopComputers{}
+	this.Id = id
+	this.Name = name
+	this.Capabilities = capabilities
+	this.Printers = printers
+	this.Online = online
+	return &this
+}
+
+// NewGetDeviceOverviewResponseDataDesktopComputersWithDefaults instantiates a new GetDeviceOverviewResponseDataDesktopComputers object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceOverviewResponseDataDesktopComputersWithDefaults() *GetDeviceOverviewResponseDataDesktopComputers {
+	this := GetDeviceOverviewResponseDataDesktopComputers{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetDeviceOverviewResponseDataDesktopComputers) SetId(v string) {
+	o.Id = v
+}
+
+// GetName returns the Name field value
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *GetDeviceOverviewResponseDataDesktopComputers) SetName(v string) {
+	o.Name = v
+}
+
+// GetOs returns the Os field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetOs() string {
+	if o == nil || o.Os.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Os.Get()
+}
+
+// GetOsOk returns a tuple with the Os field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetOsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Os.Get(), o.Os.IsSet()
+}
+
+// HasOs returns a boolean if a field has been set.
+func (o *GetDeviceOverviewResponseDataDesktopComputers) HasOs() bool {
+	if o != nil && o.Os.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOs gets a reference to the given NullableString and assigns it to the Os field.
+func (o *GetDeviceOverviewResponseDataDesktopComputers) SetOs(v string) {
+	o.Os.Set(&v)
+}
+// SetOsNil sets the value for Os to be an explicit nil
+func (o *GetDeviceOverviewResponseDataDesktopComputers) SetOsNil() {
+	o.Os.Set(nil)
+}
+
+// UnsetOs ensures that no value is present for Os, not even an explicit nil
+func (o *GetDeviceOverviewResponseDataDesktopComputers) UnsetOs() {
+	o.Os.Unset()
+}
+
+// GetCapabilities returns the Capabilities field value
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetCapabilities() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Capabilities
+}
+
+// GetCapabilitiesOk returns a tuple with the Capabilities field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetCapabilitiesOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Capabilities, true
+}
+
+// SetCapabilities sets field value
+func (o *GetDeviceOverviewResponseDataDesktopComputers) SetCapabilities(v []string) {
+	o.Capabilities = v
+}
+
+// GetPrinters returns the Printers field value
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetPrinters() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Printers
+}
+
+// GetPrintersOk returns a tuple with the Printers field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetPrintersOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Printers, true
+}
+
+// SetPrinters sets field value
+func (o *GetDeviceOverviewResponseDataDesktopComputers) SetPrinters(v []string) {
+	o.Printers = v
+}
+
+// GetDefaultPrinter returns the DefaultPrinter field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetDefaultPrinter() string {
+	if o == nil || o.DefaultPrinter.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DefaultPrinter.Get()
+}
+
+// GetDefaultPrinterOk returns a tuple with the DefaultPrinter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetDefaultPrinterOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DefaultPrinter.Get(), o.DefaultPrinter.IsSet()
+}
+
+// HasDefaultPrinter returns a boolean if a field has been set.
+func (o *GetDeviceOverviewResponseDataDesktopComputers) HasDefaultPrinter() bool {
+	if o != nil && o.DefaultPrinter.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultPrinter gets a reference to the given NullableString and assigns it to the DefaultPrinter field.
+func (o *GetDeviceOverviewResponseDataDesktopComputers) SetDefaultPrinter(v string) {
+	o.DefaultPrinter.Set(&v)
+}
+// SetDefaultPrinterNil sets the value for DefaultPrinter to be an explicit nil
+func (o *GetDeviceOverviewResponseDataDesktopComputers) SetDefaultPrinterNil() {
+	o.DefaultPrinter.Set(nil)
+}
+
+// UnsetDefaultPrinter ensures that no value is present for DefaultPrinter, not even an explicit nil
+func (o *GetDeviceOverviewResponseDataDesktopComputers) UnsetDefaultPrinter() {
+	o.DefaultPrinter.Unset()
+}
+
+// GetLastSeenAt returns the LastSeenAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetLastSeenAt() string {
+	if o == nil || o.LastSeenAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LastSeenAt.Get()
+}
+
+// GetLastSeenAtOk returns a tuple with the LastSeenAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetLastSeenAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastSeenAt.Get(), o.LastSeenAt.IsSet()
+}
+
+// HasLastSeenAt returns a boolean if a field has been set.
+func (o *GetDeviceOverviewResponseDataDesktopComputers) HasLastSeenAt() bool {
+	if o != nil && o.LastSeenAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastSeenAt gets a reference to the given NullableString and assigns it to the LastSeenAt field.
+func (o *GetDeviceOverviewResponseDataDesktopComputers) SetLastSeenAt(v string) {
+	o.LastSeenAt.Set(&v)
+}
+// SetLastSeenAtNil sets the value for LastSeenAt to be an explicit nil
+func (o *GetDeviceOverviewResponseDataDesktopComputers) SetLastSeenAtNil() {
+	o.LastSeenAt.Set(nil)
+}
+
+// UnsetLastSeenAt ensures that no value is present for LastSeenAt, not even an explicit nil
+func (o *GetDeviceOverviewResponseDataDesktopComputers) UnsetLastSeenAt() {
+	o.LastSeenAt.Unset()
+}
+
+// GetOnline returns the Online field value
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetOnline() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Online
+}
+
+// GetOnlineOk returns a tuple with the Online field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataDesktopComputers) GetOnlineOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Online, true
+}
+
+// SetOnline sets field value
+func (o *GetDeviceOverviewResponseDataDesktopComputers) SetOnline(v bool) {
+	o.Online = v
+}
+
+func (o GetDeviceOverviewResponseDataDesktopComputers) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.Os.IsSet() {
+		toSerialize["os"] = o.Os.Get()
+	}
+	if true {
+		toSerialize["capabilities"] = o.Capabilities
+	}
+	if true {
+		toSerialize["printers"] = o.Printers
+	}
+	if o.DefaultPrinter.IsSet() {
+		toSerialize["defaultPrinter"] = o.DefaultPrinter.Get()
+	}
+	if o.LastSeenAt.IsSet() {
+		toSerialize["lastSeenAt"] = o.LastSeenAt.Get()
+	}
+	if true {
+		toSerialize["online"] = o.Online
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceOverviewResponseDataDesktopComputers struct {
+	value *GetDeviceOverviewResponseDataDesktopComputers
+	isSet bool
+}
+
+func (v NullableGetDeviceOverviewResponseDataDesktopComputers) Get() *GetDeviceOverviewResponseDataDesktopComputers {
+	return v.value
+}
+
+func (v *NullableGetDeviceOverviewResponseDataDesktopComputers) Set(val *GetDeviceOverviewResponseDataDesktopComputers) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceOverviewResponseDataDesktopComputers) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceOverviewResponseDataDesktopComputers) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceOverviewResponseDataDesktopComputers(val *GetDeviceOverviewResponseDataDesktopComputers) *NullableGetDeviceOverviewResponseDataDesktopComputers {
+	return &NullableGetDeviceOverviewResponseDataDesktopComputers{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceOverviewResponseDataDesktopComputers) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceOverviewResponseDataDesktopComputers) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceOverviewResponseDataExtension struct for GetDeviceOverviewResponseDataExtension
+type GetDeviceOverviewResponseDataExtension struct {
+	LatestVersion string `json:"latestVersion"`
+	MinVersion string `json:"minVersion"`
+	ChromeWebStoreUrl string `json:"chromeWebStoreUrl"`
+	FirefoxAddonsUrl NullableString `json:"firefoxAddonsUrl,omitempty"`
+	// Some browser sent an extension request in the last 15 minutes.
+	Online bool `json:"online"`
+	Profiles []GetDeviceOverviewResponseDataExtensionProfiles `json:"profiles"`
+	KeptAccounts []GetDeviceOverviewResponseDataExtensionKeptAccounts `json:"keptAccounts"`
+}
+
+// NewGetDeviceOverviewResponseDataExtension instantiates a new GetDeviceOverviewResponseDataExtension object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceOverviewResponseDataExtension(latestVersion string, minVersion string, chromeWebStoreUrl string, online bool, profiles []GetDeviceOverviewResponseDataExtensionProfiles, keptAccounts []GetDeviceOverviewResponseDataExtensionKeptAccounts) *GetDeviceOverviewResponseDataExtension {
+	this := GetDeviceOverviewResponseDataExtension{}
+	this.LatestVersion = latestVersion
+	this.MinVersion = minVersion
+	this.ChromeWebStoreUrl = chromeWebStoreUrl
+	this.Online = online
+	this.Profiles = profiles
+	this.KeptAccounts = keptAccounts
+	return &this
+}
+
+// NewGetDeviceOverviewResponseDataExtensionWithDefaults instantiates a new GetDeviceOverviewResponseDataExtension object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceOverviewResponseDataExtensionWithDefaults() *GetDeviceOverviewResponseDataExtension {
+	this := GetDeviceOverviewResponseDataExtension{}
+	return &this
+}
+
+// GetLatestVersion returns the LatestVersion field value
+func (o *GetDeviceOverviewResponseDataExtension) GetLatestVersion() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.LatestVersion
+}
+
+// GetLatestVersionOk returns a tuple with the LatestVersion field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataExtension) GetLatestVersionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LatestVersion, true
+}
+
+// SetLatestVersion sets field value
+func (o *GetDeviceOverviewResponseDataExtension) SetLatestVersion(v string) {
+	o.LatestVersion = v
+}
+
+// GetMinVersion returns the MinVersion field value
+func (o *GetDeviceOverviewResponseDataExtension) GetMinVersion() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MinVersion
+}
+
+// GetMinVersionOk returns a tuple with the MinVersion field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataExtension) GetMinVersionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MinVersion, true
+}
+
+// SetMinVersion sets field value
+func (o *GetDeviceOverviewResponseDataExtension) SetMinVersion(v string) {
+	o.MinVersion = v
+}
+
+// GetChromeWebStoreUrl returns the ChromeWebStoreUrl field value
+func (o *GetDeviceOverviewResponseDataExtension) GetChromeWebStoreUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ChromeWebStoreUrl
+}
+
+// GetChromeWebStoreUrlOk returns a tuple with the ChromeWebStoreUrl field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataExtension) GetChromeWebStoreUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ChromeWebStoreUrl, true
+}
+
+// SetChromeWebStoreUrl sets field value
+func (o *GetDeviceOverviewResponseDataExtension) SetChromeWebStoreUrl(v string) {
+	o.ChromeWebStoreUrl = v
+}
+
+// GetFirefoxAddonsUrl returns the FirefoxAddonsUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceOverviewResponseDataExtension) GetFirefoxAddonsUrl() string {
+	if o == nil || o.FirefoxAddonsUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FirefoxAddonsUrl.Get()
+}
+
+// GetFirefoxAddonsUrlOk returns a tuple with the FirefoxAddonsUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceOverviewResponseDataExtension) GetFirefoxAddonsUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FirefoxAddonsUrl.Get(), o.FirefoxAddonsUrl.IsSet()
+}
+
+// HasFirefoxAddonsUrl returns a boolean if a field has been set.
+func (o *GetDeviceOverviewResponseDataExtension) HasFirefoxAddonsUrl() bool {
+	if o != nil && o.FirefoxAddonsUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFirefoxAddonsUrl gets a reference to the given NullableString and assigns it to the FirefoxAddonsUrl field.
+func (o *GetDeviceOverviewResponseDataExtension) SetFirefoxAddonsUrl(v string) {
+	o.FirefoxAddonsUrl.Set(&v)
+}
+// SetFirefoxAddonsUrlNil sets the value for FirefoxAddonsUrl to be an explicit nil
+func (o *GetDeviceOverviewResponseDataExtension) SetFirefoxAddonsUrlNil() {
+	o.FirefoxAddonsUrl.Set(nil)
+}
+
+// UnsetFirefoxAddonsUrl ensures that no value is present for FirefoxAddonsUrl, not even an explicit nil
+func (o *GetDeviceOverviewResponseDataExtension) UnsetFirefoxAddonsUrl() {
+	o.FirefoxAddonsUrl.Unset()
+}
+
+// GetOnline returns the Online field value
+func (o *GetDeviceOverviewResponseDataExtension) GetOnline() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Online
+}
+
+// GetOnlineOk returns a tuple with the Online field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataExtension) GetOnlineOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Online, true
+}
+
+// SetOnline sets field value
+func (o *GetDeviceOverviewResponseDataExtension) SetOnline(v bool) {
+	o.Online = v
+}
+
+// GetProfiles returns the Profiles field value
+func (o *GetDeviceOverviewResponseDataExtension) GetProfiles() []GetDeviceOverviewResponseDataExtensionProfiles {
+	if o == nil {
+		var ret []GetDeviceOverviewResponseDataExtensionProfiles
+		return ret
+	}
+
+	return o.Profiles
+}
+
+// GetProfilesOk returns a tuple with the Profiles field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataExtension) GetProfilesOk() ([]GetDeviceOverviewResponseDataExtensionProfiles, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Profiles, true
+}
+
+// SetProfiles sets field value
+func (o *GetDeviceOverviewResponseDataExtension) SetProfiles(v []GetDeviceOverviewResponseDataExtensionProfiles) {
+	o.Profiles = v
+}
+
+// GetKeptAccounts returns the KeptAccounts field value
+func (o *GetDeviceOverviewResponseDataExtension) GetKeptAccounts() []GetDeviceOverviewResponseDataExtensionKeptAccounts {
+	if o == nil {
+		var ret []GetDeviceOverviewResponseDataExtensionKeptAccounts
+		return ret
+	}
+
+	return o.KeptAccounts
+}
+
+// GetKeptAccountsOk returns a tuple with the KeptAccounts field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataExtension) GetKeptAccountsOk() ([]GetDeviceOverviewResponseDataExtensionKeptAccounts, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.KeptAccounts, true
+}
+
+// SetKeptAccounts sets field value
+func (o *GetDeviceOverviewResponseDataExtension) SetKeptAccounts(v []GetDeviceOverviewResponseDataExtensionKeptAccounts) {
+	o.KeptAccounts = v
+}
+
+func (o GetDeviceOverviewResponseDataExtension) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["latestVersion"] = o.LatestVersion
+	}
+	if true {
+		toSerialize["minVersion"] = o.MinVersion
+	}
+	if true {
+		toSerialize["chromeWebStoreUrl"] = o.ChromeWebStoreUrl
+	}
+	if o.FirefoxAddonsUrl.IsSet() {
+		toSerialize["firefoxAddonsUrl"] = o.FirefoxAddonsUrl.Get()
+	}
+	if true {
+		toSerialize["online"] = o.Online
+	}
+	if true {
+		toSerialize["profiles"] = o.Profiles
+	}
+	if true {
+		toSerialize["keptAccounts"] = o.KeptAccounts
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceOverviewResponseDataExtension struct {
+	value *GetDeviceOverviewResponseDataExtension
+	isSet bool
+}
+
+func (v NullableGetDeviceOverviewResponseDataExtension) Get() *GetDeviceOverviewResponseDataExtension {
+	return v.value
+}
+
+func (v *NullableGetDeviceOverviewResponseDataExtension) Set(val *GetDeviceOverviewResponseDataExtension) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceOverviewResponseDataExtension) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceOverviewResponseDataExtension) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceOverviewResponseDataExtension(val *GetDeviceOverviewResponseDataExtension) *NullableGetDeviceOverviewResponseDataExtension {
+	return &NullableGetDeviceOverviewResponseDataExtension{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceOverviewResponseDataExtension) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceOverviewResponseDataExtension) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceOverviewResponseDataExtensionKeptAccounts struct for GetDeviceOverviewResponseDataExtensionKeptAccounts
+type GetDeviceOverviewResponseDataExtensionKeptAccounts struct {
+	Id string `json:"id"`
+	Platform string `json:"platform"`
+	Label NullableString `json:"label,omitempty"`
+	Username NullableString `json:"username,omitempty"`
+	Status string `json:"status"`
+	// When the browser last sent this account's sign-in.
+	LastBrowserPushAt NullableString `json:"lastBrowserPushAt,omitempty"`
+}
+
+// NewGetDeviceOverviewResponseDataExtensionKeptAccounts instantiates a new GetDeviceOverviewResponseDataExtensionKeptAccounts object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceOverviewResponseDataExtensionKeptAccounts(id string, platform string, status string) *GetDeviceOverviewResponseDataExtensionKeptAccounts {
+	this := GetDeviceOverviewResponseDataExtensionKeptAccounts{}
+	this.Id = id
+	this.Platform = platform
+	this.Status = status
+	return &this
+}
+
+// NewGetDeviceOverviewResponseDataExtensionKeptAccountsWithDefaults instantiates a new GetDeviceOverviewResponseDataExtensionKeptAccounts object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceOverviewResponseDataExtensionKeptAccountsWithDefaults() *GetDeviceOverviewResponseDataExtensionKeptAccounts {
+	this := GetDeviceOverviewResponseDataExtensionKeptAccounts{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) SetId(v string) {
+	o.Id = v
+}
+
+// GetPlatform returns the Platform field value
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) GetLabel() string {
+	if o == nil || o.Label.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label.Get()
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Label.Get(), o.Label.IsSet()
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) HasLabel() bool {
+	if o != nil && o.Label.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given NullableString and assigns it to the Label field.
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) SetLabel(v string) {
+	o.Label.Set(&v)
+}
+// SetLabelNil sets the value for Label to be an explicit nil
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) SetLabelNil() {
+	o.Label.Set(nil)
+}
+
+// UnsetLabel ensures that no value is present for Label, not even an explicit nil
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) UnsetLabel() {
+	o.Label.Unset()
+}
+
+// GetUsername returns the Username field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) GetUsername() string {
+	if o == nil || o.Username.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Username.Get()
+}
+
+// GetUsernameOk returns a tuple with the Username field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) GetUsernameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Username.Get(), o.Username.IsSet()
+}
+
+// HasUsername returns a boolean if a field has been set.
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) HasUsername() bool {
+	if o != nil && o.Username.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUsername gets a reference to the given NullableString and assigns it to the Username field.
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) SetUsername(v string) {
+	o.Username.Set(&v)
+}
+// SetUsernameNil sets the value for Username to be an explicit nil
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) SetUsernameNil() {
+	o.Username.Set(nil)
+}
+
+// UnsetUsername ensures that no value is present for Username, not even an explicit nil
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) UnsetUsername() {
+	o.Username.Unset()
+}
+
+// GetStatus returns the Status field value
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetLastBrowserPushAt returns the LastBrowserPushAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) GetLastBrowserPushAt() string {
+	if o == nil || o.LastBrowserPushAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LastBrowserPushAt.Get()
+}
+
+// GetLastBrowserPushAtOk returns a tuple with the LastBrowserPushAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) GetLastBrowserPushAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastBrowserPushAt.Get(), o.LastBrowserPushAt.IsSet()
+}
+
+// HasLastBrowserPushAt returns a boolean if a field has been set.
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) HasLastBrowserPushAt() bool {
+	if o != nil && o.LastBrowserPushAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastBrowserPushAt gets a reference to the given NullableString and assigns it to the LastBrowserPushAt field.
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) SetLastBrowserPushAt(v string) {
+	o.LastBrowserPushAt.Set(&v)
+}
+// SetLastBrowserPushAtNil sets the value for LastBrowserPushAt to be an explicit nil
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) SetLastBrowserPushAtNil() {
+	o.LastBrowserPushAt.Set(nil)
+}
+
+// UnsetLastBrowserPushAt ensures that no value is present for LastBrowserPushAt, not even an explicit nil
+func (o *GetDeviceOverviewResponseDataExtensionKeptAccounts) UnsetLastBrowserPushAt() {
+	o.LastBrowserPushAt.Unset()
+}
+
+func (o GetDeviceOverviewResponseDataExtensionKeptAccounts) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if o.Label.IsSet() {
+		toSerialize["label"] = o.Label.Get()
+	}
+	if o.Username.IsSet() {
+		toSerialize["username"] = o.Username.Get()
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if o.LastBrowserPushAt.IsSet() {
+		toSerialize["lastBrowserPushAt"] = o.LastBrowserPushAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceOverviewResponseDataExtensionKeptAccounts struct {
+	value *GetDeviceOverviewResponseDataExtensionKeptAccounts
+	isSet bool
+}
+
+func (v NullableGetDeviceOverviewResponseDataExtensionKeptAccounts) Get() *GetDeviceOverviewResponseDataExtensionKeptAccounts {
+	return v.value
+}
+
+func (v *NullableGetDeviceOverviewResponseDataExtensionKeptAccounts) Set(val *GetDeviceOverviewResponseDataExtensionKeptAccounts) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceOverviewResponseDataExtensionKeptAccounts) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceOverviewResponseDataExtensionKeptAccounts) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceOverviewResponseDataExtensionKeptAccounts(val *GetDeviceOverviewResponseDataExtensionKeptAccounts) *NullableGetDeviceOverviewResponseDataExtensionKeptAccounts {
+	return &NullableGetDeviceOverviewResponseDataExtensionKeptAccounts{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceOverviewResponseDataExtensionKeptAccounts) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceOverviewResponseDataExtensionKeptAccounts) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceOverviewResponseDataExtensionProfiles struct for GetDeviceOverviewResponseDataExtensionProfiles
+type GetDeviceOverviewResponseDataExtensionProfiles struct {
+	// A random id the extension minted for this profile on first run (never a fingerprint).
+	Id string `json:"id"`
+	// chrome | edge | brave | opera | firefox | other.
+	Browser string `json:"browser"`
+	// The build it runs (manifest version), or null when it predates the header.
+	Version NullableString `json:"version,omitempty"`
+	LastSeenAt string `json:"lastSeenAt"`
+}
+
+// NewGetDeviceOverviewResponseDataExtensionProfiles instantiates a new GetDeviceOverviewResponseDataExtensionProfiles object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceOverviewResponseDataExtensionProfiles(id string, browser string, lastSeenAt string) *GetDeviceOverviewResponseDataExtensionProfiles {
+	this := GetDeviceOverviewResponseDataExtensionProfiles{}
+	this.Id = id
+	this.Browser = browser
+	this.LastSeenAt = lastSeenAt
+	return &this
+}
+
+// NewGetDeviceOverviewResponseDataExtensionProfilesWithDefaults instantiates a new GetDeviceOverviewResponseDataExtensionProfiles object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceOverviewResponseDataExtensionProfilesWithDefaults() *GetDeviceOverviewResponseDataExtensionProfiles {
+	this := GetDeviceOverviewResponseDataExtensionProfiles{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) SetId(v string) {
+	o.Id = v
+}
+
+// GetBrowser returns the Browser field value
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) GetBrowser() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Browser
+}
+
+// GetBrowserOk returns a tuple with the Browser field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) GetBrowserOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Browser, true
+}
+
+// SetBrowser sets field value
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) SetBrowser(v string) {
+	o.Browser = v
+}
+
+// GetVersion returns the Version field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) GetVersion() string {
+	if o == nil || o.Version.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Version.Get()
+}
+
+// GetVersionOk returns a tuple with the Version field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) GetVersionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Version.Get(), o.Version.IsSet()
+}
+
+// HasVersion returns a boolean if a field has been set.
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) HasVersion() bool {
+	if o != nil && o.Version.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVersion gets a reference to the given NullableString and assigns it to the Version field.
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) SetVersion(v string) {
+	o.Version.Set(&v)
+}
+// SetVersionNil sets the value for Version to be an explicit nil
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) SetVersionNil() {
+	o.Version.Set(nil)
+}
+
+// UnsetVersion ensures that no value is present for Version, not even an explicit nil
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) UnsetVersion() {
+	o.Version.Unset()
+}
+
+// GetLastSeenAt returns the LastSeenAt field value
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) GetLastSeenAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.LastSeenAt
+}
+
+// GetLastSeenAtOk returns a tuple with the LastSeenAt field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) GetLastSeenAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LastSeenAt, true
+}
+
+// SetLastSeenAt sets field value
+func (o *GetDeviceOverviewResponseDataExtensionProfiles) SetLastSeenAt(v string) {
+	o.LastSeenAt = v
+}
+
+func (o GetDeviceOverviewResponseDataExtensionProfiles) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["browser"] = o.Browser
+	}
+	if o.Version.IsSet() {
+		toSerialize["version"] = o.Version.Get()
+	}
+	if true {
+		toSerialize["lastSeenAt"] = o.LastSeenAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceOverviewResponseDataExtensionProfiles struct {
+	value *GetDeviceOverviewResponseDataExtensionProfiles
+	isSet bool
+}
+
+func (v NullableGetDeviceOverviewResponseDataExtensionProfiles) Get() *GetDeviceOverviewResponseDataExtensionProfiles {
+	return v.value
+}
+
+func (v *NullableGetDeviceOverviewResponseDataExtensionProfiles) Set(val *GetDeviceOverviewResponseDataExtensionProfiles) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceOverviewResponseDataExtensionProfiles) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceOverviewResponseDataExtensionProfiles) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceOverviewResponseDataExtensionProfiles(val *GetDeviceOverviewResponseDataExtensionProfiles) *NullableGetDeviceOverviewResponseDataExtensionProfiles {
+	return &NullableGetDeviceOverviewResponseDataExtensionProfiles{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceOverviewResponseDataExtensionProfiles) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceOverviewResponseDataExtensionProfiles) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceOverviewResponseDataPhones struct for GetDeviceOverviewResponseDataPhones
+type GetDeviceOverviewResponseDataPhones struct {
+	// Where the seller app is installed from (the App Store and Google Play links live there).
+	AppUrl string `json:"appUrl"`
+	// That link as a QR code (PNG data URL), to scan with the phone; null when it could not be drawn.
+	AppQr NullableString `json:"appQr,omitempty"`
+	// Null when Atlas could not be read (the page says so; never \"no sessions\").
+	AppSessions []GetDeviceOverviewResponseDataPhonesAppSessions `json:"appSessions,omitempty"`
+	PushTokens []GetDeviceOverviewResponseDataPhonesPushTokens `json:"pushTokens"`
+}
+
+// NewGetDeviceOverviewResponseDataPhones instantiates a new GetDeviceOverviewResponseDataPhones object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceOverviewResponseDataPhones(appUrl string, pushTokens []GetDeviceOverviewResponseDataPhonesPushTokens) *GetDeviceOverviewResponseDataPhones {
+	this := GetDeviceOverviewResponseDataPhones{}
+	this.AppUrl = appUrl
+	this.PushTokens = pushTokens
+	return &this
+}
+
+// NewGetDeviceOverviewResponseDataPhonesWithDefaults instantiates a new GetDeviceOverviewResponseDataPhones object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceOverviewResponseDataPhonesWithDefaults() *GetDeviceOverviewResponseDataPhones {
+	this := GetDeviceOverviewResponseDataPhones{}
+	return &this
+}
+
+// GetAppUrl returns the AppUrl field value
+func (o *GetDeviceOverviewResponseDataPhones) GetAppUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AppUrl
+}
+
+// GetAppUrlOk returns a tuple with the AppUrl field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataPhones) GetAppUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AppUrl, true
+}
+
+// SetAppUrl sets field value
+func (o *GetDeviceOverviewResponseDataPhones) SetAppUrl(v string) {
+	o.AppUrl = v
+}
+
+// GetAppQr returns the AppQr field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceOverviewResponseDataPhones) GetAppQr() string {
+	if o == nil || o.AppQr.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AppQr.Get()
+}
+
+// GetAppQrOk returns a tuple with the AppQr field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceOverviewResponseDataPhones) GetAppQrOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AppQr.Get(), o.AppQr.IsSet()
+}
+
+// HasAppQr returns a boolean if a field has been set.
+func (o *GetDeviceOverviewResponseDataPhones) HasAppQr() bool {
+	if o != nil && o.AppQr.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAppQr gets a reference to the given NullableString and assigns it to the AppQr field.
+func (o *GetDeviceOverviewResponseDataPhones) SetAppQr(v string) {
+	o.AppQr.Set(&v)
+}
+// SetAppQrNil sets the value for AppQr to be an explicit nil
+func (o *GetDeviceOverviewResponseDataPhones) SetAppQrNil() {
+	o.AppQr.Set(nil)
+}
+
+// UnsetAppQr ensures that no value is present for AppQr, not even an explicit nil
+func (o *GetDeviceOverviewResponseDataPhones) UnsetAppQr() {
+	o.AppQr.Unset()
+}
+
+// GetAppSessions returns the AppSessions field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceOverviewResponseDataPhones) GetAppSessions() []GetDeviceOverviewResponseDataPhonesAppSessions {
+	if o == nil  {
+		var ret []GetDeviceOverviewResponseDataPhonesAppSessions
+		return ret
+	}
+	return o.AppSessions
+}
+
+// GetAppSessionsOk returns a tuple with the AppSessions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceOverviewResponseDataPhones) GetAppSessionsOk() ([]GetDeviceOverviewResponseDataPhonesAppSessions, bool) {
+	if o == nil || o.AppSessions == nil {
+		return nil, false
+	}
+	return o.AppSessions, true
+}
+
+// HasAppSessions returns a boolean if a field has been set.
+func (o *GetDeviceOverviewResponseDataPhones) HasAppSessions() bool {
+	if o != nil && o.AppSessions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAppSessions gets a reference to the given []GetDeviceOverviewResponseDataPhonesAppSessions and assigns it to the AppSessions field.
+func (o *GetDeviceOverviewResponseDataPhones) SetAppSessions(v []GetDeviceOverviewResponseDataPhonesAppSessions) {
+	o.AppSessions = v
+}
+
+// GetPushTokens returns the PushTokens field value
+func (o *GetDeviceOverviewResponseDataPhones) GetPushTokens() []GetDeviceOverviewResponseDataPhonesPushTokens {
+	if o == nil {
+		var ret []GetDeviceOverviewResponseDataPhonesPushTokens
+		return ret
+	}
+
+	return o.PushTokens
+}
+
+// GetPushTokensOk returns a tuple with the PushTokens field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataPhones) GetPushTokensOk() ([]GetDeviceOverviewResponseDataPhonesPushTokens, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PushTokens, true
+}
+
+// SetPushTokens sets field value
+func (o *GetDeviceOverviewResponseDataPhones) SetPushTokens(v []GetDeviceOverviewResponseDataPhonesPushTokens) {
+	o.PushTokens = v
+}
+
+func (o GetDeviceOverviewResponseDataPhones) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["appUrl"] = o.AppUrl
+	}
+	if o.AppQr.IsSet() {
+		toSerialize["appQr"] = o.AppQr.Get()
+	}
+	if o.AppSessions != nil {
+		toSerialize["appSessions"] = o.AppSessions
+	}
+	if true {
+		toSerialize["pushTokens"] = o.PushTokens
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceOverviewResponseDataPhones struct {
+	value *GetDeviceOverviewResponseDataPhones
+	isSet bool
+}
+
+func (v NullableGetDeviceOverviewResponseDataPhones) Get() *GetDeviceOverviewResponseDataPhones {
+	return v.value
+}
+
+func (v *NullableGetDeviceOverviewResponseDataPhones) Set(val *GetDeviceOverviewResponseDataPhones) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceOverviewResponseDataPhones) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceOverviewResponseDataPhones) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceOverviewResponseDataPhones(val *GetDeviceOverviewResponseDataPhones) *NullableGetDeviceOverviewResponseDataPhones {
+	return &NullableGetDeviceOverviewResponseDataPhones{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceOverviewResponseDataPhones) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceOverviewResponseDataPhones) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceOverviewResponseDataPhonesAppSessions struct for GetDeviceOverviewResponseDataPhonesAppSessions
+type GetDeviceOverviewResponseDataPhonesAppSessions struct {
+	Id string `json:"id"`
+	Device string `json:"device"`
+	Location NullableString `json:"location,omitempty"`
+	LastActiveAt NullableString `json:"lastActiveAt,omitempty"`
+	IsCurrent bool `json:"isCurrent"`
+}
+
+// NewGetDeviceOverviewResponseDataPhonesAppSessions instantiates a new GetDeviceOverviewResponseDataPhonesAppSessions object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceOverviewResponseDataPhonesAppSessions(id string, device string, isCurrent bool) *GetDeviceOverviewResponseDataPhonesAppSessions {
+	this := GetDeviceOverviewResponseDataPhonesAppSessions{}
+	this.Id = id
+	this.Device = device
+	this.IsCurrent = isCurrent
+	return &this
+}
+
+// NewGetDeviceOverviewResponseDataPhonesAppSessionsWithDefaults instantiates a new GetDeviceOverviewResponseDataPhonesAppSessions object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceOverviewResponseDataPhonesAppSessionsWithDefaults() *GetDeviceOverviewResponseDataPhonesAppSessions {
+	this := GetDeviceOverviewResponseDataPhonesAppSessions{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) SetId(v string) {
+	o.Id = v
+}
+
+// GetDevice returns the Device field value
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) GetDevice() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Device
+}
+
+// GetDeviceOk returns a tuple with the Device field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) GetDeviceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Device, true
+}
+
+// SetDevice sets field value
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) SetDevice(v string) {
+	o.Device = v
+}
+
+// GetLocation returns the Location field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) GetLocation() string {
+	if o == nil || o.Location.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Location.Get()
+}
+
+// GetLocationOk returns a tuple with the Location field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) GetLocationOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Location.Get(), o.Location.IsSet()
+}
+
+// HasLocation returns a boolean if a field has been set.
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) HasLocation() bool {
+	if o != nil && o.Location.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocation gets a reference to the given NullableString and assigns it to the Location field.
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) SetLocation(v string) {
+	o.Location.Set(&v)
+}
+// SetLocationNil sets the value for Location to be an explicit nil
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) SetLocationNil() {
+	o.Location.Set(nil)
+}
+
+// UnsetLocation ensures that no value is present for Location, not even an explicit nil
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) UnsetLocation() {
+	o.Location.Unset()
+}
+
+// GetLastActiveAt returns the LastActiveAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) GetLastActiveAt() string {
+	if o == nil || o.LastActiveAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LastActiveAt.Get()
+}
+
+// GetLastActiveAtOk returns a tuple with the LastActiveAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) GetLastActiveAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastActiveAt.Get(), o.LastActiveAt.IsSet()
+}
+
+// HasLastActiveAt returns a boolean if a field has been set.
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) HasLastActiveAt() bool {
+	if o != nil && o.LastActiveAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastActiveAt gets a reference to the given NullableString and assigns it to the LastActiveAt field.
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) SetLastActiveAt(v string) {
+	o.LastActiveAt.Set(&v)
+}
+// SetLastActiveAtNil sets the value for LastActiveAt to be an explicit nil
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) SetLastActiveAtNil() {
+	o.LastActiveAt.Set(nil)
+}
+
+// UnsetLastActiveAt ensures that no value is present for LastActiveAt, not even an explicit nil
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) UnsetLastActiveAt() {
+	o.LastActiveAt.Unset()
+}
+
+// GetIsCurrent returns the IsCurrent field value
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) GetIsCurrent() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsCurrent
+}
+
+// GetIsCurrentOk returns a tuple with the IsCurrent field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) GetIsCurrentOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.IsCurrent, true
+}
+
+// SetIsCurrent sets field value
+func (o *GetDeviceOverviewResponseDataPhonesAppSessions) SetIsCurrent(v bool) {
+	o.IsCurrent = v
+}
+
+func (o GetDeviceOverviewResponseDataPhonesAppSessions) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["device"] = o.Device
+	}
+	if o.Location.IsSet() {
+		toSerialize["location"] = o.Location.Get()
+	}
+	if o.LastActiveAt.IsSet() {
+		toSerialize["lastActiveAt"] = o.LastActiveAt.Get()
+	}
+	if true {
+		toSerialize["isCurrent"] = o.IsCurrent
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceOverviewResponseDataPhonesAppSessions struct {
+	value *GetDeviceOverviewResponseDataPhonesAppSessions
+	isSet bool
+}
+
+func (v NullableGetDeviceOverviewResponseDataPhonesAppSessions) Get() *GetDeviceOverviewResponseDataPhonesAppSessions {
+	return v.value
+}
+
+func (v *NullableGetDeviceOverviewResponseDataPhonesAppSessions) Set(val *GetDeviceOverviewResponseDataPhonesAppSessions) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceOverviewResponseDataPhonesAppSessions) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceOverviewResponseDataPhonesAppSessions) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceOverviewResponseDataPhonesAppSessions(val *GetDeviceOverviewResponseDataPhonesAppSessions) *NullableGetDeviceOverviewResponseDataPhonesAppSessions {
+	return &NullableGetDeviceOverviewResponseDataPhonesAppSessions{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceOverviewResponseDataPhonesAppSessions) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceOverviewResponseDataPhonesAppSessions) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceOverviewResponseDataPhonesPushTokens struct for GetDeviceOverviewResponseDataPhonesPushTokens
+type GetDeviceOverviewResponseDataPhonesPushTokens struct {
+	Id string `json:"id"`
+	// ios | android | web
+	Platform string `json:"platform"`
+	CreatedAt string `json:"createdAt"`
+	LastUsedAt string `json:"lastUsedAt"`
+}
+
+// NewGetDeviceOverviewResponseDataPhonesPushTokens instantiates a new GetDeviceOverviewResponseDataPhonesPushTokens object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceOverviewResponseDataPhonesPushTokens(id string, platform string, createdAt string, lastUsedAt string) *GetDeviceOverviewResponseDataPhonesPushTokens {
+	this := GetDeviceOverviewResponseDataPhonesPushTokens{}
+	this.Id = id
+	this.Platform = platform
+	this.CreatedAt = createdAt
+	this.LastUsedAt = lastUsedAt
+	return &this
+}
+
+// NewGetDeviceOverviewResponseDataPhonesPushTokensWithDefaults instantiates a new GetDeviceOverviewResponseDataPhonesPushTokens object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceOverviewResponseDataPhonesPushTokensWithDefaults() *GetDeviceOverviewResponseDataPhonesPushTokens {
+	this := GetDeviceOverviewResponseDataPhonesPushTokens{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetDeviceOverviewResponseDataPhonesPushTokens) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataPhonesPushTokens) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetDeviceOverviewResponseDataPhonesPushTokens) SetId(v string) {
+	o.Id = v
+}
+
+// GetPlatform returns the Platform field value
+func (o *GetDeviceOverviewResponseDataPhonesPushTokens) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataPhonesPushTokens) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *GetDeviceOverviewResponseDataPhonesPushTokens) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *GetDeviceOverviewResponseDataPhonesPushTokens) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataPhonesPushTokens) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *GetDeviceOverviewResponseDataPhonesPushTokens) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+// GetLastUsedAt returns the LastUsedAt field value
+func (o *GetDeviceOverviewResponseDataPhonesPushTokens) GetLastUsedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.LastUsedAt
+}
+
+// GetLastUsedAtOk returns a tuple with the LastUsedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataPhonesPushTokens) GetLastUsedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LastUsedAt, true
+}
+
+// SetLastUsedAt sets field value
+func (o *GetDeviceOverviewResponseDataPhonesPushTokens) SetLastUsedAt(v string) {
+	o.LastUsedAt = v
+}
+
+func (o GetDeviceOverviewResponseDataPhonesPushTokens) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["lastUsedAt"] = o.LastUsedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceOverviewResponseDataPhonesPushTokens struct {
+	value *GetDeviceOverviewResponseDataPhonesPushTokens
+	isSet bool
+}
+
+func (v NullableGetDeviceOverviewResponseDataPhonesPushTokens) Get() *GetDeviceOverviewResponseDataPhonesPushTokens {
+	return v.value
+}
+
+func (v *NullableGetDeviceOverviewResponseDataPhonesPushTokens) Set(val *GetDeviceOverviewResponseDataPhonesPushTokens) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceOverviewResponseDataPhonesPushTokens) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceOverviewResponseDataPhonesPushTokens) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceOverviewResponseDataPhonesPushTokens(val *GetDeviceOverviewResponseDataPhonesPushTokens) *NullableGetDeviceOverviewResponseDataPhonesPushTokens {
+	return &NullableGetDeviceOverviewResponseDataPhonesPushTokens{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceOverviewResponseDataPhonesPushTokens) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceOverviewResponseDataPhonesPushTokens) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceOverviewResponseDataPrint struct for GetDeviceOverviewResponseDataPrint
+type GetDeviceOverviewResponseDataPrint struct {
+	Agents []GetDeviceOverviewResponseDataDesktopComputers `json:"agents"`
+}
+
+// NewGetDeviceOverviewResponseDataPrint instantiates a new GetDeviceOverviewResponseDataPrint object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceOverviewResponseDataPrint(agents []GetDeviceOverviewResponseDataDesktopComputers) *GetDeviceOverviewResponseDataPrint {
+	this := GetDeviceOverviewResponseDataPrint{}
+	this.Agents = agents
+	return &this
+}
+
+// NewGetDeviceOverviewResponseDataPrintWithDefaults instantiates a new GetDeviceOverviewResponseDataPrint object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceOverviewResponseDataPrintWithDefaults() *GetDeviceOverviewResponseDataPrint {
+	this := GetDeviceOverviewResponseDataPrint{}
+	return &this
+}
+
+// GetAgents returns the Agents field value
+func (o *GetDeviceOverviewResponseDataPrint) GetAgents() []GetDeviceOverviewResponseDataDesktopComputers {
+	if o == nil {
+		var ret []GetDeviceOverviewResponseDataDesktopComputers
+		return ret
+	}
+
+	return o.Agents
+}
+
+// GetAgentsOk returns a tuple with the Agents field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceOverviewResponseDataPrint) GetAgentsOk() ([]GetDeviceOverviewResponseDataDesktopComputers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Agents, true
+}
+
+// SetAgents sets field value
+func (o *GetDeviceOverviewResponseDataPrint) SetAgents(v []GetDeviceOverviewResponseDataDesktopComputers) {
+	o.Agents = v
+}
+
+func (o GetDeviceOverviewResponseDataPrint) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["agents"] = o.Agents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceOverviewResponseDataPrint struct {
+	value *GetDeviceOverviewResponseDataPrint
+	isSet bool
+}
+
+func (v NullableGetDeviceOverviewResponseDataPrint) Get() *GetDeviceOverviewResponseDataPrint {
+	return v.value
+}
+
+func (v *NullableGetDeviceOverviewResponseDataPrint) Set(val *GetDeviceOverviewResponseDataPrint) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceOverviewResponseDataPrint) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceOverviewResponseDataPrint) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceOverviewResponseDataPrint(val *GetDeviceOverviewResponseDataPrint) *NullableGetDeviceOverviewResponseDataPrint {
+	return &NullableGetDeviceOverviewResponseDataPrint{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceOverviewResponseDataPrint) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceOverviewResponseDataPrint) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -612,6 +2804,1523 @@ func (v NullableGetDeviceScaleResponseOneOfRaw) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableGetDeviceScaleResponseOneOfRaw) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceSettingResponse struct for GetDeviceSettingResponse
+type GetDeviceSettingResponse struct {
+	Data GetDeviceSettingResponseData `json:"data"`
+}
+
+// NewGetDeviceSettingResponse instantiates a new GetDeviceSettingResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceSettingResponse(data GetDeviceSettingResponseData) *GetDeviceSettingResponse {
+	this := GetDeviceSettingResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetDeviceSettingResponseWithDefaults instantiates a new GetDeviceSettingResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceSettingResponseWithDefaults() *GetDeviceSettingResponse {
+	this := GetDeviceSettingResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetDeviceSettingResponse) GetData() GetDeviceSettingResponseData {
+	if o == nil {
+		var ret GetDeviceSettingResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceSettingResponse) GetDataOk() (*GetDeviceSettingResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetDeviceSettingResponse) SetData(v GetDeviceSettingResponseData) {
+	o.Data = v
+}
+
+func (o GetDeviceSettingResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceSettingResponse struct {
+	value *GetDeviceSettingResponse
+	isSet bool
+}
+
+func (v NullableGetDeviceSettingResponse) Get() *GetDeviceSettingResponse {
+	return v.value
+}
+
+func (v *NullableGetDeviceSettingResponse) Set(val *GetDeviceSettingResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceSettingResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceSettingResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceSettingResponse(val *GetDeviceSettingResponse) *NullableGetDeviceSettingResponse {
+	return &NullableGetDeviceSettingResponse{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceSettingResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceSettingResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceSettingResponseData struct for GetDeviceSettingResponseData
+type GetDeviceSettingResponseData struct {
+	Settings GetDeviceSettingResponseDataSettings `json:"settings"`
+	KeepWarmCandidates []GetDeviceSettingResponseDataKeepWarmCandidates `json:"keepWarmCandidates"`
+	Printers []string `json:"printers"`
+	// Label sizes this computer can print (protocol.ts printMediaFor).
+	PrintMedia []GetDeviceSettingResponseDataPrintMediaItem `json:"printMedia"`
+	Defaults GetDeviceSettingResponseDataDefaults `json:"defaults"`
+}
+
+// NewGetDeviceSettingResponseData instantiates a new GetDeviceSettingResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceSettingResponseData(settings GetDeviceSettingResponseDataSettings, keepWarmCandidates []GetDeviceSettingResponseDataKeepWarmCandidates, printers []string, printMedia []GetDeviceSettingResponseDataPrintMediaItem, defaults GetDeviceSettingResponseDataDefaults) *GetDeviceSettingResponseData {
+	this := GetDeviceSettingResponseData{}
+	this.Settings = settings
+	this.KeepWarmCandidates = keepWarmCandidates
+	this.Printers = printers
+	this.PrintMedia = printMedia
+	this.Defaults = defaults
+	return &this
+}
+
+// NewGetDeviceSettingResponseDataWithDefaults instantiates a new GetDeviceSettingResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceSettingResponseDataWithDefaults() *GetDeviceSettingResponseData {
+	this := GetDeviceSettingResponseData{}
+	return &this
+}
+
+// GetSettings returns the Settings field value
+func (o *GetDeviceSettingResponseData) GetSettings() GetDeviceSettingResponseDataSettings {
+	if o == nil {
+		var ret GetDeviceSettingResponseDataSettings
+		return ret
+	}
+
+	return o.Settings
+}
+
+// GetSettingsOk returns a tuple with the Settings field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceSettingResponseData) GetSettingsOk() (*GetDeviceSettingResponseDataSettings, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Settings, true
+}
+
+// SetSettings sets field value
+func (o *GetDeviceSettingResponseData) SetSettings(v GetDeviceSettingResponseDataSettings) {
+	o.Settings = v
+}
+
+// GetKeepWarmCandidates returns the KeepWarmCandidates field value
+func (o *GetDeviceSettingResponseData) GetKeepWarmCandidates() []GetDeviceSettingResponseDataKeepWarmCandidates {
+	if o == nil {
+		var ret []GetDeviceSettingResponseDataKeepWarmCandidates
+		return ret
+	}
+
+	return o.KeepWarmCandidates
+}
+
+// GetKeepWarmCandidatesOk returns a tuple with the KeepWarmCandidates field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceSettingResponseData) GetKeepWarmCandidatesOk() ([]GetDeviceSettingResponseDataKeepWarmCandidates, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.KeepWarmCandidates, true
+}
+
+// SetKeepWarmCandidates sets field value
+func (o *GetDeviceSettingResponseData) SetKeepWarmCandidates(v []GetDeviceSettingResponseDataKeepWarmCandidates) {
+	o.KeepWarmCandidates = v
+}
+
+// GetPrinters returns the Printers field value
+func (o *GetDeviceSettingResponseData) GetPrinters() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Printers
+}
+
+// GetPrintersOk returns a tuple with the Printers field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceSettingResponseData) GetPrintersOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Printers, true
+}
+
+// SetPrinters sets field value
+func (o *GetDeviceSettingResponseData) SetPrinters(v []string) {
+	o.Printers = v
+}
+
+// GetPrintMedia returns the PrintMedia field value
+func (o *GetDeviceSettingResponseData) GetPrintMedia() []GetDeviceSettingResponseDataPrintMediaItem {
+	if o == nil {
+		var ret []GetDeviceSettingResponseDataPrintMediaItem
+		return ret
+	}
+
+	return o.PrintMedia
+}
+
+// GetPrintMediaOk returns a tuple with the PrintMedia field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceSettingResponseData) GetPrintMediaOk() ([]GetDeviceSettingResponseDataPrintMediaItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PrintMedia, true
+}
+
+// SetPrintMedia sets field value
+func (o *GetDeviceSettingResponseData) SetPrintMedia(v []GetDeviceSettingResponseDataPrintMediaItem) {
+	o.PrintMedia = v
+}
+
+// GetDefaults returns the Defaults field value
+func (o *GetDeviceSettingResponseData) GetDefaults() GetDeviceSettingResponseDataDefaults {
+	if o == nil {
+		var ret GetDeviceSettingResponseDataDefaults
+		return ret
+	}
+
+	return o.Defaults
+}
+
+// GetDefaultsOk returns a tuple with the Defaults field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceSettingResponseData) GetDefaultsOk() (*GetDeviceSettingResponseDataDefaults, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Defaults, true
+}
+
+// SetDefaults sets field value
+func (o *GetDeviceSettingResponseData) SetDefaults(v GetDeviceSettingResponseDataDefaults) {
+	o.Defaults = v
+}
+
+func (o GetDeviceSettingResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["settings"] = o.Settings
+	}
+	if true {
+		toSerialize["keepWarmCandidates"] = o.KeepWarmCandidates
+	}
+	if true {
+		toSerialize["printers"] = o.Printers
+	}
+	if true {
+		toSerialize["printMedia"] = o.PrintMedia
+	}
+	if true {
+		toSerialize["defaults"] = o.Defaults
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceSettingResponseData struct {
+	value *GetDeviceSettingResponseData
+	isSet bool
+}
+
+func (v NullableGetDeviceSettingResponseData) Get() *GetDeviceSettingResponseData {
+	return v.value
+}
+
+func (v *NullableGetDeviceSettingResponseData) Set(val *GetDeviceSettingResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceSettingResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceSettingResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceSettingResponseData(val *GetDeviceSettingResponseData) *NullableGetDeviceSettingResponseData {
+	return &NullableGetDeviceSettingResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceSettingResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceSettingResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceSettingResponseDataDefaults The server policy's defaults, so a control can say \"Crossly default (7)\".
+type GetDeviceSettingResponseDataDefaults struct {
+	BackupEveryHours float32 `json:"backupEveryHours"`
+	BackupKeep float32 `json:"backupKeep"`
+}
+
+// NewGetDeviceSettingResponseDataDefaults instantiates a new GetDeviceSettingResponseDataDefaults object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceSettingResponseDataDefaults(backupEveryHours float32, backupKeep float32) *GetDeviceSettingResponseDataDefaults {
+	this := GetDeviceSettingResponseDataDefaults{}
+	this.BackupEveryHours = backupEveryHours
+	this.BackupKeep = backupKeep
+	return &this
+}
+
+// NewGetDeviceSettingResponseDataDefaultsWithDefaults instantiates a new GetDeviceSettingResponseDataDefaults object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceSettingResponseDataDefaultsWithDefaults() *GetDeviceSettingResponseDataDefaults {
+	this := GetDeviceSettingResponseDataDefaults{}
+	return &this
+}
+
+// GetBackupEveryHours returns the BackupEveryHours field value
+func (o *GetDeviceSettingResponseDataDefaults) GetBackupEveryHours() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.BackupEveryHours
+}
+
+// GetBackupEveryHoursOk returns a tuple with the BackupEveryHours field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceSettingResponseDataDefaults) GetBackupEveryHoursOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BackupEveryHours, true
+}
+
+// SetBackupEveryHours sets field value
+func (o *GetDeviceSettingResponseDataDefaults) SetBackupEveryHours(v float32) {
+	o.BackupEveryHours = v
+}
+
+// GetBackupKeep returns the BackupKeep field value
+func (o *GetDeviceSettingResponseDataDefaults) GetBackupKeep() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.BackupKeep
+}
+
+// GetBackupKeepOk returns a tuple with the BackupKeep field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceSettingResponseDataDefaults) GetBackupKeepOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BackupKeep, true
+}
+
+// SetBackupKeep sets field value
+func (o *GetDeviceSettingResponseDataDefaults) SetBackupKeep(v float32) {
+	o.BackupKeep = v
+}
+
+func (o GetDeviceSettingResponseDataDefaults) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["backupEveryHours"] = o.BackupEveryHours
+	}
+	if true {
+		toSerialize["backupKeep"] = o.BackupKeep
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceSettingResponseDataDefaults struct {
+	value *GetDeviceSettingResponseDataDefaults
+	isSet bool
+}
+
+func (v NullableGetDeviceSettingResponseDataDefaults) Get() *GetDeviceSettingResponseDataDefaults {
+	return v.value
+}
+
+func (v *NullableGetDeviceSettingResponseDataDefaults) Set(val *GetDeviceSettingResponseDataDefaults) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceSettingResponseDataDefaults) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceSettingResponseDataDefaults) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceSettingResponseDataDefaults(val *GetDeviceSettingResponseDataDefaults) *NullableGetDeviceSettingResponseDataDefaults {
+	return &NullableGetDeviceSettingResponseDataDefaults{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceSettingResponseDataDefaults) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceSettingResponseDataDefaults) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceSettingResponseDataKeepWarmCandidates struct for GetDeviceSettingResponseDataKeepWarmCandidates
+type GetDeviceSettingResponseDataKeepWarmCandidates struct {
+	AccountId string `json:"accountId"`
+	Platform string `json:"platform"`
+	// The handle the seller recognises it by, when we know it.
+	Label NullableString `json:"label,omitempty"`
+	Status string `json:"status"`
+}
+
+// NewGetDeviceSettingResponseDataKeepWarmCandidates instantiates a new GetDeviceSettingResponseDataKeepWarmCandidates object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceSettingResponseDataKeepWarmCandidates(accountId string, platform string, status string) *GetDeviceSettingResponseDataKeepWarmCandidates {
+	this := GetDeviceSettingResponseDataKeepWarmCandidates{}
+	this.AccountId = accountId
+	this.Platform = platform
+	this.Status = status
+	return &this
+}
+
+// NewGetDeviceSettingResponseDataKeepWarmCandidatesWithDefaults instantiates a new GetDeviceSettingResponseDataKeepWarmCandidates object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceSettingResponseDataKeepWarmCandidatesWithDefaults() *GetDeviceSettingResponseDataKeepWarmCandidates {
+	this := GetDeviceSettingResponseDataKeepWarmCandidates{}
+	return &this
+}
+
+// GetAccountId returns the AccountId field value
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) GetAccountId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AccountId
+}
+
+// GetAccountIdOk returns a tuple with the AccountId field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) GetAccountIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AccountId, true
+}
+
+// SetAccountId sets field value
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) SetAccountId(v string) {
+	o.AccountId = v
+}
+
+// GetPlatform returns the Platform field value
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) GetLabel() string {
+	if o == nil || o.Label.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label.Get()
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Label.Get(), o.Label.IsSet()
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) HasLabel() bool {
+	if o != nil && o.Label.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given NullableString and assigns it to the Label field.
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) SetLabel(v string) {
+	o.Label.Set(&v)
+}
+// SetLabelNil sets the value for Label to be an explicit nil
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) SetLabelNil() {
+	o.Label.Set(nil)
+}
+
+// UnsetLabel ensures that no value is present for Label, not even an explicit nil
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) UnsetLabel() {
+	o.Label.Unset()
+}
+
+// GetStatus returns the Status field value
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *GetDeviceSettingResponseDataKeepWarmCandidates) SetStatus(v string) {
+	o.Status = v
+}
+
+func (o GetDeviceSettingResponseDataKeepWarmCandidates) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["accountId"] = o.AccountId
+	}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if o.Label.IsSet() {
+		toSerialize["label"] = o.Label.Get()
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceSettingResponseDataKeepWarmCandidates struct {
+	value *GetDeviceSettingResponseDataKeepWarmCandidates
+	isSet bool
+}
+
+func (v NullableGetDeviceSettingResponseDataKeepWarmCandidates) Get() *GetDeviceSettingResponseDataKeepWarmCandidates {
+	return v.value
+}
+
+func (v *NullableGetDeviceSettingResponseDataKeepWarmCandidates) Set(val *GetDeviceSettingResponseDataKeepWarmCandidates) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceSettingResponseDataKeepWarmCandidates) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceSettingResponseDataKeepWarmCandidates) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceSettingResponseDataKeepWarmCandidates(val *GetDeviceSettingResponseDataKeepWarmCandidates) *NullableGetDeviceSettingResponseDataKeepWarmCandidates {
+	return &NullableGetDeviceSettingResponseDataKeepWarmCandidates{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceSettingResponseDataKeepWarmCandidates) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceSettingResponseDataKeepWarmCandidates) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceSettingResponseDataPrintMediaItem the model 'GetDeviceSettingResponseDataPrintMediaItem'
+type GetDeviceSettingResponseDataPrintMediaItem string
+
+// List of GetDeviceSettingResponseDataPrintMediaItem
+const (
+	GETDEVICESETTINGRESPONSEDATAPRINTMEDIAITEM__4X6 GetDeviceSettingResponseDataPrintMediaItem = "4x6"
+	GETDEVICESETTINGRESPONSEDATAPRINTMEDIAITEM_LETTER GetDeviceSettingResponseDataPrintMediaItem = "letter"
+	GETDEVICESETTINGRESPONSEDATAPRINTMEDIAITEM_A4 GetDeviceSettingResponseDataPrintMediaItem = "a4"
+	GETDEVICESETTINGRESPONSEDATAPRINTMEDIAITEM__2X2 GetDeviceSettingResponseDataPrintMediaItem = "2x2"
+	GETDEVICESETTINGRESPONSEDATAPRINTMEDIAITEM__1X1 GetDeviceSettingResponseDataPrintMediaItem = "1x1"
+	GETDEVICESETTINGRESPONSEDATAPRINTMEDIAITEM__2X3_5 GetDeviceSettingResponseDataPrintMediaItem = "2x3.5"
+)
+
+// All allowed values of GetDeviceSettingResponseDataPrintMediaItem enum
+var AllowedGetDeviceSettingResponseDataPrintMediaItemEnumValues = []GetDeviceSettingResponseDataPrintMediaItem{
+	"4x6",
+	"letter",
+	"a4",
+	"2x2",
+	"1x1",
+	"2x3.5",
+}
+
+func (v *GetDeviceSettingResponseDataPrintMediaItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := GetDeviceSettingResponseDataPrintMediaItem(value)
+	for _, existing := range AllowedGetDeviceSettingResponseDataPrintMediaItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid GetDeviceSettingResponseDataPrintMediaItem", value)
+}
+
+// NewGetDeviceSettingResponseDataPrintMediaItemFromValue returns a pointer to a valid GetDeviceSettingResponseDataPrintMediaItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewGetDeviceSettingResponseDataPrintMediaItemFromValue(v string) (*GetDeviceSettingResponseDataPrintMediaItem, error) {
+	ev := GetDeviceSettingResponseDataPrintMediaItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for GetDeviceSettingResponseDataPrintMediaItem: valid values are %v", v, AllowedGetDeviceSettingResponseDataPrintMediaItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v GetDeviceSettingResponseDataPrintMediaItem) IsValid() bool {
+	for _, existing := range AllowedGetDeviceSettingResponseDataPrintMediaItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to GetDeviceSettingResponseDataPrintMediaItem value
+func (v GetDeviceSettingResponseDataPrintMediaItem) Ptr() *GetDeviceSettingResponseDataPrintMediaItem {
+	return &v
+}
+
+type NullableGetDeviceSettingResponseDataPrintMediaItem struct {
+	value *GetDeviceSettingResponseDataPrintMediaItem
+	isSet bool
+}
+
+func (v NullableGetDeviceSettingResponseDataPrintMediaItem) Get() *GetDeviceSettingResponseDataPrintMediaItem {
+	return v.value
+}
+
+func (v *NullableGetDeviceSettingResponseDataPrintMediaItem) Set(val *GetDeviceSettingResponseDataPrintMediaItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceSettingResponseDataPrintMediaItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceSettingResponseDataPrintMediaItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceSettingResponseDataPrintMediaItem(val *GetDeviceSettingResponseDataPrintMediaItem) *NullableGetDeviceSettingResponseDataPrintMediaItem {
+	return &NullableGetDeviceSettingResponseDataPrintMediaItem{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceSettingResponseDataPrintMediaItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceSettingResponseDataPrintMediaItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDeviceSettingResponseDataSettings struct for GetDeviceSettingResponseDataSettings
+type GetDeviceSettingResponseDataSettings struct {
+	DeviceId string `json:"deviceId"`
+	// The marketplace accounts this computer keeps signed in. `null` = every eligible connected account (the behaviour before this setting existed); `[]` = none.
+	KeepWarmAccountIds []string `json:"keepWarmAccountIds,omitempty"`
+	// `null` = Crossly's default schedule (the server policy's interval).
+	BackupSchedule NullableString `json:"backupSchedule,omitempty"`
+	// How many backups stay on disk. `null` = Crossly's default.
+	BackupRetention NullableFloat32 `json:"backupRetention,omitempty"`
+	// The printer labels go to when a job names none. One of the computer's reported printers, or null.
+	DefaultLabelPrinter NullableString `json:"defaultLabelPrinter,omitempty"`
+	// The label size a job that names none prints at. `null` = whatever the job's caller asked for.
+	DefaultLabelSize NullableString `json:"defaultLabelSize,omitempty"`
+	UpdatedAt NullableString `json:"updatedAt,omitempty"`
+}
+
+// NewGetDeviceSettingResponseDataSettings instantiates a new GetDeviceSettingResponseDataSettings object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDeviceSettingResponseDataSettings(deviceId string) *GetDeviceSettingResponseDataSettings {
+	this := GetDeviceSettingResponseDataSettings{}
+	this.DeviceId = deviceId
+	return &this
+}
+
+// NewGetDeviceSettingResponseDataSettingsWithDefaults instantiates a new GetDeviceSettingResponseDataSettings object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDeviceSettingResponseDataSettingsWithDefaults() *GetDeviceSettingResponseDataSettings {
+	this := GetDeviceSettingResponseDataSettings{}
+	return &this
+}
+
+// GetDeviceId returns the DeviceId field value
+func (o *GetDeviceSettingResponseDataSettings) GetDeviceId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.DeviceId
+}
+
+// GetDeviceIdOk returns a tuple with the DeviceId field value
+// and a boolean to check if the value has been set.
+func (o *GetDeviceSettingResponseDataSettings) GetDeviceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DeviceId, true
+}
+
+// SetDeviceId sets field value
+func (o *GetDeviceSettingResponseDataSettings) SetDeviceId(v string) {
+	o.DeviceId = v
+}
+
+// GetKeepWarmAccountIds returns the KeepWarmAccountIds field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceSettingResponseDataSettings) GetKeepWarmAccountIds() []string {
+	if o == nil  {
+		var ret []string
+		return ret
+	}
+	return o.KeepWarmAccountIds
+}
+
+// GetKeepWarmAccountIdsOk returns a tuple with the KeepWarmAccountIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceSettingResponseDataSettings) GetKeepWarmAccountIdsOk() ([]string, bool) {
+	if o == nil || o.KeepWarmAccountIds == nil {
+		return nil, false
+	}
+	return o.KeepWarmAccountIds, true
+}
+
+// HasKeepWarmAccountIds returns a boolean if a field has been set.
+func (o *GetDeviceSettingResponseDataSettings) HasKeepWarmAccountIds() bool {
+	if o != nil && o.KeepWarmAccountIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetKeepWarmAccountIds gets a reference to the given []string and assigns it to the KeepWarmAccountIds field.
+func (o *GetDeviceSettingResponseDataSettings) SetKeepWarmAccountIds(v []string) {
+	o.KeepWarmAccountIds = v
+}
+
+// GetBackupSchedule returns the BackupSchedule field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceSettingResponseDataSettings) GetBackupSchedule() string {
+	if o == nil || o.BackupSchedule.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BackupSchedule.Get()
+}
+
+// GetBackupScheduleOk returns a tuple with the BackupSchedule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceSettingResponseDataSettings) GetBackupScheduleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BackupSchedule.Get(), o.BackupSchedule.IsSet()
+}
+
+// HasBackupSchedule returns a boolean if a field has been set.
+func (o *GetDeviceSettingResponseDataSettings) HasBackupSchedule() bool {
+	if o != nil && o.BackupSchedule.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBackupSchedule gets a reference to the given NullableString and assigns it to the BackupSchedule field.
+func (o *GetDeviceSettingResponseDataSettings) SetBackupSchedule(v string) {
+	o.BackupSchedule.Set(&v)
+}
+// SetBackupScheduleNil sets the value for BackupSchedule to be an explicit nil
+func (o *GetDeviceSettingResponseDataSettings) SetBackupScheduleNil() {
+	o.BackupSchedule.Set(nil)
+}
+
+// UnsetBackupSchedule ensures that no value is present for BackupSchedule, not even an explicit nil
+func (o *GetDeviceSettingResponseDataSettings) UnsetBackupSchedule() {
+	o.BackupSchedule.Unset()
+}
+
+// GetBackupRetention returns the BackupRetention field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceSettingResponseDataSettings) GetBackupRetention() float32 {
+	if o == nil || o.BackupRetention.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.BackupRetention.Get()
+}
+
+// GetBackupRetentionOk returns a tuple with the BackupRetention field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceSettingResponseDataSettings) GetBackupRetentionOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BackupRetention.Get(), o.BackupRetention.IsSet()
+}
+
+// HasBackupRetention returns a boolean if a field has been set.
+func (o *GetDeviceSettingResponseDataSettings) HasBackupRetention() bool {
+	if o != nil && o.BackupRetention.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBackupRetention gets a reference to the given NullableFloat32 and assigns it to the BackupRetention field.
+func (o *GetDeviceSettingResponseDataSettings) SetBackupRetention(v float32) {
+	o.BackupRetention.Set(&v)
+}
+// SetBackupRetentionNil sets the value for BackupRetention to be an explicit nil
+func (o *GetDeviceSettingResponseDataSettings) SetBackupRetentionNil() {
+	o.BackupRetention.Set(nil)
+}
+
+// UnsetBackupRetention ensures that no value is present for BackupRetention, not even an explicit nil
+func (o *GetDeviceSettingResponseDataSettings) UnsetBackupRetention() {
+	o.BackupRetention.Unset()
+}
+
+// GetDefaultLabelPrinter returns the DefaultLabelPrinter field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceSettingResponseDataSettings) GetDefaultLabelPrinter() string {
+	if o == nil || o.DefaultLabelPrinter.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DefaultLabelPrinter.Get()
+}
+
+// GetDefaultLabelPrinterOk returns a tuple with the DefaultLabelPrinter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceSettingResponseDataSettings) GetDefaultLabelPrinterOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DefaultLabelPrinter.Get(), o.DefaultLabelPrinter.IsSet()
+}
+
+// HasDefaultLabelPrinter returns a boolean if a field has been set.
+func (o *GetDeviceSettingResponseDataSettings) HasDefaultLabelPrinter() bool {
+	if o != nil && o.DefaultLabelPrinter.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultLabelPrinter gets a reference to the given NullableString and assigns it to the DefaultLabelPrinter field.
+func (o *GetDeviceSettingResponseDataSettings) SetDefaultLabelPrinter(v string) {
+	o.DefaultLabelPrinter.Set(&v)
+}
+// SetDefaultLabelPrinterNil sets the value for DefaultLabelPrinter to be an explicit nil
+func (o *GetDeviceSettingResponseDataSettings) SetDefaultLabelPrinterNil() {
+	o.DefaultLabelPrinter.Set(nil)
+}
+
+// UnsetDefaultLabelPrinter ensures that no value is present for DefaultLabelPrinter, not even an explicit nil
+func (o *GetDeviceSettingResponseDataSettings) UnsetDefaultLabelPrinter() {
+	o.DefaultLabelPrinter.Unset()
+}
+
+// GetDefaultLabelSize returns the DefaultLabelSize field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceSettingResponseDataSettings) GetDefaultLabelSize() string {
+	if o == nil || o.DefaultLabelSize.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DefaultLabelSize.Get()
+}
+
+// GetDefaultLabelSizeOk returns a tuple with the DefaultLabelSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceSettingResponseDataSettings) GetDefaultLabelSizeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DefaultLabelSize.Get(), o.DefaultLabelSize.IsSet()
+}
+
+// HasDefaultLabelSize returns a boolean if a field has been set.
+func (o *GetDeviceSettingResponseDataSettings) HasDefaultLabelSize() bool {
+	if o != nil && o.DefaultLabelSize.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultLabelSize gets a reference to the given NullableString and assigns it to the DefaultLabelSize field.
+func (o *GetDeviceSettingResponseDataSettings) SetDefaultLabelSize(v string) {
+	o.DefaultLabelSize.Set(&v)
+}
+// SetDefaultLabelSizeNil sets the value for DefaultLabelSize to be an explicit nil
+func (o *GetDeviceSettingResponseDataSettings) SetDefaultLabelSizeNil() {
+	o.DefaultLabelSize.Set(nil)
+}
+
+// UnsetDefaultLabelSize ensures that no value is present for DefaultLabelSize, not even an explicit nil
+func (o *GetDeviceSettingResponseDataSettings) UnsetDefaultLabelSize() {
+	o.DefaultLabelSize.Unset()
+}
+
+// GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDeviceSettingResponseDataSettings) GetUpdatedAt() string {
+	if o == nil || o.UpdatedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.UpdatedAt.Get()
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDeviceSettingResponseDataSettings) GetUpdatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UpdatedAt.Get(), o.UpdatedAt.IsSet()
+}
+
+// HasUpdatedAt returns a boolean if a field has been set.
+func (o *GetDeviceSettingResponseDataSettings) HasUpdatedAt() bool {
+	if o != nil && o.UpdatedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUpdatedAt gets a reference to the given NullableString and assigns it to the UpdatedAt field.
+func (o *GetDeviceSettingResponseDataSettings) SetUpdatedAt(v string) {
+	o.UpdatedAt.Set(&v)
+}
+// SetUpdatedAtNil sets the value for UpdatedAt to be an explicit nil
+func (o *GetDeviceSettingResponseDataSettings) SetUpdatedAtNil() {
+	o.UpdatedAt.Set(nil)
+}
+
+// UnsetUpdatedAt ensures that no value is present for UpdatedAt, not even an explicit nil
+func (o *GetDeviceSettingResponseDataSettings) UnsetUpdatedAt() {
+	o.UpdatedAt.Unset()
+}
+
+func (o GetDeviceSettingResponseDataSettings) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["deviceId"] = o.DeviceId
+	}
+	if o.KeepWarmAccountIds != nil {
+		toSerialize["keepWarmAccountIds"] = o.KeepWarmAccountIds
+	}
+	if o.BackupSchedule.IsSet() {
+		toSerialize["backupSchedule"] = o.BackupSchedule.Get()
+	}
+	if o.BackupRetention.IsSet() {
+		toSerialize["backupRetention"] = o.BackupRetention.Get()
+	}
+	if o.DefaultLabelPrinter.IsSet() {
+		toSerialize["defaultLabelPrinter"] = o.DefaultLabelPrinter.Get()
+	}
+	if o.DefaultLabelSize.IsSet() {
+		toSerialize["defaultLabelSize"] = o.DefaultLabelSize.Get()
+	}
+	if o.UpdatedAt.IsSet() {
+		toSerialize["updatedAt"] = o.UpdatedAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDeviceSettingResponseDataSettings struct {
+	value *GetDeviceSettingResponseDataSettings
+	isSet bool
+}
+
+func (v NullableGetDeviceSettingResponseDataSettings) Get() *GetDeviceSettingResponseDataSettings {
+	return v.value
+}
+
+func (v *NullableGetDeviceSettingResponseDataSettings) Set(val *GetDeviceSettingResponseDataSettings) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDeviceSettingResponseDataSettings) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDeviceSettingResponseDataSettings) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDeviceSettingResponseDataSettings(val *GetDeviceSettingResponseDataSettings) *NullableGetDeviceSettingResponseDataSettings {
+	return &NullableGetDeviceSettingResponseDataSettings{value: val, isSet: true}
+}
+
+func (v NullableGetDeviceSettingResponseDataSettings) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDeviceSettingResponseDataSettings) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListDeviceActivityItem struct for ListDeviceActivityItem
+type ListDeviceActivityItem struct {
+	Id string `json:"id"`
+	Kind string `json:"kind"`
+	Ok bool `json:"ok"`
+	// keep_warm: the platform visited.
+	Platform NullableString `json:"platform,omitempty"`
+	// One line: an error in the computer's own words, a backup's size, a print job's status.
+	Detail NullableString `json:"detail,omitempty"`
+	At string `json:"at"`
+}
+
+// NewListDeviceActivityItem instantiates a new ListDeviceActivityItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListDeviceActivityItem(id string, kind string, ok bool, at string) *ListDeviceActivityItem {
+	this := ListDeviceActivityItem{}
+	this.Id = id
+	this.Kind = kind
+	this.Ok = ok
+	this.At = at
+	return &this
+}
+
+// NewListDeviceActivityItemWithDefaults instantiates a new ListDeviceActivityItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListDeviceActivityItemWithDefaults() *ListDeviceActivityItem {
+	this := ListDeviceActivityItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListDeviceActivityItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListDeviceActivityItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListDeviceActivityItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetKind returns the Kind field value
+func (o *ListDeviceActivityItem) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *ListDeviceActivityItem) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *ListDeviceActivityItem) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetOk returns the Ok field value
+func (o *ListDeviceActivityItem) GetOk() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Ok
+}
+
+// GetOkOk returns a tuple with the Ok field value
+// and a boolean to check if the value has been set.
+func (o *ListDeviceActivityItem) GetOkOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Ok, true
+}
+
+// SetOk sets field value
+func (o *ListDeviceActivityItem) SetOk(v bool) {
+	o.Ok = v
+}
+
+// GetPlatform returns the Platform field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListDeviceActivityItem) GetPlatform() string {
+	if o == nil || o.Platform.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Platform.Get()
+}
+
+// GetPlatformOk returns a tuple with the Platform field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListDeviceActivityItem) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Platform.Get(), o.Platform.IsSet()
+}
+
+// HasPlatform returns a boolean if a field has been set.
+func (o *ListDeviceActivityItem) HasPlatform() bool {
+	if o != nil && o.Platform.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatform gets a reference to the given NullableString and assigns it to the Platform field.
+func (o *ListDeviceActivityItem) SetPlatform(v string) {
+	o.Platform.Set(&v)
+}
+// SetPlatformNil sets the value for Platform to be an explicit nil
+func (o *ListDeviceActivityItem) SetPlatformNil() {
+	o.Platform.Set(nil)
+}
+
+// UnsetPlatform ensures that no value is present for Platform, not even an explicit nil
+func (o *ListDeviceActivityItem) UnsetPlatform() {
+	o.Platform.Unset()
+}
+
+// GetDetail returns the Detail field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListDeviceActivityItem) GetDetail() string {
+	if o == nil || o.Detail.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Detail.Get()
+}
+
+// GetDetailOk returns a tuple with the Detail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListDeviceActivityItem) GetDetailOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Detail.Get(), o.Detail.IsSet()
+}
+
+// HasDetail returns a boolean if a field has been set.
+func (o *ListDeviceActivityItem) HasDetail() bool {
+	if o != nil && o.Detail.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDetail gets a reference to the given NullableString and assigns it to the Detail field.
+func (o *ListDeviceActivityItem) SetDetail(v string) {
+	o.Detail.Set(&v)
+}
+// SetDetailNil sets the value for Detail to be an explicit nil
+func (o *ListDeviceActivityItem) SetDetailNil() {
+	o.Detail.Set(nil)
+}
+
+// UnsetDetail ensures that no value is present for Detail, not even an explicit nil
+func (o *ListDeviceActivityItem) UnsetDetail() {
+	o.Detail.Unset()
+}
+
+// GetAt returns the At field value
+func (o *ListDeviceActivityItem) GetAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.At
+}
+
+// GetAtOk returns a tuple with the At field value
+// and a boolean to check if the value has been set.
+func (o *ListDeviceActivityItem) GetAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.At, true
+}
+
+// SetAt sets field value
+func (o *ListDeviceActivityItem) SetAt(v string) {
+	o.At = v
+}
+
+func (o ListDeviceActivityItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["ok"] = o.Ok
+	}
+	if o.Platform.IsSet() {
+		toSerialize["platform"] = o.Platform.Get()
+	}
+	if o.Detail.IsSet() {
+		toSerialize["detail"] = o.Detail.Get()
+	}
+	if true {
+		toSerialize["at"] = o.At
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListDeviceActivityItem struct {
+	value *ListDeviceActivityItem
+	isSet bool
+}
+
+func (v NullableListDeviceActivityItem) Get() *ListDeviceActivityItem {
+	return v.value
+}
+
+func (v *NullableListDeviceActivityItem) Set(val *ListDeviceActivityItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListDeviceActivityItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListDeviceActivityItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListDeviceActivityItem(val *ListDeviceActivityItem) *NullableListDeviceActivityItem {
+	return &NullableListDeviceActivityItem{value: val, isSet: true}
+}
+
+func (v NullableListDeviceActivityItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListDeviceActivityItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListDeviceActivityResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListDeviceActivityResponse struct {
+	// The rows.
+	Data []ListDeviceActivityItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListDeviceActivityResponse instantiates a new ListDeviceActivityResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListDeviceActivityResponse(data []ListDeviceActivityItem) *ListDeviceActivityResponse {
+	this := ListDeviceActivityResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListDeviceActivityResponseWithDefaults instantiates a new ListDeviceActivityResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListDeviceActivityResponseWithDefaults() *ListDeviceActivityResponse {
+	this := ListDeviceActivityResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListDeviceActivityResponse) GetData() []ListDeviceActivityItem {
+	if o == nil {
+		var ret []ListDeviceActivityItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListDeviceActivityResponse) GetDataOk() ([]ListDeviceActivityItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListDeviceActivityResponse) SetData(v []ListDeviceActivityItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListDeviceActivityResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListDeviceActivityResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListDeviceActivityResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListDeviceActivityResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListDeviceActivityResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListDeviceActivityResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListDeviceActivityResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListDeviceActivityResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListDeviceActivityResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListDeviceActivityResponse struct {
+	value *ListDeviceActivityResponse
+	isSet bool
+}
+
+func (v NullableListDeviceActivityResponse) Get() *ListDeviceActivityResponse {
+	return v.value
+}
+
+func (v *NullableListDeviceActivityResponse) Set(val *ListDeviceActivityResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListDeviceActivityResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListDeviceActivityResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListDeviceActivityResponse(val *ListDeviceActivityResponse) *NullableListDeviceActivityResponse {
+	return &NullableListDeviceActivityResponse{value: val, isSet: true}
+}
+
+func (v NullableListDeviceActivityResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListDeviceActivityResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1190,14 +4899,14 @@ func (v *NullableUpdateDeviceRequest) UnmarshalJSON(src []byte) error {
 
 // UpdateDeviceResponse struct for UpdateDeviceResponse
 type UpdateDeviceResponse struct {
-	Data IdName `json:"data"`
+	Data ListIntegrationQuickbookTaxCodesItem `json:"data"`
 }
 
 // NewUpdateDeviceResponse instantiates a new UpdateDeviceResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateDeviceResponse(data IdName) *UpdateDeviceResponse {
+func NewUpdateDeviceResponse(data ListIntegrationQuickbookTaxCodesItem) *UpdateDeviceResponse {
 	this := UpdateDeviceResponse{}
 	this.Data = data
 	return &this
@@ -1212,9 +4921,9 @@ func NewUpdateDeviceResponseWithDefaults() *UpdateDeviceResponse {
 }
 
 // GetData returns the Data field value
-func (o *UpdateDeviceResponse) GetData() IdName {
+func (o *UpdateDeviceResponse) GetData() ListIntegrationQuickbookTaxCodesItem {
 	if o == nil {
-		var ret IdName
+		var ret ListIntegrationQuickbookTaxCodesItem
 		return ret
 	}
 
@@ -1223,7 +4932,7 @@ func (o *UpdateDeviceResponse) GetData() IdName {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *UpdateDeviceResponse) GetDataOk() (*IdName, bool) {
+func (o *UpdateDeviceResponse) GetDataOk() (*ListIntegrationQuickbookTaxCodesItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1231,7 +4940,7 @@ func (o *UpdateDeviceResponse) GetDataOk() (*IdName, bool) {
 }
 
 // SetData sets field value
-func (o *UpdateDeviceResponse) SetData(v IdName) {
+func (o *UpdateDeviceResponse) SetData(v ListIntegrationQuickbookTaxCodesItem) {
 	o.Data = v
 }
 
@@ -1275,6 +4984,380 @@ func (v NullableUpdateDeviceResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableUpdateDeviceResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateDeviceSettingRequest struct for UpdateDeviceSettingRequest
+type UpdateDeviceSettingRequest struct {
+	KeepWarmAccountIds []string `json:"keepWarmAccountIds,omitempty"`
+	BackupSchedule NullableString `json:"backupSchedule,omitempty"`
+	BackupRetention NullableInt32 `json:"backupRetention,omitempty"`
+	DefaultLabelPrinter NullableString `json:"defaultLabelPrinter,omitempty"`
+	DefaultLabelSize NullableString `json:"defaultLabelSize,omitempty"`
+}
+
+// NewUpdateDeviceSettingRequest instantiates a new UpdateDeviceSettingRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateDeviceSettingRequest() *UpdateDeviceSettingRequest {
+	this := UpdateDeviceSettingRequest{}
+	return &this
+}
+
+// NewUpdateDeviceSettingRequestWithDefaults instantiates a new UpdateDeviceSettingRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateDeviceSettingRequestWithDefaults() *UpdateDeviceSettingRequest {
+	this := UpdateDeviceSettingRequest{}
+	return &this
+}
+
+// GetKeepWarmAccountIds returns the KeepWarmAccountIds field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateDeviceSettingRequest) GetKeepWarmAccountIds() []string {
+	if o == nil  {
+		var ret []string
+		return ret
+	}
+	return o.KeepWarmAccountIds
+}
+
+// GetKeepWarmAccountIdsOk returns a tuple with the KeepWarmAccountIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateDeviceSettingRequest) GetKeepWarmAccountIdsOk() ([]string, bool) {
+	if o == nil || o.KeepWarmAccountIds == nil {
+		return nil, false
+	}
+	return o.KeepWarmAccountIds, true
+}
+
+// HasKeepWarmAccountIds returns a boolean if a field has been set.
+func (o *UpdateDeviceSettingRequest) HasKeepWarmAccountIds() bool {
+	if o != nil && o.KeepWarmAccountIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetKeepWarmAccountIds gets a reference to the given []string and assigns it to the KeepWarmAccountIds field.
+func (o *UpdateDeviceSettingRequest) SetKeepWarmAccountIds(v []string) {
+	o.KeepWarmAccountIds = v
+}
+
+// GetBackupSchedule returns the BackupSchedule field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateDeviceSettingRequest) GetBackupSchedule() string {
+	if o == nil || o.BackupSchedule.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BackupSchedule.Get()
+}
+
+// GetBackupScheduleOk returns a tuple with the BackupSchedule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateDeviceSettingRequest) GetBackupScheduleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BackupSchedule.Get(), o.BackupSchedule.IsSet()
+}
+
+// HasBackupSchedule returns a boolean if a field has been set.
+func (o *UpdateDeviceSettingRequest) HasBackupSchedule() bool {
+	if o != nil && o.BackupSchedule.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBackupSchedule gets a reference to the given NullableString and assigns it to the BackupSchedule field.
+func (o *UpdateDeviceSettingRequest) SetBackupSchedule(v string) {
+	o.BackupSchedule.Set(&v)
+}
+// SetBackupScheduleNil sets the value for BackupSchedule to be an explicit nil
+func (o *UpdateDeviceSettingRequest) SetBackupScheduleNil() {
+	o.BackupSchedule.Set(nil)
+}
+
+// UnsetBackupSchedule ensures that no value is present for BackupSchedule, not even an explicit nil
+func (o *UpdateDeviceSettingRequest) UnsetBackupSchedule() {
+	o.BackupSchedule.Unset()
+}
+
+// GetBackupRetention returns the BackupRetention field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateDeviceSettingRequest) GetBackupRetention() int32 {
+	if o == nil || o.BackupRetention.Get() == nil {
+		var ret int32
+		return ret
+	}
+	return *o.BackupRetention.Get()
+}
+
+// GetBackupRetentionOk returns a tuple with the BackupRetention field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateDeviceSettingRequest) GetBackupRetentionOk() (*int32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BackupRetention.Get(), o.BackupRetention.IsSet()
+}
+
+// HasBackupRetention returns a boolean if a field has been set.
+func (o *UpdateDeviceSettingRequest) HasBackupRetention() bool {
+	if o != nil && o.BackupRetention.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBackupRetention gets a reference to the given NullableInt32 and assigns it to the BackupRetention field.
+func (o *UpdateDeviceSettingRequest) SetBackupRetention(v int32) {
+	o.BackupRetention.Set(&v)
+}
+// SetBackupRetentionNil sets the value for BackupRetention to be an explicit nil
+func (o *UpdateDeviceSettingRequest) SetBackupRetentionNil() {
+	o.BackupRetention.Set(nil)
+}
+
+// UnsetBackupRetention ensures that no value is present for BackupRetention, not even an explicit nil
+func (o *UpdateDeviceSettingRequest) UnsetBackupRetention() {
+	o.BackupRetention.Unset()
+}
+
+// GetDefaultLabelPrinter returns the DefaultLabelPrinter field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateDeviceSettingRequest) GetDefaultLabelPrinter() string {
+	if o == nil || o.DefaultLabelPrinter.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DefaultLabelPrinter.Get()
+}
+
+// GetDefaultLabelPrinterOk returns a tuple with the DefaultLabelPrinter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateDeviceSettingRequest) GetDefaultLabelPrinterOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DefaultLabelPrinter.Get(), o.DefaultLabelPrinter.IsSet()
+}
+
+// HasDefaultLabelPrinter returns a boolean if a field has been set.
+func (o *UpdateDeviceSettingRequest) HasDefaultLabelPrinter() bool {
+	if o != nil && o.DefaultLabelPrinter.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultLabelPrinter gets a reference to the given NullableString and assigns it to the DefaultLabelPrinter field.
+func (o *UpdateDeviceSettingRequest) SetDefaultLabelPrinter(v string) {
+	o.DefaultLabelPrinter.Set(&v)
+}
+// SetDefaultLabelPrinterNil sets the value for DefaultLabelPrinter to be an explicit nil
+func (o *UpdateDeviceSettingRequest) SetDefaultLabelPrinterNil() {
+	o.DefaultLabelPrinter.Set(nil)
+}
+
+// UnsetDefaultLabelPrinter ensures that no value is present for DefaultLabelPrinter, not even an explicit nil
+func (o *UpdateDeviceSettingRequest) UnsetDefaultLabelPrinter() {
+	o.DefaultLabelPrinter.Unset()
+}
+
+// GetDefaultLabelSize returns the DefaultLabelSize field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateDeviceSettingRequest) GetDefaultLabelSize() string {
+	if o == nil || o.DefaultLabelSize.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DefaultLabelSize.Get()
+}
+
+// GetDefaultLabelSizeOk returns a tuple with the DefaultLabelSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateDeviceSettingRequest) GetDefaultLabelSizeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DefaultLabelSize.Get(), o.DefaultLabelSize.IsSet()
+}
+
+// HasDefaultLabelSize returns a boolean if a field has been set.
+func (o *UpdateDeviceSettingRequest) HasDefaultLabelSize() bool {
+	if o != nil && o.DefaultLabelSize.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultLabelSize gets a reference to the given NullableString and assigns it to the DefaultLabelSize field.
+func (o *UpdateDeviceSettingRequest) SetDefaultLabelSize(v string) {
+	o.DefaultLabelSize.Set(&v)
+}
+// SetDefaultLabelSizeNil sets the value for DefaultLabelSize to be an explicit nil
+func (o *UpdateDeviceSettingRequest) SetDefaultLabelSizeNil() {
+	o.DefaultLabelSize.Set(nil)
+}
+
+// UnsetDefaultLabelSize ensures that no value is present for DefaultLabelSize, not even an explicit nil
+func (o *UpdateDeviceSettingRequest) UnsetDefaultLabelSize() {
+	o.DefaultLabelSize.Unset()
+}
+
+func (o UpdateDeviceSettingRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.KeepWarmAccountIds != nil {
+		toSerialize["keepWarmAccountIds"] = o.KeepWarmAccountIds
+	}
+	if o.BackupSchedule.IsSet() {
+		toSerialize["backupSchedule"] = o.BackupSchedule.Get()
+	}
+	if o.BackupRetention.IsSet() {
+		toSerialize["backupRetention"] = o.BackupRetention.Get()
+	}
+	if o.DefaultLabelPrinter.IsSet() {
+		toSerialize["defaultLabelPrinter"] = o.DefaultLabelPrinter.Get()
+	}
+	if o.DefaultLabelSize.IsSet() {
+		toSerialize["defaultLabelSize"] = o.DefaultLabelSize.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateDeviceSettingRequest struct {
+	value *UpdateDeviceSettingRequest
+	isSet bool
+}
+
+func (v NullableUpdateDeviceSettingRequest) Get() *UpdateDeviceSettingRequest {
+	return v.value
+}
+
+func (v *NullableUpdateDeviceSettingRequest) Set(val *UpdateDeviceSettingRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateDeviceSettingRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateDeviceSettingRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateDeviceSettingRequest(val *UpdateDeviceSettingRequest) *NullableUpdateDeviceSettingRequest {
+	return &NullableUpdateDeviceSettingRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateDeviceSettingRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateDeviceSettingRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateDeviceSettingResponse struct for UpdateDeviceSettingResponse
+type UpdateDeviceSettingResponse struct {
+	Data GetDeviceSettingResponseDataSettings `json:"data"`
+}
+
+// NewUpdateDeviceSettingResponse instantiates a new UpdateDeviceSettingResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateDeviceSettingResponse(data GetDeviceSettingResponseDataSettings) *UpdateDeviceSettingResponse {
+	this := UpdateDeviceSettingResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewUpdateDeviceSettingResponseWithDefaults instantiates a new UpdateDeviceSettingResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateDeviceSettingResponseWithDefaults() *UpdateDeviceSettingResponse {
+	this := UpdateDeviceSettingResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *UpdateDeviceSettingResponse) GetData() GetDeviceSettingResponseDataSettings {
+	if o == nil {
+		var ret GetDeviceSettingResponseDataSettings
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *UpdateDeviceSettingResponse) GetDataOk() (*GetDeviceSettingResponseDataSettings, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *UpdateDeviceSettingResponse) SetData(v GetDeviceSettingResponseDataSettings) {
+	o.Data = v
+}
+
+func (o UpdateDeviceSettingResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateDeviceSettingResponse struct {
+	value *UpdateDeviceSettingResponse
+	isSet bool
+}
+
+func (v NullableUpdateDeviceSettingResponse) Get() *UpdateDeviceSettingResponse {
+	return v.value
+}
+
+func (v *NullableUpdateDeviceSettingResponse) Set(val *UpdateDeviceSettingResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateDeviceSettingResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateDeviceSettingResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateDeviceSettingResponse(val *UpdateDeviceSettingResponse) *NullableUpdateDeviceSettingResponse {
+	return &NullableUpdateDeviceSettingResponse{value: val, isSet: true}
+}
+
+func (v NullableUpdateDeviceSettingResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateDeviceSettingResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

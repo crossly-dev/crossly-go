@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1730,11 +1730,11 @@ type ApiDeleteWorldExperiencePlaceStudioScriptRequest struct {
 	ApiService *WorldsStudioApiService
 	experienceId string
 	placeId string
-	path *string
+	nodePath *string
 }
 
-func (r ApiDeleteWorldExperiencePlaceStudioScriptRequest) Path(path string) ApiDeleteWorldExperiencePlaceStudioScriptRequest {
-	r.path = &path
+func (r ApiDeleteWorldExperiencePlaceStudioScriptRequest) NodePath(nodePath string) ApiDeleteWorldExperiencePlaceStudioScriptRequest {
+	r.nodePath = &nodePath
 	return r
 }
 
@@ -1781,11 +1781,11 @@ func (a *WorldsStudioApiService) DeleteWorldExperiencePlaceStudioScriptExecute(r
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.path == nil {
-		return localVarReturnValue, nil, reportError("path is required and must be specified")
+	if r.nodePath == nil {
+		return localVarReturnValue, nil, reportError("nodePath is required and must be specified")
 	}
 
-	localVarQueryParams.Add("path", parameterToString(*r.path, ""))
+	localVarQueryParams.Add("nodePath", parameterToString(*r.nodePath, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2258,12 +2258,12 @@ type ApiGetWorldExperiencePlaceStudioInstanceRequest struct {
 	ApiService *WorldsStudioApiService
 	experienceId string
 	placeId string
-	path *string
+	nodePath *string
 	id *string
 }
 
-func (r ApiGetWorldExperiencePlaceStudioInstanceRequest) Path(path string) ApiGetWorldExperiencePlaceStudioInstanceRequest {
-	r.path = &path
+func (r ApiGetWorldExperiencePlaceStudioInstanceRequest) NodePath(nodePath string) ApiGetWorldExperiencePlaceStudioInstanceRequest {
+	r.nodePath = &nodePath
 	return r
 }
 func (r ApiGetWorldExperiencePlaceStudioInstanceRequest) Id(id string) ApiGetWorldExperiencePlaceStudioInstanceRequest {
@@ -2315,8 +2315,8 @@ func (a *WorldsStudioApiService) GetWorldExperiencePlaceStudioInstanceExecute(r 
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
-	if r.path != nil {
-		localVarQueryParams.Add("path", parameterToString(*r.path, ""))
+	if r.nodePath != nil {
+		localVarQueryParams.Add("nodePath", parameterToString(*r.nodePath, ""))
 	}
 	if r.id != nil {
 		localVarQueryParams.Add("id", parameterToString(*r.id, ""))
@@ -2809,11 +2809,11 @@ type ApiGetWorldExperiencePlaceStudioScriptRequest struct {
 	ApiService *WorldsStudioApiService
 	experienceId string
 	placeId string
-	path *string
+	nodePath *string
 }
 
-func (r ApiGetWorldExperiencePlaceStudioScriptRequest) Path(path string) ApiGetWorldExperiencePlaceStudioScriptRequest {
-	r.path = &path
+func (r ApiGetWorldExperiencePlaceStudioScriptRequest) NodePath(nodePath string) ApiGetWorldExperiencePlaceStudioScriptRequest {
+	r.nodePath = &nodePath
 	return r
 }
 
@@ -2860,11 +2860,11 @@ func (a *WorldsStudioApiService) GetWorldExperiencePlaceStudioScriptExecute(r Ap
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.path == nil {
-		return localVarReturnValue, nil, reportError("path is required and must be specified")
+	if r.nodePath == nil {
+		return localVarReturnValue, nil, reportError("nodePath is required and must be specified")
 	}
 
-	localVarQueryParams.Add("path", parameterToString(*r.path, ""))
+	localVarQueryParams.Add("nodePath", parameterToString(*r.nodePath, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2983,20 +2983,20 @@ type ApiGetWorldExperiencePlaceStudioSnapshotRequest struct {
 	ApiService *WorldsStudioApiService
 	experienceId string
 	placeId string
-	path *string
+	nodePath *string
 	view *string
-	labels *string
+	labels *bool
 }
 
-func (r ApiGetWorldExperiencePlaceStudioSnapshotRequest) Path(path string) ApiGetWorldExperiencePlaceStudioSnapshotRequest {
-	r.path = &path
+func (r ApiGetWorldExperiencePlaceStudioSnapshotRequest) NodePath(nodePath string) ApiGetWorldExperiencePlaceStudioSnapshotRequest {
+	r.nodePath = &nodePath
 	return r
 }
 func (r ApiGetWorldExperiencePlaceStudioSnapshotRequest) View(view string) ApiGetWorldExperiencePlaceStudioSnapshotRequest {
 	r.view = &view
 	return r
 }
-func (r ApiGetWorldExperiencePlaceStudioSnapshotRequest) Labels(labels string) ApiGetWorldExperiencePlaceStudioSnapshotRequest {
+func (r ApiGetWorldExperiencePlaceStudioSnapshotRequest) Labels(labels bool) ApiGetWorldExperiencePlaceStudioSnapshotRequest {
 	r.labels = &labels
 	return r
 }
@@ -3045,8 +3045,8 @@ func (a *WorldsStudioApiService) GetWorldExperiencePlaceStudioSnapshotExecute(r 
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
-	if r.path != nil {
-		localVarQueryParams.Add("path", parameterToString(*r.path, ""))
+	if r.nodePath != nil {
+		localVarQueryParams.Add("nodePath", parameterToString(*r.nodePath, ""))
 	}
 	if r.view != nil {
 		localVarQueryParams.Add("view", parameterToString(*r.view, ""))
@@ -3172,12 +3172,12 @@ type ApiGetWorldExperiencePlaceStudioTreeRequest struct {
 	ApiService *WorldsStudioApiService
 	experienceId string
 	placeId string
-	path *string
+	nodePath *string
 	depth *float32
 }
 
-func (r ApiGetWorldExperiencePlaceStudioTreeRequest) Path(path string) ApiGetWorldExperiencePlaceStudioTreeRequest {
-	r.path = &path
+func (r ApiGetWorldExperiencePlaceStudioTreeRequest) NodePath(nodePath string) ApiGetWorldExperiencePlaceStudioTreeRequest {
+	r.nodePath = &nodePath
 	return r
 }
 func (r ApiGetWorldExperiencePlaceStudioTreeRequest) Depth(depth float32) ApiGetWorldExperiencePlaceStudioTreeRequest {
@@ -3229,8 +3229,8 @@ func (a *WorldsStudioApiService) GetWorldExperiencePlaceStudioTreeExecute(r ApiG
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
-	if r.path != nil {
-		localVarQueryParams.Add("path", parameterToString(*r.path, ""))
+	if r.nodePath != nil {
+		localVarQueryParams.Add("nodePath", parameterToString(*r.nodePath, ""))
 	}
 	if r.depth != nil {
 		localVarQueryParams.Add("depth", parameterToString(*r.depth, ""))

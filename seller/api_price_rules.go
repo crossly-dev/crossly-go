@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -513,8 +513,13 @@ func (a *PriceRulesApiService) ListPriceRulesExecute(r ApiListPriceRulesRequest)
 type ApiUpdatePriceRuleRequest struct {
 	ctx context.Context
 	ApiService *PriceRulesApiService
+	updatePriceRuleRequest *UpdatePriceRuleRequest
 }
 
+func (r ApiUpdatePriceRuleRequest) UpdatePriceRuleRequest(updatePriceRuleRequest UpdatePriceRuleRequest) ApiUpdatePriceRuleRequest {
+	r.updatePriceRuleRequest = &updatePriceRuleRequest
+	return r
+}
 
 func (r ApiUpdatePriceRuleRequest) Execute() (*ListPriceRulesItem, *http.Response, error) {
 	return r.ApiService.UpdatePriceRuleExecute(r)
@@ -553,9 +558,12 @@ func (a *PriceRulesApiService) UpdatePriceRuleExecute(r ApiUpdatePriceRuleReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updatePriceRuleRequest == nil {
+		return localVarReturnValue, nil, reportError("updatePriceRuleRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -571,6 +579,8 @@ func (a *PriceRulesApiService) UpdatePriceRuleExecute(r ApiUpdatePriceRuleReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updatePriceRuleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -671,8 +681,13 @@ type ApiUpdatePriceRuleByIdRequest struct {
 	ctx context.Context
 	ApiService *PriceRulesApiService
 	id string
+	updatePriceRuleByIdRequest *UpdatePriceRuleByIdRequest
 }
 
+func (r ApiUpdatePriceRuleByIdRequest) UpdatePriceRuleByIdRequest(updatePriceRuleByIdRequest UpdatePriceRuleByIdRequest) ApiUpdatePriceRuleByIdRequest {
+	r.updatePriceRuleByIdRequest = &updatePriceRuleByIdRequest
+	return r
+}
 
 func (r ApiUpdatePriceRuleByIdRequest) Execute() (*ListPriceRulesItem, *http.Response, error) {
 	return r.ApiService.UpdatePriceRuleByIdExecute(r)
@@ -714,9 +729,12 @@ func (a *PriceRulesApiService) UpdatePriceRuleByIdExecute(r ApiUpdatePriceRuleBy
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updatePriceRuleByIdRequest == nil {
+		return localVarReturnValue, nil, reportError("updatePriceRuleByIdRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -732,6 +750,8 @@ func (a *PriceRulesApiService) UpdatePriceRuleByIdExecute(r ApiUpdatePriceRuleBy
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updatePriceRuleByIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

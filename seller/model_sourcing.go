@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -325,16 +325,20 @@ func (v *NullableCreateSourcingReceiptRequestItems) UnmarshalJSON(src []byte) er
 type CreateSourcingReceiptResponse struct {
 	Ok bool `json:"ok"`
 	Count float32 `json:"count"`
+	LoggedAt string `json:"loggedAt"`
+	SourcingLogRef string `json:"sourcingLogRef"`
 }
 
 // NewCreateSourcingReceiptResponse instantiates a new CreateSourcingReceiptResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateSourcingReceiptResponse(ok bool, count float32) *CreateSourcingReceiptResponse {
+func NewCreateSourcingReceiptResponse(ok bool, count float32, loggedAt string, sourcingLogRef string) *CreateSourcingReceiptResponse {
 	this := CreateSourcingReceiptResponse{}
 	this.Ok = ok
 	this.Count = count
+	this.LoggedAt = loggedAt
+	this.SourcingLogRef = sourcingLogRef
 	return &this
 }
 
@@ -394,6 +398,54 @@ func (o *CreateSourcingReceiptResponse) SetCount(v float32) {
 	o.Count = v
 }
 
+// GetLoggedAt returns the LoggedAt field value
+func (o *CreateSourcingReceiptResponse) GetLoggedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.LoggedAt
+}
+
+// GetLoggedAtOk returns a tuple with the LoggedAt field value
+// and a boolean to check if the value has been set.
+func (o *CreateSourcingReceiptResponse) GetLoggedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LoggedAt, true
+}
+
+// SetLoggedAt sets field value
+func (o *CreateSourcingReceiptResponse) SetLoggedAt(v string) {
+	o.LoggedAt = v
+}
+
+// GetSourcingLogRef returns the SourcingLogRef field value
+func (o *CreateSourcingReceiptResponse) GetSourcingLogRef() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SourcingLogRef
+}
+
+// GetSourcingLogRefOk returns a tuple with the SourcingLogRef field value
+// and a boolean to check if the value has been set.
+func (o *CreateSourcingReceiptResponse) GetSourcingLogRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SourcingLogRef, true
+}
+
+// SetSourcingLogRef sets field value
+func (o *CreateSourcingReceiptResponse) SetSourcingLogRef(v string) {
+	o.SourcingLogRef = v
+}
+
 func (o CreateSourcingReceiptResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -401,6 +453,12 @@ func (o CreateSourcingReceiptResponse) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["count"] = o.Count
+	}
+	if true {
+		toSerialize["loggedAt"] = o.LoggedAt
+	}
+	if true {
+		toSerialize["sourcingLogRef"] = o.SourcingLogRef
 	}
 	return json.Marshal(toSerialize)
 }

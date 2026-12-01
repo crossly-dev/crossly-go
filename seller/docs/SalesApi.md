@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## CreateSaleBulkDelete
 
-> CreateSaleBulkDeleteResponse CreateSaleBulkDelete(ctx).CreateListingByIdRequest(createListingByIdRequest).Execute()
+> CreateSaleBulkDeleteResponse CreateSaleBulkDelete(ctx).CreateSaleBulkDeleteRequest(createSaleBulkDeleteRequest).Execute()
 
 Bulk soft-delete sales rows.
 
@@ -28,11 +28,11 @@ import (
 )
 
 func main() {
-    createListingByIdRequest := *openapiclient.NewCreateListingByIdRequest([]string{"Ids_example"}) // CreateListingByIdRequest | 
+    createSaleBulkDeleteRequest := *openapiclient.NewCreateSaleBulkDeleteRequest([]string{"Ids_example"}) // CreateSaleBulkDeleteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SalesApi.CreateSaleBulkDelete(context.Background()).CreateListingByIdRequest(createListingByIdRequest).Execute()
+    resp, r, err := apiClient.SalesApi.CreateSaleBulkDelete(context.Background()).CreateSaleBulkDeleteRequest(createSaleBulkDeleteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SalesApi.CreateSaleBulkDelete``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -53,7 +53,7 @@ Other parameters are passed through a pointer to a apiCreateSaleBulkDeleteReques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **createListingByIdRequest** | **CreateListingByIdRequest** |  | 
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest** |  | 
 
 ### Return type
 

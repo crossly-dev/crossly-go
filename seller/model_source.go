@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -142,14 +142,14 @@ type GetSourceSyncLocationResponse struct {
 	// 'shop' (Lightspeed R-Series), 'outlet' (X-Series) or 'location' (Square): what the seller calls it.
 	Label string `json:"label"`
 	SelectedId NullableString `json:"selectedId,omitempty"`
-	Locations []IdName `json:"locations"`
+	Locations []ListIntegrationQuickbookTaxCodesItem `json:"locations"`
 }
 
 // NewGetSourceSyncLocationResponse instantiates a new GetSourceSyncLocationResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetSourceSyncLocationResponse(platform string, label string, locations []IdName) *GetSourceSyncLocationResponse {
+func NewGetSourceSyncLocationResponse(platform string, label string, locations []ListIntegrationQuickbookTaxCodesItem) *GetSourceSyncLocationResponse {
 	this := GetSourceSyncLocationResponse{}
 	this.Platform = platform
 	this.Label = label
@@ -256,9 +256,9 @@ func (o *GetSourceSyncLocationResponse) UnsetSelectedId() {
 }
 
 // GetLocations returns the Locations field value
-func (o *GetSourceSyncLocationResponse) GetLocations() []IdName {
+func (o *GetSourceSyncLocationResponse) GetLocations() []ListIntegrationQuickbookTaxCodesItem {
 	if o == nil {
-		var ret []IdName
+		var ret []ListIntegrationQuickbookTaxCodesItem
 		return ret
 	}
 
@@ -267,7 +267,7 @@ func (o *GetSourceSyncLocationResponse) GetLocations() []IdName {
 
 // GetLocationsOk returns a tuple with the Locations field value
 // and a boolean to check if the value has been set.
-func (o *GetSourceSyncLocationResponse) GetLocationsOk() ([]IdName, bool) {
+func (o *GetSourceSyncLocationResponse) GetLocationsOk() ([]ListIntegrationQuickbookTaxCodesItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -275,7 +275,7 @@ func (o *GetSourceSyncLocationResponse) GetLocationsOk() ([]IdName, bool) {
 }
 
 // SetLocations sets field value
-func (o *GetSourceSyncLocationResponse) SetLocations(v []IdName) {
+func (o *GetSourceSyncLocationResponse) SetLocations(v []ListIntegrationQuickbookTaxCodesItem) {
 	o.Locations = v
 }
 

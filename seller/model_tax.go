@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1078,9 +1078,14 @@ type GetTaxScheduleCResponse struct {
 	BusinessName NullableString `json:"businessName,omitempty"`
 	Ein NullableString `json:"ein,omitempty"`
 	Address NullableString `json:"address,omitempty"`
+	// Line F, the accounting method the books (and so every line) are kept on.
+	AccountingMethod string `json:"accountingMethod"`
+	// Line 1: sales, rental income and tips.
 	GrossReceipts float32 `json:"grossReceipts"`
 	ReturnsAndAllowances float32 `json:"returnsAndAllowances"`
 	NetSales float32 `json:"netSales"`
+	// Line 6: rental deposits kept (damage claims recovered, deposits forfeited).
+	OtherIncome float32 `json:"otherIncome"`
 	Expenses GetTaxScheduleCResponseExpenses `json:"expenses"`
 	// Line 28. Part II only: cost of goods is line 4, not an expense.
 	TotalExpenses float32 `json:"totalExpenses"`
@@ -1097,12 +1102,14 @@ type GetTaxScheduleCResponse struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetTaxScheduleCResponse(year float32, grossReceipts float32, returnsAndAllowances float32, netSales float32, expenses GetTaxScheduleCResponseExpenses, totalExpenses float32, netProfit float32, partII []GetTaxScheduleCResponsePartII, partIII GetTaxScheduleCResponsePartIII, cents GetTaxScheduleCResponseCents, counts GetTaxScheduleCResponseCounts) *GetTaxScheduleCResponse {
+func NewGetTaxScheduleCResponse(year float32, accountingMethod string, grossReceipts float32, returnsAndAllowances float32, netSales float32, otherIncome float32, expenses GetTaxScheduleCResponseExpenses, totalExpenses float32, netProfit float32, partII []GetTaxScheduleCResponsePartII, partIII GetTaxScheduleCResponsePartIII, cents GetTaxScheduleCResponseCents, counts GetTaxScheduleCResponseCounts) *GetTaxScheduleCResponse {
 	this := GetTaxScheduleCResponse{}
 	this.Year = year
+	this.AccountingMethod = accountingMethod
 	this.GrossReceipts = grossReceipts
 	this.ReturnsAndAllowances = returnsAndAllowances
 	this.NetSales = netSales
+	this.OtherIncome = otherIncome
 	this.Expenses = expenses
 	this.TotalExpenses = totalExpenses
 	this.NetProfit = netProfit
@@ -1271,6 +1278,30 @@ func (o *GetTaxScheduleCResponse) UnsetAddress() {
 	o.Address.Unset()
 }
 
+// GetAccountingMethod returns the AccountingMethod field value
+func (o *GetTaxScheduleCResponse) GetAccountingMethod() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AccountingMethod
+}
+
+// GetAccountingMethodOk returns a tuple with the AccountingMethod field value
+// and a boolean to check if the value has been set.
+func (o *GetTaxScheduleCResponse) GetAccountingMethodOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AccountingMethod, true
+}
+
+// SetAccountingMethod sets field value
+func (o *GetTaxScheduleCResponse) SetAccountingMethod(v string) {
+	o.AccountingMethod = v
+}
+
 // GetGrossReceipts returns the GrossReceipts field value
 func (o *GetTaxScheduleCResponse) GetGrossReceipts() float32 {
 	if o == nil {
@@ -1341,6 +1372,30 @@ func (o *GetTaxScheduleCResponse) GetNetSalesOk() (*float32, bool) {
 // SetNetSales sets field value
 func (o *GetTaxScheduleCResponse) SetNetSales(v float32) {
 	o.NetSales = v
+}
+
+// GetOtherIncome returns the OtherIncome field value
+func (o *GetTaxScheduleCResponse) GetOtherIncome() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.OtherIncome
+}
+
+// GetOtherIncomeOk returns a tuple with the OtherIncome field value
+// and a boolean to check if the value has been set.
+func (o *GetTaxScheduleCResponse) GetOtherIncomeOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OtherIncome, true
+}
+
+// SetOtherIncome sets field value
+func (o *GetTaxScheduleCResponse) SetOtherIncome(v float32) {
+	o.OtherIncome = v
 }
 
 // GetExpenses returns the Expenses field value
@@ -1526,6 +1581,9 @@ func (o GetTaxScheduleCResponse) MarshalJSON() ([]byte, error) {
 		toSerialize["address"] = o.Address.Get()
 	}
 	if true {
+		toSerialize["accountingMethod"] = o.AccountingMethod
+	}
+	if true {
 		toSerialize["grossReceipts"] = o.GrossReceipts
 	}
 	if true {
@@ -1533,6 +1591,9 @@ func (o GetTaxScheduleCResponse) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["netSales"] = o.NetSales
+	}
+	if true {
+		toSerialize["otherIncome"] = o.OtherIncome
 	}
 	if true {
 		toSerialize["expenses"] = o.Expenses
@@ -1601,6 +1662,9 @@ type GetTaxScheduleCResponseCents struct {
 	Line3 float32 `json:"line3"`
 	Line4 float32 `json:"line4"`
 	Line5 float32 `json:"line5"`
+	Line6 float32 `json:"line6"`
+	// Line 5 + line 6.
+	Line7 float32 `json:"line7"`
 	Line28 float32 `json:"line28"`
 	Line31 float32 `json:"line31"`
 }
@@ -1609,13 +1673,15 @@ type GetTaxScheduleCResponseCents struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetTaxScheduleCResponseCents(line1 float32, line2 float32, line3 float32, line4 float32, line5 float32, line28 float32, line31 float32) *GetTaxScheduleCResponseCents {
+func NewGetTaxScheduleCResponseCents(line1 float32, line2 float32, line3 float32, line4 float32, line5 float32, line6 float32, line7 float32, line28 float32, line31 float32) *GetTaxScheduleCResponseCents {
 	this := GetTaxScheduleCResponseCents{}
 	this.Line1 = line1
 	this.Line2 = line2
 	this.Line3 = line3
 	this.Line4 = line4
 	this.Line5 = line5
+	this.Line6 = line6
+	this.Line7 = line7
 	this.Line28 = line28
 	this.Line31 = line31
 	return &this
@@ -1749,6 +1815,54 @@ func (o *GetTaxScheduleCResponseCents) SetLine5(v float32) {
 	o.Line5 = v
 }
 
+// GetLine6 returns the Line6 field value
+func (o *GetTaxScheduleCResponseCents) GetLine6() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Line6
+}
+
+// GetLine6Ok returns a tuple with the Line6 field value
+// and a boolean to check if the value has been set.
+func (o *GetTaxScheduleCResponseCents) GetLine6Ok() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Line6, true
+}
+
+// SetLine6 sets field value
+func (o *GetTaxScheduleCResponseCents) SetLine6(v float32) {
+	o.Line6 = v
+}
+
+// GetLine7 returns the Line7 field value
+func (o *GetTaxScheduleCResponseCents) GetLine7() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Line7
+}
+
+// GetLine7Ok returns a tuple with the Line7 field value
+// and a boolean to check if the value has been set.
+func (o *GetTaxScheduleCResponseCents) GetLine7Ok() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Line7, true
+}
+
+// SetLine7 sets field value
+func (o *GetTaxScheduleCResponseCents) SetLine7(v float32) {
+	o.Line7 = v
+}
+
 // GetLine28 returns the Line28 field value
 func (o *GetTaxScheduleCResponseCents) GetLine28() float32 {
 	if o == nil {
@@ -1813,6 +1927,12 @@ func (o GetTaxScheduleCResponseCents) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["line5"] = o.Line5
+	}
+	if true {
+		toSerialize["line6"] = o.Line6
+	}
+	if true {
+		toSerialize["line7"] = o.Line7
 	}
 	if true {
 		toSerialize["line28"] = o.Line28
@@ -2429,7 +2549,7 @@ type GetTaxScheduleCResponsePartIII struct {
 	Line35BeginningInventory NullableFloat32 `json:"line35BeginningInventory,omitempty"`
 	Line36Purchases float32 `json:"line36Purchases"`
 	Line41EndingInventory NullableFloat32 `json:"line41EndingInventory,omitempty"`
-	// What the books deduct: Σ cost of goods of the sales.
+	// What the books deduct, = line 4: accrual Σ cost of the units sold + write-offs; cash the inventory bought.
 	Line42CostOfGoodsSold float32 `json:"line42CostOfGoodsSold"`
 	// Lines 35 + 36 − 41 when both snapshots exist, for comparison.
 	DerivedCostOfGoodsSold NullableFloat32 `json:"derivedCostOfGoodsSold,omitempty"`

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -6093,188 +6093,6 @@ func (v NullableCreateWorldParentalChildrenUnlinkRequest) MarshalJSON() ([]byte,
 }
 
 func (v *NullableCreateWorldParentalChildrenUnlinkRequest) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldParentalChildrenUnlinkResponse struct for CreateWorldParentalChildrenUnlinkResponse
-type CreateWorldParentalChildrenUnlinkResponse struct {
-	Data CreateWorldParentalChildrenUnlinkResponseData `json:"data"`
-}
-
-// NewCreateWorldParentalChildrenUnlinkResponse instantiates a new CreateWorldParentalChildrenUnlinkResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldParentalChildrenUnlinkResponse(data CreateWorldParentalChildrenUnlinkResponseData) *CreateWorldParentalChildrenUnlinkResponse {
-	this := CreateWorldParentalChildrenUnlinkResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewCreateWorldParentalChildrenUnlinkResponseWithDefaults instantiates a new CreateWorldParentalChildrenUnlinkResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldParentalChildrenUnlinkResponseWithDefaults() *CreateWorldParentalChildrenUnlinkResponse {
-	this := CreateWorldParentalChildrenUnlinkResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *CreateWorldParentalChildrenUnlinkResponse) GetData() CreateWorldParentalChildrenUnlinkResponseData {
-	if o == nil {
-		var ret CreateWorldParentalChildrenUnlinkResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldParentalChildrenUnlinkResponse) GetDataOk() (*CreateWorldParentalChildrenUnlinkResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *CreateWorldParentalChildrenUnlinkResponse) SetData(v CreateWorldParentalChildrenUnlinkResponseData) {
-	o.Data = v
-}
-
-func (o CreateWorldParentalChildrenUnlinkResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldParentalChildrenUnlinkResponse struct {
-	value *CreateWorldParentalChildrenUnlinkResponse
-	isSet bool
-}
-
-func (v NullableCreateWorldParentalChildrenUnlinkResponse) Get() *CreateWorldParentalChildrenUnlinkResponse {
-	return v.value
-}
-
-func (v *NullableCreateWorldParentalChildrenUnlinkResponse) Set(val *CreateWorldParentalChildrenUnlinkResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldParentalChildrenUnlinkResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldParentalChildrenUnlinkResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldParentalChildrenUnlinkResponse(val *CreateWorldParentalChildrenUnlinkResponse) *NullableCreateWorldParentalChildrenUnlinkResponse {
-	return &NullableCreateWorldParentalChildrenUnlinkResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldParentalChildrenUnlinkResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldParentalChildrenUnlinkResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldParentalChildrenUnlinkResponseData struct for CreateWorldParentalChildrenUnlinkResponseData
-type CreateWorldParentalChildrenUnlinkResponseData struct {
-	Unlinked bool `json:"unlinked"`
-}
-
-// NewCreateWorldParentalChildrenUnlinkResponseData instantiates a new CreateWorldParentalChildrenUnlinkResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldParentalChildrenUnlinkResponseData(unlinked bool) *CreateWorldParentalChildrenUnlinkResponseData {
-	this := CreateWorldParentalChildrenUnlinkResponseData{}
-	this.Unlinked = unlinked
-	return &this
-}
-
-// NewCreateWorldParentalChildrenUnlinkResponseDataWithDefaults instantiates a new CreateWorldParentalChildrenUnlinkResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldParentalChildrenUnlinkResponseDataWithDefaults() *CreateWorldParentalChildrenUnlinkResponseData {
-	this := CreateWorldParentalChildrenUnlinkResponseData{}
-	return &this
-}
-
-// GetUnlinked returns the Unlinked field value
-func (o *CreateWorldParentalChildrenUnlinkResponseData) GetUnlinked() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Unlinked
-}
-
-// GetUnlinkedOk returns a tuple with the Unlinked field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldParentalChildrenUnlinkResponseData) GetUnlinkedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Unlinked, true
-}
-
-// SetUnlinked sets field value
-func (o *CreateWorldParentalChildrenUnlinkResponseData) SetUnlinked(v bool) {
-	o.Unlinked = v
-}
-
-func (o CreateWorldParentalChildrenUnlinkResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["unlinked"] = o.Unlinked
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldParentalChildrenUnlinkResponseData struct {
-	value *CreateWorldParentalChildrenUnlinkResponseData
-	isSet bool
-}
-
-func (v NullableCreateWorldParentalChildrenUnlinkResponseData) Get() *CreateWorldParentalChildrenUnlinkResponseData {
-	return v.value
-}
-
-func (v *NullableCreateWorldParentalChildrenUnlinkResponseData) Set(val *CreateWorldParentalChildrenUnlinkResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldParentalChildrenUnlinkResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldParentalChildrenUnlinkResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldParentalChildrenUnlinkResponseData(val *CreateWorldParentalChildrenUnlinkResponseData) *NullableCreateWorldParentalChildrenUnlinkResponseData {
-	return &NullableCreateWorldParentalChildrenUnlinkResponseData{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldParentalChildrenUnlinkResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldParentalChildrenUnlinkResponseData) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -12998,6 +12816,188 @@ func (v NullableCreateWorldSpaceRoleResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateWorldSpaceRoleResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorldStaffApplicationDecideRequest struct for CreateWorldStaffApplicationDecideRequest
+type CreateWorldStaffApplicationDecideRequest struct {
+	Decision string `json:"decision"`
+}
+
+// NewCreateWorldStaffApplicationDecideRequest instantiates a new CreateWorldStaffApplicationDecideRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldStaffApplicationDecideRequest(decision string) *CreateWorldStaffApplicationDecideRequest {
+	this := CreateWorldStaffApplicationDecideRequest{}
+	this.Decision = decision
+	return &this
+}
+
+// NewCreateWorldStaffApplicationDecideRequestWithDefaults instantiates a new CreateWorldStaffApplicationDecideRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldStaffApplicationDecideRequestWithDefaults() *CreateWorldStaffApplicationDecideRequest {
+	this := CreateWorldStaffApplicationDecideRequest{}
+	return &this
+}
+
+// GetDecision returns the Decision field value
+func (o *CreateWorldStaffApplicationDecideRequest) GetDecision() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Decision
+}
+
+// GetDecisionOk returns a tuple with the Decision field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldStaffApplicationDecideRequest) GetDecisionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Decision, true
+}
+
+// SetDecision sets field value
+func (o *CreateWorldStaffApplicationDecideRequest) SetDecision(v string) {
+	o.Decision = v
+}
+
+func (o CreateWorldStaffApplicationDecideRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["decision"] = o.Decision
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldStaffApplicationDecideRequest struct {
+	value *CreateWorldStaffApplicationDecideRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldStaffApplicationDecideRequest) Get() *CreateWorldStaffApplicationDecideRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldStaffApplicationDecideRequest) Set(val *CreateWorldStaffApplicationDecideRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldStaffApplicationDecideRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldStaffApplicationDecideRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldStaffApplicationDecideRequest(val *CreateWorldStaffApplicationDecideRequest) *NullableCreateWorldStaffApplicationDecideRequest {
+	return &NullableCreateWorldStaffApplicationDecideRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldStaffApplicationDecideRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldStaffApplicationDecideRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorldStaffApplicationDecideResponse struct for CreateWorldStaffApplicationDecideResponse
+type CreateWorldStaffApplicationDecideResponse struct {
+	Data CreateWorldStaffApplicationDecideResponseData `json:"data"`
+}
+
+// NewCreateWorldStaffApplicationDecideResponse instantiates a new CreateWorldStaffApplicationDecideResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldStaffApplicationDecideResponse(data CreateWorldStaffApplicationDecideResponseData) *CreateWorldStaffApplicationDecideResponse {
+	this := CreateWorldStaffApplicationDecideResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateWorldStaffApplicationDecideResponseWithDefaults instantiates a new CreateWorldStaffApplicationDecideResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldStaffApplicationDecideResponseWithDefaults() *CreateWorldStaffApplicationDecideResponse {
+	this := CreateWorldStaffApplicationDecideResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateWorldStaffApplicationDecideResponse) GetData() CreateWorldStaffApplicationDecideResponseData {
+	if o == nil {
+		var ret CreateWorldStaffApplicationDecideResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldStaffApplicationDecideResponse) GetDataOk() (*CreateWorldStaffApplicationDecideResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateWorldStaffApplicationDecideResponse) SetData(v CreateWorldStaffApplicationDecideResponseData) {
+	o.Data = v
+}
+
+func (o CreateWorldStaffApplicationDecideResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldStaffApplicationDecideResponse struct {
+	value *CreateWorldStaffApplicationDecideResponse
+	isSet bool
+}
+
+func (v NullableCreateWorldStaffApplicationDecideResponse) Get() *CreateWorldStaffApplicationDecideResponse {
+	return v.value
+}
+
+func (v *NullableCreateWorldStaffApplicationDecideResponse) Set(val *CreateWorldStaffApplicationDecideResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldStaffApplicationDecideResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldStaffApplicationDecideResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldStaffApplicationDecideResponse(val *CreateWorldStaffApplicationDecideResponse) *NullableCreateWorldStaffApplicationDecideResponse {
+	return &NullableCreateWorldStaffApplicationDecideResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldStaffApplicationDecideResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldStaffApplicationDecideResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

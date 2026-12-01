@@ -4,10 +4,10 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CreateSavedView**](SavedViewsApi.md#CreateSavedView) | **Post** /v1/saved-views | Create a saved view preset.
-[**DeleteSavedView**](SavedViewsApi.md#DeleteSavedView) | **Delete** /v1/saved-views/{id} | Delete a saved view preset.
-[**ListSavedViews**](SavedViewsApi.md#ListSavedViews) | **Get** /v1/saved-views | List the seller&#39;s saved view presets.
-[**UpdateSavedView**](SavedViewsApi.md#UpdateSavedView) | **Patch** /v1/saved-views/{id} | Update a saved view preset.
+[**CreateSavedView**](SavedViewsApi.md#CreateSavedView) | **Post** /v1/saved-views | Create a saved view in the store (private or shared, optionally pinned).
+[**DeleteSavedView**](SavedViewsApi.md#DeleteSavedView) | **Delete** /v1/saved-views/{id} | Delete a saved view.
+[**ListSavedViews**](SavedViewsApi.md#ListSavedViews) | **Get** /v1/saved-views | List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones).
+[**UpdateSavedView**](SavedViewsApi.md#UpdateSavedView) | **Patch** /v1/saved-views/{id} | Update a saved view, or set it as your default.
 
 
 
@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 > ListSavedViewsItem CreateSavedView(ctx).CreateSavedViewRequest(createSavedViewRequest).Execute()
 
-Create a saved view preset.
+Create a saved view in the store (private or shared, optionally pinned).
 
 ### Example
 
@@ -78,7 +78,7 @@ Name | Type | Description  | Notes
 
 > OkResponse DeleteSavedView(ctx, id).Execute()
 
-Delete a saved view preset.
+Delete a saved view.
 
 ### Example
 
@@ -145,7 +145,7 @@ Name | Type | Description  | Notes
 
 > ListSavedViewsResponse ListSavedViews(ctx).Resource(resource).Execute()
 
-List the seller's saved view presets.
+List the seller's saved views in the store (private ones of the caller + the store's shared ones).
 
 ### Example
 
@@ -208,7 +208,7 @@ Name | Type | Description  | Notes
 
 > ListSavedViewsItem UpdateSavedView(ctx, id).UpdateSavedViewRequest(updateSavedViewRequest).Execute()
 
-Update a saved view preset.
+Update a saved view, or set it as your default.
 
 ### Example
 

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -841,9 +841,9 @@ type CreateTradeBlockEvolutionRecipeResponseRecipe struct {
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
 	Note NullableString `json:"note,omitempty"`
+	MerchantId string `json:"merchantId"`
 	Version float32 `json:"version"`
 	ReviewedAt NullableTime `json:"reviewedAt,omitempty"`
-	MerchantId string `json:"merchantId"`
 	CreatorSubjectId string `json:"creatorSubjectId"`
 	OutputCosmeticId string `json:"outputCosmeticId"`
 	InputAVariantId string `json:"inputAVariantId"`
@@ -859,15 +859,15 @@ type CreateTradeBlockEvolutionRecipeResponseRecipe struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateTradeBlockEvolutionRecipeResponseRecipe(id string, name string, active bool, createdAt time.Time, updatedAt time.Time, version float32, merchantId string, creatorSubjectId string, outputCosmeticId string, inputAVariantId string) *CreateTradeBlockEvolutionRecipeResponseRecipe {
+func NewCreateTradeBlockEvolutionRecipeResponseRecipe(id string, name string, active bool, createdAt time.Time, updatedAt time.Time, merchantId string, version float32, creatorSubjectId string, outputCosmeticId string, inputAVariantId string) *CreateTradeBlockEvolutionRecipeResponseRecipe {
 	this := CreateTradeBlockEvolutionRecipeResponseRecipe{}
 	this.Id = id
 	this.Name = name
 	this.Active = active
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
-	this.Version = version
 	this.MerchantId = merchantId
+	this.Version = version
 	this.CreatorSubjectId = creatorSubjectId
 	this.OutputCosmeticId = outputCosmeticId
 	this.InputAVariantId = inputAVariantId
@@ -1044,6 +1044,30 @@ func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) UnsetNote() {
 	o.Note.Unset()
 }
 
+// GetMerchantId returns the MerchantId field value
+func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) GetMerchantId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MerchantId
+}
+
+// GetMerchantIdOk returns a tuple with the MerchantId field value
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) GetMerchantIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MerchantId, true
+}
+
+// SetMerchantId sets field value
+func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) SetMerchantId(v string) {
+	o.MerchantId = v
+}
+
 // GetVersion returns the Version field value
 func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) GetVersion() float32 {
 	if o == nil {
@@ -1108,30 +1132,6 @@ func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) SetReviewedAtNil() {
 // UnsetReviewedAt ensures that no value is present for ReviewedAt, not even an explicit nil
 func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) UnsetReviewedAt() {
 	o.ReviewedAt.Unset()
-}
-
-// GetMerchantId returns the MerchantId field value
-func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) GetMerchantId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.MerchantId
-}
-
-// GetMerchantIdOk returns a tuple with the MerchantId field value
-// and a boolean to check if the value has been set.
-func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) GetMerchantIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MerchantId, true
-}
-
-// SetMerchantId sets field value
-func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) SetMerchantId(v string) {
-	o.MerchantId = v
 }
 
 // GetCreatorSubjectId returns the CreatorSubjectId field value
@@ -1479,13 +1479,13 @@ func (o CreateTradeBlockEvolutionRecipeResponseRecipe) MarshalJSON() ([]byte, er
 		toSerialize["note"] = o.Note.Get()
 	}
 	if true {
+		toSerialize["merchantId"] = o.MerchantId
+	}
+	if true {
 		toSerialize["version"] = o.Version
 	}
 	if o.ReviewedAt.IsSet() {
 		toSerialize["reviewedAt"] = o.ReviewedAt.Get()
-	}
-	if true {
-		toSerialize["merchantId"] = o.MerchantId
 	}
 	if true {
 		toSerialize["creatorSubjectId"] = o.CreatorSubjectId
@@ -2871,10 +2871,10 @@ type CreateTradeBlockSetRecipeResponseRecipe struct {
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
 	Note NullableString `json:"note,omitempty"`
+	MerchantId string `json:"merchantId"`
 	Version float32 `json:"version"`
 	ReviewedAt NullableTime `json:"reviewedAt,omitempty"`
 	Members []CreateTradeBlockEvolutionRecipeRequestInputA `json:"members"`
-	MerchantId string `json:"merchantId"`
 	CreatorSubjectId string `json:"creatorSubjectId"`
 	OutputCosmeticId string `json:"outputCosmeticId"`
 	FrozenAt NullableTime `json:"frozenAt,omitempty"`
@@ -2884,16 +2884,16 @@ type CreateTradeBlockSetRecipeResponseRecipe struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateTradeBlockSetRecipeResponseRecipe(id string, name string, active bool, createdAt time.Time, updatedAt time.Time, version float32, members []CreateTradeBlockEvolutionRecipeRequestInputA, merchantId string, creatorSubjectId string, outputCosmeticId string) *CreateTradeBlockSetRecipeResponseRecipe {
+func NewCreateTradeBlockSetRecipeResponseRecipe(id string, name string, active bool, createdAt time.Time, updatedAt time.Time, merchantId string, version float32, members []CreateTradeBlockEvolutionRecipeRequestInputA, creatorSubjectId string, outputCosmeticId string) *CreateTradeBlockSetRecipeResponseRecipe {
 	this := CreateTradeBlockSetRecipeResponseRecipe{}
 	this.Id = id
 	this.Name = name
 	this.Active = active
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
+	this.MerchantId = merchantId
 	this.Version = version
 	this.Members = members
-	this.MerchantId = merchantId
 	this.CreatorSubjectId = creatorSubjectId
 	this.OutputCosmeticId = outputCosmeticId
 	return &this
@@ -3069,6 +3069,30 @@ func (o *CreateTradeBlockSetRecipeResponseRecipe) UnsetNote() {
 	o.Note.Unset()
 }
 
+// GetMerchantId returns the MerchantId field value
+func (o *CreateTradeBlockSetRecipeResponseRecipe) GetMerchantId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MerchantId
+}
+
+// GetMerchantIdOk returns a tuple with the MerchantId field value
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockSetRecipeResponseRecipe) GetMerchantIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MerchantId, true
+}
+
+// SetMerchantId sets field value
+func (o *CreateTradeBlockSetRecipeResponseRecipe) SetMerchantId(v string) {
+	o.MerchantId = v
+}
+
 // GetVersion returns the Version field value
 func (o *CreateTradeBlockSetRecipeResponseRecipe) GetVersion() float32 {
 	if o == nil {
@@ -3157,30 +3181,6 @@ func (o *CreateTradeBlockSetRecipeResponseRecipe) GetMembersOk() ([]CreateTradeB
 // SetMembers sets field value
 func (o *CreateTradeBlockSetRecipeResponseRecipe) SetMembers(v []CreateTradeBlockEvolutionRecipeRequestInputA) {
 	o.Members = v
-}
-
-// GetMerchantId returns the MerchantId field value
-func (o *CreateTradeBlockSetRecipeResponseRecipe) GetMerchantId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.MerchantId
-}
-
-// GetMerchantIdOk returns a tuple with the MerchantId field value
-// and a boolean to check if the value has been set.
-func (o *CreateTradeBlockSetRecipeResponseRecipe) GetMerchantIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MerchantId, true
-}
-
-// SetMerchantId sets field value
-func (o *CreateTradeBlockSetRecipeResponseRecipe) SetMerchantId(v string) {
-	o.MerchantId = v
 }
 
 // GetCreatorSubjectId returns the CreatorSubjectId field value
@@ -3294,6 +3294,9 @@ func (o CreateTradeBlockSetRecipeResponseRecipe) MarshalJSON() ([]byte, error) {
 		toSerialize["note"] = o.Note.Get()
 	}
 	if true {
+		toSerialize["merchantId"] = o.MerchantId
+	}
+	if true {
 		toSerialize["version"] = o.Version
 	}
 	if o.ReviewedAt.IsSet() {
@@ -3301,9 +3304,6 @@ func (o CreateTradeBlockSetRecipeResponseRecipe) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["members"] = o.Members
-	}
-	if true {
-		toSerialize["merchantId"] = o.MerchantId
 	}
 	if true {
 		toSerialize["creatorSubjectId"] = o.CreatorSubjectId

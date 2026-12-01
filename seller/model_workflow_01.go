@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1171,6 +1171,1714 @@ func (v *NullableCreateWorkflowChainToggleResponseChain) UnmarshalJSON(src []byt
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateWorkflowDraftFromPromptRequest struct for CreateWorkflowDraftFromPromptRequest
+type CreateWorkflowDraftFromPromptRequest struct {
+	// What the automation should do, in plain words.
+	Prompt string `json:"prompt"`
+	// IANA zone (America/New_York) the drafted schedules run in, unless the draft names one. Default UTC.
+	Timezone *string `json:"timezone,omitempty"`
+}
+
+// NewCreateWorkflowDraftFromPromptRequest instantiates a new CreateWorkflowDraftFromPromptRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorkflowDraftFromPromptRequest(prompt string) *CreateWorkflowDraftFromPromptRequest {
+	this := CreateWorkflowDraftFromPromptRequest{}
+	this.Prompt = prompt
+	return &this
+}
+
+// NewCreateWorkflowDraftFromPromptRequestWithDefaults instantiates a new CreateWorkflowDraftFromPromptRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorkflowDraftFromPromptRequestWithDefaults() *CreateWorkflowDraftFromPromptRequest {
+	this := CreateWorkflowDraftFromPromptRequest{}
+	return &this
+}
+
+// GetPrompt returns the Prompt field value
+func (o *CreateWorkflowDraftFromPromptRequest) GetPrompt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Prompt
+}
+
+// GetPromptOk returns a tuple with the Prompt field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptRequest) GetPromptOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Prompt, true
+}
+
+// SetPrompt sets field value
+func (o *CreateWorkflowDraftFromPromptRequest) SetPrompt(v string) {
+	o.Prompt = v
+}
+
+// GetTimezone returns the Timezone field value if set, zero value otherwise.
+func (o *CreateWorkflowDraftFromPromptRequest) GetTimezone() string {
+	if o == nil || o.Timezone == nil {
+		var ret string
+		return ret
+	}
+	return *o.Timezone
+}
+
+// GetTimezoneOk returns a tuple with the Timezone field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptRequest) GetTimezoneOk() (*string, bool) {
+	if o == nil || o.Timezone == nil {
+		return nil, false
+	}
+	return o.Timezone, true
+}
+
+// HasTimezone returns a boolean if a field has been set.
+func (o *CreateWorkflowDraftFromPromptRequest) HasTimezone() bool {
+	if o != nil && o.Timezone != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTimezone gets a reference to the given string and assigns it to the Timezone field.
+func (o *CreateWorkflowDraftFromPromptRequest) SetTimezone(v string) {
+	o.Timezone = &v
+}
+
+func (o CreateWorkflowDraftFromPromptRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["prompt"] = o.Prompt
+	}
+	if o.Timezone != nil {
+		toSerialize["timezone"] = o.Timezone
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorkflowDraftFromPromptRequest struct {
+	value *CreateWorkflowDraftFromPromptRequest
+	isSet bool
+}
+
+func (v NullableCreateWorkflowDraftFromPromptRequest) Get() *CreateWorkflowDraftFromPromptRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptRequest) Set(val *CreateWorkflowDraftFromPromptRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorkflowDraftFromPromptRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorkflowDraftFromPromptRequest(val *CreateWorkflowDraftFromPromptRequest) *NullableCreateWorkflowDraftFromPromptRequest {
+	return &NullableCreateWorkflowDraftFromPromptRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorkflowDraftFromPromptRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorkflowDraftFromPromptResponse struct for CreateWorkflowDraftFromPromptResponse
+type CreateWorkflowDraftFromPromptResponse struct {
+	Data CreateWorkflowDraftFromPromptResponseData `json:"data"`
+}
+
+// NewCreateWorkflowDraftFromPromptResponse instantiates a new CreateWorkflowDraftFromPromptResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorkflowDraftFromPromptResponse(data CreateWorkflowDraftFromPromptResponseData) *CreateWorkflowDraftFromPromptResponse {
+	this := CreateWorkflowDraftFromPromptResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateWorkflowDraftFromPromptResponseWithDefaults instantiates a new CreateWorkflowDraftFromPromptResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorkflowDraftFromPromptResponseWithDefaults() *CreateWorkflowDraftFromPromptResponse {
+	this := CreateWorkflowDraftFromPromptResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateWorkflowDraftFromPromptResponse) GetData() CreateWorkflowDraftFromPromptResponseData {
+	if o == nil {
+		var ret CreateWorkflowDraftFromPromptResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponse) GetDataOk() (*CreateWorkflowDraftFromPromptResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateWorkflowDraftFromPromptResponse) SetData(v CreateWorkflowDraftFromPromptResponseData) {
+	o.Data = v
+}
+
+func (o CreateWorkflowDraftFromPromptResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorkflowDraftFromPromptResponse struct {
+	value *CreateWorkflowDraftFromPromptResponse
+	isSet bool
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponse) Get() *CreateWorkflowDraftFromPromptResponse {
+	return v.value
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponse) Set(val *CreateWorkflowDraftFromPromptResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorkflowDraftFromPromptResponse(val *CreateWorkflowDraftFromPromptResponse) *NullableCreateWorkflowDraftFromPromptResponse {
+	return &NullableCreateWorkflowDraftFromPromptResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorkflowDraftFromPromptResponseData struct for CreateWorkflowDraftFromPromptResponseData
+type CreateWorkflowDraftFromPromptResponseData struct {
+	Name string `json:"name"`
+	Summary string `json:"summary"`
+	Graph CreateWorkflowDraftFromPromptResponseDataGraph `json:"graph"`
+	Steps []CreateWorkflowDraftFromPromptResponseDataSteps `json:"steps"`
+	Issues []WorkflowResponseDataIssues `json:"issues"`
+	// true = activation would be refused until the issues are fixed (it can still be saved, off).
+	Blocking bool `json:"blocking"`
+	// What the server dropped or changed from the AI's reply.
+	Warnings []string `json:"warnings"`
+	// What was asked for that no step can do.
+	Unsupported []string `json:"unsupported"`
+	Ai CreateWorkflowDraftFromPromptResponseDataAi `json:"ai"`
+	Attempts float32 `json:"attempts"`
+}
+
+// NewCreateWorkflowDraftFromPromptResponseData instantiates a new CreateWorkflowDraftFromPromptResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorkflowDraftFromPromptResponseData(name string, summary string, graph CreateWorkflowDraftFromPromptResponseDataGraph, steps []CreateWorkflowDraftFromPromptResponseDataSteps, issues []WorkflowResponseDataIssues, blocking bool, warnings []string, unsupported []string, ai CreateWorkflowDraftFromPromptResponseDataAi, attempts float32) *CreateWorkflowDraftFromPromptResponseData {
+	this := CreateWorkflowDraftFromPromptResponseData{}
+	this.Name = name
+	this.Summary = summary
+	this.Graph = graph
+	this.Steps = steps
+	this.Issues = issues
+	this.Blocking = blocking
+	this.Warnings = warnings
+	this.Unsupported = unsupported
+	this.Ai = ai
+	this.Attempts = attempts
+	return &this
+}
+
+// NewCreateWorkflowDraftFromPromptResponseDataWithDefaults instantiates a new CreateWorkflowDraftFromPromptResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorkflowDraftFromPromptResponseDataWithDefaults() *CreateWorkflowDraftFromPromptResponseData {
+	this := CreateWorkflowDraftFromPromptResponseData{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateWorkflowDraftFromPromptResponseData) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseData) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateWorkflowDraftFromPromptResponseData) SetName(v string) {
+	o.Name = v
+}
+
+// GetSummary returns the Summary field value
+func (o *CreateWorkflowDraftFromPromptResponseData) GetSummary() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Summary
+}
+
+// GetSummaryOk returns a tuple with the Summary field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseData) GetSummaryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Summary, true
+}
+
+// SetSummary sets field value
+func (o *CreateWorkflowDraftFromPromptResponseData) SetSummary(v string) {
+	o.Summary = v
+}
+
+// GetGraph returns the Graph field value
+func (o *CreateWorkflowDraftFromPromptResponseData) GetGraph() CreateWorkflowDraftFromPromptResponseDataGraph {
+	if o == nil {
+		var ret CreateWorkflowDraftFromPromptResponseDataGraph
+		return ret
+	}
+
+	return o.Graph
+}
+
+// GetGraphOk returns a tuple with the Graph field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseData) GetGraphOk() (*CreateWorkflowDraftFromPromptResponseDataGraph, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Graph, true
+}
+
+// SetGraph sets field value
+func (o *CreateWorkflowDraftFromPromptResponseData) SetGraph(v CreateWorkflowDraftFromPromptResponseDataGraph) {
+	o.Graph = v
+}
+
+// GetSteps returns the Steps field value
+func (o *CreateWorkflowDraftFromPromptResponseData) GetSteps() []CreateWorkflowDraftFromPromptResponseDataSteps {
+	if o == nil {
+		var ret []CreateWorkflowDraftFromPromptResponseDataSteps
+		return ret
+	}
+
+	return o.Steps
+}
+
+// GetStepsOk returns a tuple with the Steps field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseData) GetStepsOk() ([]CreateWorkflowDraftFromPromptResponseDataSteps, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Steps, true
+}
+
+// SetSteps sets field value
+func (o *CreateWorkflowDraftFromPromptResponseData) SetSteps(v []CreateWorkflowDraftFromPromptResponseDataSteps) {
+	o.Steps = v
+}
+
+// GetIssues returns the Issues field value
+func (o *CreateWorkflowDraftFromPromptResponseData) GetIssues() []WorkflowResponseDataIssues {
+	if o == nil {
+		var ret []WorkflowResponseDataIssues
+		return ret
+	}
+
+	return o.Issues
+}
+
+// GetIssuesOk returns a tuple with the Issues field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseData) GetIssuesOk() ([]WorkflowResponseDataIssues, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Issues, true
+}
+
+// SetIssues sets field value
+func (o *CreateWorkflowDraftFromPromptResponseData) SetIssues(v []WorkflowResponseDataIssues) {
+	o.Issues = v
+}
+
+// GetBlocking returns the Blocking field value
+func (o *CreateWorkflowDraftFromPromptResponseData) GetBlocking() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Blocking
+}
+
+// GetBlockingOk returns a tuple with the Blocking field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseData) GetBlockingOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Blocking, true
+}
+
+// SetBlocking sets field value
+func (o *CreateWorkflowDraftFromPromptResponseData) SetBlocking(v bool) {
+	o.Blocking = v
+}
+
+// GetWarnings returns the Warnings field value
+func (o *CreateWorkflowDraftFromPromptResponseData) GetWarnings() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Warnings
+}
+
+// GetWarningsOk returns a tuple with the Warnings field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseData) GetWarningsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Warnings, true
+}
+
+// SetWarnings sets field value
+func (o *CreateWorkflowDraftFromPromptResponseData) SetWarnings(v []string) {
+	o.Warnings = v
+}
+
+// GetUnsupported returns the Unsupported field value
+func (o *CreateWorkflowDraftFromPromptResponseData) GetUnsupported() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Unsupported
+}
+
+// GetUnsupportedOk returns a tuple with the Unsupported field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseData) GetUnsupportedOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Unsupported, true
+}
+
+// SetUnsupported sets field value
+func (o *CreateWorkflowDraftFromPromptResponseData) SetUnsupported(v []string) {
+	o.Unsupported = v
+}
+
+// GetAi returns the Ai field value
+func (o *CreateWorkflowDraftFromPromptResponseData) GetAi() CreateWorkflowDraftFromPromptResponseDataAi {
+	if o == nil {
+		var ret CreateWorkflowDraftFromPromptResponseDataAi
+		return ret
+	}
+
+	return o.Ai
+}
+
+// GetAiOk returns a tuple with the Ai field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseData) GetAiOk() (*CreateWorkflowDraftFromPromptResponseDataAi, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Ai, true
+}
+
+// SetAi sets field value
+func (o *CreateWorkflowDraftFromPromptResponseData) SetAi(v CreateWorkflowDraftFromPromptResponseDataAi) {
+	o.Ai = v
+}
+
+// GetAttempts returns the Attempts field value
+func (o *CreateWorkflowDraftFromPromptResponseData) GetAttempts() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Attempts
+}
+
+// GetAttemptsOk returns a tuple with the Attempts field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseData) GetAttemptsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Attempts, true
+}
+
+// SetAttempts sets field value
+func (o *CreateWorkflowDraftFromPromptResponseData) SetAttempts(v float32) {
+	o.Attempts = v
+}
+
+func (o CreateWorkflowDraftFromPromptResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["summary"] = o.Summary
+	}
+	if true {
+		toSerialize["graph"] = o.Graph
+	}
+	if true {
+		toSerialize["steps"] = o.Steps
+	}
+	if true {
+		toSerialize["issues"] = o.Issues
+	}
+	if true {
+		toSerialize["blocking"] = o.Blocking
+	}
+	if true {
+		toSerialize["warnings"] = o.Warnings
+	}
+	if true {
+		toSerialize["unsupported"] = o.Unsupported
+	}
+	if true {
+		toSerialize["ai"] = o.Ai
+	}
+	if true {
+		toSerialize["attempts"] = o.Attempts
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorkflowDraftFromPromptResponseData struct {
+	value *CreateWorkflowDraftFromPromptResponseData
+	isSet bool
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseData) Get() *CreateWorkflowDraftFromPromptResponseData {
+	return v.value
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseData) Set(val *CreateWorkflowDraftFromPromptResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorkflowDraftFromPromptResponseData(val *CreateWorkflowDraftFromPromptResponseData) *NullableCreateWorkflowDraftFromPromptResponseData {
+	return &NullableCreateWorkflowDraftFromPromptResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorkflowDraftFromPromptResponseDataAi struct for CreateWorkflowDraftFromPromptResponseDataAi
+type CreateWorkflowDraftFromPromptResponseDataAi struct {
+	Provider string `json:"provider"`
+	Model string `json:"model"`
+}
+
+// NewCreateWorkflowDraftFromPromptResponseDataAi instantiates a new CreateWorkflowDraftFromPromptResponseDataAi object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorkflowDraftFromPromptResponseDataAi(provider string, model string) *CreateWorkflowDraftFromPromptResponseDataAi {
+	this := CreateWorkflowDraftFromPromptResponseDataAi{}
+	this.Provider = provider
+	this.Model = model
+	return &this
+}
+
+// NewCreateWorkflowDraftFromPromptResponseDataAiWithDefaults instantiates a new CreateWorkflowDraftFromPromptResponseDataAi object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorkflowDraftFromPromptResponseDataAiWithDefaults() *CreateWorkflowDraftFromPromptResponseDataAi {
+	this := CreateWorkflowDraftFromPromptResponseDataAi{}
+	return &this
+}
+
+// GetProvider returns the Provider field value
+func (o *CreateWorkflowDraftFromPromptResponseDataAi) GetProvider() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Provider
+}
+
+// GetProviderOk returns a tuple with the Provider field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataAi) GetProviderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Provider, true
+}
+
+// SetProvider sets field value
+func (o *CreateWorkflowDraftFromPromptResponseDataAi) SetProvider(v string) {
+	o.Provider = v
+}
+
+// GetModel returns the Model field value
+func (o *CreateWorkflowDraftFromPromptResponseDataAi) GetModel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Model
+}
+
+// GetModelOk returns a tuple with the Model field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataAi) GetModelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Model, true
+}
+
+// SetModel sets field value
+func (o *CreateWorkflowDraftFromPromptResponseDataAi) SetModel(v string) {
+	o.Model = v
+}
+
+func (o CreateWorkflowDraftFromPromptResponseDataAi) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["provider"] = o.Provider
+	}
+	if true {
+		toSerialize["model"] = o.Model
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorkflowDraftFromPromptResponseDataAi struct {
+	value *CreateWorkflowDraftFromPromptResponseDataAi
+	isSet bool
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseDataAi) Get() *CreateWorkflowDraftFromPromptResponseDataAi {
+	return v.value
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseDataAi) Set(val *CreateWorkflowDraftFromPromptResponseDataAi) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseDataAi) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseDataAi) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorkflowDraftFromPromptResponseDataAi(val *CreateWorkflowDraftFromPromptResponseDataAi) *NullableCreateWorkflowDraftFromPromptResponseDataAi {
+	return &NullableCreateWorkflowDraftFromPromptResponseDataAi{value: val, isSet: true}
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseDataAi) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseDataAi) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorkflowDraftFromPromptResponseDataGraph struct for CreateWorkflowDraftFromPromptResponseDataGraph
+type CreateWorkflowDraftFromPromptResponseDataGraph struct {
+	Version float32 `json:"version"`
+	Nodes []map[string]interface{} `json:"nodes"`
+	Edges []map[string]interface{} `json:"edges"`
+	// Canvas-only sticky notes.
+	Notes []map[string]interface{} `json:"notes,omitempty"`
+	Settings NullableCreateWorkflowDraftFromPromptResponseDataGraphSettings `json:"settings,omitempty"`
+}
+
+// NewCreateWorkflowDraftFromPromptResponseDataGraph instantiates a new CreateWorkflowDraftFromPromptResponseDataGraph object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorkflowDraftFromPromptResponseDataGraph(version float32, nodes []map[string]interface{}, edges []map[string]interface{}) *CreateWorkflowDraftFromPromptResponseDataGraph {
+	this := CreateWorkflowDraftFromPromptResponseDataGraph{}
+	this.Version = version
+	this.Nodes = nodes
+	this.Edges = edges
+	return &this
+}
+
+// NewCreateWorkflowDraftFromPromptResponseDataGraphWithDefaults instantiates a new CreateWorkflowDraftFromPromptResponseDataGraph object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorkflowDraftFromPromptResponseDataGraphWithDefaults() *CreateWorkflowDraftFromPromptResponseDataGraph {
+	this := CreateWorkflowDraftFromPromptResponseDataGraph{}
+	return &this
+}
+
+// GetVersion returns the Version field value
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) GetVersion() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Version
+}
+
+// GetVersionOk returns a tuple with the Version field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) GetVersionOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Version, true
+}
+
+// SetVersion sets field value
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) SetVersion(v float32) {
+	o.Version = v
+}
+
+// GetNodes returns the Nodes field value
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) GetNodes() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+
+	return o.Nodes
+}
+
+// GetNodesOk returns a tuple with the Nodes field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) GetNodesOk() ([]map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Nodes, true
+}
+
+// SetNodes sets field value
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) SetNodes(v []map[string]interface{}) {
+	o.Nodes = v
+}
+
+// GetEdges returns the Edges field value
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) GetEdges() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+
+	return o.Edges
+}
+
+// GetEdgesOk returns a tuple with the Edges field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) GetEdgesOk() ([]map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Edges, true
+}
+
+// SetEdges sets field value
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) SetEdges(v []map[string]interface{}) {
+	o.Edges = v
+}
+
+// GetNotes returns the Notes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) GetNotes() []map[string]interface{} {
+	if o == nil  {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Notes
+}
+
+// GetNotesOk returns a tuple with the Notes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) GetNotesOk() ([]map[string]interface{}, bool) {
+	if o == nil || o.Notes == nil {
+		return nil, false
+	}
+	return o.Notes, true
+}
+
+// HasNotes returns a boolean if a field has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) HasNotes() bool {
+	if o != nil && o.Notes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetNotes gets a reference to the given []map[string]interface{} and assigns it to the Notes field.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) SetNotes(v []map[string]interface{}) {
+	o.Notes = v
+}
+
+// GetSettings returns the Settings field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) GetSettings() CreateWorkflowDraftFromPromptResponseDataGraphSettings {
+	if o == nil || o.Settings.Get() == nil {
+		var ret CreateWorkflowDraftFromPromptResponseDataGraphSettings
+		return ret
+	}
+	return *o.Settings.Get()
+}
+
+// GetSettingsOk returns a tuple with the Settings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) GetSettingsOk() (*CreateWorkflowDraftFromPromptResponseDataGraphSettings, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Settings.Get(), o.Settings.IsSet()
+}
+
+// HasSettings returns a boolean if a field has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) HasSettings() bool {
+	if o != nil && o.Settings.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSettings gets a reference to the given NullableCreateWorkflowDraftFromPromptResponseDataGraphSettings and assigns it to the Settings field.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) SetSettings(v CreateWorkflowDraftFromPromptResponseDataGraphSettings) {
+	o.Settings.Set(&v)
+}
+// SetSettingsNil sets the value for Settings to be an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) SetSettingsNil() {
+	o.Settings.Set(nil)
+}
+
+// UnsetSettings ensures that no value is present for Settings, not even an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataGraph) UnsetSettings() {
+	o.Settings.Unset()
+}
+
+func (o CreateWorkflowDraftFromPromptResponseDataGraph) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["version"] = o.Version
+	}
+	if true {
+		toSerialize["nodes"] = o.Nodes
+	}
+	if true {
+		toSerialize["edges"] = o.Edges
+	}
+	if o.Notes != nil {
+		toSerialize["notes"] = o.Notes
+	}
+	if o.Settings.IsSet() {
+		toSerialize["settings"] = o.Settings.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorkflowDraftFromPromptResponseDataGraph struct {
+	value *CreateWorkflowDraftFromPromptResponseDataGraph
+	isSet bool
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseDataGraph) Get() *CreateWorkflowDraftFromPromptResponseDataGraph {
+	return v.value
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseDataGraph) Set(val *CreateWorkflowDraftFromPromptResponseDataGraph) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseDataGraph) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseDataGraph) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorkflowDraftFromPromptResponseDataGraph(val *CreateWorkflowDraftFromPromptResponseDataGraph) *NullableCreateWorkflowDraftFromPromptResponseDataGraph {
+	return &NullableCreateWorkflowDraftFromPromptResponseDataGraph{value: val, isSet: true}
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseDataGraph) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseDataGraph) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorkflowDraftFromPromptResponseDataGraphSettings struct for CreateWorkflowDraftFromPromptResponseDataGraphSettings
+type CreateWorkflowDraftFromPromptResponseDataGraphSettings struct {
+	// IANA zone for schedule triggers, $now/$today and \"business hours\" waits. Default: the seller's zone, else UTC.
+	Timezone NullableString `json:"timezone,omitempty"`
+	// What a node error does when the node itself says `onError: 'inherit'` (the default).
+	OnError NullableString `json:"onError,omitempty"`
+	// A workflow (with an `on.workflow_error` trigger) that runs when this one fails.
+	ErrorWorkflowId NullableString `json:"errorWorkflowId,omitempty"`
+	// Concurrent runs of this workflow; extra runs queue. Default 5.
+	MaxConcurrentRuns NullableFloat32 `json:"maxConcurrentRuns,omitempty"`
+	// Static named values available as $vars in expressions.
+	Vars map[string]interface{} `json:"vars,omitempty"`
+	// Keep full per-node item data for successful runs (failed runs always keep it). Default true.
+	SaveSuccessData NullableBool `json:"saveSuccessData,omitempty"`
+	// Push the seller when a live run fails. Default true.
+	NotifyOnFailure NullableBool `json:"notifyOnFailure,omitempty"`
+	// Set on a workflow converted from a legacy automation rule / chain (docs/WORKFLOWS.md §10): which legacy row it came from and that row's definition at conversion time. Clients keep it untouched.
+	Legacy map[string]interface{} `json:"legacy,omitempty"`
+}
+
+// NewCreateWorkflowDraftFromPromptResponseDataGraphSettings instantiates a new CreateWorkflowDraftFromPromptResponseDataGraphSettings object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorkflowDraftFromPromptResponseDataGraphSettings() *CreateWorkflowDraftFromPromptResponseDataGraphSettings {
+	this := CreateWorkflowDraftFromPromptResponseDataGraphSettings{}
+	return &this
+}
+
+// NewCreateWorkflowDraftFromPromptResponseDataGraphSettingsWithDefaults instantiates a new CreateWorkflowDraftFromPromptResponseDataGraphSettings object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorkflowDraftFromPromptResponseDataGraphSettingsWithDefaults() *CreateWorkflowDraftFromPromptResponseDataGraphSettings {
+	this := CreateWorkflowDraftFromPromptResponseDataGraphSettings{}
+	return &this
+}
+
+// GetTimezone returns the Timezone field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetTimezone() string {
+	if o == nil || o.Timezone.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Timezone.Get()
+}
+
+// GetTimezoneOk returns a tuple with the Timezone field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetTimezoneOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Timezone.Get(), o.Timezone.IsSet()
+}
+
+// HasTimezone returns a boolean if a field has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) HasTimezone() bool {
+	if o != nil && o.Timezone.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTimezone gets a reference to the given NullableString and assigns it to the Timezone field.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) SetTimezone(v string) {
+	o.Timezone.Set(&v)
+}
+// SetTimezoneNil sets the value for Timezone to be an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) SetTimezoneNil() {
+	o.Timezone.Set(nil)
+}
+
+// UnsetTimezone ensures that no value is present for Timezone, not even an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) UnsetTimezone() {
+	o.Timezone.Unset()
+}
+
+// GetOnError returns the OnError field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetOnError() string {
+	if o == nil || o.OnError.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OnError.Get()
+}
+
+// GetOnErrorOk returns a tuple with the OnError field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetOnErrorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OnError.Get(), o.OnError.IsSet()
+}
+
+// HasOnError returns a boolean if a field has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) HasOnError() bool {
+	if o != nil && o.OnError.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOnError gets a reference to the given NullableString and assigns it to the OnError field.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) SetOnError(v string) {
+	o.OnError.Set(&v)
+}
+// SetOnErrorNil sets the value for OnError to be an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) SetOnErrorNil() {
+	o.OnError.Set(nil)
+}
+
+// UnsetOnError ensures that no value is present for OnError, not even an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) UnsetOnError() {
+	o.OnError.Unset()
+}
+
+// GetErrorWorkflowId returns the ErrorWorkflowId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetErrorWorkflowId() string {
+	if o == nil || o.ErrorWorkflowId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ErrorWorkflowId.Get()
+}
+
+// GetErrorWorkflowIdOk returns a tuple with the ErrorWorkflowId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetErrorWorkflowIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ErrorWorkflowId.Get(), o.ErrorWorkflowId.IsSet()
+}
+
+// HasErrorWorkflowId returns a boolean if a field has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) HasErrorWorkflowId() bool {
+	if o != nil && o.ErrorWorkflowId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetErrorWorkflowId gets a reference to the given NullableString and assigns it to the ErrorWorkflowId field.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) SetErrorWorkflowId(v string) {
+	o.ErrorWorkflowId.Set(&v)
+}
+// SetErrorWorkflowIdNil sets the value for ErrorWorkflowId to be an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) SetErrorWorkflowIdNil() {
+	o.ErrorWorkflowId.Set(nil)
+}
+
+// UnsetErrorWorkflowId ensures that no value is present for ErrorWorkflowId, not even an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) UnsetErrorWorkflowId() {
+	o.ErrorWorkflowId.Unset()
+}
+
+// GetMaxConcurrentRuns returns the MaxConcurrentRuns field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetMaxConcurrentRuns() float32 {
+	if o == nil || o.MaxConcurrentRuns.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxConcurrentRuns.Get()
+}
+
+// GetMaxConcurrentRunsOk returns a tuple with the MaxConcurrentRuns field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetMaxConcurrentRunsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MaxConcurrentRuns.Get(), o.MaxConcurrentRuns.IsSet()
+}
+
+// HasMaxConcurrentRuns returns a boolean if a field has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) HasMaxConcurrentRuns() bool {
+	if o != nil && o.MaxConcurrentRuns.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxConcurrentRuns gets a reference to the given NullableFloat32 and assigns it to the MaxConcurrentRuns field.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) SetMaxConcurrentRuns(v float32) {
+	o.MaxConcurrentRuns.Set(&v)
+}
+// SetMaxConcurrentRunsNil sets the value for MaxConcurrentRuns to be an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) SetMaxConcurrentRunsNil() {
+	o.MaxConcurrentRuns.Set(nil)
+}
+
+// UnsetMaxConcurrentRuns ensures that no value is present for MaxConcurrentRuns, not even an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) UnsetMaxConcurrentRuns() {
+	o.MaxConcurrentRuns.Unset()
+}
+
+// GetVars returns the Vars field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetVars() map[string]interface{} {
+	if o == nil  {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Vars
+}
+
+// GetVarsOk returns a tuple with the Vars field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetVarsOk() (map[string]interface{}, bool) {
+	if o == nil || o.Vars == nil {
+		return nil, false
+	}
+	return o.Vars, true
+}
+
+// HasVars returns a boolean if a field has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) HasVars() bool {
+	if o != nil && o.Vars != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetVars gets a reference to the given map[string]interface{} and assigns it to the Vars field.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) SetVars(v map[string]interface{}) {
+	o.Vars = v
+}
+
+// GetSaveSuccessData returns the SaveSuccessData field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetSaveSuccessData() bool {
+	if o == nil || o.SaveSuccessData.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.SaveSuccessData.Get()
+}
+
+// GetSaveSuccessDataOk returns a tuple with the SaveSuccessData field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetSaveSuccessDataOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SaveSuccessData.Get(), o.SaveSuccessData.IsSet()
+}
+
+// HasSaveSuccessData returns a boolean if a field has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) HasSaveSuccessData() bool {
+	if o != nil && o.SaveSuccessData.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSaveSuccessData gets a reference to the given NullableBool and assigns it to the SaveSuccessData field.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) SetSaveSuccessData(v bool) {
+	o.SaveSuccessData.Set(&v)
+}
+// SetSaveSuccessDataNil sets the value for SaveSuccessData to be an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) SetSaveSuccessDataNil() {
+	o.SaveSuccessData.Set(nil)
+}
+
+// UnsetSaveSuccessData ensures that no value is present for SaveSuccessData, not even an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) UnsetSaveSuccessData() {
+	o.SaveSuccessData.Unset()
+}
+
+// GetNotifyOnFailure returns the NotifyOnFailure field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetNotifyOnFailure() bool {
+	if o == nil || o.NotifyOnFailure.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.NotifyOnFailure.Get()
+}
+
+// GetNotifyOnFailureOk returns a tuple with the NotifyOnFailure field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetNotifyOnFailureOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.NotifyOnFailure.Get(), o.NotifyOnFailure.IsSet()
+}
+
+// HasNotifyOnFailure returns a boolean if a field has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) HasNotifyOnFailure() bool {
+	if o != nil && o.NotifyOnFailure.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNotifyOnFailure gets a reference to the given NullableBool and assigns it to the NotifyOnFailure field.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) SetNotifyOnFailure(v bool) {
+	o.NotifyOnFailure.Set(&v)
+}
+// SetNotifyOnFailureNil sets the value for NotifyOnFailure to be an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) SetNotifyOnFailureNil() {
+	o.NotifyOnFailure.Set(nil)
+}
+
+// UnsetNotifyOnFailure ensures that no value is present for NotifyOnFailure, not even an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) UnsetNotifyOnFailure() {
+	o.NotifyOnFailure.Unset()
+}
+
+// GetLegacy returns the Legacy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetLegacy() map[string]interface{} {
+	if o == nil  {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Legacy
+}
+
+// GetLegacyOk returns a tuple with the Legacy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) GetLegacyOk() (map[string]interface{}, bool) {
+	if o == nil || o.Legacy == nil {
+		return nil, false
+	}
+	return o.Legacy, true
+}
+
+// HasLegacy returns a boolean if a field has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) HasLegacy() bool {
+	if o != nil && o.Legacy != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLegacy gets a reference to the given map[string]interface{} and assigns it to the Legacy field.
+func (o *CreateWorkflowDraftFromPromptResponseDataGraphSettings) SetLegacy(v map[string]interface{}) {
+	o.Legacy = v
+}
+
+func (o CreateWorkflowDraftFromPromptResponseDataGraphSettings) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Timezone.IsSet() {
+		toSerialize["timezone"] = o.Timezone.Get()
+	}
+	if o.OnError.IsSet() {
+		toSerialize["onError"] = o.OnError.Get()
+	}
+	if o.ErrorWorkflowId.IsSet() {
+		toSerialize["errorWorkflowId"] = o.ErrorWorkflowId.Get()
+	}
+	if o.MaxConcurrentRuns.IsSet() {
+		toSerialize["maxConcurrentRuns"] = o.MaxConcurrentRuns.Get()
+	}
+	if o.Vars != nil {
+		toSerialize["vars"] = o.Vars
+	}
+	if o.SaveSuccessData.IsSet() {
+		toSerialize["saveSuccessData"] = o.SaveSuccessData.Get()
+	}
+	if o.NotifyOnFailure.IsSet() {
+		toSerialize["notifyOnFailure"] = o.NotifyOnFailure.Get()
+	}
+	if o.Legacy != nil {
+		toSerialize["legacy"] = o.Legacy
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorkflowDraftFromPromptResponseDataGraphSettings struct {
+	value *CreateWorkflowDraftFromPromptResponseDataGraphSettings
+	isSet bool
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseDataGraphSettings) Get() *CreateWorkflowDraftFromPromptResponseDataGraphSettings {
+	return v.value
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseDataGraphSettings) Set(val *CreateWorkflowDraftFromPromptResponseDataGraphSettings) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseDataGraphSettings) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseDataGraphSettings) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorkflowDraftFromPromptResponseDataGraphSettings(val *CreateWorkflowDraftFromPromptResponseDataGraphSettings) *NullableCreateWorkflowDraftFromPromptResponseDataGraphSettings {
+	return &NullableCreateWorkflowDraftFromPromptResponseDataGraphSettings{value: val, isSet: true}
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseDataGraphSettings) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseDataGraphSettings) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorkflowDraftFromPromptResponseDataSteps struct for CreateWorkflowDraftFromPromptResponseDataSteps
+type CreateWorkflowDraftFromPromptResponseDataSteps struct {
+	NodeId string `json:"nodeId"`
+	Type string `json:"type"`
+	Label string `json:"label"`
+	Name string `json:"name"`
+	Kind string `json:"kind"`
+	Risk string `json:"risk"`
+	// One plain sentence: the model's, else the node's own description.
+	Explain string `json:"explain"`
+	// The step this one follows (node id), null for the trigger.
+	After NullableString `json:"after,omitempty"`
+	// The output port of `after` it hangs off, null for the trigger.
+	Port NullableString `json:"port,omitempty"`
+}
+
+// NewCreateWorkflowDraftFromPromptResponseDataSteps instantiates a new CreateWorkflowDraftFromPromptResponseDataSteps object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorkflowDraftFromPromptResponseDataSteps(nodeId string, type_ string, label string, name string, kind string, risk string, explain string) *CreateWorkflowDraftFromPromptResponseDataSteps {
+	this := CreateWorkflowDraftFromPromptResponseDataSteps{}
+	this.NodeId = nodeId
+	this.Type = type_
+	this.Label = label
+	this.Name = name
+	this.Kind = kind
+	this.Risk = risk
+	this.Explain = explain
+	return &this
+}
+
+// NewCreateWorkflowDraftFromPromptResponseDataStepsWithDefaults instantiates a new CreateWorkflowDraftFromPromptResponseDataSteps object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorkflowDraftFromPromptResponseDataStepsWithDefaults() *CreateWorkflowDraftFromPromptResponseDataSteps {
+	this := CreateWorkflowDraftFromPromptResponseDataSteps{}
+	return &this
+}
+
+// GetNodeId returns the NodeId field value
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetNodeId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.NodeId
+}
+
+// GetNodeIdOk returns a tuple with the NodeId field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetNodeIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NodeId, true
+}
+
+// SetNodeId sets field value
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) SetNodeId(v string) {
+	o.NodeId = v
+}
+
+// GetType returns the Type field value
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetTypeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) SetType(v string) {
+	o.Type = v
+}
+
+// GetLabel returns the Label field value
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetName returns the Name field value
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) SetName(v string) {
+	o.Name = v
+}
+
+// GetKind returns the Kind field value
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetRisk returns the Risk field value
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetRisk() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Risk
+}
+
+// GetRiskOk returns a tuple with the Risk field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetRiskOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Risk, true
+}
+
+// SetRisk sets field value
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) SetRisk(v string) {
+	o.Risk = v
+}
+
+// GetExplain returns the Explain field value
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetExplain() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Explain
+}
+
+// GetExplainOk returns a tuple with the Explain field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetExplainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Explain, true
+}
+
+// SetExplain sets field value
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) SetExplain(v string) {
+	o.Explain = v
+}
+
+// GetAfter returns the After field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetAfter() string {
+	if o == nil || o.After.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.After.Get()
+}
+
+// GetAfterOk returns a tuple with the After field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetAfterOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.After.Get(), o.After.IsSet()
+}
+
+// HasAfter returns a boolean if a field has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) HasAfter() bool {
+	if o != nil && o.After.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAfter gets a reference to the given NullableString and assigns it to the After field.
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) SetAfter(v string) {
+	o.After.Set(&v)
+}
+// SetAfterNil sets the value for After to be an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) SetAfterNil() {
+	o.After.Set(nil)
+}
+
+// UnsetAfter ensures that no value is present for After, not even an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) UnsetAfter() {
+	o.After.Unset()
+}
+
+// GetPort returns the Port field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetPort() string {
+	if o == nil || o.Port.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Port.Get()
+}
+
+// GetPortOk returns a tuple with the Port field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) GetPortOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Port.Get(), o.Port.IsSet()
+}
+
+// HasPort returns a boolean if a field has been set.
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) HasPort() bool {
+	if o != nil && o.Port.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPort gets a reference to the given NullableString and assigns it to the Port field.
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) SetPort(v string) {
+	o.Port.Set(&v)
+}
+// SetPortNil sets the value for Port to be an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) SetPortNil() {
+	o.Port.Set(nil)
+}
+
+// UnsetPort ensures that no value is present for Port, not even an explicit nil
+func (o *CreateWorkflowDraftFromPromptResponseDataSteps) UnsetPort() {
+	o.Port.Unset()
+}
+
+func (o CreateWorkflowDraftFromPromptResponseDataSteps) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["nodeId"] = o.NodeId
+	}
+	if true {
+		toSerialize["type"] = o.Type
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["risk"] = o.Risk
+	}
+	if true {
+		toSerialize["explain"] = o.Explain
+	}
+	if o.After.IsSet() {
+		toSerialize["after"] = o.After.Get()
+	}
+	if o.Port.IsSet() {
+		toSerialize["port"] = o.Port.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorkflowDraftFromPromptResponseDataSteps struct {
+	value *CreateWorkflowDraftFromPromptResponseDataSteps
+	isSet bool
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseDataSteps) Get() *CreateWorkflowDraftFromPromptResponseDataSteps {
+	return v.value
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseDataSteps) Set(val *CreateWorkflowDraftFromPromptResponseDataSteps) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseDataSteps) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseDataSteps) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorkflowDraftFromPromptResponseDataSteps(val *CreateWorkflowDraftFromPromptResponseDataSteps) *NullableCreateWorkflowDraftFromPromptResponseDataSteps {
+	return &NullableCreateWorkflowDraftFromPromptResponseDataSteps{value: val, isSet: true}
+}
+
+func (v NullableCreateWorkflowDraftFromPromptResponseDataSteps) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorkflowDraftFromPromptResponseDataSteps) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWorkflowDuplicateRequest struct for CreateWorkflowDuplicateRequest
 type CreateWorkflowDuplicateRequest struct {
 	// Name of the copy (default \"<name> (copy)\").
@@ -2288,12 +3996,15 @@ func (v *NullableCreateWorkflowExpressionPreviewResponseDataOneOf1Error) Unmarsh
 // CreateWorkflowImportRequest struct for CreateWorkflowImportRequest
 type CreateWorkflowImportRequest struct {
 	Graph interface{} `json:"graph,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
 	Format *string `json:"format,omitempty"`
 	ExportVersion *float32 `json:"exportVersion,omitempty"`
+	ExportedAt *string `json:"exportedAt,omitempty"`
 	Name *string `json:"name,omitempty"`
 	Description NullableString `json:"description,omitempty"`
 	Tags []string `json:"tags,omitempty"`
 	TemplateId NullableString `json:"templateId,omitempty"`
+	Stripped []string `json:"stripped,omitempty"`
 	Document *CreateWorkflowImportRequestOneOf `json:"document,omitempty"`
 }
 
@@ -2345,6 +4056,38 @@ func (o *CreateWorkflowImportRequest) HasGraph() bool {
 // SetGraph gets a reference to the given interface{} and assigns it to the Graph field.
 func (o *CreateWorkflowImportRequest) SetGraph(v interface{}) {
 	o.Graph = v
+}
+
+// GetSchema returns the Schema field value if set, zero value otherwise.
+func (o *CreateWorkflowImportRequest) GetSchema() string {
+	if o == nil || o.Schema == nil {
+		var ret string
+		return ret
+	}
+	return *o.Schema
+}
+
+// GetSchemaOk returns a tuple with the Schema field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowImportRequest) GetSchemaOk() (*string, bool) {
+	if o == nil || o.Schema == nil {
+		return nil, false
+	}
+	return o.Schema, true
+}
+
+// HasSchema returns a boolean if a field has been set.
+func (o *CreateWorkflowImportRequest) HasSchema() bool {
+	if o != nil && o.Schema != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSchema gets a reference to the given string and assigns it to the Schema field.
+func (o *CreateWorkflowImportRequest) SetSchema(v string) {
+	o.Schema = &v
 }
 
 // GetFormat returns the Format field value if set, zero value otherwise.
@@ -2409,6 +4152,38 @@ func (o *CreateWorkflowImportRequest) HasExportVersion() bool {
 // SetExportVersion gets a reference to the given float32 and assigns it to the ExportVersion field.
 func (o *CreateWorkflowImportRequest) SetExportVersion(v float32) {
 	o.ExportVersion = &v
+}
+
+// GetExportedAt returns the ExportedAt field value if set, zero value otherwise.
+func (o *CreateWorkflowImportRequest) GetExportedAt() string {
+	if o == nil || o.ExportedAt == nil {
+		var ret string
+		return ret
+	}
+	return *o.ExportedAt
+}
+
+// GetExportedAtOk returns a tuple with the ExportedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowImportRequest) GetExportedAtOk() (*string, bool) {
+	if o == nil || o.ExportedAt == nil {
+		return nil, false
+	}
+	return o.ExportedAt, true
+}
+
+// HasExportedAt returns a boolean if a field has been set.
+func (o *CreateWorkflowImportRequest) HasExportedAt() bool {
+	if o != nil && o.ExportedAt != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExportedAt gets a reference to the given string and assigns it to the ExportedAt field.
+func (o *CreateWorkflowImportRequest) SetExportedAt(v string) {
+	o.ExportedAt = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -2559,6 +4334,38 @@ func (o *CreateWorkflowImportRequest) UnsetTemplateId() {
 	o.TemplateId.Unset()
 }
 
+// GetStripped returns the Stripped field value if set, zero value otherwise.
+func (o *CreateWorkflowImportRequest) GetStripped() []string {
+	if o == nil || o.Stripped == nil {
+		var ret []string
+		return ret
+	}
+	return o.Stripped
+}
+
+// GetStrippedOk returns a tuple with the Stripped field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowImportRequest) GetStrippedOk() ([]string, bool) {
+	if o == nil || o.Stripped == nil {
+		return nil, false
+	}
+	return o.Stripped, true
+}
+
+// HasStripped returns a boolean if a field has been set.
+func (o *CreateWorkflowImportRequest) HasStripped() bool {
+	if o != nil && o.Stripped != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStripped gets a reference to the given []string and assigns it to the Stripped field.
+func (o *CreateWorkflowImportRequest) SetStripped(v []string) {
+	o.Stripped = v
+}
+
 // GetDocument returns the Document field value if set, zero value otherwise.
 func (o *CreateWorkflowImportRequest) GetDocument() CreateWorkflowImportRequestOneOf {
 	if o == nil || o.Document == nil {
@@ -2596,11 +4403,17 @@ func (o CreateWorkflowImportRequest) MarshalJSON() ([]byte, error) {
 	if o.Graph != nil {
 		toSerialize["graph"] = o.Graph
 	}
+	if o.Schema != nil {
+		toSerialize["$schema"] = o.Schema
+	}
 	if o.Format != nil {
 		toSerialize["format"] = o.Format
 	}
 	if o.ExportVersion != nil {
 		toSerialize["exportVersion"] = o.ExportVersion
+	}
+	if o.ExportedAt != nil {
+		toSerialize["exportedAt"] = o.ExportedAt
 	}
 	if o.Name != nil {
 		toSerialize["name"] = o.Name
@@ -2613,6 +4426,9 @@ func (o CreateWorkflowImportRequest) MarshalJSON() ([]byte, error) {
 	}
 	if o.TemplateId.IsSet() {
 		toSerialize["templateId"] = o.TemplateId.Get()
+	}
+	if o.Stripped != nil {
+		toSerialize["stripped"] = o.Stripped
 	}
 	if o.Document != nil {
 		toSerialize["document"] = o.Document
@@ -2659,12 +4475,15 @@ func (v *NullableCreateWorkflowImportRequest) UnmarshalJSON(src []byte) error {
 // CreateWorkflowImportRequestOneOf struct for CreateWorkflowImportRequestOneOf
 type CreateWorkflowImportRequestOneOf struct {
 	Graph interface{} `json:"graph"`
+	Schema *string `json:"$schema,omitempty"`
 	Format *string `json:"format,omitempty"`
 	ExportVersion *float32 `json:"exportVersion,omitempty"`
+	ExportedAt *string `json:"exportedAt,omitempty"`
 	Name *string `json:"name,omitempty"`
 	Description NullableString `json:"description,omitempty"`
 	Tags []string `json:"tags,omitempty"`
 	TemplateId NullableString `json:"templateId,omitempty"`
+	Stripped []string `json:"stripped,omitempty"`
 }
 
 // NewCreateWorkflowImportRequestOneOf instantiates a new CreateWorkflowImportRequestOneOf object
@@ -2709,6 +4528,38 @@ func (o *CreateWorkflowImportRequestOneOf) GetGraphOk() (*interface{}, bool) {
 // SetGraph sets field value
 func (o *CreateWorkflowImportRequestOneOf) SetGraph(v interface{}) {
 	o.Graph = v
+}
+
+// GetSchema returns the Schema field value if set, zero value otherwise.
+func (o *CreateWorkflowImportRequestOneOf) GetSchema() string {
+	if o == nil || o.Schema == nil {
+		var ret string
+		return ret
+	}
+	return *o.Schema
+}
+
+// GetSchemaOk returns a tuple with the Schema field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowImportRequestOneOf) GetSchemaOk() (*string, bool) {
+	if o == nil || o.Schema == nil {
+		return nil, false
+	}
+	return o.Schema, true
+}
+
+// HasSchema returns a boolean if a field has been set.
+func (o *CreateWorkflowImportRequestOneOf) HasSchema() bool {
+	if o != nil && o.Schema != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSchema gets a reference to the given string and assigns it to the Schema field.
+func (o *CreateWorkflowImportRequestOneOf) SetSchema(v string) {
+	o.Schema = &v
 }
 
 // GetFormat returns the Format field value if set, zero value otherwise.
@@ -2773,6 +4624,38 @@ func (o *CreateWorkflowImportRequestOneOf) HasExportVersion() bool {
 // SetExportVersion gets a reference to the given float32 and assigns it to the ExportVersion field.
 func (o *CreateWorkflowImportRequestOneOf) SetExportVersion(v float32) {
 	o.ExportVersion = &v
+}
+
+// GetExportedAt returns the ExportedAt field value if set, zero value otherwise.
+func (o *CreateWorkflowImportRequestOneOf) GetExportedAt() string {
+	if o == nil || o.ExportedAt == nil {
+		var ret string
+		return ret
+	}
+	return *o.ExportedAt
+}
+
+// GetExportedAtOk returns a tuple with the ExportedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowImportRequestOneOf) GetExportedAtOk() (*string, bool) {
+	if o == nil || o.ExportedAt == nil {
+		return nil, false
+	}
+	return o.ExportedAt, true
+}
+
+// HasExportedAt returns a boolean if a field has been set.
+func (o *CreateWorkflowImportRequestOneOf) HasExportedAt() bool {
+	if o != nil && o.ExportedAt != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExportedAt gets a reference to the given string and assigns it to the ExportedAt field.
+func (o *CreateWorkflowImportRequestOneOf) SetExportedAt(v string) {
+	o.ExportedAt = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -2923,16 +4806,54 @@ func (o *CreateWorkflowImportRequestOneOf) UnsetTemplateId() {
 	o.TemplateId.Unset()
 }
 
+// GetStripped returns the Stripped field value if set, zero value otherwise.
+func (o *CreateWorkflowImportRequestOneOf) GetStripped() []string {
+	if o == nil || o.Stripped == nil {
+		var ret []string
+		return ret
+	}
+	return o.Stripped
+}
+
+// GetStrippedOk returns a tuple with the Stripped field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorkflowImportRequestOneOf) GetStrippedOk() ([]string, bool) {
+	if o == nil || o.Stripped == nil {
+		return nil, false
+	}
+	return o.Stripped, true
+}
+
+// HasStripped returns a boolean if a field has been set.
+func (o *CreateWorkflowImportRequestOneOf) HasStripped() bool {
+	if o != nil && o.Stripped != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStripped gets a reference to the given []string and assigns it to the Stripped field.
+func (o *CreateWorkflowImportRequestOneOf) SetStripped(v []string) {
+	o.Stripped = v
+}
+
 func (o CreateWorkflowImportRequestOneOf) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.Graph != nil {
 		toSerialize["graph"] = o.Graph
+	}
+	if o.Schema != nil {
+		toSerialize["$schema"] = o.Schema
 	}
 	if o.Format != nil {
 		toSerialize["format"] = o.Format
 	}
 	if o.ExportVersion != nil {
 		toSerialize["exportVersion"] = o.ExportVersion
+	}
+	if o.ExportedAt != nil {
+		toSerialize["exportedAt"] = o.ExportedAt
 	}
 	if o.Name != nil {
 		toSerialize["name"] = o.Name
@@ -2945,6 +4866,9 @@ func (o CreateWorkflowImportRequestOneOf) MarshalJSON() ([]byte, error) {
 	}
 	if o.TemplateId.IsSet() {
 		toSerialize["templateId"] = o.TemplateId.Get()
+	}
+	if o.Stripped != nil {
+		toSerialize["stripped"] = o.Stripped
 	}
 	return json.Marshal(toSerialize)
 }
@@ -5450,246 +7374,6 @@ func (v NullableCreateWorkflowRunRetryResponseData) MarshalJSON() ([]byte, error
 }
 
 func (v *NullableCreateWorkflowRunRetryResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorkflowSaleEndResponse struct for CreateWorkflowSaleEndResponse
-type CreateWorkflowSaleEndResponse struct {
-	Data CreateWorkflowSaleEndResponseData `json:"data"`
-}
-
-// NewCreateWorkflowSaleEndResponse instantiates a new CreateWorkflowSaleEndResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorkflowSaleEndResponse(data CreateWorkflowSaleEndResponseData) *CreateWorkflowSaleEndResponse {
-	this := CreateWorkflowSaleEndResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewCreateWorkflowSaleEndResponseWithDefaults instantiates a new CreateWorkflowSaleEndResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorkflowSaleEndResponseWithDefaults() *CreateWorkflowSaleEndResponse {
-	this := CreateWorkflowSaleEndResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *CreateWorkflowSaleEndResponse) GetData() CreateWorkflowSaleEndResponseData {
-	if o == nil {
-		var ret CreateWorkflowSaleEndResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorkflowSaleEndResponse) GetDataOk() (*CreateWorkflowSaleEndResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *CreateWorkflowSaleEndResponse) SetData(v CreateWorkflowSaleEndResponseData) {
-	o.Data = v
-}
-
-func (o CreateWorkflowSaleEndResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorkflowSaleEndResponse struct {
-	value *CreateWorkflowSaleEndResponse
-	isSet bool
-}
-
-func (v NullableCreateWorkflowSaleEndResponse) Get() *CreateWorkflowSaleEndResponse {
-	return v.value
-}
-
-func (v *NullableCreateWorkflowSaleEndResponse) Set(val *CreateWorkflowSaleEndResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorkflowSaleEndResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorkflowSaleEndResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorkflowSaleEndResponse(val *CreateWorkflowSaleEndResponse) *NullableCreateWorkflowSaleEndResponse {
-	return &NullableCreateWorkflowSaleEndResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWorkflowSaleEndResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorkflowSaleEndResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorkflowSaleEndResponseData struct for CreateWorkflowSaleEndResponseData
-type CreateWorkflowSaleEndResponseData struct {
-	Id string `json:"id"`
-	Ended bool `json:"ended"`
-	Reverted float32 `json:"reverted"`
-}
-
-// NewCreateWorkflowSaleEndResponseData instantiates a new CreateWorkflowSaleEndResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorkflowSaleEndResponseData(id string, ended bool, reverted float32) *CreateWorkflowSaleEndResponseData {
-	this := CreateWorkflowSaleEndResponseData{}
-	this.Id = id
-	this.Ended = ended
-	this.Reverted = reverted
-	return &this
-}
-
-// NewCreateWorkflowSaleEndResponseDataWithDefaults instantiates a new CreateWorkflowSaleEndResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorkflowSaleEndResponseDataWithDefaults() *CreateWorkflowSaleEndResponseData {
-	this := CreateWorkflowSaleEndResponseData{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *CreateWorkflowSaleEndResponseData) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorkflowSaleEndResponseData) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *CreateWorkflowSaleEndResponseData) SetId(v string) {
-	o.Id = v
-}
-
-// GetEnded returns the Ended field value
-func (o *CreateWorkflowSaleEndResponseData) GetEnded() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Ended
-}
-
-// GetEndedOk returns a tuple with the Ended field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorkflowSaleEndResponseData) GetEndedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Ended, true
-}
-
-// SetEnded sets field value
-func (o *CreateWorkflowSaleEndResponseData) SetEnded(v bool) {
-	o.Ended = v
-}
-
-// GetReverted returns the Reverted field value
-func (o *CreateWorkflowSaleEndResponseData) GetReverted() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Reverted
-}
-
-// GetRevertedOk returns a tuple with the Reverted field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorkflowSaleEndResponseData) GetRevertedOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Reverted, true
-}
-
-// SetReverted sets field value
-func (o *CreateWorkflowSaleEndResponseData) SetReverted(v float32) {
-	o.Reverted = v
-}
-
-func (o CreateWorkflowSaleEndResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["ended"] = o.Ended
-	}
-	if true {
-		toSerialize["reverted"] = o.Reverted
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorkflowSaleEndResponseData struct {
-	value *CreateWorkflowSaleEndResponseData
-	isSet bool
-}
-
-func (v NullableCreateWorkflowSaleEndResponseData) Get() *CreateWorkflowSaleEndResponseData {
-	return v.value
-}
-
-func (v *NullableCreateWorkflowSaleEndResponseData) Set(val *CreateWorkflowSaleEndResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorkflowSaleEndResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorkflowSaleEndResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorkflowSaleEndResponseData(val *CreateWorkflowSaleEndResponseData) *NullableCreateWorkflowSaleEndResponseData {
-	return &NullableCreateWorkflowSaleEndResponseData{value: val, isSet: true}
-}
-
-func (v NullableCreateWorkflowSaleEndResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorkflowSaleEndResponseData) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -9520,6 +11204,8 @@ func (v *NullableGetWorkflowChainResponseSteps) UnmarshalJSON(src []byte) error 
 
 // GetWorkflowExportResponse struct for GetWorkflowExportResponse
 type GetWorkflowExportResponse struct {
+	// The published JSON Schema (workflow-v1.json), so an editor validates a downloaded file. Ignored on import.
+	Schema string `json:"$schema"`
 	Format string `json:"format"`
 	ExportVersion float32 `json:"exportVersion"`
 	ExportedAt string `json:"exportedAt"`
@@ -9536,8 +11222,9 @@ type GetWorkflowExportResponse struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetWorkflowExportResponse(format string, exportVersion float32, exportedAt string, name string, tags []string, graph GetWorkflowExportResponseGraph, stripped []string) *GetWorkflowExportResponse {
+func NewGetWorkflowExportResponse(schema string, format string, exportVersion float32, exportedAt string, name string, tags []string, graph GetWorkflowExportResponseGraph, stripped []string) *GetWorkflowExportResponse {
 	this := GetWorkflowExportResponse{}
+	this.Schema = schema
 	this.Format = format
 	this.ExportVersion = exportVersion
 	this.ExportedAt = exportedAt
@@ -9554,6 +11241,30 @@ func NewGetWorkflowExportResponse(format string, exportVersion float32, exported
 func NewGetWorkflowExportResponseWithDefaults() *GetWorkflowExportResponse {
 	this := GetWorkflowExportResponse{}
 	return &this
+}
+
+// GetSchema returns the Schema field value
+func (o *GetWorkflowExportResponse) GetSchema() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Schema
+}
+
+// GetSchemaOk returns a tuple with the Schema field value
+// and a boolean to check if the value has been set.
+func (o *GetWorkflowExportResponse) GetSchemaOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Schema, true
+}
+
+// SetSchema sets field value
+func (o *GetWorkflowExportResponse) SetSchema(v string) {
+	o.Schema = v
 }
 
 // GetFormat returns the Format field value
@@ -9810,6 +11521,9 @@ func (o *GetWorkflowExportResponse) SetStripped(v []string) {
 
 func (o GetWorkflowExportResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["$schema"] = o.Schema
+	}
 	if true {
 		toSerialize["format"] = o.Format
 	}
@@ -11057,1870 +12771,6 @@ func (v NullableGetWorkflowExportResponseGraphNotes) MarshalJSON() ([]byte, erro
 }
 
 func (v *NullableGetWorkflowExportResponseGraphNotes) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWorkflowExportResponseGraphSettings struct for GetWorkflowExportResponseGraphSettings
-type GetWorkflowExportResponseGraphSettings struct {
-	// IANA zone for schedule triggers, $now/$today and \"business hours\" waits. Default: the seller's zone, else UTC.
-	Timezone NullableString `json:"timezone,omitempty"`
-	// What a node error does when the node itself says `onError: 'inherit'` (the default).
-	OnError NullableString `json:"onError,omitempty"`
-	// A workflow (with an `on.workflow_error` trigger) that runs when this one fails.
-	ErrorWorkflowId NullableString `json:"errorWorkflowId,omitempty"`
-	// Concurrent runs of this workflow; extra runs queue. Default 5.
-	MaxConcurrentRuns NullableFloat32 `json:"maxConcurrentRuns,omitempty"`
-	// Static named values available as $vars in expressions.
-	Vars map[string]interface{} `json:"vars,omitempty"`
-	// Keep full per-node item data for successful runs (failed runs always keep it). Default true.
-	SaveSuccessData NullableBool `json:"saveSuccessData,omitempty"`
-	// Push the seller when a live run fails. Default true.
-	NotifyOnFailure NullableBool `json:"notifyOnFailure,omitempty"`
-	Legacy NullableGetWorkflowExportResponseGraphSettingsLegacy `json:"legacy,omitempty"`
-}
-
-// NewGetWorkflowExportResponseGraphSettings instantiates a new GetWorkflowExportResponseGraphSettings object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWorkflowExportResponseGraphSettings() *GetWorkflowExportResponseGraphSettings {
-	this := GetWorkflowExportResponseGraphSettings{}
-	return &this
-}
-
-// NewGetWorkflowExportResponseGraphSettingsWithDefaults instantiates a new GetWorkflowExportResponseGraphSettings object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWorkflowExportResponseGraphSettingsWithDefaults() *GetWorkflowExportResponseGraphSettings {
-	this := GetWorkflowExportResponseGraphSettings{}
-	return &this
-}
-
-// GetTimezone returns the Timezone field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowExportResponseGraphSettings) GetTimezone() string {
-	if o == nil || o.Timezone.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Timezone.Get()
-}
-
-// GetTimezoneOk returns a tuple with the Timezone field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowExportResponseGraphSettings) GetTimezoneOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Timezone.Get(), o.Timezone.IsSet()
-}
-
-// HasTimezone returns a boolean if a field has been set.
-func (o *GetWorkflowExportResponseGraphSettings) HasTimezone() bool {
-	if o != nil && o.Timezone.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTimezone gets a reference to the given NullableString and assigns it to the Timezone field.
-func (o *GetWorkflowExportResponseGraphSettings) SetTimezone(v string) {
-	o.Timezone.Set(&v)
-}
-// SetTimezoneNil sets the value for Timezone to be an explicit nil
-func (o *GetWorkflowExportResponseGraphSettings) SetTimezoneNil() {
-	o.Timezone.Set(nil)
-}
-
-// UnsetTimezone ensures that no value is present for Timezone, not even an explicit nil
-func (o *GetWorkflowExportResponseGraphSettings) UnsetTimezone() {
-	o.Timezone.Unset()
-}
-
-// GetOnError returns the OnError field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowExportResponseGraphSettings) GetOnError() string {
-	if o == nil || o.OnError.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.OnError.Get()
-}
-
-// GetOnErrorOk returns a tuple with the OnError field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowExportResponseGraphSettings) GetOnErrorOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.OnError.Get(), o.OnError.IsSet()
-}
-
-// HasOnError returns a boolean if a field has been set.
-func (o *GetWorkflowExportResponseGraphSettings) HasOnError() bool {
-	if o != nil && o.OnError.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOnError gets a reference to the given NullableString and assigns it to the OnError field.
-func (o *GetWorkflowExportResponseGraphSettings) SetOnError(v string) {
-	o.OnError.Set(&v)
-}
-// SetOnErrorNil sets the value for OnError to be an explicit nil
-func (o *GetWorkflowExportResponseGraphSettings) SetOnErrorNil() {
-	o.OnError.Set(nil)
-}
-
-// UnsetOnError ensures that no value is present for OnError, not even an explicit nil
-func (o *GetWorkflowExportResponseGraphSettings) UnsetOnError() {
-	o.OnError.Unset()
-}
-
-// GetErrorWorkflowId returns the ErrorWorkflowId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowExportResponseGraphSettings) GetErrorWorkflowId() string {
-	if o == nil || o.ErrorWorkflowId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ErrorWorkflowId.Get()
-}
-
-// GetErrorWorkflowIdOk returns a tuple with the ErrorWorkflowId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowExportResponseGraphSettings) GetErrorWorkflowIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ErrorWorkflowId.Get(), o.ErrorWorkflowId.IsSet()
-}
-
-// HasErrorWorkflowId returns a boolean if a field has been set.
-func (o *GetWorkflowExportResponseGraphSettings) HasErrorWorkflowId() bool {
-	if o != nil && o.ErrorWorkflowId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetErrorWorkflowId gets a reference to the given NullableString and assigns it to the ErrorWorkflowId field.
-func (o *GetWorkflowExportResponseGraphSettings) SetErrorWorkflowId(v string) {
-	o.ErrorWorkflowId.Set(&v)
-}
-// SetErrorWorkflowIdNil sets the value for ErrorWorkflowId to be an explicit nil
-func (o *GetWorkflowExportResponseGraphSettings) SetErrorWorkflowIdNil() {
-	o.ErrorWorkflowId.Set(nil)
-}
-
-// UnsetErrorWorkflowId ensures that no value is present for ErrorWorkflowId, not even an explicit nil
-func (o *GetWorkflowExportResponseGraphSettings) UnsetErrorWorkflowId() {
-	o.ErrorWorkflowId.Unset()
-}
-
-// GetMaxConcurrentRuns returns the MaxConcurrentRuns field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowExportResponseGraphSettings) GetMaxConcurrentRuns() float32 {
-	if o == nil || o.MaxConcurrentRuns.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.MaxConcurrentRuns.Get()
-}
-
-// GetMaxConcurrentRunsOk returns a tuple with the MaxConcurrentRuns field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowExportResponseGraphSettings) GetMaxConcurrentRunsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MaxConcurrentRuns.Get(), o.MaxConcurrentRuns.IsSet()
-}
-
-// HasMaxConcurrentRuns returns a boolean if a field has been set.
-func (o *GetWorkflowExportResponseGraphSettings) HasMaxConcurrentRuns() bool {
-	if o != nil && o.MaxConcurrentRuns.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMaxConcurrentRuns gets a reference to the given NullableFloat32 and assigns it to the MaxConcurrentRuns field.
-func (o *GetWorkflowExportResponseGraphSettings) SetMaxConcurrentRuns(v float32) {
-	o.MaxConcurrentRuns.Set(&v)
-}
-// SetMaxConcurrentRunsNil sets the value for MaxConcurrentRuns to be an explicit nil
-func (o *GetWorkflowExportResponseGraphSettings) SetMaxConcurrentRunsNil() {
-	o.MaxConcurrentRuns.Set(nil)
-}
-
-// UnsetMaxConcurrentRuns ensures that no value is present for MaxConcurrentRuns, not even an explicit nil
-func (o *GetWorkflowExportResponseGraphSettings) UnsetMaxConcurrentRuns() {
-	o.MaxConcurrentRuns.Unset()
-}
-
-// GetVars returns the Vars field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowExportResponseGraphSettings) GetVars() map[string]interface{} {
-	if o == nil  {
-		var ret map[string]interface{}
-		return ret
-	}
-	return o.Vars
-}
-
-// GetVarsOk returns a tuple with the Vars field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowExportResponseGraphSettings) GetVarsOk() (map[string]interface{}, bool) {
-	if o == nil || o.Vars == nil {
-		return nil, false
-	}
-	return o.Vars, true
-}
-
-// HasVars returns a boolean if a field has been set.
-func (o *GetWorkflowExportResponseGraphSettings) HasVars() bool {
-	if o != nil && o.Vars != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetVars gets a reference to the given map[string]interface{} and assigns it to the Vars field.
-func (o *GetWorkflowExportResponseGraphSettings) SetVars(v map[string]interface{}) {
-	o.Vars = v
-}
-
-// GetSaveSuccessData returns the SaveSuccessData field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowExportResponseGraphSettings) GetSaveSuccessData() bool {
-	if o == nil || o.SaveSuccessData.Get() == nil {
-		var ret bool
-		return ret
-	}
-	return *o.SaveSuccessData.Get()
-}
-
-// GetSaveSuccessDataOk returns a tuple with the SaveSuccessData field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowExportResponseGraphSettings) GetSaveSuccessDataOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SaveSuccessData.Get(), o.SaveSuccessData.IsSet()
-}
-
-// HasSaveSuccessData returns a boolean if a field has been set.
-func (o *GetWorkflowExportResponseGraphSettings) HasSaveSuccessData() bool {
-	if o != nil && o.SaveSuccessData.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSaveSuccessData gets a reference to the given NullableBool and assigns it to the SaveSuccessData field.
-func (o *GetWorkflowExportResponseGraphSettings) SetSaveSuccessData(v bool) {
-	o.SaveSuccessData.Set(&v)
-}
-// SetSaveSuccessDataNil sets the value for SaveSuccessData to be an explicit nil
-func (o *GetWorkflowExportResponseGraphSettings) SetSaveSuccessDataNil() {
-	o.SaveSuccessData.Set(nil)
-}
-
-// UnsetSaveSuccessData ensures that no value is present for SaveSuccessData, not even an explicit nil
-func (o *GetWorkflowExportResponseGraphSettings) UnsetSaveSuccessData() {
-	o.SaveSuccessData.Unset()
-}
-
-// GetNotifyOnFailure returns the NotifyOnFailure field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowExportResponseGraphSettings) GetNotifyOnFailure() bool {
-	if o == nil || o.NotifyOnFailure.Get() == nil {
-		var ret bool
-		return ret
-	}
-	return *o.NotifyOnFailure.Get()
-}
-
-// GetNotifyOnFailureOk returns a tuple with the NotifyOnFailure field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowExportResponseGraphSettings) GetNotifyOnFailureOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.NotifyOnFailure.Get(), o.NotifyOnFailure.IsSet()
-}
-
-// HasNotifyOnFailure returns a boolean if a field has been set.
-func (o *GetWorkflowExportResponseGraphSettings) HasNotifyOnFailure() bool {
-	if o != nil && o.NotifyOnFailure.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNotifyOnFailure gets a reference to the given NullableBool and assigns it to the NotifyOnFailure field.
-func (o *GetWorkflowExportResponseGraphSettings) SetNotifyOnFailure(v bool) {
-	o.NotifyOnFailure.Set(&v)
-}
-// SetNotifyOnFailureNil sets the value for NotifyOnFailure to be an explicit nil
-func (o *GetWorkflowExportResponseGraphSettings) SetNotifyOnFailureNil() {
-	o.NotifyOnFailure.Set(nil)
-}
-
-// UnsetNotifyOnFailure ensures that no value is present for NotifyOnFailure, not even an explicit nil
-func (o *GetWorkflowExportResponseGraphSettings) UnsetNotifyOnFailure() {
-	o.NotifyOnFailure.Unset()
-}
-
-// GetLegacy returns the Legacy field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowExportResponseGraphSettings) GetLegacy() GetWorkflowExportResponseGraphSettingsLegacy {
-	if o == nil || o.Legacy.Get() == nil {
-		var ret GetWorkflowExportResponseGraphSettingsLegacy
-		return ret
-	}
-	return *o.Legacy.Get()
-}
-
-// GetLegacyOk returns a tuple with the Legacy field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowExportResponseGraphSettings) GetLegacyOk() (*GetWorkflowExportResponseGraphSettingsLegacy, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Legacy.Get(), o.Legacy.IsSet()
-}
-
-// HasLegacy returns a boolean if a field has been set.
-func (o *GetWorkflowExportResponseGraphSettings) HasLegacy() bool {
-	if o != nil && o.Legacy.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLegacy gets a reference to the given NullableGetWorkflowExportResponseGraphSettingsLegacy and assigns it to the Legacy field.
-func (o *GetWorkflowExportResponseGraphSettings) SetLegacy(v GetWorkflowExportResponseGraphSettingsLegacy) {
-	o.Legacy.Set(&v)
-}
-// SetLegacyNil sets the value for Legacy to be an explicit nil
-func (o *GetWorkflowExportResponseGraphSettings) SetLegacyNil() {
-	o.Legacy.Set(nil)
-}
-
-// UnsetLegacy ensures that no value is present for Legacy, not even an explicit nil
-func (o *GetWorkflowExportResponseGraphSettings) UnsetLegacy() {
-	o.Legacy.Unset()
-}
-
-func (o GetWorkflowExportResponseGraphSettings) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if o.Timezone.IsSet() {
-		toSerialize["timezone"] = o.Timezone.Get()
-	}
-	if o.OnError.IsSet() {
-		toSerialize["onError"] = o.OnError.Get()
-	}
-	if o.ErrorWorkflowId.IsSet() {
-		toSerialize["errorWorkflowId"] = o.ErrorWorkflowId.Get()
-	}
-	if o.MaxConcurrentRuns.IsSet() {
-		toSerialize["maxConcurrentRuns"] = o.MaxConcurrentRuns.Get()
-	}
-	if o.Vars != nil {
-		toSerialize["vars"] = o.Vars
-	}
-	if o.SaveSuccessData.IsSet() {
-		toSerialize["saveSuccessData"] = o.SaveSuccessData.Get()
-	}
-	if o.NotifyOnFailure.IsSet() {
-		toSerialize["notifyOnFailure"] = o.NotifyOnFailure.Get()
-	}
-	if o.Legacy.IsSet() {
-		toSerialize["legacy"] = o.Legacy.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWorkflowExportResponseGraphSettings struct {
-	value *GetWorkflowExportResponseGraphSettings
-	isSet bool
-}
-
-func (v NullableGetWorkflowExportResponseGraphSettings) Get() *GetWorkflowExportResponseGraphSettings {
-	return v.value
-}
-
-func (v *NullableGetWorkflowExportResponseGraphSettings) Set(val *GetWorkflowExportResponseGraphSettings) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWorkflowExportResponseGraphSettings) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWorkflowExportResponseGraphSettings) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWorkflowExportResponseGraphSettings(val *GetWorkflowExportResponseGraphSettings) *NullableGetWorkflowExportResponseGraphSettings {
-	return &NullableGetWorkflowExportResponseGraphSettings{value: val, isSet: true}
-}
-
-func (v NullableGetWorkflowExportResponseGraphSettings) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWorkflowExportResponseGraphSettings) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWorkflowExportResponseGraphSettingsLegacy Set on a workflow converted from a legacy automation rule / chain (docs/WORKFLOWS.md §10): which legacy row it came from and that row's definition at conversion time. Clients keep it untouched.
-type GetWorkflowExportResponseGraphSettingsLegacy struct {
-	Ref string `json:"ref"`
-	Fingerprint string `json:"fingerprint"`
-	// Run count the old engine had recorded (rules).
-	RunCount NullableFloat32 `json:"runCount,omitempty"`
-	ConvertedAt string `json:"convertedAt"`
-}
-
-// NewGetWorkflowExportResponseGraphSettingsLegacy instantiates a new GetWorkflowExportResponseGraphSettingsLegacy object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWorkflowExportResponseGraphSettingsLegacy(ref string, fingerprint string, convertedAt string) *GetWorkflowExportResponseGraphSettingsLegacy {
-	this := GetWorkflowExportResponseGraphSettingsLegacy{}
-	this.Ref = ref
-	this.Fingerprint = fingerprint
-	this.ConvertedAt = convertedAt
-	return &this
-}
-
-// NewGetWorkflowExportResponseGraphSettingsLegacyWithDefaults instantiates a new GetWorkflowExportResponseGraphSettingsLegacy object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWorkflowExportResponseGraphSettingsLegacyWithDefaults() *GetWorkflowExportResponseGraphSettingsLegacy {
-	this := GetWorkflowExportResponseGraphSettingsLegacy{}
-	return &this
-}
-
-// GetRef returns the Ref field value
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) GetRef() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Ref
-}
-
-// GetRefOk returns a tuple with the Ref field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) GetRefOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Ref, true
-}
-
-// SetRef sets field value
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) SetRef(v string) {
-	o.Ref = v
-}
-
-// GetFingerprint returns the Fingerprint field value
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) GetFingerprint() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Fingerprint
-}
-
-// GetFingerprintOk returns a tuple with the Fingerprint field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) GetFingerprintOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Fingerprint, true
-}
-
-// SetFingerprint sets field value
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) SetFingerprint(v string) {
-	o.Fingerprint = v
-}
-
-// GetRunCount returns the RunCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) GetRunCount() float32 {
-	if o == nil || o.RunCount.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.RunCount.Get()
-}
-
-// GetRunCountOk returns a tuple with the RunCount field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) GetRunCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RunCount.Get(), o.RunCount.IsSet()
-}
-
-// HasRunCount returns a boolean if a field has been set.
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) HasRunCount() bool {
-	if o != nil && o.RunCount.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRunCount gets a reference to the given NullableFloat32 and assigns it to the RunCount field.
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) SetRunCount(v float32) {
-	o.RunCount.Set(&v)
-}
-// SetRunCountNil sets the value for RunCount to be an explicit nil
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) SetRunCountNil() {
-	o.RunCount.Set(nil)
-}
-
-// UnsetRunCount ensures that no value is present for RunCount, not even an explicit nil
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) UnsetRunCount() {
-	o.RunCount.Unset()
-}
-
-// GetConvertedAt returns the ConvertedAt field value
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) GetConvertedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ConvertedAt
-}
-
-// GetConvertedAtOk returns a tuple with the ConvertedAt field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) GetConvertedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ConvertedAt, true
-}
-
-// SetConvertedAt sets field value
-func (o *GetWorkflowExportResponseGraphSettingsLegacy) SetConvertedAt(v string) {
-	o.ConvertedAt = v
-}
-
-func (o GetWorkflowExportResponseGraphSettingsLegacy) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["ref"] = o.Ref
-	}
-	if true {
-		toSerialize["fingerprint"] = o.Fingerprint
-	}
-	if o.RunCount.IsSet() {
-		toSerialize["runCount"] = o.RunCount.Get()
-	}
-	if true {
-		toSerialize["convertedAt"] = o.ConvertedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWorkflowExportResponseGraphSettingsLegacy struct {
-	value *GetWorkflowExportResponseGraphSettingsLegacy
-	isSet bool
-}
-
-func (v NullableGetWorkflowExportResponseGraphSettingsLegacy) Get() *GetWorkflowExportResponseGraphSettingsLegacy {
-	return v.value
-}
-
-func (v *NullableGetWorkflowExportResponseGraphSettingsLegacy) Set(val *GetWorkflowExportResponseGraphSettingsLegacy) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWorkflowExportResponseGraphSettingsLegacy) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWorkflowExportResponseGraphSettingsLegacy) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWorkflowExportResponseGraphSettingsLegacy(val *GetWorkflowExportResponseGraphSettingsLegacy) *NullableGetWorkflowExportResponseGraphSettingsLegacy {
-	return &NullableGetWorkflowExportResponseGraphSettingsLegacy{value: val, isSet: true}
-}
-
-func (v NullableGetWorkflowExportResponseGraphSettingsLegacy) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWorkflowExportResponseGraphSettingsLegacy) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWorkflowResponse struct for GetWorkflowResponse
-type GetWorkflowResponse struct {
-	Data GetWorkflowResponseData `json:"data"`
-}
-
-// NewGetWorkflowResponse instantiates a new GetWorkflowResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWorkflowResponse(data GetWorkflowResponseData) *GetWorkflowResponse {
-	this := GetWorkflowResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewGetWorkflowResponseWithDefaults instantiates a new GetWorkflowResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWorkflowResponseWithDefaults() *GetWorkflowResponse {
-	this := GetWorkflowResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *GetWorkflowResponse) GetData() GetWorkflowResponseData {
-	if o == nil {
-		var ret GetWorkflowResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowResponse) GetDataOk() (*GetWorkflowResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *GetWorkflowResponse) SetData(v GetWorkflowResponseData) {
-	o.Data = v
-}
-
-func (o GetWorkflowResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWorkflowResponse struct {
-	value *GetWorkflowResponse
-	isSet bool
-}
-
-func (v NullableGetWorkflowResponse) Get() *GetWorkflowResponse {
-	return v.value
-}
-
-func (v *NullableGetWorkflowResponse) Set(val *GetWorkflowResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWorkflowResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWorkflowResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWorkflowResponse(val *GetWorkflowResponse) *NullableGetWorkflowResponse {
-	return &NullableGetWorkflowResponse{value: val, isSet: true}
-}
-
-func (v NullableGetWorkflowResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWorkflowResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWorkflowResponseData struct for GetWorkflowResponseData
-type GetWorkflowResponseData struct {
-	Id string `json:"id"`
-	Name string `json:"name"`
-	Description NullableString `json:"description,omitempty"`
-	Active bool `json:"active"`
-	Graph GetWorkflowExportResponseGraph `json:"graph"`
-	// Bumps on every save; a save names the version it edited (optimistic concurrency).
-	Version float32 `json:"version"`
-	// Template the workflow was created from, for \"update available\" and analytics.
-	TemplateId NullableString `json:"templateId,omitempty"`
-	Tags []string `json:"tags"`
-	CreatedAt string `json:"createdAt"`
-	UpdatedAt string `json:"updatedAt"`
-	LastRunAt NullableString `json:"lastRunAt,omitempty"`
-	LastRunStatus NullableString `json:"lastRunStatus,omitempty"`
-	// Derived for list views: the trigger types and the node types in order.
-	TriggerTypes []string `json:"triggerTypes"`
-	NodeTypes []string `json:"nodeTypes"`
-}
-
-// NewGetWorkflowResponseData instantiates a new GetWorkflowResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWorkflowResponseData(id string, name string, active bool, graph GetWorkflowExportResponseGraph, version float32, tags []string, createdAt string, updatedAt string, triggerTypes []string, nodeTypes []string) *GetWorkflowResponseData {
-	this := GetWorkflowResponseData{}
-	this.Id = id
-	this.Name = name
-	this.Active = active
-	this.Graph = graph
-	this.Version = version
-	this.Tags = tags
-	this.CreatedAt = createdAt
-	this.UpdatedAt = updatedAt
-	this.TriggerTypes = triggerTypes
-	this.NodeTypes = nodeTypes
-	return &this
-}
-
-// NewGetWorkflowResponseDataWithDefaults instantiates a new GetWorkflowResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWorkflowResponseDataWithDefaults() *GetWorkflowResponseData {
-	this := GetWorkflowResponseData{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *GetWorkflowResponseData) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowResponseData) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *GetWorkflowResponseData) SetId(v string) {
-	o.Id = v
-}
-
-// GetName returns the Name field value
-func (o *GetWorkflowResponseData) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowResponseData) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *GetWorkflowResponseData) SetName(v string) {
-	o.Name = v
-}
-
-// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowResponseData) GetDescription() string {
-	if o == nil || o.Description.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Description.Get()
-}
-
-// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowResponseData) GetDescriptionOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Description.Get(), o.Description.IsSet()
-}
-
-// HasDescription returns a boolean if a field has been set.
-func (o *GetWorkflowResponseData) HasDescription() bool {
-	if o != nil && o.Description.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
-func (o *GetWorkflowResponseData) SetDescription(v string) {
-	o.Description.Set(&v)
-}
-// SetDescriptionNil sets the value for Description to be an explicit nil
-func (o *GetWorkflowResponseData) SetDescriptionNil() {
-	o.Description.Set(nil)
-}
-
-// UnsetDescription ensures that no value is present for Description, not even an explicit nil
-func (o *GetWorkflowResponseData) UnsetDescription() {
-	o.Description.Unset()
-}
-
-// GetActive returns the Active field value
-func (o *GetWorkflowResponseData) GetActive() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Active
-}
-
-// GetActiveOk returns a tuple with the Active field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowResponseData) GetActiveOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Active, true
-}
-
-// SetActive sets field value
-func (o *GetWorkflowResponseData) SetActive(v bool) {
-	o.Active = v
-}
-
-// GetGraph returns the Graph field value
-func (o *GetWorkflowResponseData) GetGraph() GetWorkflowExportResponseGraph {
-	if o == nil {
-		var ret GetWorkflowExportResponseGraph
-		return ret
-	}
-
-	return o.Graph
-}
-
-// GetGraphOk returns a tuple with the Graph field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowResponseData) GetGraphOk() (*GetWorkflowExportResponseGraph, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Graph, true
-}
-
-// SetGraph sets field value
-func (o *GetWorkflowResponseData) SetGraph(v GetWorkflowExportResponseGraph) {
-	o.Graph = v
-}
-
-// GetVersion returns the Version field value
-func (o *GetWorkflowResponseData) GetVersion() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Version
-}
-
-// GetVersionOk returns a tuple with the Version field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowResponseData) GetVersionOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Version, true
-}
-
-// SetVersion sets field value
-func (o *GetWorkflowResponseData) SetVersion(v float32) {
-	o.Version = v
-}
-
-// GetTemplateId returns the TemplateId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowResponseData) GetTemplateId() string {
-	if o == nil || o.TemplateId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.TemplateId.Get()
-}
-
-// GetTemplateIdOk returns a tuple with the TemplateId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowResponseData) GetTemplateIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.TemplateId.Get(), o.TemplateId.IsSet()
-}
-
-// HasTemplateId returns a boolean if a field has been set.
-func (o *GetWorkflowResponseData) HasTemplateId() bool {
-	if o != nil && o.TemplateId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTemplateId gets a reference to the given NullableString and assigns it to the TemplateId field.
-func (o *GetWorkflowResponseData) SetTemplateId(v string) {
-	o.TemplateId.Set(&v)
-}
-// SetTemplateIdNil sets the value for TemplateId to be an explicit nil
-func (o *GetWorkflowResponseData) SetTemplateIdNil() {
-	o.TemplateId.Set(nil)
-}
-
-// UnsetTemplateId ensures that no value is present for TemplateId, not even an explicit nil
-func (o *GetWorkflowResponseData) UnsetTemplateId() {
-	o.TemplateId.Unset()
-}
-
-// GetTags returns the Tags field value
-func (o *GetWorkflowResponseData) GetTags() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Tags
-}
-
-// GetTagsOk returns a tuple with the Tags field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowResponseData) GetTagsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Tags, true
-}
-
-// SetTags sets field value
-func (o *GetWorkflowResponseData) SetTags(v []string) {
-	o.Tags = v
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *GetWorkflowResponseData) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowResponseData) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *GetWorkflowResponseData) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-// GetUpdatedAt returns the UpdatedAt field value
-func (o *GetWorkflowResponseData) GetUpdatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.UpdatedAt
-}
-
-// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowResponseData) GetUpdatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UpdatedAt, true
-}
-
-// SetUpdatedAt sets field value
-func (o *GetWorkflowResponseData) SetUpdatedAt(v string) {
-	o.UpdatedAt = v
-}
-
-// GetLastRunAt returns the LastRunAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowResponseData) GetLastRunAt() string {
-	if o == nil || o.LastRunAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LastRunAt.Get()
-}
-
-// GetLastRunAtOk returns a tuple with the LastRunAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowResponseData) GetLastRunAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastRunAt.Get(), o.LastRunAt.IsSet()
-}
-
-// HasLastRunAt returns a boolean if a field has been set.
-func (o *GetWorkflowResponseData) HasLastRunAt() bool {
-	if o != nil && o.LastRunAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastRunAt gets a reference to the given NullableString and assigns it to the LastRunAt field.
-func (o *GetWorkflowResponseData) SetLastRunAt(v string) {
-	o.LastRunAt.Set(&v)
-}
-// SetLastRunAtNil sets the value for LastRunAt to be an explicit nil
-func (o *GetWorkflowResponseData) SetLastRunAtNil() {
-	o.LastRunAt.Set(nil)
-}
-
-// UnsetLastRunAt ensures that no value is present for LastRunAt, not even an explicit nil
-func (o *GetWorkflowResponseData) UnsetLastRunAt() {
-	o.LastRunAt.Unset()
-}
-
-// GetLastRunStatus returns the LastRunStatus field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowResponseData) GetLastRunStatus() string {
-	if o == nil || o.LastRunStatus.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LastRunStatus.Get()
-}
-
-// GetLastRunStatusOk returns a tuple with the LastRunStatus field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowResponseData) GetLastRunStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastRunStatus.Get(), o.LastRunStatus.IsSet()
-}
-
-// HasLastRunStatus returns a boolean if a field has been set.
-func (o *GetWorkflowResponseData) HasLastRunStatus() bool {
-	if o != nil && o.LastRunStatus.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastRunStatus gets a reference to the given NullableString and assigns it to the LastRunStatus field.
-func (o *GetWorkflowResponseData) SetLastRunStatus(v string) {
-	o.LastRunStatus.Set(&v)
-}
-// SetLastRunStatusNil sets the value for LastRunStatus to be an explicit nil
-func (o *GetWorkflowResponseData) SetLastRunStatusNil() {
-	o.LastRunStatus.Set(nil)
-}
-
-// UnsetLastRunStatus ensures that no value is present for LastRunStatus, not even an explicit nil
-func (o *GetWorkflowResponseData) UnsetLastRunStatus() {
-	o.LastRunStatus.Unset()
-}
-
-// GetTriggerTypes returns the TriggerTypes field value
-func (o *GetWorkflowResponseData) GetTriggerTypes() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.TriggerTypes
-}
-
-// GetTriggerTypesOk returns a tuple with the TriggerTypes field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowResponseData) GetTriggerTypesOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.TriggerTypes, true
-}
-
-// SetTriggerTypes sets field value
-func (o *GetWorkflowResponseData) SetTriggerTypes(v []string) {
-	o.TriggerTypes = v
-}
-
-// GetNodeTypes returns the NodeTypes field value
-func (o *GetWorkflowResponseData) GetNodeTypes() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.NodeTypes
-}
-
-// GetNodeTypesOk returns a tuple with the NodeTypes field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowResponseData) GetNodeTypesOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.NodeTypes, true
-}
-
-// SetNodeTypes sets field value
-func (o *GetWorkflowResponseData) SetNodeTypes(v []string) {
-	o.NodeTypes = v
-}
-
-func (o GetWorkflowResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if o.Description.IsSet() {
-		toSerialize["description"] = o.Description.Get()
-	}
-	if true {
-		toSerialize["active"] = o.Active
-	}
-	if true {
-		toSerialize["graph"] = o.Graph
-	}
-	if true {
-		toSerialize["version"] = o.Version
-	}
-	if o.TemplateId.IsSet() {
-		toSerialize["templateId"] = o.TemplateId.Get()
-	}
-	if true {
-		toSerialize["tags"] = o.Tags
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	if true {
-		toSerialize["updatedAt"] = o.UpdatedAt
-	}
-	if o.LastRunAt.IsSet() {
-		toSerialize["lastRunAt"] = o.LastRunAt.Get()
-	}
-	if o.LastRunStatus.IsSet() {
-		toSerialize["lastRunStatus"] = o.LastRunStatus.Get()
-	}
-	if true {
-		toSerialize["triggerTypes"] = o.TriggerTypes
-	}
-	if true {
-		toSerialize["nodeTypes"] = o.NodeTypes
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWorkflowResponseData struct {
-	value *GetWorkflowResponseData
-	isSet bool
-}
-
-func (v NullableGetWorkflowResponseData) Get() *GetWorkflowResponseData {
-	return v.value
-}
-
-func (v *NullableGetWorkflowResponseData) Set(val *GetWorkflowResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWorkflowResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWorkflowResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWorkflowResponseData(val *GetWorkflowResponseData) *NullableGetWorkflowResponseData {
-	return &NullableGetWorkflowResponseData{value: val, isSet: true}
-}
-
-func (v NullableGetWorkflowResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWorkflowResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWorkflowRunNodeItem struct for GetWorkflowRunNodeItem
-type GetWorkflowRunNodeItem struct {
-	Status string `json:"status"`
-	StartedAt string `json:"startedAt"`
-	FinishedAt NullableString `json:"finishedAt,omitempty"`
-	Error NullableGetWorkflowRunNodeItemError `json:"error,omitempty"`
-	NodeId string `json:"nodeId"`
-	Attempt float32 `json:"attempt"`
-	Truncated NullableBool `json:"truncated,omitempty"`
-	Id string `json:"id"`
-	Seq float32 `json:"seq"`
-	NodeType string `json:"nodeType"`
-	InputCount float32 `json:"inputCount"`
-	OutputCounts map[string]interface{} `json:"outputCounts"`
-	DurationMs NullableFloat32 `json:"durationMs,omitempty"`
-	Input []ListWorkflowApprovalsItemItems `json:"input,omitempty"`
-	Output map[string]interface{} `json:"output,omitempty"`
-	Pruned bool `json:"pruned"`
-}
-
-// NewGetWorkflowRunNodeItem instantiates a new GetWorkflowRunNodeItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWorkflowRunNodeItem(status string, startedAt string, nodeId string, attempt float32, id string, seq float32, nodeType string, inputCount float32, outputCounts map[string]interface{}, pruned bool) *GetWorkflowRunNodeItem {
-	this := GetWorkflowRunNodeItem{}
-	this.Status = status
-	this.StartedAt = startedAt
-	this.NodeId = nodeId
-	this.Attempt = attempt
-	this.Id = id
-	this.Seq = seq
-	this.NodeType = nodeType
-	this.InputCount = inputCount
-	this.OutputCounts = outputCounts
-	this.Pruned = pruned
-	return &this
-}
-
-// NewGetWorkflowRunNodeItemWithDefaults instantiates a new GetWorkflowRunNodeItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWorkflowRunNodeItemWithDefaults() *GetWorkflowRunNodeItem {
-	this := GetWorkflowRunNodeItem{}
-	return &this
-}
-
-// GetStatus returns the Status field value
-func (o *GetWorkflowRunNodeItem) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowRunNodeItem) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *GetWorkflowRunNodeItem) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetStartedAt returns the StartedAt field value
-func (o *GetWorkflowRunNodeItem) GetStartedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.StartedAt
-}
-
-// GetStartedAtOk returns a tuple with the StartedAt field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowRunNodeItem) GetStartedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.StartedAt, true
-}
-
-// SetStartedAt sets field value
-func (o *GetWorkflowRunNodeItem) SetStartedAt(v string) {
-	o.StartedAt = v
-}
-
-// GetFinishedAt returns the FinishedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowRunNodeItem) GetFinishedAt() string {
-	if o == nil || o.FinishedAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.FinishedAt.Get()
-}
-
-// GetFinishedAtOk returns a tuple with the FinishedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowRunNodeItem) GetFinishedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.FinishedAt.Get(), o.FinishedAt.IsSet()
-}
-
-// HasFinishedAt returns a boolean if a field has been set.
-func (o *GetWorkflowRunNodeItem) HasFinishedAt() bool {
-	if o != nil && o.FinishedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetFinishedAt gets a reference to the given NullableString and assigns it to the FinishedAt field.
-func (o *GetWorkflowRunNodeItem) SetFinishedAt(v string) {
-	o.FinishedAt.Set(&v)
-}
-// SetFinishedAtNil sets the value for FinishedAt to be an explicit nil
-func (o *GetWorkflowRunNodeItem) SetFinishedAtNil() {
-	o.FinishedAt.Set(nil)
-}
-
-// UnsetFinishedAt ensures that no value is present for FinishedAt, not even an explicit nil
-func (o *GetWorkflowRunNodeItem) UnsetFinishedAt() {
-	o.FinishedAt.Unset()
-}
-
-// GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowRunNodeItem) GetError() GetWorkflowRunNodeItemError {
-	if o == nil || o.Error.Get() == nil {
-		var ret GetWorkflowRunNodeItemError
-		return ret
-	}
-	return *o.Error.Get()
-}
-
-// GetErrorOk returns a tuple with the Error field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowRunNodeItem) GetErrorOk() (*GetWorkflowRunNodeItemError, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Error.Get(), o.Error.IsSet()
-}
-
-// HasError returns a boolean if a field has been set.
-func (o *GetWorkflowRunNodeItem) HasError() bool {
-	if o != nil && o.Error.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetError gets a reference to the given NullableGetWorkflowRunNodeItemError and assigns it to the Error field.
-func (o *GetWorkflowRunNodeItem) SetError(v GetWorkflowRunNodeItemError) {
-	o.Error.Set(&v)
-}
-// SetErrorNil sets the value for Error to be an explicit nil
-func (o *GetWorkflowRunNodeItem) SetErrorNil() {
-	o.Error.Set(nil)
-}
-
-// UnsetError ensures that no value is present for Error, not even an explicit nil
-func (o *GetWorkflowRunNodeItem) UnsetError() {
-	o.Error.Unset()
-}
-
-// GetNodeId returns the NodeId field value
-func (o *GetWorkflowRunNodeItem) GetNodeId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.NodeId
-}
-
-// GetNodeIdOk returns a tuple with the NodeId field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowRunNodeItem) GetNodeIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.NodeId, true
-}
-
-// SetNodeId sets field value
-func (o *GetWorkflowRunNodeItem) SetNodeId(v string) {
-	o.NodeId = v
-}
-
-// GetAttempt returns the Attempt field value
-func (o *GetWorkflowRunNodeItem) GetAttempt() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Attempt
-}
-
-// GetAttemptOk returns a tuple with the Attempt field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowRunNodeItem) GetAttemptOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Attempt, true
-}
-
-// SetAttempt sets field value
-func (o *GetWorkflowRunNodeItem) SetAttempt(v float32) {
-	o.Attempt = v
-}
-
-// GetTruncated returns the Truncated field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowRunNodeItem) GetTruncated() bool {
-	if o == nil || o.Truncated.Get() == nil {
-		var ret bool
-		return ret
-	}
-	return *o.Truncated.Get()
-}
-
-// GetTruncatedOk returns a tuple with the Truncated field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowRunNodeItem) GetTruncatedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Truncated.Get(), o.Truncated.IsSet()
-}
-
-// HasTruncated returns a boolean if a field has been set.
-func (o *GetWorkflowRunNodeItem) HasTruncated() bool {
-	if o != nil && o.Truncated.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTruncated gets a reference to the given NullableBool and assigns it to the Truncated field.
-func (o *GetWorkflowRunNodeItem) SetTruncated(v bool) {
-	o.Truncated.Set(&v)
-}
-// SetTruncatedNil sets the value for Truncated to be an explicit nil
-func (o *GetWorkflowRunNodeItem) SetTruncatedNil() {
-	o.Truncated.Set(nil)
-}
-
-// UnsetTruncated ensures that no value is present for Truncated, not even an explicit nil
-func (o *GetWorkflowRunNodeItem) UnsetTruncated() {
-	o.Truncated.Unset()
-}
-
-// GetId returns the Id field value
-func (o *GetWorkflowRunNodeItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowRunNodeItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *GetWorkflowRunNodeItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetSeq returns the Seq field value
-func (o *GetWorkflowRunNodeItem) GetSeq() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Seq
-}
-
-// GetSeqOk returns a tuple with the Seq field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowRunNodeItem) GetSeqOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Seq, true
-}
-
-// SetSeq sets field value
-func (o *GetWorkflowRunNodeItem) SetSeq(v float32) {
-	o.Seq = v
-}
-
-// GetNodeType returns the NodeType field value
-func (o *GetWorkflowRunNodeItem) GetNodeType() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.NodeType
-}
-
-// GetNodeTypeOk returns a tuple with the NodeType field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowRunNodeItem) GetNodeTypeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.NodeType, true
-}
-
-// SetNodeType sets field value
-func (o *GetWorkflowRunNodeItem) SetNodeType(v string) {
-	o.NodeType = v
-}
-
-// GetInputCount returns the InputCount field value
-func (o *GetWorkflowRunNodeItem) GetInputCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.InputCount
-}
-
-// GetInputCountOk returns a tuple with the InputCount field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowRunNodeItem) GetInputCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.InputCount, true
-}
-
-// SetInputCount sets field value
-func (o *GetWorkflowRunNodeItem) SetInputCount(v float32) {
-	o.InputCount = v
-}
-
-// GetOutputCounts returns the OutputCounts field value
-func (o *GetWorkflowRunNodeItem) GetOutputCounts() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.OutputCounts
-}
-
-// GetOutputCountsOk returns a tuple with the OutputCounts field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowRunNodeItem) GetOutputCountsOk() (map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.OutputCounts, true
-}
-
-// SetOutputCounts sets field value
-func (o *GetWorkflowRunNodeItem) SetOutputCounts(v map[string]interface{}) {
-	o.OutputCounts = v
-}
-
-// GetDurationMs returns the DurationMs field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowRunNodeItem) GetDurationMs() float32 {
-	if o == nil || o.DurationMs.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.DurationMs.Get()
-}
-
-// GetDurationMsOk returns a tuple with the DurationMs field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowRunNodeItem) GetDurationMsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DurationMs.Get(), o.DurationMs.IsSet()
-}
-
-// HasDurationMs returns a boolean if a field has been set.
-func (o *GetWorkflowRunNodeItem) HasDurationMs() bool {
-	if o != nil && o.DurationMs.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDurationMs gets a reference to the given NullableFloat32 and assigns it to the DurationMs field.
-func (o *GetWorkflowRunNodeItem) SetDurationMs(v float32) {
-	o.DurationMs.Set(&v)
-}
-// SetDurationMsNil sets the value for DurationMs to be an explicit nil
-func (o *GetWorkflowRunNodeItem) SetDurationMsNil() {
-	o.DurationMs.Set(nil)
-}
-
-// UnsetDurationMs ensures that no value is present for DurationMs, not even an explicit nil
-func (o *GetWorkflowRunNodeItem) UnsetDurationMs() {
-	o.DurationMs.Unset()
-}
-
-// GetInput returns the Input field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowRunNodeItem) GetInput() []ListWorkflowApprovalsItemItems {
-	if o == nil  {
-		var ret []ListWorkflowApprovalsItemItems
-		return ret
-	}
-	return o.Input
-}
-
-// GetInputOk returns a tuple with the Input field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowRunNodeItem) GetInputOk() ([]ListWorkflowApprovalsItemItems, bool) {
-	if o == nil || o.Input == nil {
-		return nil, false
-	}
-	return o.Input, true
-}
-
-// HasInput returns a boolean if a field has been set.
-func (o *GetWorkflowRunNodeItem) HasInput() bool {
-	if o != nil && o.Input != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetInput gets a reference to the given []ListWorkflowApprovalsItemItems and assigns it to the Input field.
-func (o *GetWorkflowRunNodeItem) SetInput(v []ListWorkflowApprovalsItemItems) {
-	o.Input = v
-}
-
-// GetOutput returns the Output field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWorkflowRunNodeItem) GetOutput() map[string]interface{} {
-	if o == nil  {
-		var ret map[string]interface{}
-		return ret
-	}
-	return o.Output
-}
-
-// GetOutputOk returns a tuple with the Output field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWorkflowRunNodeItem) GetOutputOk() (map[string]interface{}, bool) {
-	if o == nil || o.Output == nil {
-		return nil, false
-	}
-	return o.Output, true
-}
-
-// HasOutput returns a boolean if a field has been set.
-func (o *GetWorkflowRunNodeItem) HasOutput() bool {
-	if o != nil && o.Output != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetOutput gets a reference to the given map[string]interface{} and assigns it to the Output field.
-func (o *GetWorkflowRunNodeItem) SetOutput(v map[string]interface{}) {
-	o.Output = v
-}
-
-// GetPruned returns the Pruned field value
-func (o *GetWorkflowRunNodeItem) GetPruned() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Pruned
-}
-
-// GetPrunedOk returns a tuple with the Pruned field value
-// and a boolean to check if the value has been set.
-func (o *GetWorkflowRunNodeItem) GetPrunedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Pruned, true
-}
-
-// SetPruned sets field value
-func (o *GetWorkflowRunNodeItem) SetPruned(v bool) {
-	o.Pruned = v
-}
-
-func (o GetWorkflowRunNodeItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if true {
-		toSerialize["startedAt"] = o.StartedAt
-	}
-	if o.FinishedAt.IsSet() {
-		toSerialize["finishedAt"] = o.FinishedAt.Get()
-	}
-	if o.Error.IsSet() {
-		toSerialize["error"] = o.Error.Get()
-	}
-	if true {
-		toSerialize["nodeId"] = o.NodeId
-	}
-	if true {
-		toSerialize["attempt"] = o.Attempt
-	}
-	if o.Truncated.IsSet() {
-		toSerialize["truncated"] = o.Truncated.Get()
-	}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["seq"] = o.Seq
-	}
-	if true {
-		toSerialize["nodeType"] = o.NodeType
-	}
-	if true {
-		toSerialize["inputCount"] = o.InputCount
-	}
-	if true {
-		toSerialize["outputCounts"] = o.OutputCounts
-	}
-	if o.DurationMs.IsSet() {
-		toSerialize["durationMs"] = o.DurationMs.Get()
-	}
-	if o.Input != nil {
-		toSerialize["input"] = o.Input
-	}
-	if o.Output != nil {
-		toSerialize["output"] = o.Output
-	}
-	if true {
-		toSerialize["pruned"] = o.Pruned
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWorkflowRunNodeItem struct {
-	value *GetWorkflowRunNodeItem
-	isSet bool
-}
-
-func (v NullableGetWorkflowRunNodeItem) Get() *GetWorkflowRunNodeItem {
-	return v.value
-}
-
-func (v *NullableGetWorkflowRunNodeItem) Set(val *GetWorkflowRunNodeItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWorkflowRunNodeItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWorkflowRunNodeItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWorkflowRunNodeItem(val *GetWorkflowRunNodeItem) *NullableGetWorkflowRunNodeItem {
-	return &NullableGetWorkflowRunNodeItem{value: val, isSet: true}
-}
-
-func (v NullableGetWorkflowRunNodeItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWorkflowRunNodeItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -1467,7 +1467,7 @@ Name | Type | Description  | Notes
 
 ## DeleteWholesaleBuyerTerm
 
-> UpdateGroupBuyResponse DeleteWholesaleBuyerTerm(ctx, buyerUserId).Execute()
+> DeleteLiveClipResponse DeleteWholesaleBuyerTerm(ctx, buyerUserId).Execute()
 
 Switch a buyer's account terms off. Invoices already issued are unaffected.
 
@@ -1493,7 +1493,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.DeleteWholesaleBuyerTerm``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `DeleteWholesaleBuyerTerm`: UpdateGroupBuyResponse
+    // response from `DeleteWholesaleBuyerTerm`: DeleteLiveClipResponse
     fmt.Fprintf(os.Stdout, "Response from `WholesaleApi.DeleteWholesaleBuyerTerm`: %v\n", resp)
 }
 ```
@@ -1517,7 +1517,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1534,7 +1534,7 @@ Name | Type | Description  | Notes
 
 ## DeleteWholesaleCatalog
 
-> UpdateGroupBuyResponse DeleteWholesaleCatalog(ctx, id).Execute()
+> DeleteLiveClipResponse DeleteWholesaleCatalog(ctx, id).Execute()
 
 Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
 
@@ -1560,7 +1560,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.DeleteWholesaleCatalog``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `DeleteWholesaleCatalog`: UpdateGroupBuyResponse
+    // response from `DeleteWholesaleCatalog`: DeleteLiveClipResponse
     fmt.Fprintf(os.Stdout, "Response from `WholesaleApi.DeleteWholesaleCatalog`: %v\n", resp)
 }
 ```
@@ -1584,7 +1584,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1671,7 +1671,7 @@ Name | Type | Description  | Notes
 
 ## DeleteWholesaleCatalogItem
 
-> UpdateGroupBuyResponse DeleteWholesaleCatalogItem(ctx, id, platformListingId).Execute()
+> DeleteLiveClipResponse DeleteWholesaleCatalogItem(ctx, id, platformListingId).Execute()
 
 Take an item out of a catalog. The listing itself is untouched.
 
@@ -1698,7 +1698,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.DeleteWholesaleCatalogItem``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `DeleteWholesaleCatalogItem`: UpdateGroupBuyResponse
+    // response from `DeleteWholesaleCatalogItem`: DeleteLiveClipResponse
     fmt.Fprintf(os.Stdout, "Response from `WholesaleApi.DeleteWholesaleCatalogItem`: %v\n", resp)
 }
 ```
@@ -1724,7 +1724,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1741,7 +1741,7 @@ Name | Type | Description  | Notes
 
 ## DeleteWholesaleGroup
 
-> UpdateGroupBuyResponse DeleteWholesaleGroup(ctx, id).Execute()
+> DeleteLiveClipResponse DeleteWholesaleGroup(ctx, id).Execute()
 
 Delete a customer group. Its members keep any other group or account rate.
 
@@ -1767,7 +1767,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.DeleteWholesaleGroup``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `DeleteWholesaleGroup`: UpdateGroupBuyResponse
+    // response from `DeleteWholesaleGroup`: DeleteLiveClipResponse
     fmt.Fprintf(os.Stdout, "Response from `WholesaleApi.DeleteWholesaleGroup`: %v\n", resp)
 }
 ```
@@ -1791,7 +1791,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1808,7 +1808,7 @@ Name | Type | Description  | Notes
 
 ## DeleteWholesaleGroupMember
 
-> UpdateGroupBuyResponse DeleteWholesaleGroupMember(ctx, id, buyerUserId).Execute()
+> DeleteLiveClipResponse DeleteWholesaleGroupMember(ctx, id, buyerUserId).Execute()
 
 Take a buyer out of a group.
 
@@ -1835,7 +1835,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.DeleteWholesaleGroupMember``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `DeleteWholesaleGroupMember`: UpdateGroupBuyResponse
+    // response from `DeleteWholesaleGroupMember`: DeleteLiveClipResponse
     fmt.Fprintf(os.Stdout, "Response from `WholesaleApi.DeleteWholesaleGroupMember`: %v\n", resp)
 }
 ```
@@ -1861,7 +1861,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -3394,7 +3394,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWholesaleCatalogItemByPlatformListingId
 
-> UpdateGroupBuyResponse UpdateWholesaleCatalogItemByPlatformListingId(ctx, id, platformListingId).UpdateWholesaleCatalogItemByPlatformListingIdRequest(updateWholesaleCatalogItemByPlatformListingIdRequest).Execute()
+> DeleteLiveClipResponse UpdateWholesaleCatalogItemByPlatformListingId(ctx, id, platformListingId).UpdateWholesaleCatalogItemByPlatformListingIdRequest(updateWholesaleCatalogItemByPlatformListingIdRequest).Execute()
 
 Change one item's trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears = inherit from the catalog.
 
@@ -3422,7 +3422,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.UpdateWholesaleCatalogItemByPlatformListingId``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `UpdateWholesaleCatalogItemByPlatformListingId`: UpdateGroupBuyResponse
+    // response from `UpdateWholesaleCatalogItemByPlatformListingId`: DeleteLiveClipResponse
     fmt.Fprintf(os.Stdout, "Response from `WholesaleApi.UpdateWholesaleCatalogItemByPlatformListingId`: %v\n", resp)
 }
 ```
@@ -3449,7 +3449,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -3466,7 +3466,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWholesaleCatalogItemOrder
 
-> ListWholesaleCatalogItemsResponse UpdateWholesaleCatalogItemOrder(ctx, id).UpdateLiveStreamLineupRequest(updateLiveStreamLineupRequest).Execute()
+> ListWholesaleCatalogItemsResponse UpdateWholesaleCatalogItemOrder(ctx, id).CreateSponsoredAdBoostRemoveRequest(createSponsoredAdBoostRemoveRequest).Execute()
 
 Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
 
@@ -3484,11 +3484,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
-    updateLiveStreamLineupRequest := *openapiclient.NewUpdateLiveStreamLineupRequest([]string{"PlatformListingIds_example"}) // UpdateLiveStreamLineupRequest |  (optional)
+    createSponsoredAdBoostRemoveRequest := *openapiclient.NewCreateSponsoredAdBoostRemoveRequest([]string{"PlatformListingIds_example"}) // CreateSponsoredAdBoostRemoveRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleCatalogItemOrder(context.Background(), id).UpdateLiveStreamLineupRequest(updateLiveStreamLineupRequest).Execute()
+    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleCatalogItemOrder(context.Background(), id).CreateSponsoredAdBoostRemoveRequest(createSponsoredAdBoostRemoveRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.UpdateWholesaleCatalogItemOrder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3514,7 +3514,7 @@ Other parameters are passed through a pointer to a apiUpdateWholesaleCatalogItem
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **updateLiveStreamLineupRequest** | **UpdateLiveStreamLineupRequest** |  | 
+ **createSponsoredAdBoostRemoveRequest** | **CreateSponsoredAdBoostRemoveRequest** |  | 
 
 ### Return type
 

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -854,11 +854,11 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderAddressExecute(r ApiCreate
 type ApiCreateSandboxSimulateOrderCancelledRequest struct {
 	ctx context.Context
 	ApiService *SandboxApiService
-	orderIdReasonRequest *OrderIdReasonRequest
+	createSandboxSimulateOrderCancelledRequest *CreateSandboxSimulateOrderCancelledRequest
 }
 
-func (r ApiCreateSandboxSimulateOrderCancelledRequest) OrderIdReasonRequest(orderIdReasonRequest OrderIdReasonRequest) ApiCreateSandboxSimulateOrderCancelledRequest {
-	r.orderIdReasonRequest = &orderIdReasonRequest
+func (r ApiCreateSandboxSimulateOrderCancelledRequest) CreateSandboxSimulateOrderCancelledRequest(createSandboxSimulateOrderCancelledRequest CreateSandboxSimulateOrderCancelledRequest) ApiCreateSandboxSimulateOrderCancelledRequest {
+	r.createSandboxSimulateOrderCancelledRequest = &createSandboxSimulateOrderCancelledRequest
 	return r
 }
 
@@ -899,8 +899,8 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderCancelledExecute(r ApiCrea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.orderIdReasonRequest == nil {
-		return localVarReturnValue, nil, reportError("orderIdReasonRequest is required and must be specified")
+	if r.createSandboxSimulateOrderCancelledRequest == nil {
+		return localVarReturnValue, nil, reportError("createSandboxSimulateOrderCancelledRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -921,7 +921,7 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderCancelledExecute(r ApiCrea
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.orderIdReasonRequest
+	localVarPostBody = r.createSandboxSimulateOrderCancelledRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1021,11 +1021,11 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderCancelledExecute(r ApiCrea
 type ApiCreateSandboxSimulateOrderDeliveredRequest struct {
 	ctx context.Context
 	ApiService *SandboxApiService
-	orderIdReasonRequest *OrderIdReasonRequest
+	createSandboxSimulateOrderCancelledRequest *CreateSandboxSimulateOrderCancelledRequest
 }
 
-func (r ApiCreateSandboxSimulateOrderDeliveredRequest) OrderIdReasonRequest(orderIdReasonRequest OrderIdReasonRequest) ApiCreateSandboxSimulateOrderDeliveredRequest {
-	r.orderIdReasonRequest = &orderIdReasonRequest
+func (r ApiCreateSandboxSimulateOrderDeliveredRequest) CreateSandboxSimulateOrderCancelledRequest(createSandboxSimulateOrderCancelledRequest CreateSandboxSimulateOrderCancelledRequest) ApiCreateSandboxSimulateOrderDeliveredRequest {
+	r.createSandboxSimulateOrderCancelledRequest = &createSandboxSimulateOrderCancelledRequest
 	return r
 }
 
@@ -1066,8 +1066,8 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderDeliveredExecute(r ApiCrea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.orderIdReasonRequest == nil {
-		return localVarReturnValue, nil, reportError("orderIdReasonRequest is required and must be specified")
+	if r.createSandboxSimulateOrderCancelledRequest == nil {
+		return localVarReturnValue, nil, reportError("createSandboxSimulateOrderCancelledRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1088,7 +1088,7 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderDeliveredExecute(r ApiCrea
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.orderIdReasonRequest
+	localVarPostBody = r.createSandboxSimulateOrderCancelledRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

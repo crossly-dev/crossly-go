@@ -36,7 +36,7 @@ Method | HTTP request | Description
 
 ## CreateDeveloperApp
 
-> CreateDeveloperAppResponse CreateDeveloperApp(ctx).Execute()
+> CreateDeveloperAppResponse CreateDeveloperApp(ctx).CreateDeveloperAppRequest(createDeveloperAppRequest).Execute()
 
 Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
 
@@ -53,10 +53,11 @@ import (
 )
 
 func main() {
+    createDeveloperAppRequest := *openapiclient.NewCreateDeveloperAppRequest("Name_example", []string{"RedirectUris_example"}, []string{"Scopes_example"}) // CreateDeveloperAppRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DeveloperAppsApi.CreateDeveloperApp(context.Background()).Execute()
+    resp, r, err := apiClient.DeveloperAppsApi.CreateDeveloperApp(context.Background()).CreateDeveloperAppRequest(createDeveloperAppRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DeveloperAppsApi.CreateDeveloperApp``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -68,12 +69,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateDeveloperAppRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createDeveloperAppRequest** | **CreateDeveloperAppRequest** |  | 
 
 ### Return type
 
@@ -85,7 +90,7 @@ Other parameters are passed through a pointer to a apiCreateDeveloperAppRequest 
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1450,7 +1455,7 @@ Name | Type | Description  | Notes
 
 ## UpdateDeveloperApp
 
-> UpdateDeveloperAppResponse UpdateDeveloperApp(ctx, appId).Execute()
+> UpdateDeveloperAppResponse UpdateDeveloperApp(ctx, appId).UpdateDeveloperAppRequest(updateDeveloperAppRequest).Execute()
 
 Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
 
@@ -1468,10 +1473,11 @@ import (
 
 func main() {
     appId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateDeveloperAppRequest := *openapiclient.NewUpdateDeveloperAppRequest("Name_example", []string{"RedirectUris_example"}, []string{"Scopes_example"}) // UpdateDeveloperAppRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DeveloperAppsApi.UpdateDeveloperApp(context.Background(), appId).Execute()
+    resp, r, err := apiClient.DeveloperAppsApi.UpdateDeveloperApp(context.Background(), appId).UpdateDeveloperAppRequest(updateDeveloperAppRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DeveloperAppsApi.UpdateDeveloperApp``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1497,6 +1503,7 @@ Other parameters are passed through a pointer to a apiUpdateDeveloperAppRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateDeveloperAppRequest** | **UpdateDeveloperAppRequest** |  | 
 
 ### Return type
 
@@ -1508,7 +1515,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

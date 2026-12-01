@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -14,11 +14,11096 @@ import (
 	"encoding/json"
 )
 
+// GetAnalyticMarketplaceResponseDataHeadToHead struct for GetAnalyticMarketplaceResponseDataHeadToHead
+type GetAnalyticMarketplaceResponseDataHeadToHead struct {
+	Platforms []string `json:"platforms"`
+	SharedListings float32 `json:"sharedListings"`
+	SoldOn map[string]interface{} `json:"soldOn"`
+	RealizedVsAsk map[string]interface{} `json:"realizedVsAsk"`
+	MedianDaysToSell map[string]interface{} `json:"medianDaysToSell"`
+	NetPerSaleCents map[string]interface{} `json:"netPerSaleCents"`
+}
+
+// NewGetAnalyticMarketplaceResponseDataHeadToHead instantiates a new GetAnalyticMarketplaceResponseDataHeadToHead object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticMarketplaceResponseDataHeadToHead(platforms []string, sharedListings float32, soldOn map[string]interface{}, realizedVsAsk map[string]interface{}, medianDaysToSell map[string]interface{}, netPerSaleCents map[string]interface{}) *GetAnalyticMarketplaceResponseDataHeadToHead {
+	this := GetAnalyticMarketplaceResponseDataHeadToHead{}
+	this.Platforms = platforms
+	this.SharedListings = sharedListings
+	this.SoldOn = soldOn
+	this.RealizedVsAsk = realizedVsAsk
+	this.MedianDaysToSell = medianDaysToSell
+	this.NetPerSaleCents = netPerSaleCents
+	return &this
+}
+
+// NewGetAnalyticMarketplaceResponseDataHeadToHeadWithDefaults instantiates a new GetAnalyticMarketplaceResponseDataHeadToHead object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticMarketplaceResponseDataHeadToHeadWithDefaults() *GetAnalyticMarketplaceResponseDataHeadToHead {
+	this := GetAnalyticMarketplaceResponseDataHeadToHead{}
+	return &this
+}
+
+// GetPlatforms returns the Platforms field value
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) GetPlatforms() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Platforms
+}
+
+// GetPlatformsOk returns a tuple with the Platforms field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) GetPlatformsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Platforms, true
+}
+
+// SetPlatforms sets field value
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) SetPlatforms(v []string) {
+	o.Platforms = v
+}
+
+// GetSharedListings returns the SharedListings field value
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) GetSharedListings() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SharedListings
+}
+
+// GetSharedListingsOk returns a tuple with the SharedListings field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) GetSharedListingsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SharedListings, true
+}
+
+// SetSharedListings sets field value
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) SetSharedListings(v float32) {
+	o.SharedListings = v
+}
+
+// GetSoldOn returns the SoldOn field value
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) GetSoldOn() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.SoldOn
+}
+
+// GetSoldOnOk returns a tuple with the SoldOn field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) GetSoldOnOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SoldOn, true
+}
+
+// SetSoldOn sets field value
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) SetSoldOn(v map[string]interface{}) {
+	o.SoldOn = v
+}
+
+// GetRealizedVsAsk returns the RealizedVsAsk field value
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) GetRealizedVsAsk() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.RealizedVsAsk
+}
+
+// GetRealizedVsAskOk returns a tuple with the RealizedVsAsk field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) GetRealizedVsAskOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RealizedVsAsk, true
+}
+
+// SetRealizedVsAsk sets field value
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) SetRealizedVsAsk(v map[string]interface{}) {
+	o.RealizedVsAsk = v
+}
+
+// GetMedianDaysToSell returns the MedianDaysToSell field value
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) GetMedianDaysToSell() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.MedianDaysToSell
+}
+
+// GetMedianDaysToSellOk returns a tuple with the MedianDaysToSell field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) GetMedianDaysToSellOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MedianDaysToSell, true
+}
+
+// SetMedianDaysToSell sets field value
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) SetMedianDaysToSell(v map[string]interface{}) {
+	o.MedianDaysToSell = v
+}
+
+// GetNetPerSaleCents returns the NetPerSaleCents field value
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) GetNetPerSaleCents() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.NetPerSaleCents
+}
+
+// GetNetPerSaleCentsOk returns a tuple with the NetPerSaleCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) GetNetPerSaleCentsOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.NetPerSaleCents, true
+}
+
+// SetNetPerSaleCents sets field value
+func (o *GetAnalyticMarketplaceResponseDataHeadToHead) SetNetPerSaleCents(v map[string]interface{}) {
+	o.NetPerSaleCents = v
+}
+
+func (o GetAnalyticMarketplaceResponseDataHeadToHead) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platforms"] = o.Platforms
+	}
+	if true {
+		toSerialize["sharedListings"] = o.SharedListings
+	}
+	if true {
+		toSerialize["soldOn"] = o.SoldOn
+	}
+	if true {
+		toSerialize["realizedVsAsk"] = o.RealizedVsAsk
+	}
+	if true {
+		toSerialize["medianDaysToSell"] = o.MedianDaysToSell
+	}
+	if true {
+		toSerialize["netPerSaleCents"] = o.NetPerSaleCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticMarketplaceResponseDataHeadToHead struct {
+	value *GetAnalyticMarketplaceResponseDataHeadToHead
+	isSet bool
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataHeadToHead) Get() *GetAnalyticMarketplaceResponseDataHeadToHead {
+	return v.value
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataHeadToHead) Set(val *GetAnalyticMarketplaceResponseDataHeadToHead) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataHeadToHead) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataHeadToHead) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticMarketplaceResponseDataHeadToHead(val *GetAnalyticMarketplaceResponseDataHeadToHead) *NullableGetAnalyticMarketplaceResponseDataHeadToHead {
+	return &NullableGetAnalyticMarketplaceResponseDataHeadToHead{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataHeadToHead) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataHeadToHead) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticMarketplaceResponseDataInsights struct for GetAnalyticMarketplaceResponseDataInsights
+type GetAnalyticMarketplaceResponseDataInsights struct {
+	Id string `json:"id"`
+	Severity string `json:"severity"`
+	Title string `json:"title"`
+	Body string `json:"body"`
+	MetricId NullableString `json:"metricId,omitempty"`
+	Action NullableGetAnalyticMarketplaceResponseDataInsightsAction `json:"action,omitempty"`
+	Subject NullableGetAnalyticMarketplaceResponseDataInsightsSubject `json:"subject,omitempty"`
+}
+
+// NewGetAnalyticMarketplaceResponseDataInsights instantiates a new GetAnalyticMarketplaceResponseDataInsights object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticMarketplaceResponseDataInsights(id string, severity string, title string, body string) *GetAnalyticMarketplaceResponseDataInsights {
+	this := GetAnalyticMarketplaceResponseDataInsights{}
+	this.Id = id
+	this.Severity = severity
+	this.Title = title
+	this.Body = body
+	return &this
+}
+
+// NewGetAnalyticMarketplaceResponseDataInsightsWithDefaults instantiates a new GetAnalyticMarketplaceResponseDataInsights object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticMarketplaceResponseDataInsightsWithDefaults() *GetAnalyticMarketplaceResponseDataInsights {
+	this := GetAnalyticMarketplaceResponseDataInsights{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetAnalyticMarketplaceResponseDataInsights) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsights) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetAnalyticMarketplaceResponseDataInsights) SetId(v string) {
+	o.Id = v
+}
+
+// GetSeverity returns the Severity field value
+func (o *GetAnalyticMarketplaceResponseDataInsights) GetSeverity() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Severity
+}
+
+// GetSeverityOk returns a tuple with the Severity field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsights) GetSeverityOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Severity, true
+}
+
+// SetSeverity sets field value
+func (o *GetAnalyticMarketplaceResponseDataInsights) SetSeverity(v string) {
+	o.Severity = v
+}
+
+// GetTitle returns the Title field value
+func (o *GetAnalyticMarketplaceResponseDataInsights) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsights) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *GetAnalyticMarketplaceResponseDataInsights) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetBody returns the Body field value
+func (o *GetAnalyticMarketplaceResponseDataInsights) GetBody() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Body
+}
+
+// GetBodyOk returns a tuple with the Body field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsights) GetBodyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Body, true
+}
+
+// SetBody sets field value
+func (o *GetAnalyticMarketplaceResponseDataInsights) SetBody(v string) {
+	o.Body = v
+}
+
+// GetMetricId returns the MetricId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticMarketplaceResponseDataInsights) GetMetricId() string {
+	if o == nil || o.MetricId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.MetricId.Get()
+}
+
+// GetMetricIdOk returns a tuple with the MetricId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticMarketplaceResponseDataInsights) GetMetricIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MetricId.Get(), o.MetricId.IsSet()
+}
+
+// HasMetricId returns a boolean if a field has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsights) HasMetricId() bool {
+	if o != nil && o.MetricId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMetricId gets a reference to the given NullableString and assigns it to the MetricId field.
+func (o *GetAnalyticMarketplaceResponseDataInsights) SetMetricId(v string) {
+	o.MetricId.Set(&v)
+}
+// SetMetricIdNil sets the value for MetricId to be an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsights) SetMetricIdNil() {
+	o.MetricId.Set(nil)
+}
+
+// UnsetMetricId ensures that no value is present for MetricId, not even an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsights) UnsetMetricId() {
+	o.MetricId.Unset()
+}
+
+// GetAction returns the Action field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticMarketplaceResponseDataInsights) GetAction() GetAnalyticMarketplaceResponseDataInsightsAction {
+	if o == nil || o.Action.Get() == nil {
+		var ret GetAnalyticMarketplaceResponseDataInsightsAction
+		return ret
+	}
+	return *o.Action.Get()
+}
+
+// GetActionOk returns a tuple with the Action field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticMarketplaceResponseDataInsights) GetActionOk() (*GetAnalyticMarketplaceResponseDataInsightsAction, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Action.Get(), o.Action.IsSet()
+}
+
+// HasAction returns a boolean if a field has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsights) HasAction() bool {
+	if o != nil && o.Action.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAction gets a reference to the given NullableGetAnalyticMarketplaceResponseDataInsightsAction and assigns it to the Action field.
+func (o *GetAnalyticMarketplaceResponseDataInsights) SetAction(v GetAnalyticMarketplaceResponseDataInsightsAction) {
+	o.Action.Set(&v)
+}
+// SetActionNil sets the value for Action to be an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsights) SetActionNil() {
+	o.Action.Set(nil)
+}
+
+// UnsetAction ensures that no value is present for Action, not even an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsights) UnsetAction() {
+	o.Action.Unset()
+}
+
+// GetSubject returns the Subject field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticMarketplaceResponseDataInsights) GetSubject() GetAnalyticMarketplaceResponseDataInsightsSubject {
+	if o == nil || o.Subject.Get() == nil {
+		var ret GetAnalyticMarketplaceResponseDataInsightsSubject
+		return ret
+	}
+	return *o.Subject.Get()
+}
+
+// GetSubjectOk returns a tuple with the Subject field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticMarketplaceResponseDataInsights) GetSubjectOk() (*GetAnalyticMarketplaceResponseDataInsightsSubject, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Subject.Get(), o.Subject.IsSet()
+}
+
+// HasSubject returns a boolean if a field has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsights) HasSubject() bool {
+	if o != nil && o.Subject.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSubject gets a reference to the given NullableGetAnalyticMarketplaceResponseDataInsightsSubject and assigns it to the Subject field.
+func (o *GetAnalyticMarketplaceResponseDataInsights) SetSubject(v GetAnalyticMarketplaceResponseDataInsightsSubject) {
+	o.Subject.Set(&v)
+}
+// SetSubjectNil sets the value for Subject to be an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsights) SetSubjectNil() {
+	o.Subject.Set(nil)
+}
+
+// UnsetSubject ensures that no value is present for Subject, not even an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsights) UnsetSubject() {
+	o.Subject.Unset()
+}
+
+func (o GetAnalyticMarketplaceResponseDataInsights) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["severity"] = o.Severity
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["body"] = o.Body
+	}
+	if o.MetricId.IsSet() {
+		toSerialize["metricId"] = o.MetricId.Get()
+	}
+	if o.Action.IsSet() {
+		toSerialize["action"] = o.Action.Get()
+	}
+	if o.Subject.IsSet() {
+		toSerialize["subject"] = o.Subject.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticMarketplaceResponseDataInsights struct {
+	value *GetAnalyticMarketplaceResponseDataInsights
+	isSet bool
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataInsights) Get() *GetAnalyticMarketplaceResponseDataInsights {
+	return v.value
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataInsights) Set(val *GetAnalyticMarketplaceResponseDataInsights) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataInsights) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataInsights) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticMarketplaceResponseDataInsights(val *GetAnalyticMarketplaceResponseDataInsights) *NullableGetAnalyticMarketplaceResponseDataInsights {
+	return &NullableGetAnalyticMarketplaceResponseDataInsights{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataInsights) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataInsights) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticMarketplaceResponseDataInsightsAction struct for GetAnalyticMarketplaceResponseDataInsightsAction
+type GetAnalyticMarketplaceResponseDataInsightsAction struct {
+	Label string `json:"label"`
+	Href string `json:"href"`
+}
+
+// NewGetAnalyticMarketplaceResponseDataInsightsAction instantiates a new GetAnalyticMarketplaceResponseDataInsightsAction object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticMarketplaceResponseDataInsightsAction(label string, href string) *GetAnalyticMarketplaceResponseDataInsightsAction {
+	this := GetAnalyticMarketplaceResponseDataInsightsAction{}
+	this.Label = label
+	this.Href = href
+	return &this
+}
+
+// NewGetAnalyticMarketplaceResponseDataInsightsActionWithDefaults instantiates a new GetAnalyticMarketplaceResponseDataInsightsAction object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticMarketplaceResponseDataInsightsActionWithDefaults() *GetAnalyticMarketplaceResponseDataInsightsAction {
+	this := GetAnalyticMarketplaceResponseDataInsightsAction{}
+	return &this
+}
+
+// GetLabel returns the Label field value
+func (o *GetAnalyticMarketplaceResponseDataInsightsAction) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsightsAction) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetAnalyticMarketplaceResponseDataInsightsAction) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetHref returns the Href field value
+func (o *GetAnalyticMarketplaceResponseDataInsightsAction) GetHref() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Href
+}
+
+// GetHrefOk returns a tuple with the Href field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsightsAction) GetHrefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Href, true
+}
+
+// SetHref sets field value
+func (o *GetAnalyticMarketplaceResponseDataInsightsAction) SetHref(v string) {
+	o.Href = v
+}
+
+func (o GetAnalyticMarketplaceResponseDataInsightsAction) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["href"] = o.Href
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticMarketplaceResponseDataInsightsAction struct {
+	value *GetAnalyticMarketplaceResponseDataInsightsAction
+	isSet bool
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataInsightsAction) Get() *GetAnalyticMarketplaceResponseDataInsightsAction {
+	return v.value
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataInsightsAction) Set(val *GetAnalyticMarketplaceResponseDataInsightsAction) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataInsightsAction) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataInsightsAction) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticMarketplaceResponseDataInsightsAction(val *GetAnalyticMarketplaceResponseDataInsightsAction) *NullableGetAnalyticMarketplaceResponseDataInsightsAction {
+	return &NullableGetAnalyticMarketplaceResponseDataInsightsAction{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataInsightsAction) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataInsightsAction) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticMarketplaceResponseDataInsightsSubject What the rule fired about, for the \"Fix it\" that turns it into an automation (analytics/insight-actions.ts): the marketplace (fees.platform-high, channel.uncovered, offers.leaving-money), the category (channel.uncovered) and the listing age it counted from (stock.stale); the window a listing should go live in (timing.best-window); the listing and the price a markdown aims at (item.markdown-suggested); the listing, its age and the relist-rewarding marketplace it is live on (item.low-probability). Absent when the rule names none.
+type GetAnalyticMarketplaceResponseDataInsightsSubject struct {
+	Platform NullableString `json:"platform,omitempty"`
+	Category NullableString `json:"category,omitempty"`
+	AgeDays NullableFloat32 `json:"ageDays,omitempty"`
+	ListingId NullableString `json:"listingId,omitempty"`
+	// The listing's title, so a prefilled page can name it before it loads.
+	Title NullableString `json:"title,omitempty"`
+	// timing.best-window: 0 = Sunday … 6 = Saturday, in the analytics time zone.
+	Weekday NullableFloat32 `json:"weekday,omitempty"`
+	// timing.best-window: the window's first hour (0–23), in the analytics time zone.
+	Hour NullableFloat32 `json:"hour,omitempty"`
+	// item.markdown-suggested: the price the markdown steps down to.
+	PriceCents NullableFloat32 `json:"priceCents,omitempty"`
+	// item.markdown-suggested: the markdown from today's ask, 0..1.
+	PctOff NullableFloat32 `json:"pctOff,omitempty"`
+}
+
+// NewGetAnalyticMarketplaceResponseDataInsightsSubject instantiates a new GetAnalyticMarketplaceResponseDataInsightsSubject object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticMarketplaceResponseDataInsightsSubject() *GetAnalyticMarketplaceResponseDataInsightsSubject {
+	this := GetAnalyticMarketplaceResponseDataInsightsSubject{}
+	return &this
+}
+
+// NewGetAnalyticMarketplaceResponseDataInsightsSubjectWithDefaults instantiates a new GetAnalyticMarketplaceResponseDataInsightsSubject object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticMarketplaceResponseDataInsightsSubjectWithDefaults() *GetAnalyticMarketplaceResponseDataInsightsSubject {
+	this := GetAnalyticMarketplaceResponseDataInsightsSubject{}
+	return &this
+}
+
+// GetPlatform returns the Platform field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetPlatform() string {
+	if o == nil || o.Platform.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Platform.Get()
+}
+
+// GetPlatformOk returns a tuple with the Platform field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Platform.Get(), o.Platform.IsSet()
+}
+
+// HasPlatform returns a boolean if a field has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) HasPlatform() bool {
+	if o != nil && o.Platform.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatform gets a reference to the given NullableString and assigns it to the Platform field.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetPlatform(v string) {
+	o.Platform.Set(&v)
+}
+// SetPlatformNil sets the value for Platform to be an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetPlatformNil() {
+	o.Platform.Set(nil)
+}
+
+// UnsetPlatform ensures that no value is present for Platform, not even an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) UnsetPlatform() {
+	o.Platform.Unset()
+}
+
+// GetCategory returns the Category field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetCategory() string {
+	if o == nil || o.Category.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Category.Get()
+}
+
+// GetCategoryOk returns a tuple with the Category field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetCategoryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Category.Get(), o.Category.IsSet()
+}
+
+// HasCategory returns a boolean if a field has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) HasCategory() bool {
+	if o != nil && o.Category.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCategory gets a reference to the given NullableString and assigns it to the Category field.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetCategory(v string) {
+	o.Category.Set(&v)
+}
+// SetCategoryNil sets the value for Category to be an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetCategoryNil() {
+	o.Category.Set(nil)
+}
+
+// UnsetCategory ensures that no value is present for Category, not even an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) UnsetCategory() {
+	o.Category.Unset()
+}
+
+// GetAgeDays returns the AgeDays field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetAgeDays() float32 {
+	if o == nil || o.AgeDays.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AgeDays.Get()
+}
+
+// GetAgeDaysOk returns a tuple with the AgeDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetAgeDaysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AgeDays.Get(), o.AgeDays.IsSet()
+}
+
+// HasAgeDays returns a boolean if a field has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) HasAgeDays() bool {
+	if o != nil && o.AgeDays.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAgeDays gets a reference to the given NullableFloat32 and assigns it to the AgeDays field.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetAgeDays(v float32) {
+	o.AgeDays.Set(&v)
+}
+// SetAgeDaysNil sets the value for AgeDays to be an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetAgeDaysNil() {
+	o.AgeDays.Set(nil)
+}
+
+// UnsetAgeDays ensures that no value is present for AgeDays, not even an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) UnsetAgeDays() {
+	o.AgeDays.Unset()
+}
+
+// GetListingId returns the ListingId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetListingId() string {
+	if o == nil || o.ListingId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ListingId.Get()
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ListingId.Get(), o.ListingId.IsSet()
+}
+
+// HasListingId returns a boolean if a field has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) HasListingId() bool {
+	if o != nil && o.ListingId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetListingId gets a reference to the given NullableString and assigns it to the ListingId field.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetListingId(v string) {
+	o.ListingId.Set(&v)
+}
+// SetListingIdNil sets the value for ListingId to be an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetListingIdNil() {
+	o.ListingId.Set(nil)
+}
+
+// UnsetListingId ensures that no value is present for ListingId, not even an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) UnsetListingId() {
+	o.ListingId.Unset()
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetTitle() string {
+	if o == nil || o.Title.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title.Get()
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Title.Get(), o.Title.IsSet()
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) HasTitle() bool {
+	if o != nil && o.Title.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetTitle(v string) {
+	o.Title.Set(&v)
+}
+// SetTitleNil sets the value for Title to be an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetTitleNil() {
+	o.Title.Set(nil)
+}
+
+// UnsetTitle ensures that no value is present for Title, not even an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) UnsetTitle() {
+	o.Title.Unset()
+}
+
+// GetWeekday returns the Weekday field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetWeekday() float32 {
+	if o == nil || o.Weekday.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Weekday.Get()
+}
+
+// GetWeekdayOk returns a tuple with the Weekday field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetWeekdayOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Weekday.Get(), o.Weekday.IsSet()
+}
+
+// HasWeekday returns a boolean if a field has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) HasWeekday() bool {
+	if o != nil && o.Weekday.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWeekday gets a reference to the given NullableFloat32 and assigns it to the Weekday field.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetWeekday(v float32) {
+	o.Weekday.Set(&v)
+}
+// SetWeekdayNil sets the value for Weekday to be an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetWeekdayNil() {
+	o.Weekday.Set(nil)
+}
+
+// UnsetWeekday ensures that no value is present for Weekday, not even an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) UnsetWeekday() {
+	o.Weekday.Unset()
+}
+
+// GetHour returns the Hour field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetHour() float32 {
+	if o == nil || o.Hour.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Hour.Get()
+}
+
+// GetHourOk returns a tuple with the Hour field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetHourOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Hour.Get(), o.Hour.IsSet()
+}
+
+// HasHour returns a boolean if a field has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) HasHour() bool {
+	if o != nil && o.Hour.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHour gets a reference to the given NullableFloat32 and assigns it to the Hour field.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetHour(v float32) {
+	o.Hour.Set(&v)
+}
+// SetHourNil sets the value for Hour to be an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetHourNil() {
+	o.Hour.Set(nil)
+}
+
+// UnsetHour ensures that no value is present for Hour, not even an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) UnsetHour() {
+	o.Hour.Unset()
+}
+
+// GetPriceCents returns the PriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetPriceCents() float32 {
+	if o == nil || o.PriceCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PriceCents.Get()
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PriceCents.Get(), o.PriceCents.IsSet()
+}
+
+// HasPriceCents returns a boolean if a field has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) HasPriceCents() bool {
+	if o != nil && o.PriceCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceCents gets a reference to the given NullableFloat32 and assigns it to the PriceCents field.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetPriceCents(v float32) {
+	o.PriceCents.Set(&v)
+}
+// SetPriceCentsNil sets the value for PriceCents to be an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetPriceCentsNil() {
+	o.PriceCents.Set(nil)
+}
+
+// UnsetPriceCents ensures that no value is present for PriceCents, not even an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) UnsetPriceCents() {
+	o.PriceCents.Unset()
+}
+
+// GetPctOff returns the PctOff field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetPctOff() float32 {
+	if o == nil || o.PctOff.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PctOff.Get()
+}
+
+// GetPctOffOk returns a tuple with the PctOff field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) GetPctOffOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PctOff.Get(), o.PctOff.IsSet()
+}
+
+// HasPctOff returns a boolean if a field has been set.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) HasPctOff() bool {
+	if o != nil && o.PctOff.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPctOff gets a reference to the given NullableFloat32 and assigns it to the PctOff field.
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetPctOff(v float32) {
+	o.PctOff.Set(&v)
+}
+// SetPctOffNil sets the value for PctOff to be an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) SetPctOffNil() {
+	o.PctOff.Set(nil)
+}
+
+// UnsetPctOff ensures that no value is present for PctOff, not even an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataInsightsSubject) UnsetPctOff() {
+	o.PctOff.Unset()
+}
+
+func (o GetAnalyticMarketplaceResponseDataInsightsSubject) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Platform.IsSet() {
+		toSerialize["platform"] = o.Platform.Get()
+	}
+	if o.Category.IsSet() {
+		toSerialize["category"] = o.Category.Get()
+	}
+	if o.AgeDays.IsSet() {
+		toSerialize["ageDays"] = o.AgeDays.Get()
+	}
+	if o.ListingId.IsSet() {
+		toSerialize["listingId"] = o.ListingId.Get()
+	}
+	if o.Title.IsSet() {
+		toSerialize["title"] = o.Title.Get()
+	}
+	if o.Weekday.IsSet() {
+		toSerialize["weekday"] = o.Weekday.Get()
+	}
+	if o.Hour.IsSet() {
+		toSerialize["hour"] = o.Hour.Get()
+	}
+	if o.PriceCents.IsSet() {
+		toSerialize["priceCents"] = o.PriceCents.Get()
+	}
+	if o.PctOff.IsSet() {
+		toSerialize["pctOff"] = o.PctOff.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticMarketplaceResponseDataInsightsSubject struct {
+	value *GetAnalyticMarketplaceResponseDataInsightsSubject
+	isSet bool
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataInsightsSubject) Get() *GetAnalyticMarketplaceResponseDataInsightsSubject {
+	return v.value
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataInsightsSubject) Set(val *GetAnalyticMarketplaceResponseDataInsightsSubject) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataInsightsSubject) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataInsightsSubject) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticMarketplaceResponseDataInsightsSubject(val *GetAnalyticMarketplaceResponseDataInsightsSubject) *NullableGetAnalyticMarketplaceResponseDataInsightsSubject {
+	return &NullableGetAnalyticMarketplaceResponseDataInsightsSubject{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataInsightsSubject) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataInsightsSubject) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticMarketplaceResponseDataReturnReasons struct for GetAnalyticMarketplaceResponseDataReturnReasons
+type GetAnalyticMarketplaceResponseDataReturnReasons struct {
+	Platform string `json:"platform"`
+	Category NullableString `json:"category,omitempty"`
+	Reason NullableString `json:"reason,omitempty"`
+	Returns float32 `json:"returns"`
+}
+
+// NewGetAnalyticMarketplaceResponseDataReturnReasons instantiates a new GetAnalyticMarketplaceResponseDataReturnReasons object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticMarketplaceResponseDataReturnReasons(platform string, returns float32) *GetAnalyticMarketplaceResponseDataReturnReasons {
+	this := GetAnalyticMarketplaceResponseDataReturnReasons{}
+	this.Platform = platform
+	this.Returns = returns
+	return &this
+}
+
+// NewGetAnalyticMarketplaceResponseDataReturnReasonsWithDefaults instantiates a new GetAnalyticMarketplaceResponseDataReturnReasons object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticMarketplaceResponseDataReturnReasonsWithDefaults() *GetAnalyticMarketplaceResponseDataReturnReasons {
+	this := GetAnalyticMarketplaceResponseDataReturnReasons{}
+	return &this
+}
+
+// GetPlatform returns the Platform field value
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetCategory returns the Category field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) GetCategory() string {
+	if o == nil || o.Category.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Category.Get()
+}
+
+// GetCategoryOk returns a tuple with the Category field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) GetCategoryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Category.Get(), o.Category.IsSet()
+}
+
+// HasCategory returns a boolean if a field has been set.
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) HasCategory() bool {
+	if o != nil && o.Category.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCategory gets a reference to the given NullableString and assigns it to the Category field.
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) SetCategory(v string) {
+	o.Category.Set(&v)
+}
+// SetCategoryNil sets the value for Category to be an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) SetCategoryNil() {
+	o.Category.Set(nil)
+}
+
+// UnsetCategory ensures that no value is present for Category, not even an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) UnsetCategory() {
+	o.Category.Unset()
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) GetReason() string {
+	if o == nil || o.Reason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Reason.Get()
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) GetReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Reason.Get(), o.Reason.IsSet()
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) HasReason() bool {
+	if o != nil && o.Reason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given NullableString and assigns it to the Reason field.
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) SetReason(v string) {
+	o.Reason.Set(&v)
+}
+// SetReasonNil sets the value for Reason to be an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) SetReasonNil() {
+	o.Reason.Set(nil)
+}
+
+// UnsetReason ensures that no value is present for Reason, not even an explicit nil
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) UnsetReason() {
+	o.Reason.Unset()
+}
+
+// GetReturns returns the Returns field value
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) GetReturns() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Returns
+}
+
+// GetReturnsOk returns a tuple with the Returns field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) GetReturnsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Returns, true
+}
+
+// SetReturns sets field value
+func (o *GetAnalyticMarketplaceResponseDataReturnReasons) SetReturns(v float32) {
+	o.Returns = v
+}
+
+func (o GetAnalyticMarketplaceResponseDataReturnReasons) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if o.Category.IsSet() {
+		toSerialize["category"] = o.Category.Get()
+	}
+	if o.Reason.IsSet() {
+		toSerialize["reason"] = o.Reason.Get()
+	}
+	if true {
+		toSerialize["returns"] = o.Returns
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticMarketplaceResponseDataReturnReasons struct {
+	value *GetAnalyticMarketplaceResponseDataReturnReasons
+	isSet bool
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataReturnReasons) Get() *GetAnalyticMarketplaceResponseDataReturnReasons {
+	return v.value
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataReturnReasons) Set(val *GetAnalyticMarketplaceResponseDataReturnReasons) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataReturnReasons) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataReturnReasons) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticMarketplaceResponseDataReturnReasons(val *GetAnalyticMarketplaceResponseDataReturnReasons) *NullableGetAnalyticMarketplaceResponseDataReturnReasons {
+	return &NullableGetAnalyticMarketplaceResponseDataReturnReasons{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataReturnReasons) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataReturnReasons) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticMarketplaceResponseDataRows struct for GetAnalyticMarketplaceResponseDataRows
+type GetAnalyticMarketplaceResponseDataRows struct {
+	Platform string `json:"platform"`
+	Connected bool `json:"connected"`
+	ActiveListings float32 `json:"activeListings"`
+	StaleListings float32 `json:"staleListings"`
+	FeesCents float32 `json:"feesCents"`
+	Metrics GetAnalyticMarketplaceResponseDataRowsMetrics `json:"metrics"`
+	ViewsSemantics string `json:"viewsSemantics"`
+}
+
+// NewGetAnalyticMarketplaceResponseDataRows instantiates a new GetAnalyticMarketplaceResponseDataRows object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticMarketplaceResponseDataRows(platform string, connected bool, activeListings float32, staleListings float32, feesCents float32, metrics GetAnalyticMarketplaceResponseDataRowsMetrics, viewsSemantics string) *GetAnalyticMarketplaceResponseDataRows {
+	this := GetAnalyticMarketplaceResponseDataRows{}
+	this.Platform = platform
+	this.Connected = connected
+	this.ActiveListings = activeListings
+	this.StaleListings = staleListings
+	this.FeesCents = feesCents
+	this.Metrics = metrics
+	this.ViewsSemantics = viewsSemantics
+	return &this
+}
+
+// NewGetAnalyticMarketplaceResponseDataRowsWithDefaults instantiates a new GetAnalyticMarketplaceResponseDataRows object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticMarketplaceResponseDataRowsWithDefaults() *GetAnalyticMarketplaceResponseDataRows {
+	this := GetAnalyticMarketplaceResponseDataRows{}
+	return &this
+}
+
+// GetPlatform returns the Platform field value
+func (o *GetAnalyticMarketplaceResponseDataRows) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRows) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *GetAnalyticMarketplaceResponseDataRows) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetConnected returns the Connected field value
+func (o *GetAnalyticMarketplaceResponseDataRows) GetConnected() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Connected
+}
+
+// GetConnectedOk returns a tuple with the Connected field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRows) GetConnectedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Connected, true
+}
+
+// SetConnected sets field value
+func (o *GetAnalyticMarketplaceResponseDataRows) SetConnected(v bool) {
+	o.Connected = v
+}
+
+// GetActiveListings returns the ActiveListings field value
+func (o *GetAnalyticMarketplaceResponseDataRows) GetActiveListings() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ActiveListings
+}
+
+// GetActiveListingsOk returns a tuple with the ActiveListings field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRows) GetActiveListingsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ActiveListings, true
+}
+
+// SetActiveListings sets field value
+func (o *GetAnalyticMarketplaceResponseDataRows) SetActiveListings(v float32) {
+	o.ActiveListings = v
+}
+
+// GetStaleListings returns the StaleListings field value
+func (o *GetAnalyticMarketplaceResponseDataRows) GetStaleListings() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.StaleListings
+}
+
+// GetStaleListingsOk returns a tuple with the StaleListings field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRows) GetStaleListingsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StaleListings, true
+}
+
+// SetStaleListings sets field value
+func (o *GetAnalyticMarketplaceResponseDataRows) SetStaleListings(v float32) {
+	o.StaleListings = v
+}
+
+// GetFeesCents returns the FeesCents field value
+func (o *GetAnalyticMarketplaceResponseDataRows) GetFeesCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.FeesCents
+}
+
+// GetFeesCentsOk returns a tuple with the FeesCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRows) GetFeesCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FeesCents, true
+}
+
+// SetFeesCents sets field value
+func (o *GetAnalyticMarketplaceResponseDataRows) SetFeesCents(v float32) {
+	o.FeesCents = v
+}
+
+// GetMetrics returns the Metrics field value
+func (o *GetAnalyticMarketplaceResponseDataRows) GetMetrics() GetAnalyticMarketplaceResponseDataRowsMetrics {
+	if o == nil {
+		var ret GetAnalyticMarketplaceResponseDataRowsMetrics
+		return ret
+	}
+
+	return o.Metrics
+}
+
+// GetMetricsOk returns a tuple with the Metrics field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRows) GetMetricsOk() (*GetAnalyticMarketplaceResponseDataRowsMetrics, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Metrics, true
+}
+
+// SetMetrics sets field value
+func (o *GetAnalyticMarketplaceResponseDataRows) SetMetrics(v GetAnalyticMarketplaceResponseDataRowsMetrics) {
+	o.Metrics = v
+}
+
+// GetViewsSemantics returns the ViewsSemantics field value
+func (o *GetAnalyticMarketplaceResponseDataRows) GetViewsSemantics() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ViewsSemantics
+}
+
+// GetViewsSemanticsOk returns a tuple with the ViewsSemantics field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRows) GetViewsSemanticsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ViewsSemantics, true
+}
+
+// SetViewsSemantics sets field value
+func (o *GetAnalyticMarketplaceResponseDataRows) SetViewsSemantics(v string) {
+	o.ViewsSemantics = v
+}
+
+func (o GetAnalyticMarketplaceResponseDataRows) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if true {
+		toSerialize["connected"] = o.Connected
+	}
+	if true {
+		toSerialize["activeListings"] = o.ActiveListings
+	}
+	if true {
+		toSerialize["staleListings"] = o.StaleListings
+	}
+	if true {
+		toSerialize["feesCents"] = o.FeesCents
+	}
+	if true {
+		toSerialize["metrics"] = o.Metrics
+	}
+	if true {
+		toSerialize["viewsSemantics"] = o.ViewsSemantics
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticMarketplaceResponseDataRows struct {
+	value *GetAnalyticMarketplaceResponseDataRows
+	isSet bool
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataRows) Get() *GetAnalyticMarketplaceResponseDataRows {
+	return v.value
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataRows) Set(val *GetAnalyticMarketplaceResponseDataRows) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataRows) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataRows) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticMarketplaceResponseDataRows(val *GetAnalyticMarketplaceResponseDataRows) *NullableGetAnalyticMarketplaceResponseDataRows {
+	return &NullableGetAnalyticMarketplaceResponseDataRows{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataRows) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataRows) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticMarketplaceResponseDataRowsMetrics struct for GetAnalyticMarketplaceResponseDataRowsMetrics
+type GetAnalyticMarketplaceResponseDataRowsMetrics struct {
+	NetSales map[string]interface{} `json:"netSales"`
+	NetProfit map[string]interface{} `json:"netProfit"`
+	UnitsSold map[string]interface{} `json:"unitsSold"`
+	Asp map[string]interface{} `json:"asp"`
+	MarginRate map[string]interface{} `json:"marginRate"`
+	SellThroughRate map[string]interface{} `json:"sellThroughRate"`
+	MedianDaysToSell map[string]interface{} `json:"medianDaysToSell"`
+	TakeRate map[string]interface{} `json:"takeRate"`
+	ShippingSubsidy map[string]interface{} `json:"shippingSubsidy"`
+	CancelRate map[string]interface{} `json:"cancelRate"`
+	ReturnRate map[string]interface{} `json:"returnRate"`
+	OfferAcceptRate map[string]interface{} `json:"offerAcceptRate"`
+	AvgOfferPctOfAsk map[string]interface{} `json:"avgOfferPctOfAsk"`
+	FavoriteRate map[string]interface{} `json:"favoriteRate"`
+	ViewsPerListingDay map[string]interface{} `json:"viewsPerListingDay"`
+}
+
+// NewGetAnalyticMarketplaceResponseDataRowsMetrics instantiates a new GetAnalyticMarketplaceResponseDataRowsMetrics object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticMarketplaceResponseDataRowsMetrics(netSales map[string]interface{}, netProfit map[string]interface{}, unitsSold map[string]interface{}, asp map[string]interface{}, marginRate map[string]interface{}, sellThroughRate map[string]interface{}, medianDaysToSell map[string]interface{}, takeRate map[string]interface{}, shippingSubsidy map[string]interface{}, cancelRate map[string]interface{}, returnRate map[string]interface{}, offerAcceptRate map[string]interface{}, avgOfferPctOfAsk map[string]interface{}, favoriteRate map[string]interface{}, viewsPerListingDay map[string]interface{}) *GetAnalyticMarketplaceResponseDataRowsMetrics {
+	this := GetAnalyticMarketplaceResponseDataRowsMetrics{}
+	this.NetSales = netSales
+	this.NetProfit = netProfit
+	this.UnitsSold = unitsSold
+	this.Asp = asp
+	this.MarginRate = marginRate
+	this.SellThroughRate = sellThroughRate
+	this.MedianDaysToSell = medianDaysToSell
+	this.TakeRate = takeRate
+	this.ShippingSubsidy = shippingSubsidy
+	this.CancelRate = cancelRate
+	this.ReturnRate = returnRate
+	this.OfferAcceptRate = offerAcceptRate
+	this.AvgOfferPctOfAsk = avgOfferPctOfAsk
+	this.FavoriteRate = favoriteRate
+	this.ViewsPerListingDay = viewsPerListingDay
+	return &this
+}
+
+// NewGetAnalyticMarketplaceResponseDataRowsMetricsWithDefaults instantiates a new GetAnalyticMarketplaceResponseDataRowsMetrics object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticMarketplaceResponseDataRowsMetricsWithDefaults() *GetAnalyticMarketplaceResponseDataRowsMetrics {
+	this := GetAnalyticMarketplaceResponseDataRowsMetrics{}
+	return &this
+}
+
+// GetNetSales returns the NetSales field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetNetSales() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.NetSales
+}
+
+// GetNetSalesOk returns a tuple with the NetSales field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetNetSalesOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.NetSales, true
+}
+
+// SetNetSales sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetNetSales(v map[string]interface{}) {
+	o.NetSales = v
+}
+
+// GetNetProfit returns the NetProfit field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetNetProfit() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.NetProfit
+}
+
+// GetNetProfitOk returns a tuple with the NetProfit field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetNetProfitOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.NetProfit, true
+}
+
+// SetNetProfit sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetNetProfit(v map[string]interface{}) {
+	o.NetProfit = v
+}
+
+// GetUnitsSold returns the UnitsSold field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetUnitsSold() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.UnitsSold
+}
+
+// GetUnitsSoldOk returns a tuple with the UnitsSold field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetUnitsSoldOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UnitsSold, true
+}
+
+// SetUnitsSold sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetUnitsSold(v map[string]interface{}) {
+	o.UnitsSold = v
+}
+
+// GetAsp returns the Asp field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetAsp() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Asp
+}
+
+// GetAspOk returns a tuple with the Asp field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetAspOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Asp, true
+}
+
+// SetAsp sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetAsp(v map[string]interface{}) {
+	o.Asp = v
+}
+
+// GetMarginRate returns the MarginRate field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetMarginRate() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.MarginRate
+}
+
+// GetMarginRateOk returns a tuple with the MarginRate field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetMarginRateOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MarginRate, true
+}
+
+// SetMarginRate sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetMarginRate(v map[string]interface{}) {
+	o.MarginRate = v
+}
+
+// GetSellThroughRate returns the SellThroughRate field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetSellThroughRate() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.SellThroughRate
+}
+
+// GetSellThroughRateOk returns a tuple with the SellThroughRate field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetSellThroughRateOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SellThroughRate, true
+}
+
+// SetSellThroughRate sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetSellThroughRate(v map[string]interface{}) {
+	o.SellThroughRate = v
+}
+
+// GetMedianDaysToSell returns the MedianDaysToSell field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetMedianDaysToSell() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.MedianDaysToSell
+}
+
+// GetMedianDaysToSellOk returns a tuple with the MedianDaysToSell field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetMedianDaysToSellOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MedianDaysToSell, true
+}
+
+// SetMedianDaysToSell sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetMedianDaysToSell(v map[string]interface{}) {
+	o.MedianDaysToSell = v
+}
+
+// GetTakeRate returns the TakeRate field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetTakeRate() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.TakeRate
+}
+
+// GetTakeRateOk returns a tuple with the TakeRate field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetTakeRateOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TakeRate, true
+}
+
+// SetTakeRate sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetTakeRate(v map[string]interface{}) {
+	o.TakeRate = v
+}
+
+// GetShippingSubsidy returns the ShippingSubsidy field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetShippingSubsidy() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.ShippingSubsidy
+}
+
+// GetShippingSubsidyOk returns a tuple with the ShippingSubsidy field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetShippingSubsidyOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ShippingSubsidy, true
+}
+
+// SetShippingSubsidy sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetShippingSubsidy(v map[string]interface{}) {
+	o.ShippingSubsidy = v
+}
+
+// GetCancelRate returns the CancelRate field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetCancelRate() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.CancelRate
+}
+
+// GetCancelRateOk returns a tuple with the CancelRate field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetCancelRateOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CancelRate, true
+}
+
+// SetCancelRate sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetCancelRate(v map[string]interface{}) {
+	o.CancelRate = v
+}
+
+// GetReturnRate returns the ReturnRate field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetReturnRate() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.ReturnRate
+}
+
+// GetReturnRateOk returns a tuple with the ReturnRate field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetReturnRateOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ReturnRate, true
+}
+
+// SetReturnRate sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetReturnRate(v map[string]interface{}) {
+	o.ReturnRate = v
+}
+
+// GetOfferAcceptRate returns the OfferAcceptRate field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetOfferAcceptRate() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.OfferAcceptRate
+}
+
+// GetOfferAcceptRateOk returns a tuple with the OfferAcceptRate field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetOfferAcceptRateOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OfferAcceptRate, true
+}
+
+// SetOfferAcceptRate sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetOfferAcceptRate(v map[string]interface{}) {
+	o.OfferAcceptRate = v
+}
+
+// GetAvgOfferPctOfAsk returns the AvgOfferPctOfAsk field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetAvgOfferPctOfAsk() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.AvgOfferPctOfAsk
+}
+
+// GetAvgOfferPctOfAskOk returns a tuple with the AvgOfferPctOfAsk field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetAvgOfferPctOfAskOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AvgOfferPctOfAsk, true
+}
+
+// SetAvgOfferPctOfAsk sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetAvgOfferPctOfAsk(v map[string]interface{}) {
+	o.AvgOfferPctOfAsk = v
+}
+
+// GetFavoriteRate returns the FavoriteRate field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetFavoriteRate() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.FavoriteRate
+}
+
+// GetFavoriteRateOk returns a tuple with the FavoriteRate field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetFavoriteRateOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FavoriteRate, true
+}
+
+// SetFavoriteRate sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetFavoriteRate(v map[string]interface{}) {
+	o.FavoriteRate = v
+}
+
+// GetViewsPerListingDay returns the ViewsPerListingDay field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetViewsPerListingDay() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.ViewsPerListingDay
+}
+
+// GetViewsPerListingDayOk returns a tuple with the ViewsPerListingDay field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) GetViewsPerListingDayOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ViewsPerListingDay, true
+}
+
+// SetViewsPerListingDay sets field value
+func (o *GetAnalyticMarketplaceResponseDataRowsMetrics) SetViewsPerListingDay(v map[string]interface{}) {
+	o.ViewsPerListingDay = v
+}
+
+func (o GetAnalyticMarketplaceResponseDataRowsMetrics) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["netSales"] = o.NetSales
+	}
+	if true {
+		toSerialize["netProfit"] = o.NetProfit
+	}
+	if true {
+		toSerialize["unitsSold"] = o.UnitsSold
+	}
+	if true {
+		toSerialize["asp"] = o.Asp
+	}
+	if true {
+		toSerialize["marginRate"] = o.MarginRate
+	}
+	if true {
+		toSerialize["sellThroughRate"] = o.SellThroughRate
+	}
+	if true {
+		toSerialize["medianDaysToSell"] = o.MedianDaysToSell
+	}
+	if true {
+		toSerialize["takeRate"] = o.TakeRate
+	}
+	if true {
+		toSerialize["shippingSubsidy"] = o.ShippingSubsidy
+	}
+	if true {
+		toSerialize["cancelRate"] = o.CancelRate
+	}
+	if true {
+		toSerialize["returnRate"] = o.ReturnRate
+	}
+	if true {
+		toSerialize["offerAcceptRate"] = o.OfferAcceptRate
+	}
+	if true {
+		toSerialize["avgOfferPctOfAsk"] = o.AvgOfferPctOfAsk
+	}
+	if true {
+		toSerialize["favoriteRate"] = o.FavoriteRate
+	}
+	if true {
+		toSerialize["viewsPerListingDay"] = o.ViewsPerListingDay
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticMarketplaceResponseDataRowsMetrics struct {
+	value *GetAnalyticMarketplaceResponseDataRowsMetrics
+	isSet bool
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataRowsMetrics) Get() *GetAnalyticMarketplaceResponseDataRowsMetrics {
+	return v.value
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataRowsMetrics) Set(val *GetAnalyticMarketplaceResponseDataRowsMetrics) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataRowsMetrics) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataRowsMetrics) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticMarketplaceResponseDataRowsMetrics(val *GetAnalyticMarketplaceResponseDataRowsMetrics) *NullableGetAnalyticMarketplaceResponseDataRowsMetrics {
+	return &NullableGetAnalyticMarketplaceResponseDataRowsMetrics{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticMarketplaceResponseDataRowsMetrics) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticMarketplaceResponseDataRowsMetrics) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOfferResponse struct for GetAnalyticOfferResponse
+type GetAnalyticOfferResponse struct {
+	Data GetAnalyticOfferResponseData `json:"data"`
+}
+
+// NewGetAnalyticOfferResponse instantiates a new GetAnalyticOfferResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOfferResponse(data GetAnalyticOfferResponseData) *GetAnalyticOfferResponse {
+	this := GetAnalyticOfferResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetAnalyticOfferResponseWithDefaults instantiates a new GetAnalyticOfferResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOfferResponseWithDefaults() *GetAnalyticOfferResponse {
+	this := GetAnalyticOfferResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetAnalyticOfferResponse) GetData() GetAnalyticOfferResponseData {
+	if o == nil {
+		var ret GetAnalyticOfferResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponse) GetDataOk() (*GetAnalyticOfferResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetAnalyticOfferResponse) SetData(v GetAnalyticOfferResponseData) {
+	o.Data = v
+}
+
+func (o GetAnalyticOfferResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOfferResponse struct {
+	value *GetAnalyticOfferResponse
+	isSet bool
+}
+
+func (v NullableGetAnalyticOfferResponse) Get() *GetAnalyticOfferResponse {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOfferResponse) Set(val *GetAnalyticOfferResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOfferResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOfferResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOfferResponse(val *GetAnalyticOfferResponse) *NullableGetAnalyticOfferResponse {
+	return &NullableGetAnalyticOfferResponse{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOfferResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOfferResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOfferResponseData struct for GetAnalyticOfferResponseData
+type GetAnalyticOfferResponseData struct {
+	Period GetAnalyticInventoryResponseDataPeriod `json:"period"`
+	Platform NullableString `json:"platform,omitempty"`
+	Kpis GetAnalyticOfferResponseDataKpis `json:"kpis"`
+	Totals GetAnalyticOfferResponseDataTotals `json:"totals"`
+	Series []GetAnalyticOfferResponseDataSeries `json:"series"`
+	ByPlatform []GetAnalyticOfferResponseDataByPlatform `json:"byPlatform"`
+	BySource []GetAnalyticOfferResponseDataBySource `json:"bySource"`
+	DiscountBands []GetAnalyticOfferResponseDataDiscountBands `json:"discountBands"`
+	// The band with the most net profit per offer among bands with at least OFFER_BAND_MIN_DECIDED decided offers.
+	BestBand NullableString `json:"bestBand,omitempty"`
+}
+
+// NewGetAnalyticOfferResponseData instantiates a new GetAnalyticOfferResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOfferResponseData(period GetAnalyticInventoryResponseDataPeriod, kpis GetAnalyticOfferResponseDataKpis, totals GetAnalyticOfferResponseDataTotals, series []GetAnalyticOfferResponseDataSeries, byPlatform []GetAnalyticOfferResponseDataByPlatform, bySource []GetAnalyticOfferResponseDataBySource, discountBands []GetAnalyticOfferResponseDataDiscountBands) *GetAnalyticOfferResponseData {
+	this := GetAnalyticOfferResponseData{}
+	this.Period = period
+	this.Kpis = kpis
+	this.Totals = totals
+	this.Series = series
+	this.ByPlatform = byPlatform
+	this.BySource = bySource
+	this.DiscountBands = discountBands
+	return &this
+}
+
+// NewGetAnalyticOfferResponseDataWithDefaults instantiates a new GetAnalyticOfferResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOfferResponseDataWithDefaults() *GetAnalyticOfferResponseData {
+	this := GetAnalyticOfferResponseData{}
+	return &this
+}
+
+// GetPeriod returns the Period field value
+func (o *GetAnalyticOfferResponseData) GetPeriod() GetAnalyticInventoryResponseDataPeriod {
+	if o == nil {
+		var ret GetAnalyticInventoryResponseDataPeriod
+		return ret
+	}
+
+	return o.Period
+}
+
+// GetPeriodOk returns a tuple with the Period field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseData) GetPeriodOk() (*GetAnalyticInventoryResponseDataPeriod, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Period, true
+}
+
+// SetPeriod sets field value
+func (o *GetAnalyticOfferResponseData) SetPeriod(v GetAnalyticInventoryResponseDataPeriod) {
+	o.Period = v
+}
+
+// GetPlatform returns the Platform field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseData) GetPlatform() string {
+	if o == nil || o.Platform.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Platform.Get()
+}
+
+// GetPlatformOk returns a tuple with the Platform field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseData) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Platform.Get(), o.Platform.IsSet()
+}
+
+// HasPlatform returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseData) HasPlatform() bool {
+	if o != nil && o.Platform.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatform gets a reference to the given NullableString and assigns it to the Platform field.
+func (o *GetAnalyticOfferResponseData) SetPlatform(v string) {
+	o.Platform.Set(&v)
+}
+// SetPlatformNil sets the value for Platform to be an explicit nil
+func (o *GetAnalyticOfferResponseData) SetPlatformNil() {
+	o.Platform.Set(nil)
+}
+
+// UnsetPlatform ensures that no value is present for Platform, not even an explicit nil
+func (o *GetAnalyticOfferResponseData) UnsetPlatform() {
+	o.Platform.Unset()
+}
+
+// GetKpis returns the Kpis field value
+func (o *GetAnalyticOfferResponseData) GetKpis() GetAnalyticOfferResponseDataKpis {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpis
+		return ret
+	}
+
+	return o.Kpis
+}
+
+// GetKpisOk returns a tuple with the Kpis field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseData) GetKpisOk() (*GetAnalyticOfferResponseDataKpis, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kpis, true
+}
+
+// SetKpis sets field value
+func (o *GetAnalyticOfferResponseData) SetKpis(v GetAnalyticOfferResponseDataKpis) {
+	o.Kpis = v
+}
+
+// GetTotals returns the Totals field value
+func (o *GetAnalyticOfferResponseData) GetTotals() GetAnalyticOfferResponseDataTotals {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataTotals
+		return ret
+	}
+
+	return o.Totals
+}
+
+// GetTotalsOk returns a tuple with the Totals field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseData) GetTotalsOk() (*GetAnalyticOfferResponseDataTotals, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Totals, true
+}
+
+// SetTotals sets field value
+func (o *GetAnalyticOfferResponseData) SetTotals(v GetAnalyticOfferResponseDataTotals) {
+	o.Totals = v
+}
+
+// GetSeries returns the Series field value
+func (o *GetAnalyticOfferResponseData) GetSeries() []GetAnalyticOfferResponseDataSeries {
+	if o == nil {
+		var ret []GetAnalyticOfferResponseDataSeries
+		return ret
+	}
+
+	return o.Series
+}
+
+// GetSeriesOk returns a tuple with the Series field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseData) GetSeriesOk() ([]GetAnalyticOfferResponseDataSeries, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Series, true
+}
+
+// SetSeries sets field value
+func (o *GetAnalyticOfferResponseData) SetSeries(v []GetAnalyticOfferResponseDataSeries) {
+	o.Series = v
+}
+
+// GetByPlatform returns the ByPlatform field value
+func (o *GetAnalyticOfferResponseData) GetByPlatform() []GetAnalyticOfferResponseDataByPlatform {
+	if o == nil {
+		var ret []GetAnalyticOfferResponseDataByPlatform
+		return ret
+	}
+
+	return o.ByPlatform
+}
+
+// GetByPlatformOk returns a tuple with the ByPlatform field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseData) GetByPlatformOk() ([]GetAnalyticOfferResponseDataByPlatform, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ByPlatform, true
+}
+
+// SetByPlatform sets field value
+func (o *GetAnalyticOfferResponseData) SetByPlatform(v []GetAnalyticOfferResponseDataByPlatform) {
+	o.ByPlatform = v
+}
+
+// GetBySource returns the BySource field value
+func (o *GetAnalyticOfferResponseData) GetBySource() []GetAnalyticOfferResponseDataBySource {
+	if o == nil {
+		var ret []GetAnalyticOfferResponseDataBySource
+		return ret
+	}
+
+	return o.BySource
+}
+
+// GetBySourceOk returns a tuple with the BySource field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseData) GetBySourceOk() ([]GetAnalyticOfferResponseDataBySource, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BySource, true
+}
+
+// SetBySource sets field value
+func (o *GetAnalyticOfferResponseData) SetBySource(v []GetAnalyticOfferResponseDataBySource) {
+	o.BySource = v
+}
+
+// GetDiscountBands returns the DiscountBands field value
+func (o *GetAnalyticOfferResponseData) GetDiscountBands() []GetAnalyticOfferResponseDataDiscountBands {
+	if o == nil {
+		var ret []GetAnalyticOfferResponseDataDiscountBands
+		return ret
+	}
+
+	return o.DiscountBands
+}
+
+// GetDiscountBandsOk returns a tuple with the DiscountBands field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseData) GetDiscountBandsOk() ([]GetAnalyticOfferResponseDataDiscountBands, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DiscountBands, true
+}
+
+// SetDiscountBands sets field value
+func (o *GetAnalyticOfferResponseData) SetDiscountBands(v []GetAnalyticOfferResponseDataDiscountBands) {
+	o.DiscountBands = v
+}
+
+// GetBestBand returns the BestBand field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseData) GetBestBand() string {
+	if o == nil || o.BestBand.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BestBand.Get()
+}
+
+// GetBestBandOk returns a tuple with the BestBand field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseData) GetBestBandOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BestBand.Get(), o.BestBand.IsSet()
+}
+
+// HasBestBand returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseData) HasBestBand() bool {
+	if o != nil && o.BestBand.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBestBand gets a reference to the given NullableString and assigns it to the BestBand field.
+func (o *GetAnalyticOfferResponseData) SetBestBand(v string) {
+	o.BestBand.Set(&v)
+}
+// SetBestBandNil sets the value for BestBand to be an explicit nil
+func (o *GetAnalyticOfferResponseData) SetBestBandNil() {
+	o.BestBand.Set(nil)
+}
+
+// UnsetBestBand ensures that no value is present for BestBand, not even an explicit nil
+func (o *GetAnalyticOfferResponseData) UnsetBestBand() {
+	o.BestBand.Unset()
+}
+
+func (o GetAnalyticOfferResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["period"] = o.Period
+	}
+	if o.Platform.IsSet() {
+		toSerialize["platform"] = o.Platform.Get()
+	}
+	if true {
+		toSerialize["kpis"] = o.Kpis
+	}
+	if true {
+		toSerialize["totals"] = o.Totals
+	}
+	if true {
+		toSerialize["series"] = o.Series
+	}
+	if true {
+		toSerialize["byPlatform"] = o.ByPlatform
+	}
+	if true {
+		toSerialize["bySource"] = o.BySource
+	}
+	if true {
+		toSerialize["discountBands"] = o.DiscountBands
+	}
+	if o.BestBand.IsSet() {
+		toSerialize["bestBand"] = o.BestBand.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOfferResponseData struct {
+	value *GetAnalyticOfferResponseData
+	isSet bool
+}
+
+func (v NullableGetAnalyticOfferResponseData) Get() *GetAnalyticOfferResponseData {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOfferResponseData) Set(val *GetAnalyticOfferResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOfferResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOfferResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOfferResponseData(val *GetAnalyticOfferResponseData) *NullableGetAnalyticOfferResponseData {
+	return &NullableGetAnalyticOfferResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOfferResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOfferResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOfferResponseDataByPlatform struct for GetAnalyticOfferResponseDataByPlatform
+type GetAnalyticOfferResponseDataByPlatform struct {
+	Platform string `json:"platform"`
+	Sent float32 `json:"sent"`
+	// Median minutes from received to the first answer, over offers that carry both.
+	MedianResponseMinutes NullableFloat32 `json:"medianResponseMinutes,omitempty"`
+	Received float32 `json:"received"`
+	Accepted float32 `json:"accepted"`
+	Declined float32 `json:"declined"`
+	Countered float32 `json:"countered"`
+	Expired float32 `json:"expired"`
+	Open float32 `json:"open"`
+	// accepted + declined + countered + expired.
+	Decided float32 `json:"decided"`
+	Converted float32 `json:"converted"`
+	AcceptRate NullableFloat32 `json:"acceptRate,omitempty"`
+	ConvertRate NullableFloat32 `json:"convertRate,omitempty"`
+	AvgPctOfAsk NullableFloat32 `json:"avgPctOfAsk,omitempty"`
+	GrossCents float32 `json:"grossCents"`
+	NetProfitCents float32 `json:"netProfitCents"`
+	DiscountGivenCents float32 `json:"discountGivenCents"`
+}
+
+// NewGetAnalyticOfferResponseDataByPlatform instantiates a new GetAnalyticOfferResponseDataByPlatform object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOfferResponseDataByPlatform(platform string, sent float32, received float32, accepted float32, declined float32, countered float32, expired float32, open float32, decided float32, converted float32, grossCents float32, netProfitCents float32, discountGivenCents float32) *GetAnalyticOfferResponseDataByPlatform {
+	this := GetAnalyticOfferResponseDataByPlatform{}
+	this.Platform = platform
+	this.Sent = sent
+	this.Received = received
+	this.Accepted = accepted
+	this.Declined = declined
+	this.Countered = countered
+	this.Expired = expired
+	this.Open = open
+	this.Decided = decided
+	this.Converted = converted
+	this.GrossCents = grossCents
+	this.NetProfitCents = netProfitCents
+	this.DiscountGivenCents = discountGivenCents
+	return &this
+}
+
+// NewGetAnalyticOfferResponseDataByPlatformWithDefaults instantiates a new GetAnalyticOfferResponseDataByPlatform object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOfferResponseDataByPlatformWithDefaults() *GetAnalyticOfferResponseDataByPlatform {
+	this := GetAnalyticOfferResponseDataByPlatform{}
+	return &this
+}
+
+// GetPlatform returns the Platform field value
+func (o *GetAnalyticOfferResponseDataByPlatform) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *GetAnalyticOfferResponseDataByPlatform) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetSent returns the Sent field value
+func (o *GetAnalyticOfferResponseDataByPlatform) GetSent() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Sent
+}
+
+// GetSentOk returns a tuple with the Sent field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) GetSentOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Sent, true
+}
+
+// SetSent sets field value
+func (o *GetAnalyticOfferResponseDataByPlatform) SetSent(v float32) {
+	o.Sent = v
+}
+
+// GetMedianResponseMinutes returns the MedianResponseMinutes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataByPlatform) GetMedianResponseMinutes() float32 {
+	if o == nil || o.MedianResponseMinutes.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MedianResponseMinutes.Get()
+}
+
+// GetMedianResponseMinutesOk returns a tuple with the MedianResponseMinutes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataByPlatform) GetMedianResponseMinutesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MedianResponseMinutes.Get(), o.MedianResponseMinutes.IsSet()
+}
+
+// HasMedianResponseMinutes returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) HasMedianResponseMinutes() bool {
+	if o != nil && o.MedianResponseMinutes.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMedianResponseMinutes gets a reference to the given NullableFloat32 and assigns it to the MedianResponseMinutes field.
+func (o *GetAnalyticOfferResponseDataByPlatform) SetMedianResponseMinutes(v float32) {
+	o.MedianResponseMinutes.Set(&v)
+}
+// SetMedianResponseMinutesNil sets the value for MedianResponseMinutes to be an explicit nil
+func (o *GetAnalyticOfferResponseDataByPlatform) SetMedianResponseMinutesNil() {
+	o.MedianResponseMinutes.Set(nil)
+}
+
+// UnsetMedianResponseMinutes ensures that no value is present for MedianResponseMinutes, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataByPlatform) UnsetMedianResponseMinutes() {
+	o.MedianResponseMinutes.Unset()
+}
+
+// GetReceived returns the Received field value
+func (o *GetAnalyticOfferResponseDataByPlatform) GetReceived() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Received
+}
+
+// GetReceivedOk returns a tuple with the Received field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) GetReceivedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Received, true
+}
+
+// SetReceived sets field value
+func (o *GetAnalyticOfferResponseDataByPlatform) SetReceived(v float32) {
+	o.Received = v
+}
+
+// GetAccepted returns the Accepted field value
+func (o *GetAnalyticOfferResponseDataByPlatform) GetAccepted() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Accepted
+}
+
+// GetAcceptedOk returns a tuple with the Accepted field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) GetAcceptedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Accepted, true
+}
+
+// SetAccepted sets field value
+func (o *GetAnalyticOfferResponseDataByPlatform) SetAccepted(v float32) {
+	o.Accepted = v
+}
+
+// GetDeclined returns the Declined field value
+func (o *GetAnalyticOfferResponseDataByPlatform) GetDeclined() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Declined
+}
+
+// GetDeclinedOk returns a tuple with the Declined field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) GetDeclinedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Declined, true
+}
+
+// SetDeclined sets field value
+func (o *GetAnalyticOfferResponseDataByPlatform) SetDeclined(v float32) {
+	o.Declined = v
+}
+
+// GetCountered returns the Countered field value
+func (o *GetAnalyticOfferResponseDataByPlatform) GetCountered() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Countered
+}
+
+// GetCounteredOk returns a tuple with the Countered field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) GetCounteredOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Countered, true
+}
+
+// SetCountered sets field value
+func (o *GetAnalyticOfferResponseDataByPlatform) SetCountered(v float32) {
+	o.Countered = v
+}
+
+// GetExpired returns the Expired field value
+func (o *GetAnalyticOfferResponseDataByPlatform) GetExpired() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Expired
+}
+
+// GetExpiredOk returns a tuple with the Expired field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) GetExpiredOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Expired, true
+}
+
+// SetExpired sets field value
+func (o *GetAnalyticOfferResponseDataByPlatform) SetExpired(v float32) {
+	o.Expired = v
+}
+
+// GetOpen returns the Open field value
+func (o *GetAnalyticOfferResponseDataByPlatform) GetOpen() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Open
+}
+
+// GetOpenOk returns a tuple with the Open field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) GetOpenOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Open, true
+}
+
+// SetOpen sets field value
+func (o *GetAnalyticOfferResponseDataByPlatform) SetOpen(v float32) {
+	o.Open = v
+}
+
+// GetDecided returns the Decided field value
+func (o *GetAnalyticOfferResponseDataByPlatform) GetDecided() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Decided
+}
+
+// GetDecidedOk returns a tuple with the Decided field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) GetDecidedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Decided, true
+}
+
+// SetDecided sets field value
+func (o *GetAnalyticOfferResponseDataByPlatform) SetDecided(v float32) {
+	o.Decided = v
+}
+
+// GetConverted returns the Converted field value
+func (o *GetAnalyticOfferResponseDataByPlatform) GetConverted() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Converted
+}
+
+// GetConvertedOk returns a tuple with the Converted field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) GetConvertedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Converted, true
+}
+
+// SetConverted sets field value
+func (o *GetAnalyticOfferResponseDataByPlatform) SetConverted(v float32) {
+	o.Converted = v
+}
+
+// GetAcceptRate returns the AcceptRate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataByPlatform) GetAcceptRate() float32 {
+	if o == nil || o.AcceptRate.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AcceptRate.Get()
+}
+
+// GetAcceptRateOk returns a tuple with the AcceptRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataByPlatform) GetAcceptRateOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AcceptRate.Get(), o.AcceptRate.IsSet()
+}
+
+// HasAcceptRate returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) HasAcceptRate() bool {
+	if o != nil && o.AcceptRate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAcceptRate gets a reference to the given NullableFloat32 and assigns it to the AcceptRate field.
+func (o *GetAnalyticOfferResponseDataByPlatform) SetAcceptRate(v float32) {
+	o.AcceptRate.Set(&v)
+}
+// SetAcceptRateNil sets the value for AcceptRate to be an explicit nil
+func (o *GetAnalyticOfferResponseDataByPlatform) SetAcceptRateNil() {
+	o.AcceptRate.Set(nil)
+}
+
+// UnsetAcceptRate ensures that no value is present for AcceptRate, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataByPlatform) UnsetAcceptRate() {
+	o.AcceptRate.Unset()
+}
+
+// GetConvertRate returns the ConvertRate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataByPlatform) GetConvertRate() float32 {
+	if o == nil || o.ConvertRate.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ConvertRate.Get()
+}
+
+// GetConvertRateOk returns a tuple with the ConvertRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataByPlatform) GetConvertRateOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ConvertRate.Get(), o.ConvertRate.IsSet()
+}
+
+// HasConvertRate returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) HasConvertRate() bool {
+	if o != nil && o.ConvertRate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetConvertRate gets a reference to the given NullableFloat32 and assigns it to the ConvertRate field.
+func (o *GetAnalyticOfferResponseDataByPlatform) SetConvertRate(v float32) {
+	o.ConvertRate.Set(&v)
+}
+// SetConvertRateNil sets the value for ConvertRate to be an explicit nil
+func (o *GetAnalyticOfferResponseDataByPlatform) SetConvertRateNil() {
+	o.ConvertRate.Set(nil)
+}
+
+// UnsetConvertRate ensures that no value is present for ConvertRate, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataByPlatform) UnsetConvertRate() {
+	o.ConvertRate.Unset()
+}
+
+// GetAvgPctOfAsk returns the AvgPctOfAsk field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataByPlatform) GetAvgPctOfAsk() float32 {
+	if o == nil || o.AvgPctOfAsk.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AvgPctOfAsk.Get()
+}
+
+// GetAvgPctOfAskOk returns a tuple with the AvgPctOfAsk field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataByPlatform) GetAvgPctOfAskOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AvgPctOfAsk.Get(), o.AvgPctOfAsk.IsSet()
+}
+
+// HasAvgPctOfAsk returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) HasAvgPctOfAsk() bool {
+	if o != nil && o.AvgPctOfAsk.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAvgPctOfAsk gets a reference to the given NullableFloat32 and assigns it to the AvgPctOfAsk field.
+func (o *GetAnalyticOfferResponseDataByPlatform) SetAvgPctOfAsk(v float32) {
+	o.AvgPctOfAsk.Set(&v)
+}
+// SetAvgPctOfAskNil sets the value for AvgPctOfAsk to be an explicit nil
+func (o *GetAnalyticOfferResponseDataByPlatform) SetAvgPctOfAskNil() {
+	o.AvgPctOfAsk.Set(nil)
+}
+
+// UnsetAvgPctOfAsk ensures that no value is present for AvgPctOfAsk, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataByPlatform) UnsetAvgPctOfAsk() {
+	o.AvgPctOfAsk.Unset()
+}
+
+// GetGrossCents returns the GrossCents field value
+func (o *GetAnalyticOfferResponseDataByPlatform) GetGrossCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.GrossCents
+}
+
+// GetGrossCentsOk returns a tuple with the GrossCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) GetGrossCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.GrossCents, true
+}
+
+// SetGrossCents sets field value
+func (o *GetAnalyticOfferResponseDataByPlatform) SetGrossCents(v float32) {
+	o.GrossCents = v
+}
+
+// GetNetProfitCents returns the NetProfitCents field value
+func (o *GetAnalyticOfferResponseDataByPlatform) GetNetProfitCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetProfitCents
+}
+
+// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) GetNetProfitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetProfitCents, true
+}
+
+// SetNetProfitCents sets field value
+func (o *GetAnalyticOfferResponseDataByPlatform) SetNetProfitCents(v float32) {
+	o.NetProfitCents = v
+}
+
+// GetDiscountGivenCents returns the DiscountGivenCents field value
+func (o *GetAnalyticOfferResponseDataByPlatform) GetDiscountGivenCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.DiscountGivenCents
+}
+
+// GetDiscountGivenCentsOk returns a tuple with the DiscountGivenCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataByPlatform) GetDiscountGivenCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DiscountGivenCents, true
+}
+
+// SetDiscountGivenCents sets field value
+func (o *GetAnalyticOfferResponseDataByPlatform) SetDiscountGivenCents(v float32) {
+	o.DiscountGivenCents = v
+}
+
+func (o GetAnalyticOfferResponseDataByPlatform) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if true {
+		toSerialize["sent"] = o.Sent
+	}
+	if o.MedianResponseMinutes.IsSet() {
+		toSerialize["medianResponseMinutes"] = o.MedianResponseMinutes.Get()
+	}
+	if true {
+		toSerialize["received"] = o.Received
+	}
+	if true {
+		toSerialize["accepted"] = o.Accepted
+	}
+	if true {
+		toSerialize["declined"] = o.Declined
+	}
+	if true {
+		toSerialize["countered"] = o.Countered
+	}
+	if true {
+		toSerialize["expired"] = o.Expired
+	}
+	if true {
+		toSerialize["open"] = o.Open
+	}
+	if true {
+		toSerialize["decided"] = o.Decided
+	}
+	if true {
+		toSerialize["converted"] = o.Converted
+	}
+	if o.AcceptRate.IsSet() {
+		toSerialize["acceptRate"] = o.AcceptRate.Get()
+	}
+	if o.ConvertRate.IsSet() {
+		toSerialize["convertRate"] = o.ConvertRate.Get()
+	}
+	if o.AvgPctOfAsk.IsSet() {
+		toSerialize["avgPctOfAsk"] = o.AvgPctOfAsk.Get()
+	}
+	if true {
+		toSerialize["grossCents"] = o.GrossCents
+	}
+	if true {
+		toSerialize["netProfitCents"] = o.NetProfitCents
+	}
+	if true {
+		toSerialize["discountGivenCents"] = o.DiscountGivenCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOfferResponseDataByPlatform struct {
+	value *GetAnalyticOfferResponseDataByPlatform
+	isSet bool
+}
+
+func (v NullableGetAnalyticOfferResponseDataByPlatform) Get() *GetAnalyticOfferResponseDataByPlatform {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOfferResponseDataByPlatform) Set(val *GetAnalyticOfferResponseDataByPlatform) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOfferResponseDataByPlatform) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOfferResponseDataByPlatform) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOfferResponseDataByPlatform(val *GetAnalyticOfferResponseDataByPlatform) *NullableGetAnalyticOfferResponseDataByPlatform {
+	return &NullableGetAnalyticOfferResponseDataByPlatform{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOfferResponseDataByPlatform) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOfferResponseDataByPlatform) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOfferResponseDataBySource struct for GetAnalyticOfferResponseDataBySource
+type GetAnalyticOfferResponseDataBySource struct {
+	// `source`, or `workflow:<id>` / `rule:<id>` for one workflow or rule.
+	Key string `json:"key"`
+	Source string `json:"source"`
+	WorkflowId NullableString `json:"workflowId,omitempty"`
+	// The workflow's name when it still exists; else null (the UI says \"A deleted workflow\").
+	Label NullableString `json:"label,omitempty"`
+	Sent float32 `json:"sent"`
+	Received float32 `json:"received"`
+	Accepted float32 `json:"accepted"`
+	Declined float32 `json:"declined"`
+	Countered float32 `json:"countered"`
+	Expired float32 `json:"expired"`
+	Open float32 `json:"open"`
+	// accepted + declined + countered + expired.
+	Decided float32 `json:"decided"`
+	Converted float32 `json:"converted"`
+	AcceptRate NullableFloat32 `json:"acceptRate,omitempty"`
+	ConvertRate NullableFloat32 `json:"convertRate,omitempty"`
+	AvgPctOfAsk NullableFloat32 `json:"avgPctOfAsk,omitempty"`
+	GrossCents float32 `json:"grossCents"`
+	NetProfitCents float32 `json:"netProfitCents"`
+	DiscountGivenCents float32 `json:"discountGivenCents"`
+}
+
+// NewGetAnalyticOfferResponseDataBySource instantiates a new GetAnalyticOfferResponseDataBySource object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOfferResponseDataBySource(key string, source string, sent float32, received float32, accepted float32, declined float32, countered float32, expired float32, open float32, decided float32, converted float32, grossCents float32, netProfitCents float32, discountGivenCents float32) *GetAnalyticOfferResponseDataBySource {
+	this := GetAnalyticOfferResponseDataBySource{}
+	this.Key = key
+	this.Source = source
+	this.Sent = sent
+	this.Received = received
+	this.Accepted = accepted
+	this.Declined = declined
+	this.Countered = countered
+	this.Expired = expired
+	this.Open = open
+	this.Decided = decided
+	this.Converted = converted
+	this.GrossCents = grossCents
+	this.NetProfitCents = netProfitCents
+	this.DiscountGivenCents = discountGivenCents
+	return &this
+}
+
+// NewGetAnalyticOfferResponseDataBySourceWithDefaults instantiates a new GetAnalyticOfferResponseDataBySource object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOfferResponseDataBySourceWithDefaults() *GetAnalyticOfferResponseDataBySource {
+	this := GetAnalyticOfferResponseDataBySource{}
+	return &this
+}
+
+// GetKey returns the Key field value
+func (o *GetAnalyticOfferResponseDataBySource) GetKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Key
+}
+
+// GetKeyOk returns a tuple with the Key field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataBySource) GetKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Key, true
+}
+
+// SetKey sets field value
+func (o *GetAnalyticOfferResponseDataBySource) SetKey(v string) {
+	o.Key = v
+}
+
+// GetSource returns the Source field value
+func (o *GetAnalyticOfferResponseDataBySource) GetSource() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataBySource) GetSourceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Source, true
+}
+
+// SetSource sets field value
+func (o *GetAnalyticOfferResponseDataBySource) SetSource(v string) {
+	o.Source = v
+}
+
+// GetWorkflowId returns the WorkflowId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataBySource) GetWorkflowId() string {
+	if o == nil || o.WorkflowId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.WorkflowId.Get()
+}
+
+// GetWorkflowIdOk returns a tuple with the WorkflowId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataBySource) GetWorkflowIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.WorkflowId.Get(), o.WorkflowId.IsSet()
+}
+
+// HasWorkflowId returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataBySource) HasWorkflowId() bool {
+	if o != nil && o.WorkflowId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkflowId gets a reference to the given NullableString and assigns it to the WorkflowId field.
+func (o *GetAnalyticOfferResponseDataBySource) SetWorkflowId(v string) {
+	o.WorkflowId.Set(&v)
+}
+// SetWorkflowIdNil sets the value for WorkflowId to be an explicit nil
+func (o *GetAnalyticOfferResponseDataBySource) SetWorkflowIdNil() {
+	o.WorkflowId.Set(nil)
+}
+
+// UnsetWorkflowId ensures that no value is present for WorkflowId, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataBySource) UnsetWorkflowId() {
+	o.WorkflowId.Unset()
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataBySource) GetLabel() string {
+	if o == nil || o.Label.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label.Get()
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataBySource) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Label.Get(), o.Label.IsSet()
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataBySource) HasLabel() bool {
+	if o != nil && o.Label.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given NullableString and assigns it to the Label field.
+func (o *GetAnalyticOfferResponseDataBySource) SetLabel(v string) {
+	o.Label.Set(&v)
+}
+// SetLabelNil sets the value for Label to be an explicit nil
+func (o *GetAnalyticOfferResponseDataBySource) SetLabelNil() {
+	o.Label.Set(nil)
+}
+
+// UnsetLabel ensures that no value is present for Label, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataBySource) UnsetLabel() {
+	o.Label.Unset()
+}
+
+// GetSent returns the Sent field value
+func (o *GetAnalyticOfferResponseDataBySource) GetSent() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Sent
+}
+
+// GetSentOk returns a tuple with the Sent field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataBySource) GetSentOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Sent, true
+}
+
+// SetSent sets field value
+func (o *GetAnalyticOfferResponseDataBySource) SetSent(v float32) {
+	o.Sent = v
+}
+
+// GetReceived returns the Received field value
+func (o *GetAnalyticOfferResponseDataBySource) GetReceived() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Received
+}
+
+// GetReceivedOk returns a tuple with the Received field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataBySource) GetReceivedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Received, true
+}
+
+// SetReceived sets field value
+func (o *GetAnalyticOfferResponseDataBySource) SetReceived(v float32) {
+	o.Received = v
+}
+
+// GetAccepted returns the Accepted field value
+func (o *GetAnalyticOfferResponseDataBySource) GetAccepted() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Accepted
+}
+
+// GetAcceptedOk returns a tuple with the Accepted field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataBySource) GetAcceptedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Accepted, true
+}
+
+// SetAccepted sets field value
+func (o *GetAnalyticOfferResponseDataBySource) SetAccepted(v float32) {
+	o.Accepted = v
+}
+
+// GetDeclined returns the Declined field value
+func (o *GetAnalyticOfferResponseDataBySource) GetDeclined() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Declined
+}
+
+// GetDeclinedOk returns a tuple with the Declined field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataBySource) GetDeclinedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Declined, true
+}
+
+// SetDeclined sets field value
+func (o *GetAnalyticOfferResponseDataBySource) SetDeclined(v float32) {
+	o.Declined = v
+}
+
+// GetCountered returns the Countered field value
+func (o *GetAnalyticOfferResponseDataBySource) GetCountered() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Countered
+}
+
+// GetCounteredOk returns a tuple with the Countered field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataBySource) GetCounteredOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Countered, true
+}
+
+// SetCountered sets field value
+func (o *GetAnalyticOfferResponseDataBySource) SetCountered(v float32) {
+	o.Countered = v
+}
+
+// GetExpired returns the Expired field value
+func (o *GetAnalyticOfferResponseDataBySource) GetExpired() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Expired
+}
+
+// GetExpiredOk returns a tuple with the Expired field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataBySource) GetExpiredOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Expired, true
+}
+
+// SetExpired sets field value
+func (o *GetAnalyticOfferResponseDataBySource) SetExpired(v float32) {
+	o.Expired = v
+}
+
+// GetOpen returns the Open field value
+func (o *GetAnalyticOfferResponseDataBySource) GetOpen() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Open
+}
+
+// GetOpenOk returns a tuple with the Open field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataBySource) GetOpenOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Open, true
+}
+
+// SetOpen sets field value
+func (o *GetAnalyticOfferResponseDataBySource) SetOpen(v float32) {
+	o.Open = v
+}
+
+// GetDecided returns the Decided field value
+func (o *GetAnalyticOfferResponseDataBySource) GetDecided() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Decided
+}
+
+// GetDecidedOk returns a tuple with the Decided field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataBySource) GetDecidedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Decided, true
+}
+
+// SetDecided sets field value
+func (o *GetAnalyticOfferResponseDataBySource) SetDecided(v float32) {
+	o.Decided = v
+}
+
+// GetConverted returns the Converted field value
+func (o *GetAnalyticOfferResponseDataBySource) GetConverted() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Converted
+}
+
+// GetConvertedOk returns a tuple with the Converted field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataBySource) GetConvertedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Converted, true
+}
+
+// SetConverted sets field value
+func (o *GetAnalyticOfferResponseDataBySource) SetConverted(v float32) {
+	o.Converted = v
+}
+
+// GetAcceptRate returns the AcceptRate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataBySource) GetAcceptRate() float32 {
+	if o == nil || o.AcceptRate.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AcceptRate.Get()
+}
+
+// GetAcceptRateOk returns a tuple with the AcceptRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataBySource) GetAcceptRateOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AcceptRate.Get(), o.AcceptRate.IsSet()
+}
+
+// HasAcceptRate returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataBySource) HasAcceptRate() bool {
+	if o != nil && o.AcceptRate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAcceptRate gets a reference to the given NullableFloat32 and assigns it to the AcceptRate field.
+func (o *GetAnalyticOfferResponseDataBySource) SetAcceptRate(v float32) {
+	o.AcceptRate.Set(&v)
+}
+// SetAcceptRateNil sets the value for AcceptRate to be an explicit nil
+func (o *GetAnalyticOfferResponseDataBySource) SetAcceptRateNil() {
+	o.AcceptRate.Set(nil)
+}
+
+// UnsetAcceptRate ensures that no value is present for AcceptRate, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataBySource) UnsetAcceptRate() {
+	o.AcceptRate.Unset()
+}
+
+// GetConvertRate returns the ConvertRate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataBySource) GetConvertRate() float32 {
+	if o == nil || o.ConvertRate.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ConvertRate.Get()
+}
+
+// GetConvertRateOk returns a tuple with the ConvertRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataBySource) GetConvertRateOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ConvertRate.Get(), o.ConvertRate.IsSet()
+}
+
+// HasConvertRate returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataBySource) HasConvertRate() bool {
+	if o != nil && o.ConvertRate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetConvertRate gets a reference to the given NullableFloat32 and assigns it to the ConvertRate field.
+func (o *GetAnalyticOfferResponseDataBySource) SetConvertRate(v float32) {
+	o.ConvertRate.Set(&v)
+}
+// SetConvertRateNil sets the value for ConvertRate to be an explicit nil
+func (o *GetAnalyticOfferResponseDataBySource) SetConvertRateNil() {
+	o.ConvertRate.Set(nil)
+}
+
+// UnsetConvertRate ensures that no value is present for ConvertRate, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataBySource) UnsetConvertRate() {
+	o.ConvertRate.Unset()
+}
+
+// GetAvgPctOfAsk returns the AvgPctOfAsk field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataBySource) GetAvgPctOfAsk() float32 {
+	if o == nil || o.AvgPctOfAsk.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AvgPctOfAsk.Get()
+}
+
+// GetAvgPctOfAskOk returns a tuple with the AvgPctOfAsk field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataBySource) GetAvgPctOfAskOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AvgPctOfAsk.Get(), o.AvgPctOfAsk.IsSet()
+}
+
+// HasAvgPctOfAsk returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataBySource) HasAvgPctOfAsk() bool {
+	if o != nil && o.AvgPctOfAsk.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAvgPctOfAsk gets a reference to the given NullableFloat32 and assigns it to the AvgPctOfAsk field.
+func (o *GetAnalyticOfferResponseDataBySource) SetAvgPctOfAsk(v float32) {
+	o.AvgPctOfAsk.Set(&v)
+}
+// SetAvgPctOfAskNil sets the value for AvgPctOfAsk to be an explicit nil
+func (o *GetAnalyticOfferResponseDataBySource) SetAvgPctOfAskNil() {
+	o.AvgPctOfAsk.Set(nil)
+}
+
+// UnsetAvgPctOfAsk ensures that no value is present for AvgPctOfAsk, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataBySource) UnsetAvgPctOfAsk() {
+	o.AvgPctOfAsk.Unset()
+}
+
+// GetGrossCents returns the GrossCents field value
+func (o *GetAnalyticOfferResponseDataBySource) GetGrossCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.GrossCents
+}
+
+// GetGrossCentsOk returns a tuple with the GrossCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataBySource) GetGrossCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.GrossCents, true
+}
+
+// SetGrossCents sets field value
+func (o *GetAnalyticOfferResponseDataBySource) SetGrossCents(v float32) {
+	o.GrossCents = v
+}
+
+// GetNetProfitCents returns the NetProfitCents field value
+func (o *GetAnalyticOfferResponseDataBySource) GetNetProfitCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetProfitCents
+}
+
+// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataBySource) GetNetProfitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetProfitCents, true
+}
+
+// SetNetProfitCents sets field value
+func (o *GetAnalyticOfferResponseDataBySource) SetNetProfitCents(v float32) {
+	o.NetProfitCents = v
+}
+
+// GetDiscountGivenCents returns the DiscountGivenCents field value
+func (o *GetAnalyticOfferResponseDataBySource) GetDiscountGivenCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.DiscountGivenCents
+}
+
+// GetDiscountGivenCentsOk returns a tuple with the DiscountGivenCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataBySource) GetDiscountGivenCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DiscountGivenCents, true
+}
+
+// SetDiscountGivenCents sets field value
+func (o *GetAnalyticOfferResponseDataBySource) SetDiscountGivenCents(v float32) {
+	o.DiscountGivenCents = v
+}
+
+func (o GetAnalyticOfferResponseDataBySource) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["key"] = o.Key
+	}
+	if true {
+		toSerialize["source"] = o.Source
+	}
+	if o.WorkflowId.IsSet() {
+		toSerialize["workflowId"] = o.WorkflowId.Get()
+	}
+	if o.Label.IsSet() {
+		toSerialize["label"] = o.Label.Get()
+	}
+	if true {
+		toSerialize["sent"] = o.Sent
+	}
+	if true {
+		toSerialize["received"] = o.Received
+	}
+	if true {
+		toSerialize["accepted"] = o.Accepted
+	}
+	if true {
+		toSerialize["declined"] = o.Declined
+	}
+	if true {
+		toSerialize["countered"] = o.Countered
+	}
+	if true {
+		toSerialize["expired"] = o.Expired
+	}
+	if true {
+		toSerialize["open"] = o.Open
+	}
+	if true {
+		toSerialize["decided"] = o.Decided
+	}
+	if true {
+		toSerialize["converted"] = o.Converted
+	}
+	if o.AcceptRate.IsSet() {
+		toSerialize["acceptRate"] = o.AcceptRate.Get()
+	}
+	if o.ConvertRate.IsSet() {
+		toSerialize["convertRate"] = o.ConvertRate.Get()
+	}
+	if o.AvgPctOfAsk.IsSet() {
+		toSerialize["avgPctOfAsk"] = o.AvgPctOfAsk.Get()
+	}
+	if true {
+		toSerialize["grossCents"] = o.GrossCents
+	}
+	if true {
+		toSerialize["netProfitCents"] = o.NetProfitCents
+	}
+	if true {
+		toSerialize["discountGivenCents"] = o.DiscountGivenCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOfferResponseDataBySource struct {
+	value *GetAnalyticOfferResponseDataBySource
+	isSet bool
+}
+
+func (v NullableGetAnalyticOfferResponseDataBySource) Get() *GetAnalyticOfferResponseDataBySource {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOfferResponseDataBySource) Set(val *GetAnalyticOfferResponseDataBySource) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOfferResponseDataBySource) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOfferResponseDataBySource) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOfferResponseDataBySource(val *GetAnalyticOfferResponseDataBySource) *NullableGetAnalyticOfferResponseDataBySource {
+	return &NullableGetAnalyticOfferResponseDataBySource{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOfferResponseDataBySource) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOfferResponseDataBySource) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOfferResponseDataDiscountBands struct for GetAnalyticOfferResponseDataDiscountBands
+type GetAnalyticOfferResponseDataDiscountBands struct {
+	Band string `json:"band"`
+	// Net profit per offer received in the band.
+	NetPerOfferCents NullableFloat32 `json:"netPerOfferCents,omitempty"`
+	Received float32 `json:"received"`
+	Accepted float32 `json:"accepted"`
+	Declined float32 `json:"declined"`
+	Countered float32 `json:"countered"`
+	Expired float32 `json:"expired"`
+	Open float32 `json:"open"`
+	// accepted + declined + countered + expired.
+	Decided float32 `json:"decided"`
+	Converted float32 `json:"converted"`
+	AcceptRate NullableFloat32 `json:"acceptRate,omitempty"`
+	ConvertRate NullableFloat32 `json:"convertRate,omitempty"`
+	AvgPctOfAsk NullableFloat32 `json:"avgPctOfAsk,omitempty"`
+	GrossCents float32 `json:"grossCents"`
+	NetProfitCents float32 `json:"netProfitCents"`
+	DiscountGivenCents float32 `json:"discountGivenCents"`
+}
+
+// NewGetAnalyticOfferResponseDataDiscountBands instantiates a new GetAnalyticOfferResponseDataDiscountBands object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOfferResponseDataDiscountBands(band string, received float32, accepted float32, declined float32, countered float32, expired float32, open float32, decided float32, converted float32, grossCents float32, netProfitCents float32, discountGivenCents float32) *GetAnalyticOfferResponseDataDiscountBands {
+	this := GetAnalyticOfferResponseDataDiscountBands{}
+	this.Band = band
+	this.Received = received
+	this.Accepted = accepted
+	this.Declined = declined
+	this.Countered = countered
+	this.Expired = expired
+	this.Open = open
+	this.Decided = decided
+	this.Converted = converted
+	this.GrossCents = grossCents
+	this.NetProfitCents = netProfitCents
+	this.DiscountGivenCents = discountGivenCents
+	return &this
+}
+
+// NewGetAnalyticOfferResponseDataDiscountBandsWithDefaults instantiates a new GetAnalyticOfferResponseDataDiscountBands object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOfferResponseDataDiscountBandsWithDefaults() *GetAnalyticOfferResponseDataDiscountBands {
+	this := GetAnalyticOfferResponseDataDiscountBands{}
+	return &this
+}
+
+// GetBand returns the Band field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetBand() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Band
+}
+
+// GetBandOk returns a tuple with the Band field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetBandOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Band, true
+}
+
+// SetBand sets field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetBand(v string) {
+	o.Band = v
+}
+
+// GetNetPerOfferCents returns the NetPerOfferCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetNetPerOfferCents() float32 {
+	if o == nil || o.NetPerOfferCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.NetPerOfferCents.Get()
+}
+
+// GetNetPerOfferCentsOk returns a tuple with the NetPerOfferCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetNetPerOfferCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.NetPerOfferCents.Get(), o.NetPerOfferCents.IsSet()
+}
+
+// HasNetPerOfferCents returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) HasNetPerOfferCents() bool {
+	if o != nil && o.NetPerOfferCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNetPerOfferCents gets a reference to the given NullableFloat32 and assigns it to the NetPerOfferCents field.
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetNetPerOfferCents(v float32) {
+	o.NetPerOfferCents.Set(&v)
+}
+// SetNetPerOfferCentsNil sets the value for NetPerOfferCents to be an explicit nil
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetNetPerOfferCentsNil() {
+	o.NetPerOfferCents.Set(nil)
+}
+
+// UnsetNetPerOfferCents ensures that no value is present for NetPerOfferCents, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataDiscountBands) UnsetNetPerOfferCents() {
+	o.NetPerOfferCents.Unset()
+}
+
+// GetReceived returns the Received field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetReceived() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Received
+}
+
+// GetReceivedOk returns a tuple with the Received field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetReceivedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Received, true
+}
+
+// SetReceived sets field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetReceived(v float32) {
+	o.Received = v
+}
+
+// GetAccepted returns the Accepted field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetAccepted() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Accepted
+}
+
+// GetAcceptedOk returns a tuple with the Accepted field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetAcceptedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Accepted, true
+}
+
+// SetAccepted sets field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetAccepted(v float32) {
+	o.Accepted = v
+}
+
+// GetDeclined returns the Declined field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetDeclined() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Declined
+}
+
+// GetDeclinedOk returns a tuple with the Declined field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetDeclinedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Declined, true
+}
+
+// SetDeclined sets field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetDeclined(v float32) {
+	o.Declined = v
+}
+
+// GetCountered returns the Countered field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetCountered() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Countered
+}
+
+// GetCounteredOk returns a tuple with the Countered field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetCounteredOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Countered, true
+}
+
+// SetCountered sets field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetCountered(v float32) {
+	o.Countered = v
+}
+
+// GetExpired returns the Expired field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetExpired() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Expired
+}
+
+// GetExpiredOk returns a tuple with the Expired field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetExpiredOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Expired, true
+}
+
+// SetExpired sets field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetExpired(v float32) {
+	o.Expired = v
+}
+
+// GetOpen returns the Open field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetOpen() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Open
+}
+
+// GetOpenOk returns a tuple with the Open field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetOpenOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Open, true
+}
+
+// SetOpen sets field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetOpen(v float32) {
+	o.Open = v
+}
+
+// GetDecided returns the Decided field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetDecided() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Decided
+}
+
+// GetDecidedOk returns a tuple with the Decided field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetDecidedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Decided, true
+}
+
+// SetDecided sets field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetDecided(v float32) {
+	o.Decided = v
+}
+
+// GetConverted returns the Converted field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetConverted() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Converted
+}
+
+// GetConvertedOk returns a tuple with the Converted field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetConvertedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Converted, true
+}
+
+// SetConverted sets field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetConverted(v float32) {
+	o.Converted = v
+}
+
+// GetAcceptRate returns the AcceptRate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetAcceptRate() float32 {
+	if o == nil || o.AcceptRate.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AcceptRate.Get()
+}
+
+// GetAcceptRateOk returns a tuple with the AcceptRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetAcceptRateOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AcceptRate.Get(), o.AcceptRate.IsSet()
+}
+
+// HasAcceptRate returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) HasAcceptRate() bool {
+	if o != nil && o.AcceptRate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAcceptRate gets a reference to the given NullableFloat32 and assigns it to the AcceptRate field.
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetAcceptRate(v float32) {
+	o.AcceptRate.Set(&v)
+}
+// SetAcceptRateNil sets the value for AcceptRate to be an explicit nil
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetAcceptRateNil() {
+	o.AcceptRate.Set(nil)
+}
+
+// UnsetAcceptRate ensures that no value is present for AcceptRate, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataDiscountBands) UnsetAcceptRate() {
+	o.AcceptRate.Unset()
+}
+
+// GetConvertRate returns the ConvertRate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetConvertRate() float32 {
+	if o == nil || o.ConvertRate.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ConvertRate.Get()
+}
+
+// GetConvertRateOk returns a tuple with the ConvertRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetConvertRateOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ConvertRate.Get(), o.ConvertRate.IsSet()
+}
+
+// HasConvertRate returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) HasConvertRate() bool {
+	if o != nil && o.ConvertRate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetConvertRate gets a reference to the given NullableFloat32 and assigns it to the ConvertRate field.
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetConvertRate(v float32) {
+	o.ConvertRate.Set(&v)
+}
+// SetConvertRateNil sets the value for ConvertRate to be an explicit nil
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetConvertRateNil() {
+	o.ConvertRate.Set(nil)
+}
+
+// UnsetConvertRate ensures that no value is present for ConvertRate, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataDiscountBands) UnsetConvertRate() {
+	o.ConvertRate.Unset()
+}
+
+// GetAvgPctOfAsk returns the AvgPctOfAsk field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetAvgPctOfAsk() float32 {
+	if o == nil || o.AvgPctOfAsk.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AvgPctOfAsk.Get()
+}
+
+// GetAvgPctOfAskOk returns a tuple with the AvgPctOfAsk field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetAvgPctOfAskOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AvgPctOfAsk.Get(), o.AvgPctOfAsk.IsSet()
+}
+
+// HasAvgPctOfAsk returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) HasAvgPctOfAsk() bool {
+	if o != nil && o.AvgPctOfAsk.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAvgPctOfAsk gets a reference to the given NullableFloat32 and assigns it to the AvgPctOfAsk field.
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetAvgPctOfAsk(v float32) {
+	o.AvgPctOfAsk.Set(&v)
+}
+// SetAvgPctOfAskNil sets the value for AvgPctOfAsk to be an explicit nil
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetAvgPctOfAskNil() {
+	o.AvgPctOfAsk.Set(nil)
+}
+
+// UnsetAvgPctOfAsk ensures that no value is present for AvgPctOfAsk, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataDiscountBands) UnsetAvgPctOfAsk() {
+	o.AvgPctOfAsk.Unset()
+}
+
+// GetGrossCents returns the GrossCents field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetGrossCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.GrossCents
+}
+
+// GetGrossCentsOk returns a tuple with the GrossCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetGrossCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.GrossCents, true
+}
+
+// SetGrossCents sets field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetGrossCents(v float32) {
+	o.GrossCents = v
+}
+
+// GetNetProfitCents returns the NetProfitCents field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetNetProfitCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetProfitCents
+}
+
+// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetNetProfitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetProfitCents, true
+}
+
+// SetNetProfitCents sets field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetNetProfitCents(v float32) {
+	o.NetProfitCents = v
+}
+
+// GetDiscountGivenCents returns the DiscountGivenCents field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetDiscountGivenCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.DiscountGivenCents
+}
+
+// GetDiscountGivenCentsOk returns a tuple with the DiscountGivenCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataDiscountBands) GetDiscountGivenCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DiscountGivenCents, true
+}
+
+// SetDiscountGivenCents sets field value
+func (o *GetAnalyticOfferResponseDataDiscountBands) SetDiscountGivenCents(v float32) {
+	o.DiscountGivenCents = v
+}
+
+func (o GetAnalyticOfferResponseDataDiscountBands) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["band"] = o.Band
+	}
+	if o.NetPerOfferCents.IsSet() {
+		toSerialize["netPerOfferCents"] = o.NetPerOfferCents.Get()
+	}
+	if true {
+		toSerialize["received"] = o.Received
+	}
+	if true {
+		toSerialize["accepted"] = o.Accepted
+	}
+	if true {
+		toSerialize["declined"] = o.Declined
+	}
+	if true {
+		toSerialize["countered"] = o.Countered
+	}
+	if true {
+		toSerialize["expired"] = o.Expired
+	}
+	if true {
+		toSerialize["open"] = o.Open
+	}
+	if true {
+		toSerialize["decided"] = o.Decided
+	}
+	if true {
+		toSerialize["converted"] = o.Converted
+	}
+	if o.AcceptRate.IsSet() {
+		toSerialize["acceptRate"] = o.AcceptRate.Get()
+	}
+	if o.ConvertRate.IsSet() {
+		toSerialize["convertRate"] = o.ConvertRate.Get()
+	}
+	if o.AvgPctOfAsk.IsSet() {
+		toSerialize["avgPctOfAsk"] = o.AvgPctOfAsk.Get()
+	}
+	if true {
+		toSerialize["grossCents"] = o.GrossCents
+	}
+	if true {
+		toSerialize["netProfitCents"] = o.NetProfitCents
+	}
+	if true {
+		toSerialize["discountGivenCents"] = o.DiscountGivenCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOfferResponseDataDiscountBands struct {
+	value *GetAnalyticOfferResponseDataDiscountBands
+	isSet bool
+}
+
+func (v NullableGetAnalyticOfferResponseDataDiscountBands) Get() *GetAnalyticOfferResponseDataDiscountBands {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOfferResponseDataDiscountBands) Set(val *GetAnalyticOfferResponseDataDiscountBands) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOfferResponseDataDiscountBands) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOfferResponseDataDiscountBands) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOfferResponseDataDiscountBands(val *GetAnalyticOfferResponseDataDiscountBands) *NullableGetAnalyticOfferResponseDataDiscountBands {
+	return &NullableGetAnalyticOfferResponseDataDiscountBands{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOfferResponseDataDiscountBands) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOfferResponseDataDiscountBands) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOfferResponseDataKpis struct for GetAnalyticOfferResponseDataKpis
+type GetAnalyticOfferResponseDataKpis struct {
+	Offers GetAnalyticOfferResponseDataKpisOffers `json:"offers"`
+	OfferAcceptRate GetAnalyticOfferResponseDataKpisOffers `json:"offerAcceptRate"`
+	AvgOfferPctOfAsk GetAnalyticOfferResponseDataKpisOffers `json:"avgOfferPctOfAsk"`
+	OffersSent GetAnalyticOfferResponseDataKpisOffers `json:"offersSent"`
+	OfferConvertRate GetAnalyticOfferResponseDataKpisOffers `json:"offerConvertRate"`
+	OfferGrossSales GetAnalyticOfferResponseDataKpisOffers `json:"offerGrossSales"`
+	OfferNetProfit GetAnalyticOfferResponseDataKpisOffers `json:"offerNetProfit"`
+	OfferDiscountGiven GetAnalyticOfferResponseDataKpisOffers `json:"offerDiscountGiven"`
+}
+
+// NewGetAnalyticOfferResponseDataKpis instantiates a new GetAnalyticOfferResponseDataKpis object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOfferResponseDataKpis(offers GetAnalyticOfferResponseDataKpisOffers, offerAcceptRate GetAnalyticOfferResponseDataKpisOffers, avgOfferPctOfAsk GetAnalyticOfferResponseDataKpisOffers, offersSent GetAnalyticOfferResponseDataKpisOffers, offerConvertRate GetAnalyticOfferResponseDataKpisOffers, offerGrossSales GetAnalyticOfferResponseDataKpisOffers, offerNetProfit GetAnalyticOfferResponseDataKpisOffers, offerDiscountGiven GetAnalyticOfferResponseDataKpisOffers) *GetAnalyticOfferResponseDataKpis {
+	this := GetAnalyticOfferResponseDataKpis{}
+	this.Offers = offers
+	this.OfferAcceptRate = offerAcceptRate
+	this.AvgOfferPctOfAsk = avgOfferPctOfAsk
+	this.OffersSent = offersSent
+	this.OfferConvertRate = offerConvertRate
+	this.OfferGrossSales = offerGrossSales
+	this.OfferNetProfit = offerNetProfit
+	this.OfferDiscountGiven = offerDiscountGiven
+	return &this
+}
+
+// NewGetAnalyticOfferResponseDataKpisWithDefaults instantiates a new GetAnalyticOfferResponseDataKpis object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOfferResponseDataKpisWithDefaults() *GetAnalyticOfferResponseDataKpis {
+	this := GetAnalyticOfferResponseDataKpis{}
+	return &this
+}
+
+// GetOffers returns the Offers field value
+func (o *GetAnalyticOfferResponseDataKpis) GetOffers() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.Offers
+}
+
+// GetOffersOk returns a tuple with the Offers field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataKpis) GetOffersOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Offers, true
+}
+
+// SetOffers sets field value
+func (o *GetAnalyticOfferResponseDataKpis) SetOffers(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.Offers = v
+}
+
+// GetOfferAcceptRate returns the OfferAcceptRate field value
+func (o *GetAnalyticOfferResponseDataKpis) GetOfferAcceptRate() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.OfferAcceptRate
+}
+
+// GetOfferAcceptRateOk returns a tuple with the OfferAcceptRate field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataKpis) GetOfferAcceptRateOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OfferAcceptRate, true
+}
+
+// SetOfferAcceptRate sets field value
+func (o *GetAnalyticOfferResponseDataKpis) SetOfferAcceptRate(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.OfferAcceptRate = v
+}
+
+// GetAvgOfferPctOfAsk returns the AvgOfferPctOfAsk field value
+func (o *GetAnalyticOfferResponseDataKpis) GetAvgOfferPctOfAsk() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.AvgOfferPctOfAsk
+}
+
+// GetAvgOfferPctOfAskOk returns a tuple with the AvgOfferPctOfAsk field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataKpis) GetAvgOfferPctOfAskOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AvgOfferPctOfAsk, true
+}
+
+// SetAvgOfferPctOfAsk sets field value
+func (o *GetAnalyticOfferResponseDataKpis) SetAvgOfferPctOfAsk(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.AvgOfferPctOfAsk = v
+}
+
+// GetOffersSent returns the OffersSent field value
+func (o *GetAnalyticOfferResponseDataKpis) GetOffersSent() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.OffersSent
+}
+
+// GetOffersSentOk returns a tuple with the OffersSent field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataKpis) GetOffersSentOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OffersSent, true
+}
+
+// SetOffersSent sets field value
+func (o *GetAnalyticOfferResponseDataKpis) SetOffersSent(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.OffersSent = v
+}
+
+// GetOfferConvertRate returns the OfferConvertRate field value
+func (o *GetAnalyticOfferResponseDataKpis) GetOfferConvertRate() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.OfferConvertRate
+}
+
+// GetOfferConvertRateOk returns a tuple with the OfferConvertRate field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataKpis) GetOfferConvertRateOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OfferConvertRate, true
+}
+
+// SetOfferConvertRate sets field value
+func (o *GetAnalyticOfferResponseDataKpis) SetOfferConvertRate(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.OfferConvertRate = v
+}
+
+// GetOfferGrossSales returns the OfferGrossSales field value
+func (o *GetAnalyticOfferResponseDataKpis) GetOfferGrossSales() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.OfferGrossSales
+}
+
+// GetOfferGrossSalesOk returns a tuple with the OfferGrossSales field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataKpis) GetOfferGrossSalesOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OfferGrossSales, true
+}
+
+// SetOfferGrossSales sets field value
+func (o *GetAnalyticOfferResponseDataKpis) SetOfferGrossSales(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.OfferGrossSales = v
+}
+
+// GetOfferNetProfit returns the OfferNetProfit field value
+func (o *GetAnalyticOfferResponseDataKpis) GetOfferNetProfit() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.OfferNetProfit
+}
+
+// GetOfferNetProfitOk returns a tuple with the OfferNetProfit field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataKpis) GetOfferNetProfitOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OfferNetProfit, true
+}
+
+// SetOfferNetProfit sets field value
+func (o *GetAnalyticOfferResponseDataKpis) SetOfferNetProfit(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.OfferNetProfit = v
+}
+
+// GetOfferDiscountGiven returns the OfferDiscountGiven field value
+func (o *GetAnalyticOfferResponseDataKpis) GetOfferDiscountGiven() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.OfferDiscountGiven
+}
+
+// GetOfferDiscountGivenOk returns a tuple with the OfferDiscountGiven field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataKpis) GetOfferDiscountGivenOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OfferDiscountGiven, true
+}
+
+// SetOfferDiscountGiven sets field value
+func (o *GetAnalyticOfferResponseDataKpis) SetOfferDiscountGiven(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.OfferDiscountGiven = v
+}
+
+func (o GetAnalyticOfferResponseDataKpis) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["offers"] = o.Offers
+	}
+	if true {
+		toSerialize["offerAcceptRate"] = o.OfferAcceptRate
+	}
+	if true {
+		toSerialize["avgOfferPctOfAsk"] = o.AvgOfferPctOfAsk
+	}
+	if true {
+		toSerialize["offersSent"] = o.OffersSent
+	}
+	if true {
+		toSerialize["offerConvertRate"] = o.OfferConvertRate
+	}
+	if true {
+		toSerialize["offerGrossSales"] = o.OfferGrossSales
+	}
+	if true {
+		toSerialize["offerNetProfit"] = o.OfferNetProfit
+	}
+	if true {
+		toSerialize["offerDiscountGiven"] = o.OfferDiscountGiven
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOfferResponseDataKpis struct {
+	value *GetAnalyticOfferResponseDataKpis
+	isSet bool
+}
+
+func (v NullableGetAnalyticOfferResponseDataKpis) Get() *GetAnalyticOfferResponseDataKpis {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOfferResponseDataKpis) Set(val *GetAnalyticOfferResponseDataKpis) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOfferResponseDataKpis) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOfferResponseDataKpis) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOfferResponseDataKpis(val *GetAnalyticOfferResponseDataKpis) *NullableGetAnalyticOfferResponseDataKpis {
+	return &NullableGetAnalyticOfferResponseDataKpis{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOfferResponseDataKpis) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOfferResponseDataKpis) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOfferResponseDataKpisOffers struct for GetAnalyticOfferResponseDataKpisOffers
+type GetAnalyticOfferResponseDataKpisOffers struct {
+	Value NullableFloat32 `json:"value,omitempty"`
+	N NullableFloat32 `json:"n,omitempty"`
+	Delta GetAnalyticOfferResponseDataKpisOffersDelta `json:"delta"`
+}
+
+// NewGetAnalyticOfferResponseDataKpisOffers instantiates a new GetAnalyticOfferResponseDataKpisOffers object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOfferResponseDataKpisOffers(delta GetAnalyticOfferResponseDataKpisOffersDelta) *GetAnalyticOfferResponseDataKpisOffers {
+	this := GetAnalyticOfferResponseDataKpisOffers{}
+	this.Delta = delta
+	return &this
+}
+
+// NewGetAnalyticOfferResponseDataKpisOffersWithDefaults instantiates a new GetAnalyticOfferResponseDataKpisOffers object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOfferResponseDataKpisOffersWithDefaults() *GetAnalyticOfferResponseDataKpisOffers {
+	this := GetAnalyticOfferResponseDataKpisOffers{}
+	return &this
+}
+
+// GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataKpisOffers) GetValue() float32 {
+	if o == nil || o.Value.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Value.Get()
+}
+
+// GetValueOk returns a tuple with the Value field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataKpisOffers) GetValueOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Value.Get(), o.Value.IsSet()
+}
+
+// HasValue returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataKpisOffers) HasValue() bool {
+	if o != nil && o.Value.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetValue gets a reference to the given NullableFloat32 and assigns it to the Value field.
+func (o *GetAnalyticOfferResponseDataKpisOffers) SetValue(v float32) {
+	o.Value.Set(&v)
+}
+// SetValueNil sets the value for Value to be an explicit nil
+func (o *GetAnalyticOfferResponseDataKpisOffers) SetValueNil() {
+	o.Value.Set(nil)
+}
+
+// UnsetValue ensures that no value is present for Value, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataKpisOffers) UnsetValue() {
+	o.Value.Unset()
+}
+
+// GetN returns the N field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataKpisOffers) GetN() float32 {
+	if o == nil || o.N.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.N.Get()
+}
+
+// GetNOk returns a tuple with the N field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataKpisOffers) GetNOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.N.Get(), o.N.IsSet()
+}
+
+// HasN returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataKpisOffers) HasN() bool {
+	if o != nil && o.N.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetN gets a reference to the given NullableFloat32 and assigns it to the N field.
+func (o *GetAnalyticOfferResponseDataKpisOffers) SetN(v float32) {
+	o.N.Set(&v)
+}
+// SetNNil sets the value for N to be an explicit nil
+func (o *GetAnalyticOfferResponseDataKpisOffers) SetNNil() {
+	o.N.Set(nil)
+}
+
+// UnsetN ensures that no value is present for N, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataKpisOffers) UnsetN() {
+	o.N.Unset()
+}
+
+// GetDelta returns the Delta field value
+func (o *GetAnalyticOfferResponseDataKpisOffers) GetDelta() GetAnalyticOfferResponseDataKpisOffersDelta {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffersDelta
+		return ret
+	}
+
+	return o.Delta
+}
+
+// GetDeltaOk returns a tuple with the Delta field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataKpisOffers) GetDeltaOk() (*GetAnalyticOfferResponseDataKpisOffersDelta, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Delta, true
+}
+
+// SetDelta sets field value
+func (o *GetAnalyticOfferResponseDataKpisOffers) SetDelta(v GetAnalyticOfferResponseDataKpisOffersDelta) {
+	o.Delta = v
+}
+
+func (o GetAnalyticOfferResponseDataKpisOffers) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Value.IsSet() {
+		toSerialize["value"] = o.Value.Get()
+	}
+	if o.N.IsSet() {
+		toSerialize["n"] = o.N.Get()
+	}
+	if true {
+		toSerialize["delta"] = o.Delta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOfferResponseDataKpisOffers struct {
+	value *GetAnalyticOfferResponseDataKpisOffers
+	isSet bool
+}
+
+func (v NullableGetAnalyticOfferResponseDataKpisOffers) Get() *GetAnalyticOfferResponseDataKpisOffers {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOfferResponseDataKpisOffers) Set(val *GetAnalyticOfferResponseDataKpisOffers) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOfferResponseDataKpisOffers) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOfferResponseDataKpisOffers) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOfferResponseDataKpisOffers(val *GetAnalyticOfferResponseDataKpisOffers) *NullableGetAnalyticOfferResponseDataKpisOffers {
+	return &NullableGetAnalyticOfferResponseDataKpisOffers{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOfferResponseDataKpisOffers) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOfferResponseDataKpisOffers) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOfferResponseDataKpisOffersDelta struct for GetAnalyticOfferResponseDataKpisOffersDelta
+type GetAnalyticOfferResponseDataKpisOffersDelta struct {
+	State string `json:"state"`
+	Pct NullableFloat32 `json:"pct,omitempty"`
+	Pp NullableFloat32 `json:"pp,omitempty"`
+	Prev NullableFloat32 `json:"prev,omitempty"`
+	Good NullableBool `json:"good,omitempty"`
+}
+
+// NewGetAnalyticOfferResponseDataKpisOffersDelta instantiates a new GetAnalyticOfferResponseDataKpisOffersDelta object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOfferResponseDataKpisOffersDelta(state string) *GetAnalyticOfferResponseDataKpisOffersDelta {
+	this := GetAnalyticOfferResponseDataKpisOffersDelta{}
+	this.State = state
+	return &this
+}
+
+// NewGetAnalyticOfferResponseDataKpisOffersDeltaWithDefaults instantiates a new GetAnalyticOfferResponseDataKpisOffersDelta object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOfferResponseDataKpisOffersDeltaWithDefaults() *GetAnalyticOfferResponseDataKpisOffersDelta {
+	this := GetAnalyticOfferResponseDataKpisOffersDelta{}
+	return &this
+}
+
+// GetState returns the State field value
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) GetState() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.State
+}
+
+// GetStateOk returns a tuple with the State field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) GetStateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.State, true
+}
+
+// SetState sets field value
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) SetState(v string) {
+	o.State = v
+}
+
+// GetPct returns the Pct field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) GetPct() float32 {
+	if o == nil || o.Pct.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Pct.Get()
+}
+
+// GetPctOk returns a tuple with the Pct field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) GetPctOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Pct.Get(), o.Pct.IsSet()
+}
+
+// HasPct returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) HasPct() bool {
+	if o != nil && o.Pct.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPct gets a reference to the given NullableFloat32 and assigns it to the Pct field.
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) SetPct(v float32) {
+	o.Pct.Set(&v)
+}
+// SetPctNil sets the value for Pct to be an explicit nil
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) SetPctNil() {
+	o.Pct.Set(nil)
+}
+
+// UnsetPct ensures that no value is present for Pct, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) UnsetPct() {
+	o.Pct.Unset()
+}
+
+// GetPp returns the Pp field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) GetPp() float32 {
+	if o == nil || o.Pp.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Pp.Get()
+}
+
+// GetPpOk returns a tuple with the Pp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) GetPpOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Pp.Get(), o.Pp.IsSet()
+}
+
+// HasPp returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) HasPp() bool {
+	if o != nil && o.Pp.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPp gets a reference to the given NullableFloat32 and assigns it to the Pp field.
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) SetPp(v float32) {
+	o.Pp.Set(&v)
+}
+// SetPpNil sets the value for Pp to be an explicit nil
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) SetPpNil() {
+	o.Pp.Set(nil)
+}
+
+// UnsetPp ensures that no value is present for Pp, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) UnsetPp() {
+	o.Pp.Unset()
+}
+
+// GetPrev returns the Prev field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) GetPrev() float32 {
+	if o == nil || o.Prev.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Prev.Get()
+}
+
+// GetPrevOk returns a tuple with the Prev field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) GetPrevOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Prev.Get(), o.Prev.IsSet()
+}
+
+// HasPrev returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) HasPrev() bool {
+	if o != nil && o.Prev.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrev gets a reference to the given NullableFloat32 and assigns it to the Prev field.
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) SetPrev(v float32) {
+	o.Prev.Set(&v)
+}
+// SetPrevNil sets the value for Prev to be an explicit nil
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) SetPrevNil() {
+	o.Prev.Set(nil)
+}
+
+// UnsetPrev ensures that no value is present for Prev, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) UnsetPrev() {
+	o.Prev.Unset()
+}
+
+// GetGood returns the Good field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) GetGood() bool {
+	if o == nil || o.Good.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Good.Get()
+}
+
+// GetGoodOk returns a tuple with the Good field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) GetGoodOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Good.Get(), o.Good.IsSet()
+}
+
+// HasGood returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) HasGood() bool {
+	if o != nil && o.Good.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGood gets a reference to the given NullableBool and assigns it to the Good field.
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) SetGood(v bool) {
+	o.Good.Set(&v)
+}
+// SetGoodNil sets the value for Good to be an explicit nil
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) SetGoodNil() {
+	o.Good.Set(nil)
+}
+
+// UnsetGood ensures that no value is present for Good, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataKpisOffersDelta) UnsetGood() {
+	o.Good.Unset()
+}
+
+func (o GetAnalyticOfferResponseDataKpisOffersDelta) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["state"] = o.State
+	}
+	if o.Pct.IsSet() {
+		toSerialize["pct"] = o.Pct.Get()
+	}
+	if o.Pp.IsSet() {
+		toSerialize["pp"] = o.Pp.Get()
+	}
+	if o.Prev.IsSet() {
+		toSerialize["prev"] = o.Prev.Get()
+	}
+	if o.Good.IsSet() {
+		toSerialize["good"] = o.Good.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOfferResponseDataKpisOffersDelta struct {
+	value *GetAnalyticOfferResponseDataKpisOffersDelta
+	isSet bool
+}
+
+func (v NullableGetAnalyticOfferResponseDataKpisOffersDelta) Get() *GetAnalyticOfferResponseDataKpisOffersDelta {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOfferResponseDataKpisOffersDelta) Set(val *GetAnalyticOfferResponseDataKpisOffersDelta) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOfferResponseDataKpisOffersDelta) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOfferResponseDataKpisOffersDelta) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOfferResponseDataKpisOffersDelta(val *GetAnalyticOfferResponseDataKpisOffersDelta) *NullableGetAnalyticOfferResponseDataKpisOffersDelta {
+	return &NullableGetAnalyticOfferResponseDataKpisOffersDelta{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOfferResponseDataKpisOffersDelta) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOfferResponseDataKpisOffersDelta) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOfferResponseDataSeries struct for GetAnalyticOfferResponseDataSeries
+type GetAnalyticOfferResponseDataSeries struct {
+	Date string `json:"date"`
+	Received float32 `json:"received"`
+	Sent float32 `json:"sent"`
+	Accepted float32 `json:"accepted"`
+	Converted float32 `json:"converted"`
+	GrossCents float32 `json:"grossCents"`
+	NetProfitCents float32 `json:"netProfitCents"`
+}
+
+// NewGetAnalyticOfferResponseDataSeries instantiates a new GetAnalyticOfferResponseDataSeries object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOfferResponseDataSeries(date string, received float32, sent float32, accepted float32, converted float32, grossCents float32, netProfitCents float32) *GetAnalyticOfferResponseDataSeries {
+	this := GetAnalyticOfferResponseDataSeries{}
+	this.Date = date
+	this.Received = received
+	this.Sent = sent
+	this.Accepted = accepted
+	this.Converted = converted
+	this.GrossCents = grossCents
+	this.NetProfitCents = netProfitCents
+	return &this
+}
+
+// NewGetAnalyticOfferResponseDataSeriesWithDefaults instantiates a new GetAnalyticOfferResponseDataSeries object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOfferResponseDataSeriesWithDefaults() *GetAnalyticOfferResponseDataSeries {
+	this := GetAnalyticOfferResponseDataSeries{}
+	return &this
+}
+
+// GetDate returns the Date field value
+func (o *GetAnalyticOfferResponseDataSeries) GetDate() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Date
+}
+
+// GetDateOk returns a tuple with the Date field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataSeries) GetDateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Date, true
+}
+
+// SetDate sets field value
+func (o *GetAnalyticOfferResponseDataSeries) SetDate(v string) {
+	o.Date = v
+}
+
+// GetReceived returns the Received field value
+func (o *GetAnalyticOfferResponseDataSeries) GetReceived() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Received
+}
+
+// GetReceivedOk returns a tuple with the Received field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataSeries) GetReceivedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Received, true
+}
+
+// SetReceived sets field value
+func (o *GetAnalyticOfferResponseDataSeries) SetReceived(v float32) {
+	o.Received = v
+}
+
+// GetSent returns the Sent field value
+func (o *GetAnalyticOfferResponseDataSeries) GetSent() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Sent
+}
+
+// GetSentOk returns a tuple with the Sent field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataSeries) GetSentOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Sent, true
+}
+
+// SetSent sets field value
+func (o *GetAnalyticOfferResponseDataSeries) SetSent(v float32) {
+	o.Sent = v
+}
+
+// GetAccepted returns the Accepted field value
+func (o *GetAnalyticOfferResponseDataSeries) GetAccepted() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Accepted
+}
+
+// GetAcceptedOk returns a tuple with the Accepted field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataSeries) GetAcceptedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Accepted, true
+}
+
+// SetAccepted sets field value
+func (o *GetAnalyticOfferResponseDataSeries) SetAccepted(v float32) {
+	o.Accepted = v
+}
+
+// GetConverted returns the Converted field value
+func (o *GetAnalyticOfferResponseDataSeries) GetConverted() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Converted
+}
+
+// GetConvertedOk returns a tuple with the Converted field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataSeries) GetConvertedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Converted, true
+}
+
+// SetConverted sets field value
+func (o *GetAnalyticOfferResponseDataSeries) SetConverted(v float32) {
+	o.Converted = v
+}
+
+// GetGrossCents returns the GrossCents field value
+func (o *GetAnalyticOfferResponseDataSeries) GetGrossCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.GrossCents
+}
+
+// GetGrossCentsOk returns a tuple with the GrossCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataSeries) GetGrossCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.GrossCents, true
+}
+
+// SetGrossCents sets field value
+func (o *GetAnalyticOfferResponseDataSeries) SetGrossCents(v float32) {
+	o.GrossCents = v
+}
+
+// GetNetProfitCents returns the NetProfitCents field value
+func (o *GetAnalyticOfferResponseDataSeries) GetNetProfitCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetProfitCents
+}
+
+// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataSeries) GetNetProfitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetProfitCents, true
+}
+
+// SetNetProfitCents sets field value
+func (o *GetAnalyticOfferResponseDataSeries) SetNetProfitCents(v float32) {
+	o.NetProfitCents = v
+}
+
+func (o GetAnalyticOfferResponseDataSeries) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["date"] = o.Date
+	}
+	if true {
+		toSerialize["received"] = o.Received
+	}
+	if true {
+		toSerialize["sent"] = o.Sent
+	}
+	if true {
+		toSerialize["accepted"] = o.Accepted
+	}
+	if true {
+		toSerialize["converted"] = o.Converted
+	}
+	if true {
+		toSerialize["grossCents"] = o.GrossCents
+	}
+	if true {
+		toSerialize["netProfitCents"] = o.NetProfitCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOfferResponseDataSeries struct {
+	value *GetAnalyticOfferResponseDataSeries
+	isSet bool
+}
+
+func (v NullableGetAnalyticOfferResponseDataSeries) Get() *GetAnalyticOfferResponseDataSeries {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOfferResponseDataSeries) Set(val *GetAnalyticOfferResponseDataSeries) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOfferResponseDataSeries) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOfferResponseDataSeries) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOfferResponseDataSeries(val *GetAnalyticOfferResponseDataSeries) *NullableGetAnalyticOfferResponseDataSeries {
+	return &NullableGetAnalyticOfferResponseDataSeries{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOfferResponseDataSeries) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOfferResponseDataSeries) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOfferResponseDataTotals struct for GetAnalyticOfferResponseDataTotals
+type GetAnalyticOfferResponseDataTotals struct {
+	Received float32 `json:"received"`
+	Accepted float32 `json:"accepted"`
+	Declined float32 `json:"declined"`
+	Countered float32 `json:"countered"`
+	Expired float32 `json:"expired"`
+	Open float32 `json:"open"`
+	// accepted + declined + countered + expired.
+	Decided float32 `json:"decided"`
+	Converted float32 `json:"converted"`
+	AcceptRate NullableFloat32 `json:"acceptRate,omitempty"`
+	ConvertRate NullableFloat32 `json:"convertRate,omitempty"`
+	AvgPctOfAsk NullableFloat32 `json:"avgPctOfAsk,omitempty"`
+	GrossCents float32 `json:"grossCents"`
+	NetProfitCents float32 `json:"netProfitCents"`
+	DiscountGivenCents float32 `json:"discountGivenCents"`
+	Sent float32 `json:"sent"`
+}
+
+// NewGetAnalyticOfferResponseDataTotals instantiates a new GetAnalyticOfferResponseDataTotals object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOfferResponseDataTotals(received float32, accepted float32, declined float32, countered float32, expired float32, open float32, decided float32, converted float32, grossCents float32, netProfitCents float32, discountGivenCents float32, sent float32) *GetAnalyticOfferResponseDataTotals {
+	this := GetAnalyticOfferResponseDataTotals{}
+	this.Received = received
+	this.Accepted = accepted
+	this.Declined = declined
+	this.Countered = countered
+	this.Expired = expired
+	this.Open = open
+	this.Decided = decided
+	this.Converted = converted
+	this.GrossCents = grossCents
+	this.NetProfitCents = netProfitCents
+	this.DiscountGivenCents = discountGivenCents
+	this.Sent = sent
+	return &this
+}
+
+// NewGetAnalyticOfferResponseDataTotalsWithDefaults instantiates a new GetAnalyticOfferResponseDataTotals object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOfferResponseDataTotalsWithDefaults() *GetAnalyticOfferResponseDataTotals {
+	this := GetAnalyticOfferResponseDataTotals{}
+	return &this
+}
+
+// GetReceived returns the Received field value
+func (o *GetAnalyticOfferResponseDataTotals) GetReceived() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Received
+}
+
+// GetReceivedOk returns a tuple with the Received field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataTotals) GetReceivedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Received, true
+}
+
+// SetReceived sets field value
+func (o *GetAnalyticOfferResponseDataTotals) SetReceived(v float32) {
+	o.Received = v
+}
+
+// GetAccepted returns the Accepted field value
+func (o *GetAnalyticOfferResponseDataTotals) GetAccepted() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Accepted
+}
+
+// GetAcceptedOk returns a tuple with the Accepted field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataTotals) GetAcceptedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Accepted, true
+}
+
+// SetAccepted sets field value
+func (o *GetAnalyticOfferResponseDataTotals) SetAccepted(v float32) {
+	o.Accepted = v
+}
+
+// GetDeclined returns the Declined field value
+func (o *GetAnalyticOfferResponseDataTotals) GetDeclined() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Declined
+}
+
+// GetDeclinedOk returns a tuple with the Declined field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataTotals) GetDeclinedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Declined, true
+}
+
+// SetDeclined sets field value
+func (o *GetAnalyticOfferResponseDataTotals) SetDeclined(v float32) {
+	o.Declined = v
+}
+
+// GetCountered returns the Countered field value
+func (o *GetAnalyticOfferResponseDataTotals) GetCountered() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Countered
+}
+
+// GetCounteredOk returns a tuple with the Countered field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataTotals) GetCounteredOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Countered, true
+}
+
+// SetCountered sets field value
+func (o *GetAnalyticOfferResponseDataTotals) SetCountered(v float32) {
+	o.Countered = v
+}
+
+// GetExpired returns the Expired field value
+func (o *GetAnalyticOfferResponseDataTotals) GetExpired() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Expired
+}
+
+// GetExpiredOk returns a tuple with the Expired field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataTotals) GetExpiredOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Expired, true
+}
+
+// SetExpired sets field value
+func (o *GetAnalyticOfferResponseDataTotals) SetExpired(v float32) {
+	o.Expired = v
+}
+
+// GetOpen returns the Open field value
+func (o *GetAnalyticOfferResponseDataTotals) GetOpen() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Open
+}
+
+// GetOpenOk returns a tuple with the Open field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataTotals) GetOpenOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Open, true
+}
+
+// SetOpen sets field value
+func (o *GetAnalyticOfferResponseDataTotals) SetOpen(v float32) {
+	o.Open = v
+}
+
+// GetDecided returns the Decided field value
+func (o *GetAnalyticOfferResponseDataTotals) GetDecided() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Decided
+}
+
+// GetDecidedOk returns a tuple with the Decided field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataTotals) GetDecidedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Decided, true
+}
+
+// SetDecided sets field value
+func (o *GetAnalyticOfferResponseDataTotals) SetDecided(v float32) {
+	o.Decided = v
+}
+
+// GetConverted returns the Converted field value
+func (o *GetAnalyticOfferResponseDataTotals) GetConverted() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Converted
+}
+
+// GetConvertedOk returns a tuple with the Converted field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataTotals) GetConvertedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Converted, true
+}
+
+// SetConverted sets field value
+func (o *GetAnalyticOfferResponseDataTotals) SetConverted(v float32) {
+	o.Converted = v
+}
+
+// GetAcceptRate returns the AcceptRate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataTotals) GetAcceptRate() float32 {
+	if o == nil || o.AcceptRate.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AcceptRate.Get()
+}
+
+// GetAcceptRateOk returns a tuple with the AcceptRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataTotals) GetAcceptRateOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AcceptRate.Get(), o.AcceptRate.IsSet()
+}
+
+// HasAcceptRate returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataTotals) HasAcceptRate() bool {
+	if o != nil && o.AcceptRate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAcceptRate gets a reference to the given NullableFloat32 and assigns it to the AcceptRate field.
+func (o *GetAnalyticOfferResponseDataTotals) SetAcceptRate(v float32) {
+	o.AcceptRate.Set(&v)
+}
+// SetAcceptRateNil sets the value for AcceptRate to be an explicit nil
+func (o *GetAnalyticOfferResponseDataTotals) SetAcceptRateNil() {
+	o.AcceptRate.Set(nil)
+}
+
+// UnsetAcceptRate ensures that no value is present for AcceptRate, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataTotals) UnsetAcceptRate() {
+	o.AcceptRate.Unset()
+}
+
+// GetConvertRate returns the ConvertRate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataTotals) GetConvertRate() float32 {
+	if o == nil || o.ConvertRate.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ConvertRate.Get()
+}
+
+// GetConvertRateOk returns a tuple with the ConvertRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataTotals) GetConvertRateOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ConvertRate.Get(), o.ConvertRate.IsSet()
+}
+
+// HasConvertRate returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataTotals) HasConvertRate() bool {
+	if o != nil && o.ConvertRate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetConvertRate gets a reference to the given NullableFloat32 and assigns it to the ConvertRate field.
+func (o *GetAnalyticOfferResponseDataTotals) SetConvertRate(v float32) {
+	o.ConvertRate.Set(&v)
+}
+// SetConvertRateNil sets the value for ConvertRate to be an explicit nil
+func (o *GetAnalyticOfferResponseDataTotals) SetConvertRateNil() {
+	o.ConvertRate.Set(nil)
+}
+
+// UnsetConvertRate ensures that no value is present for ConvertRate, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataTotals) UnsetConvertRate() {
+	o.ConvertRate.Unset()
+}
+
+// GetAvgPctOfAsk returns the AvgPctOfAsk field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOfferResponseDataTotals) GetAvgPctOfAsk() float32 {
+	if o == nil || o.AvgPctOfAsk.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AvgPctOfAsk.Get()
+}
+
+// GetAvgPctOfAskOk returns a tuple with the AvgPctOfAsk field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOfferResponseDataTotals) GetAvgPctOfAskOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AvgPctOfAsk.Get(), o.AvgPctOfAsk.IsSet()
+}
+
+// HasAvgPctOfAsk returns a boolean if a field has been set.
+func (o *GetAnalyticOfferResponseDataTotals) HasAvgPctOfAsk() bool {
+	if o != nil && o.AvgPctOfAsk.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAvgPctOfAsk gets a reference to the given NullableFloat32 and assigns it to the AvgPctOfAsk field.
+func (o *GetAnalyticOfferResponseDataTotals) SetAvgPctOfAsk(v float32) {
+	o.AvgPctOfAsk.Set(&v)
+}
+// SetAvgPctOfAskNil sets the value for AvgPctOfAsk to be an explicit nil
+func (o *GetAnalyticOfferResponseDataTotals) SetAvgPctOfAskNil() {
+	o.AvgPctOfAsk.Set(nil)
+}
+
+// UnsetAvgPctOfAsk ensures that no value is present for AvgPctOfAsk, not even an explicit nil
+func (o *GetAnalyticOfferResponseDataTotals) UnsetAvgPctOfAsk() {
+	o.AvgPctOfAsk.Unset()
+}
+
+// GetGrossCents returns the GrossCents field value
+func (o *GetAnalyticOfferResponseDataTotals) GetGrossCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.GrossCents
+}
+
+// GetGrossCentsOk returns a tuple with the GrossCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataTotals) GetGrossCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.GrossCents, true
+}
+
+// SetGrossCents sets field value
+func (o *GetAnalyticOfferResponseDataTotals) SetGrossCents(v float32) {
+	o.GrossCents = v
+}
+
+// GetNetProfitCents returns the NetProfitCents field value
+func (o *GetAnalyticOfferResponseDataTotals) GetNetProfitCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetProfitCents
+}
+
+// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataTotals) GetNetProfitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetProfitCents, true
+}
+
+// SetNetProfitCents sets field value
+func (o *GetAnalyticOfferResponseDataTotals) SetNetProfitCents(v float32) {
+	o.NetProfitCents = v
+}
+
+// GetDiscountGivenCents returns the DiscountGivenCents field value
+func (o *GetAnalyticOfferResponseDataTotals) GetDiscountGivenCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.DiscountGivenCents
+}
+
+// GetDiscountGivenCentsOk returns a tuple with the DiscountGivenCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataTotals) GetDiscountGivenCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DiscountGivenCents, true
+}
+
+// SetDiscountGivenCents sets field value
+func (o *GetAnalyticOfferResponseDataTotals) SetDiscountGivenCents(v float32) {
+	o.DiscountGivenCents = v
+}
+
+// GetSent returns the Sent field value
+func (o *GetAnalyticOfferResponseDataTotals) GetSent() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Sent
+}
+
+// GetSentOk returns a tuple with the Sent field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOfferResponseDataTotals) GetSentOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Sent, true
+}
+
+// SetSent sets field value
+func (o *GetAnalyticOfferResponseDataTotals) SetSent(v float32) {
+	o.Sent = v
+}
+
+func (o GetAnalyticOfferResponseDataTotals) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["received"] = o.Received
+	}
+	if true {
+		toSerialize["accepted"] = o.Accepted
+	}
+	if true {
+		toSerialize["declined"] = o.Declined
+	}
+	if true {
+		toSerialize["countered"] = o.Countered
+	}
+	if true {
+		toSerialize["expired"] = o.Expired
+	}
+	if true {
+		toSerialize["open"] = o.Open
+	}
+	if true {
+		toSerialize["decided"] = o.Decided
+	}
+	if true {
+		toSerialize["converted"] = o.Converted
+	}
+	if o.AcceptRate.IsSet() {
+		toSerialize["acceptRate"] = o.AcceptRate.Get()
+	}
+	if o.ConvertRate.IsSet() {
+		toSerialize["convertRate"] = o.ConvertRate.Get()
+	}
+	if o.AvgPctOfAsk.IsSet() {
+		toSerialize["avgPctOfAsk"] = o.AvgPctOfAsk.Get()
+	}
+	if true {
+		toSerialize["grossCents"] = o.GrossCents
+	}
+	if true {
+		toSerialize["netProfitCents"] = o.NetProfitCents
+	}
+	if true {
+		toSerialize["discountGivenCents"] = o.DiscountGivenCents
+	}
+	if true {
+		toSerialize["sent"] = o.Sent
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOfferResponseDataTotals struct {
+	value *GetAnalyticOfferResponseDataTotals
+	isSet bool
+}
+
+func (v NullableGetAnalyticOfferResponseDataTotals) Get() *GetAnalyticOfferResponseDataTotals {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOfferResponseDataTotals) Set(val *GetAnalyticOfferResponseDataTotals) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOfferResponseDataTotals) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOfferResponseDataTotals) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOfferResponseDataTotals(val *GetAnalyticOfferResponseDataTotals) *NullableGetAnalyticOfferResponseDataTotals {
+	return &NullableGetAnalyticOfferResponseDataTotals{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOfferResponseDataTotals) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOfferResponseDataTotals) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOverviewResponse struct for GetAnalyticOverviewResponse
+type GetAnalyticOverviewResponse struct {
+	Data GetAnalyticOverviewResponseData `json:"data"`
+}
+
+// NewGetAnalyticOverviewResponse instantiates a new GetAnalyticOverviewResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOverviewResponse(data GetAnalyticOverviewResponseData) *GetAnalyticOverviewResponse {
+	this := GetAnalyticOverviewResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetAnalyticOverviewResponseWithDefaults instantiates a new GetAnalyticOverviewResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOverviewResponseWithDefaults() *GetAnalyticOverviewResponse {
+	this := GetAnalyticOverviewResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetAnalyticOverviewResponse) GetData() GetAnalyticOverviewResponseData {
+	if o == nil {
+		var ret GetAnalyticOverviewResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponse) GetDataOk() (*GetAnalyticOverviewResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetAnalyticOverviewResponse) SetData(v GetAnalyticOverviewResponseData) {
+	o.Data = v
+}
+
+func (o GetAnalyticOverviewResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOverviewResponse struct {
+	value *GetAnalyticOverviewResponse
+	isSet bool
+}
+
+func (v NullableGetAnalyticOverviewResponse) Get() *GetAnalyticOverviewResponse {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOverviewResponse) Set(val *GetAnalyticOverviewResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOverviewResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOverviewResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOverviewResponse(val *GetAnalyticOverviewResponse) *NullableGetAnalyticOverviewResponse {
+	return &NullableGetAnalyticOverviewResponse{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOverviewResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOverviewResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOverviewResponseData struct for GetAnalyticOverviewResponseData
+type GetAnalyticOverviewResponseData struct {
+	Period GetAnalyticInventoryResponseDataPeriod `json:"period"`
+	Kpis GetAnalyticOverviewResponseDataKpis `json:"kpis"`
+	Series GetAnalyticOverviewResponseDataSeries `json:"series"`
+	ByPlatform []GetAnalyticOverviewResponseDataByPlatform `json:"byPlatform"`
+	FeesCents float32 `json:"feesCents"`
+	// Sales cancelled in the period: with kpis.unitsSold, the cancel rate's inputs (cancelled / (sold + cancelled)).
+	CancelledCount float32 `json:"cancelledCount"`
+	TopCategories []GetAnalyticMarketplaceByPlatformResponseDataCategories `json:"topCategories"`
+	TopBrands []GetAnalyticMarketplaceByPlatformResponseDataCategories `json:"topBrands"`
+	TopItems []GetAnalyticMarketplaceByPlatformResponseDataTopItems `json:"topItems"`
+	ByStore []GetAnalyticOverviewResponseDataByStore `json:"byStore,omitempty"`
+	SellThrough GetAnalyticDashboardResponseSellThroughCohort `json:"sellThrough"`
+	Health GetAnalyticInventoryResponseDataHealth `json:"health"`
+	Insights []GetAnalyticMarketplaceResponseDataInsights `json:"insights"`
+}
+
+// NewGetAnalyticOverviewResponseData instantiates a new GetAnalyticOverviewResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOverviewResponseData(period GetAnalyticInventoryResponseDataPeriod, kpis GetAnalyticOverviewResponseDataKpis, series GetAnalyticOverviewResponseDataSeries, byPlatform []GetAnalyticOverviewResponseDataByPlatform, feesCents float32, cancelledCount float32, topCategories []GetAnalyticMarketplaceByPlatformResponseDataCategories, topBrands []GetAnalyticMarketplaceByPlatformResponseDataCategories, topItems []GetAnalyticMarketplaceByPlatformResponseDataTopItems, sellThrough GetAnalyticDashboardResponseSellThroughCohort, health GetAnalyticInventoryResponseDataHealth, insights []GetAnalyticMarketplaceResponseDataInsights) *GetAnalyticOverviewResponseData {
+	this := GetAnalyticOverviewResponseData{}
+	this.Period = period
+	this.Kpis = kpis
+	this.Series = series
+	this.ByPlatform = byPlatform
+	this.FeesCents = feesCents
+	this.CancelledCount = cancelledCount
+	this.TopCategories = topCategories
+	this.TopBrands = topBrands
+	this.TopItems = topItems
+	this.SellThrough = sellThrough
+	this.Health = health
+	this.Insights = insights
+	return &this
+}
+
+// NewGetAnalyticOverviewResponseDataWithDefaults instantiates a new GetAnalyticOverviewResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOverviewResponseDataWithDefaults() *GetAnalyticOverviewResponseData {
+	this := GetAnalyticOverviewResponseData{}
+	return &this
+}
+
+// GetPeriod returns the Period field value
+func (o *GetAnalyticOverviewResponseData) GetPeriod() GetAnalyticInventoryResponseDataPeriod {
+	if o == nil {
+		var ret GetAnalyticInventoryResponseDataPeriod
+		return ret
+	}
+
+	return o.Period
+}
+
+// GetPeriodOk returns a tuple with the Period field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseData) GetPeriodOk() (*GetAnalyticInventoryResponseDataPeriod, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Period, true
+}
+
+// SetPeriod sets field value
+func (o *GetAnalyticOverviewResponseData) SetPeriod(v GetAnalyticInventoryResponseDataPeriod) {
+	o.Period = v
+}
+
+// GetKpis returns the Kpis field value
+func (o *GetAnalyticOverviewResponseData) GetKpis() GetAnalyticOverviewResponseDataKpis {
+	if o == nil {
+		var ret GetAnalyticOverviewResponseDataKpis
+		return ret
+	}
+
+	return o.Kpis
+}
+
+// GetKpisOk returns a tuple with the Kpis field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseData) GetKpisOk() (*GetAnalyticOverviewResponseDataKpis, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kpis, true
+}
+
+// SetKpis sets field value
+func (o *GetAnalyticOverviewResponseData) SetKpis(v GetAnalyticOverviewResponseDataKpis) {
+	o.Kpis = v
+}
+
+// GetSeries returns the Series field value
+func (o *GetAnalyticOverviewResponseData) GetSeries() GetAnalyticOverviewResponseDataSeries {
+	if o == nil {
+		var ret GetAnalyticOverviewResponseDataSeries
+		return ret
+	}
+
+	return o.Series
+}
+
+// GetSeriesOk returns a tuple with the Series field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseData) GetSeriesOk() (*GetAnalyticOverviewResponseDataSeries, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Series, true
+}
+
+// SetSeries sets field value
+func (o *GetAnalyticOverviewResponseData) SetSeries(v GetAnalyticOverviewResponseDataSeries) {
+	o.Series = v
+}
+
+// GetByPlatform returns the ByPlatform field value
+func (o *GetAnalyticOverviewResponseData) GetByPlatform() []GetAnalyticOverviewResponseDataByPlatform {
+	if o == nil {
+		var ret []GetAnalyticOverviewResponseDataByPlatform
+		return ret
+	}
+
+	return o.ByPlatform
+}
+
+// GetByPlatformOk returns a tuple with the ByPlatform field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseData) GetByPlatformOk() ([]GetAnalyticOverviewResponseDataByPlatform, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ByPlatform, true
+}
+
+// SetByPlatform sets field value
+func (o *GetAnalyticOverviewResponseData) SetByPlatform(v []GetAnalyticOverviewResponseDataByPlatform) {
+	o.ByPlatform = v
+}
+
+// GetFeesCents returns the FeesCents field value
+func (o *GetAnalyticOverviewResponseData) GetFeesCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.FeesCents
+}
+
+// GetFeesCentsOk returns a tuple with the FeesCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseData) GetFeesCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FeesCents, true
+}
+
+// SetFeesCents sets field value
+func (o *GetAnalyticOverviewResponseData) SetFeesCents(v float32) {
+	o.FeesCents = v
+}
+
+// GetCancelledCount returns the CancelledCount field value
+func (o *GetAnalyticOverviewResponseData) GetCancelledCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.CancelledCount
+}
+
+// GetCancelledCountOk returns a tuple with the CancelledCount field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseData) GetCancelledCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CancelledCount, true
+}
+
+// SetCancelledCount sets field value
+func (o *GetAnalyticOverviewResponseData) SetCancelledCount(v float32) {
+	o.CancelledCount = v
+}
+
+// GetTopCategories returns the TopCategories field value
+func (o *GetAnalyticOverviewResponseData) GetTopCategories() []GetAnalyticMarketplaceByPlatformResponseDataCategories {
+	if o == nil {
+		var ret []GetAnalyticMarketplaceByPlatformResponseDataCategories
+		return ret
+	}
+
+	return o.TopCategories
+}
+
+// GetTopCategoriesOk returns a tuple with the TopCategories field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseData) GetTopCategoriesOk() ([]GetAnalyticMarketplaceByPlatformResponseDataCategories, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TopCategories, true
+}
+
+// SetTopCategories sets field value
+func (o *GetAnalyticOverviewResponseData) SetTopCategories(v []GetAnalyticMarketplaceByPlatformResponseDataCategories) {
+	o.TopCategories = v
+}
+
+// GetTopBrands returns the TopBrands field value
+func (o *GetAnalyticOverviewResponseData) GetTopBrands() []GetAnalyticMarketplaceByPlatformResponseDataCategories {
+	if o == nil {
+		var ret []GetAnalyticMarketplaceByPlatformResponseDataCategories
+		return ret
+	}
+
+	return o.TopBrands
+}
+
+// GetTopBrandsOk returns a tuple with the TopBrands field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseData) GetTopBrandsOk() ([]GetAnalyticMarketplaceByPlatformResponseDataCategories, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TopBrands, true
+}
+
+// SetTopBrands sets field value
+func (o *GetAnalyticOverviewResponseData) SetTopBrands(v []GetAnalyticMarketplaceByPlatformResponseDataCategories) {
+	o.TopBrands = v
+}
+
+// GetTopItems returns the TopItems field value
+func (o *GetAnalyticOverviewResponseData) GetTopItems() []GetAnalyticMarketplaceByPlatformResponseDataTopItems {
+	if o == nil {
+		var ret []GetAnalyticMarketplaceByPlatformResponseDataTopItems
+		return ret
+	}
+
+	return o.TopItems
+}
+
+// GetTopItemsOk returns a tuple with the TopItems field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseData) GetTopItemsOk() ([]GetAnalyticMarketplaceByPlatformResponseDataTopItems, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TopItems, true
+}
+
+// SetTopItems sets field value
+func (o *GetAnalyticOverviewResponseData) SetTopItems(v []GetAnalyticMarketplaceByPlatformResponseDataTopItems) {
+	o.TopItems = v
+}
+
+// GetByStore returns the ByStore field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOverviewResponseData) GetByStore() []GetAnalyticOverviewResponseDataByStore {
+	if o == nil  {
+		var ret []GetAnalyticOverviewResponseDataByStore
+		return ret
+	}
+	return o.ByStore
+}
+
+// GetByStoreOk returns a tuple with the ByStore field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOverviewResponseData) GetByStoreOk() ([]GetAnalyticOverviewResponseDataByStore, bool) {
+	if o == nil || o.ByStore == nil {
+		return nil, false
+	}
+	return o.ByStore, true
+}
+
+// HasByStore returns a boolean if a field has been set.
+func (o *GetAnalyticOverviewResponseData) HasByStore() bool {
+	if o != nil && o.ByStore != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetByStore gets a reference to the given []GetAnalyticOverviewResponseDataByStore and assigns it to the ByStore field.
+func (o *GetAnalyticOverviewResponseData) SetByStore(v []GetAnalyticOverviewResponseDataByStore) {
+	o.ByStore = v
+}
+
+// GetSellThrough returns the SellThrough field value
+func (o *GetAnalyticOverviewResponseData) GetSellThrough() GetAnalyticDashboardResponseSellThroughCohort {
+	if o == nil {
+		var ret GetAnalyticDashboardResponseSellThroughCohort
+		return ret
+	}
+
+	return o.SellThrough
+}
+
+// GetSellThroughOk returns a tuple with the SellThrough field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseData) GetSellThroughOk() (*GetAnalyticDashboardResponseSellThroughCohort, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SellThrough, true
+}
+
+// SetSellThrough sets field value
+func (o *GetAnalyticOverviewResponseData) SetSellThrough(v GetAnalyticDashboardResponseSellThroughCohort) {
+	o.SellThrough = v
+}
+
+// GetHealth returns the Health field value
+func (o *GetAnalyticOverviewResponseData) GetHealth() GetAnalyticInventoryResponseDataHealth {
+	if o == nil {
+		var ret GetAnalyticInventoryResponseDataHealth
+		return ret
+	}
+
+	return o.Health
+}
+
+// GetHealthOk returns a tuple with the Health field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseData) GetHealthOk() (*GetAnalyticInventoryResponseDataHealth, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Health, true
+}
+
+// SetHealth sets field value
+func (o *GetAnalyticOverviewResponseData) SetHealth(v GetAnalyticInventoryResponseDataHealth) {
+	o.Health = v
+}
+
+// GetInsights returns the Insights field value
+func (o *GetAnalyticOverviewResponseData) GetInsights() []GetAnalyticMarketplaceResponseDataInsights {
+	if o == nil {
+		var ret []GetAnalyticMarketplaceResponseDataInsights
+		return ret
+	}
+
+	return o.Insights
+}
+
+// GetInsightsOk returns a tuple with the Insights field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseData) GetInsightsOk() ([]GetAnalyticMarketplaceResponseDataInsights, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Insights, true
+}
+
+// SetInsights sets field value
+func (o *GetAnalyticOverviewResponseData) SetInsights(v []GetAnalyticMarketplaceResponseDataInsights) {
+	o.Insights = v
+}
+
+func (o GetAnalyticOverviewResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["period"] = o.Period
+	}
+	if true {
+		toSerialize["kpis"] = o.Kpis
+	}
+	if true {
+		toSerialize["series"] = o.Series
+	}
+	if true {
+		toSerialize["byPlatform"] = o.ByPlatform
+	}
+	if true {
+		toSerialize["feesCents"] = o.FeesCents
+	}
+	if true {
+		toSerialize["cancelledCount"] = o.CancelledCount
+	}
+	if true {
+		toSerialize["topCategories"] = o.TopCategories
+	}
+	if true {
+		toSerialize["topBrands"] = o.TopBrands
+	}
+	if true {
+		toSerialize["topItems"] = o.TopItems
+	}
+	if o.ByStore != nil {
+		toSerialize["byStore"] = o.ByStore
+	}
+	if true {
+		toSerialize["sellThrough"] = o.SellThrough
+	}
+	if true {
+		toSerialize["health"] = o.Health
+	}
+	if true {
+		toSerialize["insights"] = o.Insights
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOverviewResponseData struct {
+	value *GetAnalyticOverviewResponseData
+	isSet bool
+}
+
+func (v NullableGetAnalyticOverviewResponseData) Get() *GetAnalyticOverviewResponseData {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOverviewResponseData) Set(val *GetAnalyticOverviewResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOverviewResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOverviewResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOverviewResponseData(val *GetAnalyticOverviewResponseData) *NullableGetAnalyticOverviewResponseData {
+	return &NullableGetAnalyticOverviewResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOverviewResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOverviewResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOverviewResponseDataByPlatform struct for GetAnalyticOverviewResponseDataByPlatform
+type GetAnalyticOverviewResponseDataByPlatform struct {
+	Platform string `json:"platform"`
+	NetSalesCents float32 `json:"netSalesCents"`
+	NetProfitCents float32 `json:"netProfitCents"`
+	UnitsSold float32 `json:"unitsSold"`
+	AspCents NullableFloat32 `json:"aspCents,omitempty"`
+	TakeRate NullableFloat32 `json:"takeRate,omitempty"`
+	MedianDaysToSell NullableFloat32 `json:"medianDaysToSell,omitempty"`
+	Share float32 `json:"share"`
+	// The platform's marketplace fees on completed sales, in cents: the real sum, not netSales x takeRate.
+	FeesCents float32 `json:"feesCents"`
+	// Sales on this platform still waiting on details (excluded from the money above, never shown as $0).
+	PendingDetailsCount float32 `json:"pendingDetailsCount"`
+}
+
+// NewGetAnalyticOverviewResponseDataByPlatform instantiates a new GetAnalyticOverviewResponseDataByPlatform object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOverviewResponseDataByPlatform(platform string, netSalesCents float32, netProfitCents float32, unitsSold float32, share float32, feesCents float32, pendingDetailsCount float32) *GetAnalyticOverviewResponseDataByPlatform {
+	this := GetAnalyticOverviewResponseDataByPlatform{}
+	this.Platform = platform
+	this.NetSalesCents = netSalesCents
+	this.NetProfitCents = netProfitCents
+	this.UnitsSold = unitsSold
+	this.Share = share
+	this.FeesCents = feesCents
+	this.PendingDetailsCount = pendingDetailsCount
+	return &this
+}
+
+// NewGetAnalyticOverviewResponseDataByPlatformWithDefaults instantiates a new GetAnalyticOverviewResponseDataByPlatform object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOverviewResponseDataByPlatformWithDefaults() *GetAnalyticOverviewResponseDataByPlatform {
+	this := GetAnalyticOverviewResponseDataByPlatform{}
+	return &this
+}
+
+// GetPlatform returns the Platform field value
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *GetAnalyticOverviewResponseDataByPlatform) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetNetSalesCents returns the NetSalesCents field value
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetNetSalesCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetSalesCents
+}
+
+// GetNetSalesCentsOk returns a tuple with the NetSalesCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetNetSalesCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetSalesCents, true
+}
+
+// SetNetSalesCents sets field value
+func (o *GetAnalyticOverviewResponseDataByPlatform) SetNetSalesCents(v float32) {
+	o.NetSalesCents = v
+}
+
+// GetNetProfitCents returns the NetProfitCents field value
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetNetProfitCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetProfitCents
+}
+
+// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetNetProfitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetProfitCents, true
+}
+
+// SetNetProfitCents sets field value
+func (o *GetAnalyticOverviewResponseDataByPlatform) SetNetProfitCents(v float32) {
+	o.NetProfitCents = v
+}
+
+// GetUnitsSold returns the UnitsSold field value
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetUnitsSold() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.UnitsSold
+}
+
+// GetUnitsSoldOk returns a tuple with the UnitsSold field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetUnitsSoldOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UnitsSold, true
+}
+
+// SetUnitsSold sets field value
+func (o *GetAnalyticOverviewResponseDataByPlatform) SetUnitsSold(v float32) {
+	o.UnitsSold = v
+}
+
+// GetAspCents returns the AspCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetAspCents() float32 {
+	if o == nil || o.AspCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AspCents.Get()
+}
+
+// GetAspCentsOk returns a tuple with the AspCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetAspCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AspCents.Get(), o.AspCents.IsSet()
+}
+
+// HasAspCents returns a boolean if a field has been set.
+func (o *GetAnalyticOverviewResponseDataByPlatform) HasAspCents() bool {
+	if o != nil && o.AspCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAspCents gets a reference to the given NullableFloat32 and assigns it to the AspCents field.
+func (o *GetAnalyticOverviewResponseDataByPlatform) SetAspCents(v float32) {
+	o.AspCents.Set(&v)
+}
+// SetAspCentsNil sets the value for AspCents to be an explicit nil
+func (o *GetAnalyticOverviewResponseDataByPlatform) SetAspCentsNil() {
+	o.AspCents.Set(nil)
+}
+
+// UnsetAspCents ensures that no value is present for AspCents, not even an explicit nil
+func (o *GetAnalyticOverviewResponseDataByPlatform) UnsetAspCents() {
+	o.AspCents.Unset()
+}
+
+// GetTakeRate returns the TakeRate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetTakeRate() float32 {
+	if o == nil || o.TakeRate.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.TakeRate.Get()
+}
+
+// GetTakeRateOk returns a tuple with the TakeRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetTakeRateOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TakeRate.Get(), o.TakeRate.IsSet()
+}
+
+// HasTakeRate returns a boolean if a field has been set.
+func (o *GetAnalyticOverviewResponseDataByPlatform) HasTakeRate() bool {
+	if o != nil && o.TakeRate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTakeRate gets a reference to the given NullableFloat32 and assigns it to the TakeRate field.
+func (o *GetAnalyticOverviewResponseDataByPlatform) SetTakeRate(v float32) {
+	o.TakeRate.Set(&v)
+}
+// SetTakeRateNil sets the value for TakeRate to be an explicit nil
+func (o *GetAnalyticOverviewResponseDataByPlatform) SetTakeRateNil() {
+	o.TakeRate.Set(nil)
+}
+
+// UnsetTakeRate ensures that no value is present for TakeRate, not even an explicit nil
+func (o *GetAnalyticOverviewResponseDataByPlatform) UnsetTakeRate() {
+	o.TakeRate.Unset()
+}
+
+// GetMedianDaysToSell returns the MedianDaysToSell field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetMedianDaysToSell() float32 {
+	if o == nil || o.MedianDaysToSell.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MedianDaysToSell.Get()
+}
+
+// GetMedianDaysToSellOk returns a tuple with the MedianDaysToSell field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetMedianDaysToSellOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MedianDaysToSell.Get(), o.MedianDaysToSell.IsSet()
+}
+
+// HasMedianDaysToSell returns a boolean if a field has been set.
+func (o *GetAnalyticOverviewResponseDataByPlatform) HasMedianDaysToSell() bool {
+	if o != nil && o.MedianDaysToSell.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMedianDaysToSell gets a reference to the given NullableFloat32 and assigns it to the MedianDaysToSell field.
+func (o *GetAnalyticOverviewResponseDataByPlatform) SetMedianDaysToSell(v float32) {
+	o.MedianDaysToSell.Set(&v)
+}
+// SetMedianDaysToSellNil sets the value for MedianDaysToSell to be an explicit nil
+func (o *GetAnalyticOverviewResponseDataByPlatform) SetMedianDaysToSellNil() {
+	o.MedianDaysToSell.Set(nil)
+}
+
+// UnsetMedianDaysToSell ensures that no value is present for MedianDaysToSell, not even an explicit nil
+func (o *GetAnalyticOverviewResponseDataByPlatform) UnsetMedianDaysToSell() {
+	o.MedianDaysToSell.Unset()
+}
+
+// GetShare returns the Share field value
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetShare() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Share
+}
+
+// GetShareOk returns a tuple with the Share field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetShareOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Share, true
+}
+
+// SetShare sets field value
+func (o *GetAnalyticOverviewResponseDataByPlatform) SetShare(v float32) {
+	o.Share = v
+}
+
+// GetFeesCents returns the FeesCents field value
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetFeesCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.FeesCents
+}
+
+// GetFeesCentsOk returns a tuple with the FeesCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetFeesCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FeesCents, true
+}
+
+// SetFeesCents sets field value
+func (o *GetAnalyticOverviewResponseDataByPlatform) SetFeesCents(v float32) {
+	o.FeesCents = v
+}
+
+// GetPendingDetailsCount returns the PendingDetailsCount field value
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetPendingDetailsCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PendingDetailsCount
+}
+
+// GetPendingDetailsCountOk returns a tuple with the PendingDetailsCount field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataByPlatform) GetPendingDetailsCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PendingDetailsCount, true
+}
+
+// SetPendingDetailsCount sets field value
+func (o *GetAnalyticOverviewResponseDataByPlatform) SetPendingDetailsCount(v float32) {
+	o.PendingDetailsCount = v
+}
+
+func (o GetAnalyticOverviewResponseDataByPlatform) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if true {
+		toSerialize["netSalesCents"] = o.NetSalesCents
+	}
+	if true {
+		toSerialize["netProfitCents"] = o.NetProfitCents
+	}
+	if true {
+		toSerialize["unitsSold"] = o.UnitsSold
+	}
+	if o.AspCents.IsSet() {
+		toSerialize["aspCents"] = o.AspCents.Get()
+	}
+	if o.TakeRate.IsSet() {
+		toSerialize["takeRate"] = o.TakeRate.Get()
+	}
+	if o.MedianDaysToSell.IsSet() {
+		toSerialize["medianDaysToSell"] = o.MedianDaysToSell.Get()
+	}
+	if true {
+		toSerialize["share"] = o.Share
+	}
+	if true {
+		toSerialize["feesCents"] = o.FeesCents
+	}
+	if true {
+		toSerialize["pendingDetailsCount"] = o.PendingDetailsCount
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOverviewResponseDataByPlatform struct {
+	value *GetAnalyticOverviewResponseDataByPlatform
+	isSet bool
+}
+
+func (v NullableGetAnalyticOverviewResponseDataByPlatform) Get() *GetAnalyticOverviewResponseDataByPlatform {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataByPlatform) Set(val *GetAnalyticOverviewResponseDataByPlatform) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOverviewResponseDataByPlatform) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataByPlatform) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOverviewResponseDataByPlatform(val *GetAnalyticOverviewResponseDataByPlatform) *NullableGetAnalyticOverviewResponseDataByPlatform {
+	return &NullableGetAnalyticOverviewResponseDataByPlatform{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOverviewResponseDataByPlatform) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataByPlatform) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOverviewResponseDataByStore struct for GetAnalyticOverviewResponseDataByStore
+type GetAnalyticOverviewResponseDataByStore struct {
+	StoreId string `json:"storeId"`
+	Name string `json:"name"`
+	Orders float32 `json:"orders"`
+	NetSalesCents float32 `json:"netSalesCents"`
+	NetProfitCents float32 `json:"netProfitCents"`
+}
+
+// NewGetAnalyticOverviewResponseDataByStore instantiates a new GetAnalyticOverviewResponseDataByStore object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOverviewResponseDataByStore(storeId string, name string, orders float32, netSalesCents float32, netProfitCents float32) *GetAnalyticOverviewResponseDataByStore {
+	this := GetAnalyticOverviewResponseDataByStore{}
+	this.StoreId = storeId
+	this.Name = name
+	this.Orders = orders
+	this.NetSalesCents = netSalesCents
+	this.NetProfitCents = netProfitCents
+	return &this
+}
+
+// NewGetAnalyticOverviewResponseDataByStoreWithDefaults instantiates a new GetAnalyticOverviewResponseDataByStore object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOverviewResponseDataByStoreWithDefaults() *GetAnalyticOverviewResponseDataByStore {
+	this := GetAnalyticOverviewResponseDataByStore{}
+	return &this
+}
+
+// GetStoreId returns the StoreId field value
+func (o *GetAnalyticOverviewResponseDataByStore) GetStoreId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StoreId
+}
+
+// GetStoreIdOk returns a tuple with the StoreId field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataByStore) GetStoreIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StoreId, true
+}
+
+// SetStoreId sets field value
+func (o *GetAnalyticOverviewResponseDataByStore) SetStoreId(v string) {
+	o.StoreId = v
+}
+
+// GetName returns the Name field value
+func (o *GetAnalyticOverviewResponseDataByStore) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataByStore) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *GetAnalyticOverviewResponseDataByStore) SetName(v string) {
+	o.Name = v
+}
+
+// GetOrders returns the Orders field value
+func (o *GetAnalyticOverviewResponseDataByStore) GetOrders() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Orders
+}
+
+// GetOrdersOk returns a tuple with the Orders field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataByStore) GetOrdersOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Orders, true
+}
+
+// SetOrders sets field value
+func (o *GetAnalyticOverviewResponseDataByStore) SetOrders(v float32) {
+	o.Orders = v
+}
+
+// GetNetSalesCents returns the NetSalesCents field value
+func (o *GetAnalyticOverviewResponseDataByStore) GetNetSalesCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetSalesCents
+}
+
+// GetNetSalesCentsOk returns a tuple with the NetSalesCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataByStore) GetNetSalesCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetSalesCents, true
+}
+
+// SetNetSalesCents sets field value
+func (o *GetAnalyticOverviewResponseDataByStore) SetNetSalesCents(v float32) {
+	o.NetSalesCents = v
+}
+
+// GetNetProfitCents returns the NetProfitCents field value
+func (o *GetAnalyticOverviewResponseDataByStore) GetNetProfitCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetProfitCents
+}
+
+// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataByStore) GetNetProfitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetProfitCents, true
+}
+
+// SetNetProfitCents sets field value
+func (o *GetAnalyticOverviewResponseDataByStore) SetNetProfitCents(v float32) {
+	o.NetProfitCents = v
+}
+
+func (o GetAnalyticOverviewResponseDataByStore) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["storeId"] = o.StoreId
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["orders"] = o.Orders
+	}
+	if true {
+		toSerialize["netSalesCents"] = o.NetSalesCents
+	}
+	if true {
+		toSerialize["netProfitCents"] = o.NetProfitCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOverviewResponseDataByStore struct {
+	value *GetAnalyticOverviewResponseDataByStore
+	isSet bool
+}
+
+func (v NullableGetAnalyticOverviewResponseDataByStore) Get() *GetAnalyticOverviewResponseDataByStore {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataByStore) Set(val *GetAnalyticOverviewResponseDataByStore) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOverviewResponseDataByStore) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataByStore) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOverviewResponseDataByStore(val *GetAnalyticOverviewResponseDataByStore) *NullableGetAnalyticOverviewResponseDataByStore {
+	return &NullableGetAnalyticOverviewResponseDataByStore{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOverviewResponseDataByStore) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataByStore) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOverviewResponseDataKpis struct for GetAnalyticOverviewResponseDataKpis
+type GetAnalyticOverviewResponseDataKpis struct {
+	NetSales GetAnalyticOfferResponseDataKpisOffers `json:"netSales"`
+	NetProfit GetAnalyticOfferResponseDataKpisOffers `json:"netProfit"`
+	UnitsSold GetAnalyticOfferResponseDataKpisOffers `json:"unitsSold"`
+	Asp GetAnalyticOfferResponseDataKpisOffers `json:"asp"`
+	MarginRate GetAnalyticOfferResponseDataKpisOffers `json:"marginRate"`
+	SellThroughRate GetAnalyticOfferResponseDataKpisOffers `json:"sellThroughRate"`
+	MedianDaysToSell GetAnalyticOfferResponseDataKpisOffers `json:"medianDaysToSell"`
+	ActiveListings GetAnalyticOfferResponseDataKpisOffers `json:"activeListings"`
+	TakeRate GetAnalyticOfferResponseDataKpisOffers `json:"takeRate"`
+}
+
+// NewGetAnalyticOverviewResponseDataKpis instantiates a new GetAnalyticOverviewResponseDataKpis object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOverviewResponseDataKpis(netSales GetAnalyticOfferResponseDataKpisOffers, netProfit GetAnalyticOfferResponseDataKpisOffers, unitsSold GetAnalyticOfferResponseDataKpisOffers, asp GetAnalyticOfferResponseDataKpisOffers, marginRate GetAnalyticOfferResponseDataKpisOffers, sellThroughRate GetAnalyticOfferResponseDataKpisOffers, medianDaysToSell GetAnalyticOfferResponseDataKpisOffers, activeListings GetAnalyticOfferResponseDataKpisOffers, takeRate GetAnalyticOfferResponseDataKpisOffers) *GetAnalyticOverviewResponseDataKpis {
+	this := GetAnalyticOverviewResponseDataKpis{}
+	this.NetSales = netSales
+	this.NetProfit = netProfit
+	this.UnitsSold = unitsSold
+	this.Asp = asp
+	this.MarginRate = marginRate
+	this.SellThroughRate = sellThroughRate
+	this.MedianDaysToSell = medianDaysToSell
+	this.ActiveListings = activeListings
+	this.TakeRate = takeRate
+	return &this
+}
+
+// NewGetAnalyticOverviewResponseDataKpisWithDefaults instantiates a new GetAnalyticOverviewResponseDataKpis object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOverviewResponseDataKpisWithDefaults() *GetAnalyticOverviewResponseDataKpis {
+	this := GetAnalyticOverviewResponseDataKpis{}
+	return &this
+}
+
+// GetNetSales returns the NetSales field value
+func (o *GetAnalyticOverviewResponseDataKpis) GetNetSales() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.NetSales
+}
+
+// GetNetSalesOk returns a tuple with the NetSales field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataKpis) GetNetSalesOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetSales, true
+}
+
+// SetNetSales sets field value
+func (o *GetAnalyticOverviewResponseDataKpis) SetNetSales(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.NetSales = v
+}
+
+// GetNetProfit returns the NetProfit field value
+func (o *GetAnalyticOverviewResponseDataKpis) GetNetProfit() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.NetProfit
+}
+
+// GetNetProfitOk returns a tuple with the NetProfit field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataKpis) GetNetProfitOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetProfit, true
+}
+
+// SetNetProfit sets field value
+func (o *GetAnalyticOverviewResponseDataKpis) SetNetProfit(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.NetProfit = v
+}
+
+// GetUnitsSold returns the UnitsSold field value
+func (o *GetAnalyticOverviewResponseDataKpis) GetUnitsSold() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.UnitsSold
+}
+
+// GetUnitsSoldOk returns a tuple with the UnitsSold field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataKpis) GetUnitsSoldOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UnitsSold, true
+}
+
+// SetUnitsSold sets field value
+func (o *GetAnalyticOverviewResponseDataKpis) SetUnitsSold(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.UnitsSold = v
+}
+
+// GetAsp returns the Asp field value
+func (o *GetAnalyticOverviewResponseDataKpis) GetAsp() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.Asp
+}
+
+// GetAspOk returns a tuple with the Asp field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataKpis) GetAspOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Asp, true
+}
+
+// SetAsp sets field value
+func (o *GetAnalyticOverviewResponseDataKpis) SetAsp(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.Asp = v
+}
+
+// GetMarginRate returns the MarginRate field value
+func (o *GetAnalyticOverviewResponseDataKpis) GetMarginRate() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.MarginRate
+}
+
+// GetMarginRateOk returns a tuple with the MarginRate field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataKpis) GetMarginRateOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MarginRate, true
+}
+
+// SetMarginRate sets field value
+func (o *GetAnalyticOverviewResponseDataKpis) SetMarginRate(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.MarginRate = v
+}
+
+// GetSellThroughRate returns the SellThroughRate field value
+func (o *GetAnalyticOverviewResponseDataKpis) GetSellThroughRate() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.SellThroughRate
+}
+
+// GetSellThroughRateOk returns a tuple with the SellThroughRate field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataKpis) GetSellThroughRateOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SellThroughRate, true
+}
+
+// SetSellThroughRate sets field value
+func (o *GetAnalyticOverviewResponseDataKpis) SetSellThroughRate(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.SellThroughRate = v
+}
+
+// GetMedianDaysToSell returns the MedianDaysToSell field value
+func (o *GetAnalyticOverviewResponseDataKpis) GetMedianDaysToSell() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.MedianDaysToSell
+}
+
+// GetMedianDaysToSellOk returns a tuple with the MedianDaysToSell field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataKpis) GetMedianDaysToSellOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MedianDaysToSell, true
+}
+
+// SetMedianDaysToSell sets field value
+func (o *GetAnalyticOverviewResponseDataKpis) SetMedianDaysToSell(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.MedianDaysToSell = v
+}
+
+// GetActiveListings returns the ActiveListings field value
+func (o *GetAnalyticOverviewResponseDataKpis) GetActiveListings() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.ActiveListings
+}
+
+// GetActiveListingsOk returns a tuple with the ActiveListings field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataKpis) GetActiveListingsOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ActiveListings, true
+}
+
+// SetActiveListings sets field value
+func (o *GetAnalyticOverviewResponseDataKpis) SetActiveListings(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.ActiveListings = v
+}
+
+// GetTakeRate returns the TakeRate field value
+func (o *GetAnalyticOverviewResponseDataKpis) GetTakeRate() GetAnalyticOfferResponseDataKpisOffers {
+	if o == nil {
+		var ret GetAnalyticOfferResponseDataKpisOffers
+		return ret
+	}
+
+	return o.TakeRate
+}
+
+// GetTakeRateOk returns a tuple with the TakeRate field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataKpis) GetTakeRateOk() (*GetAnalyticOfferResponseDataKpisOffers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TakeRate, true
+}
+
+// SetTakeRate sets field value
+func (o *GetAnalyticOverviewResponseDataKpis) SetTakeRate(v GetAnalyticOfferResponseDataKpisOffers) {
+	o.TakeRate = v
+}
+
+func (o GetAnalyticOverviewResponseDataKpis) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["netSales"] = o.NetSales
+	}
+	if true {
+		toSerialize["netProfit"] = o.NetProfit
+	}
+	if true {
+		toSerialize["unitsSold"] = o.UnitsSold
+	}
+	if true {
+		toSerialize["asp"] = o.Asp
+	}
+	if true {
+		toSerialize["marginRate"] = o.MarginRate
+	}
+	if true {
+		toSerialize["sellThroughRate"] = o.SellThroughRate
+	}
+	if true {
+		toSerialize["medianDaysToSell"] = o.MedianDaysToSell
+	}
+	if true {
+		toSerialize["activeListings"] = o.ActiveListings
+	}
+	if true {
+		toSerialize["takeRate"] = o.TakeRate
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOverviewResponseDataKpis struct {
+	value *GetAnalyticOverviewResponseDataKpis
+	isSet bool
+}
+
+func (v NullableGetAnalyticOverviewResponseDataKpis) Get() *GetAnalyticOverviewResponseDataKpis {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataKpis) Set(val *GetAnalyticOverviewResponseDataKpis) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOverviewResponseDataKpis) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataKpis) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOverviewResponseDataKpis(val *GetAnalyticOverviewResponseDataKpis) *NullableGetAnalyticOverviewResponseDataKpis {
+	return &NullableGetAnalyticOverviewResponseDataKpis{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOverviewResponseDataKpis) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataKpis) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOverviewResponseDataSeries struct for GetAnalyticOverviewResponseDataSeries
+type GetAnalyticOverviewResponseDataSeries struct {
+	Points []GetAnalyticOverviewResponseDataSeriesPoints `json:"points"`
+	Compare []GetAnalyticOverviewResponseDataSeriesCompare `json:"compare,omitempty"`
+}
+
+// NewGetAnalyticOverviewResponseDataSeries instantiates a new GetAnalyticOverviewResponseDataSeries object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOverviewResponseDataSeries(points []GetAnalyticOverviewResponseDataSeriesPoints) *GetAnalyticOverviewResponseDataSeries {
+	this := GetAnalyticOverviewResponseDataSeries{}
+	this.Points = points
+	return &this
+}
+
+// NewGetAnalyticOverviewResponseDataSeriesWithDefaults instantiates a new GetAnalyticOverviewResponseDataSeries object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOverviewResponseDataSeriesWithDefaults() *GetAnalyticOverviewResponseDataSeries {
+	this := GetAnalyticOverviewResponseDataSeries{}
+	return &this
+}
+
+// GetPoints returns the Points field value
+func (o *GetAnalyticOverviewResponseDataSeries) GetPoints() []GetAnalyticOverviewResponseDataSeriesPoints {
+	if o == nil {
+		var ret []GetAnalyticOverviewResponseDataSeriesPoints
+		return ret
+	}
+
+	return o.Points
+}
+
+// GetPointsOk returns a tuple with the Points field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataSeries) GetPointsOk() ([]GetAnalyticOverviewResponseDataSeriesPoints, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Points, true
+}
+
+// SetPoints sets field value
+func (o *GetAnalyticOverviewResponseDataSeries) SetPoints(v []GetAnalyticOverviewResponseDataSeriesPoints) {
+	o.Points = v
+}
+
+// GetCompare returns the Compare field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticOverviewResponseDataSeries) GetCompare() []GetAnalyticOverviewResponseDataSeriesCompare {
+	if o == nil  {
+		var ret []GetAnalyticOverviewResponseDataSeriesCompare
+		return ret
+	}
+	return o.Compare
+}
+
+// GetCompareOk returns a tuple with the Compare field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticOverviewResponseDataSeries) GetCompareOk() ([]GetAnalyticOverviewResponseDataSeriesCompare, bool) {
+	if o == nil || o.Compare == nil {
+		return nil, false
+	}
+	return o.Compare, true
+}
+
+// HasCompare returns a boolean if a field has been set.
+func (o *GetAnalyticOverviewResponseDataSeries) HasCompare() bool {
+	if o != nil && o.Compare != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCompare gets a reference to the given []GetAnalyticOverviewResponseDataSeriesCompare and assigns it to the Compare field.
+func (o *GetAnalyticOverviewResponseDataSeries) SetCompare(v []GetAnalyticOverviewResponseDataSeriesCompare) {
+	o.Compare = v
+}
+
+func (o GetAnalyticOverviewResponseDataSeries) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["points"] = o.Points
+	}
+	if o.Compare != nil {
+		toSerialize["compare"] = o.Compare
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOverviewResponseDataSeries struct {
+	value *GetAnalyticOverviewResponseDataSeries
+	isSet bool
+}
+
+func (v NullableGetAnalyticOverviewResponseDataSeries) Get() *GetAnalyticOverviewResponseDataSeries {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataSeries) Set(val *GetAnalyticOverviewResponseDataSeries) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOverviewResponseDataSeries) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataSeries) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOverviewResponseDataSeries(val *GetAnalyticOverviewResponseDataSeries) *NullableGetAnalyticOverviewResponseDataSeries {
+	return &NullableGetAnalyticOverviewResponseDataSeries{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOverviewResponseDataSeries) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataSeries) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOverviewResponseDataSeriesCompare struct for GetAnalyticOverviewResponseDataSeriesCompare
+type GetAnalyticOverviewResponseDataSeriesCompare struct {
+	Date string `json:"date"`
+	NetSalesCents float32 `json:"netSalesCents"`
+	NetProfitCents float32 `json:"netProfitCents"`
+}
+
+// NewGetAnalyticOverviewResponseDataSeriesCompare instantiates a new GetAnalyticOverviewResponseDataSeriesCompare object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOverviewResponseDataSeriesCompare(date string, netSalesCents float32, netProfitCents float32) *GetAnalyticOverviewResponseDataSeriesCompare {
+	this := GetAnalyticOverviewResponseDataSeriesCompare{}
+	this.Date = date
+	this.NetSalesCents = netSalesCents
+	this.NetProfitCents = netProfitCents
+	return &this
+}
+
+// NewGetAnalyticOverviewResponseDataSeriesCompareWithDefaults instantiates a new GetAnalyticOverviewResponseDataSeriesCompare object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOverviewResponseDataSeriesCompareWithDefaults() *GetAnalyticOverviewResponseDataSeriesCompare {
+	this := GetAnalyticOverviewResponseDataSeriesCompare{}
+	return &this
+}
+
+// GetDate returns the Date field value
+func (o *GetAnalyticOverviewResponseDataSeriesCompare) GetDate() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Date
+}
+
+// GetDateOk returns a tuple with the Date field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataSeriesCompare) GetDateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Date, true
+}
+
+// SetDate sets field value
+func (o *GetAnalyticOverviewResponseDataSeriesCompare) SetDate(v string) {
+	o.Date = v
+}
+
+// GetNetSalesCents returns the NetSalesCents field value
+func (o *GetAnalyticOverviewResponseDataSeriesCompare) GetNetSalesCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetSalesCents
+}
+
+// GetNetSalesCentsOk returns a tuple with the NetSalesCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataSeriesCompare) GetNetSalesCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetSalesCents, true
+}
+
+// SetNetSalesCents sets field value
+func (o *GetAnalyticOverviewResponseDataSeriesCompare) SetNetSalesCents(v float32) {
+	o.NetSalesCents = v
+}
+
+// GetNetProfitCents returns the NetProfitCents field value
+func (o *GetAnalyticOverviewResponseDataSeriesCompare) GetNetProfitCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetProfitCents
+}
+
+// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataSeriesCompare) GetNetProfitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetProfitCents, true
+}
+
+// SetNetProfitCents sets field value
+func (o *GetAnalyticOverviewResponseDataSeriesCompare) SetNetProfitCents(v float32) {
+	o.NetProfitCents = v
+}
+
+func (o GetAnalyticOverviewResponseDataSeriesCompare) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["date"] = o.Date
+	}
+	if true {
+		toSerialize["netSalesCents"] = o.NetSalesCents
+	}
+	if true {
+		toSerialize["netProfitCents"] = o.NetProfitCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOverviewResponseDataSeriesCompare struct {
+	value *GetAnalyticOverviewResponseDataSeriesCompare
+	isSet bool
+}
+
+func (v NullableGetAnalyticOverviewResponseDataSeriesCompare) Get() *GetAnalyticOverviewResponseDataSeriesCompare {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataSeriesCompare) Set(val *GetAnalyticOverviewResponseDataSeriesCompare) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOverviewResponseDataSeriesCompare) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataSeriesCompare) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOverviewResponseDataSeriesCompare(val *GetAnalyticOverviewResponseDataSeriesCompare) *NullableGetAnalyticOverviewResponseDataSeriesCompare {
+	return &NullableGetAnalyticOverviewResponseDataSeriesCompare{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOverviewResponseDataSeriesCompare) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataSeriesCompare) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticOverviewResponseDataSeriesPoints struct for GetAnalyticOverviewResponseDataSeriesPoints
+type GetAnalyticOverviewResponseDataSeriesPoints struct {
+	Date string `json:"date"`
+	NetSalesCents float32 `json:"netSalesCents"`
+	NetProfitCents float32 `json:"netProfitCents"`
+	UnitsSold float32 `json:"unitsSold"`
+	ListedCount float32 `json:"listedCount"`
+}
+
+// NewGetAnalyticOverviewResponseDataSeriesPoints instantiates a new GetAnalyticOverviewResponseDataSeriesPoints object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticOverviewResponseDataSeriesPoints(date string, netSalesCents float32, netProfitCents float32, unitsSold float32, listedCount float32) *GetAnalyticOverviewResponseDataSeriesPoints {
+	this := GetAnalyticOverviewResponseDataSeriesPoints{}
+	this.Date = date
+	this.NetSalesCents = netSalesCents
+	this.NetProfitCents = netProfitCents
+	this.UnitsSold = unitsSold
+	this.ListedCount = listedCount
+	return &this
+}
+
+// NewGetAnalyticOverviewResponseDataSeriesPointsWithDefaults instantiates a new GetAnalyticOverviewResponseDataSeriesPoints object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticOverviewResponseDataSeriesPointsWithDefaults() *GetAnalyticOverviewResponseDataSeriesPoints {
+	this := GetAnalyticOverviewResponseDataSeriesPoints{}
+	return &this
+}
+
+// GetDate returns the Date field value
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) GetDate() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Date
+}
+
+// GetDateOk returns a tuple with the Date field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) GetDateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Date, true
+}
+
+// SetDate sets field value
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) SetDate(v string) {
+	o.Date = v
+}
+
+// GetNetSalesCents returns the NetSalesCents field value
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) GetNetSalesCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetSalesCents
+}
+
+// GetNetSalesCentsOk returns a tuple with the NetSalesCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) GetNetSalesCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetSalesCents, true
+}
+
+// SetNetSalesCents sets field value
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) SetNetSalesCents(v float32) {
+	o.NetSalesCents = v
+}
+
+// GetNetProfitCents returns the NetProfitCents field value
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) GetNetProfitCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetProfitCents
+}
+
+// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) GetNetProfitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetProfitCents, true
+}
+
+// SetNetProfitCents sets field value
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) SetNetProfitCents(v float32) {
+	o.NetProfitCents = v
+}
+
+// GetUnitsSold returns the UnitsSold field value
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) GetUnitsSold() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.UnitsSold
+}
+
+// GetUnitsSoldOk returns a tuple with the UnitsSold field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) GetUnitsSoldOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UnitsSold, true
+}
+
+// SetUnitsSold sets field value
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) SetUnitsSold(v float32) {
+	o.UnitsSold = v
+}
+
+// GetListedCount returns the ListedCount field value
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) GetListedCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ListedCount
+}
+
+// GetListedCountOk returns a tuple with the ListedCount field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) GetListedCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ListedCount, true
+}
+
+// SetListedCount sets field value
+func (o *GetAnalyticOverviewResponseDataSeriesPoints) SetListedCount(v float32) {
+	o.ListedCount = v
+}
+
+func (o GetAnalyticOverviewResponseDataSeriesPoints) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["date"] = o.Date
+	}
+	if true {
+		toSerialize["netSalesCents"] = o.NetSalesCents
+	}
+	if true {
+		toSerialize["netProfitCents"] = o.NetProfitCents
+	}
+	if true {
+		toSerialize["unitsSold"] = o.UnitsSold
+	}
+	if true {
+		toSerialize["listedCount"] = o.ListedCount
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticOverviewResponseDataSeriesPoints struct {
+	value *GetAnalyticOverviewResponseDataSeriesPoints
+	isSet bool
+}
+
+func (v NullableGetAnalyticOverviewResponseDataSeriesPoints) Get() *GetAnalyticOverviewResponseDataSeriesPoints {
+	return v.value
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataSeriesPoints) Set(val *GetAnalyticOverviewResponseDataSeriesPoints) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticOverviewResponseDataSeriesPoints) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataSeriesPoints) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticOverviewResponseDataSeriesPoints(val *GetAnalyticOverviewResponseDataSeriesPoints) *NullableGetAnalyticOverviewResponseDataSeriesPoints {
+	return &NullableGetAnalyticOverviewResponseDataSeriesPoints{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticOverviewResponseDataSeriesPoints) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticOverviewResponseDataSeriesPoints) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticPerformanceResponse struct for GetAnalyticPerformanceResponse
+type GetAnalyticPerformanceResponse struct {
+	Data GetAnalyticPerformanceResponseData `json:"data"`
+}
+
+// NewGetAnalyticPerformanceResponse instantiates a new GetAnalyticPerformanceResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticPerformanceResponse(data GetAnalyticPerformanceResponseData) *GetAnalyticPerformanceResponse {
+	this := GetAnalyticPerformanceResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetAnalyticPerformanceResponseWithDefaults instantiates a new GetAnalyticPerformanceResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticPerformanceResponseWithDefaults() *GetAnalyticPerformanceResponse {
+	this := GetAnalyticPerformanceResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetAnalyticPerformanceResponse) GetData() GetAnalyticPerformanceResponseData {
+	if o == nil {
+		var ret GetAnalyticPerformanceResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponse) GetDataOk() (*GetAnalyticPerformanceResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetAnalyticPerformanceResponse) SetData(v GetAnalyticPerformanceResponseData) {
+	o.Data = v
+}
+
+func (o GetAnalyticPerformanceResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticPerformanceResponse struct {
+	value *GetAnalyticPerformanceResponse
+	isSet bool
+}
+
+func (v NullableGetAnalyticPerformanceResponse) Get() *GetAnalyticPerformanceResponse {
+	return v.value
+}
+
+func (v *NullableGetAnalyticPerformanceResponse) Set(val *GetAnalyticPerformanceResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticPerformanceResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticPerformanceResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticPerformanceResponse(val *GetAnalyticPerformanceResponse) *NullableGetAnalyticPerformanceResponse {
+	return &NullableGetAnalyticPerformanceResponse{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticPerformanceResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticPerformanceResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticPerformanceResponseData struct for GetAnalyticPerformanceResponseData
+type GetAnalyticPerformanceResponseData struct {
+	Period GetAnalyticInventoryResponseDataPeriod `json:"period"`
+	Rows []GetAnalyticPerformanceResponseDataRows `json:"rows"`
+	Page GetAnalyticExperimentResponseDataPage `json:"page"`
+	Totals GetAnalyticPerformanceResponseDataTotals `json:"totals"`
+	UnlinkedSales GetAnalyticPerformanceResponseDataUnlinkedSales `json:"unlinkedSales"`
+	Health GetAnalyticInventoryResponseDataHealth `json:"health"`
+}
+
+// NewGetAnalyticPerformanceResponseData instantiates a new GetAnalyticPerformanceResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticPerformanceResponseData(period GetAnalyticInventoryResponseDataPeriod, rows []GetAnalyticPerformanceResponseDataRows, page GetAnalyticExperimentResponseDataPage, totals GetAnalyticPerformanceResponseDataTotals, unlinkedSales GetAnalyticPerformanceResponseDataUnlinkedSales, health GetAnalyticInventoryResponseDataHealth) *GetAnalyticPerformanceResponseData {
+	this := GetAnalyticPerformanceResponseData{}
+	this.Period = period
+	this.Rows = rows
+	this.Page = page
+	this.Totals = totals
+	this.UnlinkedSales = unlinkedSales
+	this.Health = health
+	return &this
+}
+
+// NewGetAnalyticPerformanceResponseDataWithDefaults instantiates a new GetAnalyticPerformanceResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticPerformanceResponseDataWithDefaults() *GetAnalyticPerformanceResponseData {
+	this := GetAnalyticPerformanceResponseData{}
+	return &this
+}
+
+// GetPeriod returns the Period field value
+func (o *GetAnalyticPerformanceResponseData) GetPeriod() GetAnalyticInventoryResponseDataPeriod {
+	if o == nil {
+		var ret GetAnalyticInventoryResponseDataPeriod
+		return ret
+	}
+
+	return o.Period
+}
+
+// GetPeriodOk returns a tuple with the Period field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseData) GetPeriodOk() (*GetAnalyticInventoryResponseDataPeriod, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Period, true
+}
+
+// SetPeriod sets field value
+func (o *GetAnalyticPerformanceResponseData) SetPeriod(v GetAnalyticInventoryResponseDataPeriod) {
+	o.Period = v
+}
+
+// GetRows returns the Rows field value
+func (o *GetAnalyticPerformanceResponseData) GetRows() []GetAnalyticPerformanceResponseDataRows {
+	if o == nil {
+		var ret []GetAnalyticPerformanceResponseDataRows
+		return ret
+	}
+
+	return o.Rows
+}
+
+// GetRowsOk returns a tuple with the Rows field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseData) GetRowsOk() ([]GetAnalyticPerformanceResponseDataRows, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Rows, true
+}
+
+// SetRows sets field value
+func (o *GetAnalyticPerformanceResponseData) SetRows(v []GetAnalyticPerformanceResponseDataRows) {
+	o.Rows = v
+}
+
+// GetPage returns the Page field value
+func (o *GetAnalyticPerformanceResponseData) GetPage() GetAnalyticExperimentResponseDataPage {
+	if o == nil {
+		var ret GetAnalyticExperimentResponseDataPage
+		return ret
+	}
+
+	return o.Page
+}
+
+// GetPageOk returns a tuple with the Page field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseData) GetPageOk() (*GetAnalyticExperimentResponseDataPage, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Page, true
+}
+
+// SetPage sets field value
+func (o *GetAnalyticPerformanceResponseData) SetPage(v GetAnalyticExperimentResponseDataPage) {
+	o.Page = v
+}
+
+// GetTotals returns the Totals field value
+func (o *GetAnalyticPerformanceResponseData) GetTotals() GetAnalyticPerformanceResponseDataTotals {
+	if o == nil {
+		var ret GetAnalyticPerformanceResponseDataTotals
+		return ret
+	}
+
+	return o.Totals
+}
+
+// GetTotalsOk returns a tuple with the Totals field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseData) GetTotalsOk() (*GetAnalyticPerformanceResponseDataTotals, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Totals, true
+}
+
+// SetTotals sets field value
+func (o *GetAnalyticPerformanceResponseData) SetTotals(v GetAnalyticPerformanceResponseDataTotals) {
+	o.Totals = v
+}
+
+// GetUnlinkedSales returns the UnlinkedSales field value
+func (o *GetAnalyticPerformanceResponseData) GetUnlinkedSales() GetAnalyticPerformanceResponseDataUnlinkedSales {
+	if o == nil {
+		var ret GetAnalyticPerformanceResponseDataUnlinkedSales
+		return ret
+	}
+
+	return o.UnlinkedSales
+}
+
+// GetUnlinkedSalesOk returns a tuple with the UnlinkedSales field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseData) GetUnlinkedSalesOk() (*GetAnalyticPerformanceResponseDataUnlinkedSales, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UnlinkedSales, true
+}
+
+// SetUnlinkedSales sets field value
+func (o *GetAnalyticPerformanceResponseData) SetUnlinkedSales(v GetAnalyticPerformanceResponseDataUnlinkedSales) {
+	o.UnlinkedSales = v
+}
+
+// GetHealth returns the Health field value
+func (o *GetAnalyticPerformanceResponseData) GetHealth() GetAnalyticInventoryResponseDataHealth {
+	if o == nil {
+		var ret GetAnalyticInventoryResponseDataHealth
+		return ret
+	}
+
+	return o.Health
+}
+
+// GetHealthOk returns a tuple with the Health field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseData) GetHealthOk() (*GetAnalyticInventoryResponseDataHealth, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Health, true
+}
+
+// SetHealth sets field value
+func (o *GetAnalyticPerformanceResponseData) SetHealth(v GetAnalyticInventoryResponseDataHealth) {
+	o.Health = v
+}
+
+func (o GetAnalyticPerformanceResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["period"] = o.Period
+	}
+	if true {
+		toSerialize["rows"] = o.Rows
+	}
+	if true {
+		toSerialize["page"] = o.Page
+	}
+	if true {
+		toSerialize["totals"] = o.Totals
+	}
+	if true {
+		toSerialize["unlinkedSales"] = o.UnlinkedSales
+	}
+	if true {
+		toSerialize["health"] = o.Health
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticPerformanceResponseData struct {
+	value *GetAnalyticPerformanceResponseData
+	isSet bool
+}
+
+func (v NullableGetAnalyticPerformanceResponseData) Get() *GetAnalyticPerformanceResponseData {
+	return v.value
+}
+
+func (v *NullableGetAnalyticPerformanceResponseData) Set(val *GetAnalyticPerformanceResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticPerformanceResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticPerformanceResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticPerformanceResponseData(val *GetAnalyticPerformanceResponseData) *NullableGetAnalyticPerformanceResponseData {
+	return &NullableGetAnalyticPerformanceResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticPerformanceResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticPerformanceResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticPerformanceResponseDataRows struct for GetAnalyticPerformanceResponseDataRows
+type GetAnalyticPerformanceResponseDataRows struct {
+	ListingId string `json:"listingId"`
+	InventoryItemIds []string `json:"inventoryItemIds"`
+	Title string `json:"title"`
+	ImageUrl NullableString `json:"imageUrl,omitempty"`
+	Brand NullableString `json:"brand,omitempty"`
+	CategoryMain NullableString `json:"categoryMain,omitempty"`
+	Condition NullableString `json:"condition,omitempty"`
+	Size NullableString `json:"size,omitempty"`
+	Status string `json:"status"`
+	PriceCents NullableFloat32 `json:"priceCents,omitempty"`
+	FirstListedAt NullableString `json:"firstListedAt,omitempty"`
+	DaysListed NullableFloat32 `json:"daysListed,omitempty"`
+	Channels []map[string]interface{} `json:"channels"`
+	Views NullableFloat32 `json:"views,omitempty"`
+	Favorites NullableFloat32 `json:"favorites,omitempty"`
+	Offers float32 `json:"offers"`
+	Conversations float32 `json:"conversations"`
+	UnitsSold float32 `json:"unitsSold"`
+	NetSalesCents float32 `json:"netSalesCents"`
+	NetProfitCents NullableFloat32 `json:"netProfitCents,omitempty"`
+	MarginRate NullableFloat32 `json:"marginRate,omitempty"`
+	DaysToSell NullableFloat32 `json:"daysToSell,omitempty"`
+	CostKnown bool `json:"costKnown"`
+	DetailsPending bool `json:"detailsPending"`
+	LastActivityAt NullableString `json:"lastActivityAt,omitempty"`
+	HealthScore float32 `json:"healthScore"`
+	// P(sells in the next 30 days), 0..1 (api-engage analytics/predictive/sell-probability.ts): null when the row has nothing left to sell (sold, ended) or is not live anywhere.
+	SellProbability NullableFloat32 `json:"sellProbability,omitempty"`
+}
+
+// NewGetAnalyticPerformanceResponseDataRows instantiates a new GetAnalyticPerformanceResponseDataRows object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticPerformanceResponseDataRows(listingId string, inventoryItemIds []string, title string, status string, channels []map[string]interface{}, offers float32, conversations float32, unitsSold float32, netSalesCents float32, costKnown bool, detailsPending bool, healthScore float32) *GetAnalyticPerformanceResponseDataRows {
+	this := GetAnalyticPerformanceResponseDataRows{}
+	this.ListingId = listingId
+	this.InventoryItemIds = inventoryItemIds
+	this.Title = title
+	this.Status = status
+	this.Channels = channels
+	this.Offers = offers
+	this.Conversations = conversations
+	this.UnitsSold = unitsSold
+	this.NetSalesCents = netSalesCents
+	this.CostKnown = costKnown
+	this.DetailsPending = detailsPending
+	this.HealthScore = healthScore
+	return &this
+}
+
+// NewGetAnalyticPerformanceResponseDataRowsWithDefaults instantiates a new GetAnalyticPerformanceResponseDataRows object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticPerformanceResponseDataRowsWithDefaults() *GetAnalyticPerformanceResponseDataRows {
+	this := GetAnalyticPerformanceResponseDataRows{}
+	return &this
+}
+
+// GetListingId returns the ListingId field value
+func (o *GetAnalyticPerformanceResponseDataRows) GetListingId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ListingId
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) GetListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ListingId, true
+}
+
+// SetListingId sets field value
+func (o *GetAnalyticPerformanceResponseDataRows) SetListingId(v string) {
+	o.ListingId = v
+}
+
+// GetInventoryItemIds returns the InventoryItemIds field value
+func (o *GetAnalyticPerformanceResponseDataRows) GetInventoryItemIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.InventoryItemIds
+}
+
+// GetInventoryItemIdsOk returns a tuple with the InventoryItemIds field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) GetInventoryItemIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.InventoryItemIds, true
+}
+
+// SetInventoryItemIds sets field value
+func (o *GetAnalyticPerformanceResponseDataRows) SetInventoryItemIds(v []string) {
+	o.InventoryItemIds = v
+}
+
+// GetTitle returns the Title field value
+func (o *GetAnalyticPerformanceResponseDataRows) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *GetAnalyticPerformanceResponseDataRows) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetImageUrl returns the ImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetImageUrl() string {
+	if o == nil || o.ImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ImageUrl.Get()
+}
+
+// GetImageUrlOk returns a tuple with the ImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ImageUrl.Get(), o.ImageUrl.IsSet()
+}
+
+// HasImageUrl returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasImageUrl() bool {
+	if o != nil && o.ImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetImageUrl gets a reference to the given NullableString and assigns it to the ImageUrl field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetImageUrl(v string) {
+	o.ImageUrl.Set(&v)
+}
+// SetImageUrlNil sets the value for ImageUrl to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetImageUrlNil() {
+	o.ImageUrl.Set(nil)
+}
+
+// UnsetImageUrl ensures that no value is present for ImageUrl, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetImageUrl() {
+	o.ImageUrl.Unset()
+}
+
+// GetBrand returns the Brand field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetBrand() string {
+	if o == nil || o.Brand.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Brand.Get()
+}
+
+// GetBrandOk returns a tuple with the Brand field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetBrandOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Brand.Get(), o.Brand.IsSet()
+}
+
+// HasBrand returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasBrand() bool {
+	if o != nil && o.Brand.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBrand gets a reference to the given NullableString and assigns it to the Brand field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetBrand(v string) {
+	o.Brand.Set(&v)
+}
+// SetBrandNil sets the value for Brand to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetBrandNil() {
+	o.Brand.Set(nil)
+}
+
+// UnsetBrand ensures that no value is present for Brand, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetBrand() {
+	o.Brand.Unset()
+}
+
+// GetCategoryMain returns the CategoryMain field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetCategoryMain() string {
+	if o == nil || o.CategoryMain.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CategoryMain.Get()
+}
+
+// GetCategoryMainOk returns a tuple with the CategoryMain field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetCategoryMainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CategoryMain.Get(), o.CategoryMain.IsSet()
+}
+
+// HasCategoryMain returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasCategoryMain() bool {
+	if o != nil && o.CategoryMain.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCategoryMain gets a reference to the given NullableString and assigns it to the CategoryMain field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetCategoryMain(v string) {
+	o.CategoryMain.Set(&v)
+}
+// SetCategoryMainNil sets the value for CategoryMain to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetCategoryMainNil() {
+	o.CategoryMain.Set(nil)
+}
+
+// UnsetCategoryMain ensures that no value is present for CategoryMain, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetCategoryMain() {
+	o.CategoryMain.Unset()
+}
+
+// GetCondition returns the Condition field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetCondition() string {
+	if o == nil || o.Condition.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Condition.Get()
+}
+
+// GetConditionOk returns a tuple with the Condition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetConditionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Condition.Get(), o.Condition.IsSet()
+}
+
+// HasCondition returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasCondition() bool {
+	if o != nil && o.Condition.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCondition gets a reference to the given NullableString and assigns it to the Condition field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetCondition(v string) {
+	o.Condition.Set(&v)
+}
+// SetConditionNil sets the value for Condition to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetConditionNil() {
+	o.Condition.Set(nil)
+}
+
+// UnsetCondition ensures that no value is present for Condition, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetCondition() {
+	o.Condition.Unset()
+}
+
+// GetSize returns the Size field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetSize() string {
+	if o == nil || o.Size.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Size.Get()
+}
+
+// GetSizeOk returns a tuple with the Size field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetSizeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Size.Get(), o.Size.IsSet()
+}
+
+// HasSize returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasSize() bool {
+	if o != nil && o.Size.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSize gets a reference to the given NullableString and assigns it to the Size field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetSize(v string) {
+	o.Size.Set(&v)
+}
+// SetSizeNil sets the value for Size to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetSizeNil() {
+	o.Size.Set(nil)
+}
+
+// UnsetSize ensures that no value is present for Size, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetSize() {
+	o.Size.Unset()
+}
+
+// GetStatus returns the Status field value
+func (o *GetAnalyticPerformanceResponseDataRows) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *GetAnalyticPerformanceResponseDataRows) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetPriceCents returns the PriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetPriceCents() float32 {
+	if o == nil || o.PriceCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PriceCents.Get()
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PriceCents.Get(), o.PriceCents.IsSet()
+}
+
+// HasPriceCents returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasPriceCents() bool {
+	if o != nil && o.PriceCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceCents gets a reference to the given NullableFloat32 and assigns it to the PriceCents field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetPriceCents(v float32) {
+	o.PriceCents.Set(&v)
+}
+// SetPriceCentsNil sets the value for PriceCents to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetPriceCentsNil() {
+	o.PriceCents.Set(nil)
+}
+
+// UnsetPriceCents ensures that no value is present for PriceCents, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetPriceCents() {
+	o.PriceCents.Unset()
+}
+
+// GetFirstListedAt returns the FirstListedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetFirstListedAt() string {
+	if o == nil || o.FirstListedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FirstListedAt.Get()
+}
+
+// GetFirstListedAtOk returns a tuple with the FirstListedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetFirstListedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FirstListedAt.Get(), o.FirstListedAt.IsSet()
+}
+
+// HasFirstListedAt returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasFirstListedAt() bool {
+	if o != nil && o.FirstListedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFirstListedAt gets a reference to the given NullableString and assigns it to the FirstListedAt field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetFirstListedAt(v string) {
+	o.FirstListedAt.Set(&v)
+}
+// SetFirstListedAtNil sets the value for FirstListedAt to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetFirstListedAtNil() {
+	o.FirstListedAt.Set(nil)
+}
+
+// UnsetFirstListedAt ensures that no value is present for FirstListedAt, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetFirstListedAt() {
+	o.FirstListedAt.Unset()
+}
+
+// GetDaysListed returns the DaysListed field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetDaysListed() float32 {
+	if o == nil || o.DaysListed.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.DaysListed.Get()
+}
+
+// GetDaysListedOk returns a tuple with the DaysListed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetDaysListedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DaysListed.Get(), o.DaysListed.IsSet()
+}
+
+// HasDaysListed returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasDaysListed() bool {
+	if o != nil && o.DaysListed.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDaysListed gets a reference to the given NullableFloat32 and assigns it to the DaysListed field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetDaysListed(v float32) {
+	o.DaysListed.Set(&v)
+}
+// SetDaysListedNil sets the value for DaysListed to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetDaysListedNil() {
+	o.DaysListed.Set(nil)
+}
+
+// UnsetDaysListed ensures that no value is present for DaysListed, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetDaysListed() {
+	o.DaysListed.Unset()
+}
+
+// GetChannels returns the Channels field value
+func (o *GetAnalyticPerformanceResponseDataRows) GetChannels() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+
+	return o.Channels
+}
+
+// GetChannelsOk returns a tuple with the Channels field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) GetChannelsOk() ([]map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Channels, true
+}
+
+// SetChannels sets field value
+func (o *GetAnalyticPerformanceResponseDataRows) SetChannels(v []map[string]interface{}) {
+	o.Channels = v
+}
+
+// GetViews returns the Views field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetViews() float32 {
+	if o == nil || o.Views.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Views.Get()
+}
+
+// GetViewsOk returns a tuple with the Views field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetViewsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Views.Get(), o.Views.IsSet()
+}
+
+// HasViews returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasViews() bool {
+	if o != nil && o.Views.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetViews gets a reference to the given NullableFloat32 and assigns it to the Views field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetViews(v float32) {
+	o.Views.Set(&v)
+}
+// SetViewsNil sets the value for Views to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetViewsNil() {
+	o.Views.Set(nil)
+}
+
+// UnsetViews ensures that no value is present for Views, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetViews() {
+	o.Views.Unset()
+}
+
+// GetFavorites returns the Favorites field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetFavorites() float32 {
+	if o == nil || o.Favorites.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Favorites.Get()
+}
+
+// GetFavoritesOk returns a tuple with the Favorites field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetFavoritesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Favorites.Get(), o.Favorites.IsSet()
+}
+
+// HasFavorites returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasFavorites() bool {
+	if o != nil && o.Favorites.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFavorites gets a reference to the given NullableFloat32 and assigns it to the Favorites field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetFavorites(v float32) {
+	o.Favorites.Set(&v)
+}
+// SetFavoritesNil sets the value for Favorites to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetFavoritesNil() {
+	o.Favorites.Set(nil)
+}
+
+// UnsetFavorites ensures that no value is present for Favorites, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetFavorites() {
+	o.Favorites.Unset()
+}
+
+// GetOffers returns the Offers field value
+func (o *GetAnalyticPerformanceResponseDataRows) GetOffers() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Offers
+}
+
+// GetOffersOk returns a tuple with the Offers field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) GetOffersOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Offers, true
+}
+
+// SetOffers sets field value
+func (o *GetAnalyticPerformanceResponseDataRows) SetOffers(v float32) {
+	o.Offers = v
+}
+
+// GetConversations returns the Conversations field value
+func (o *GetAnalyticPerformanceResponseDataRows) GetConversations() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Conversations
+}
+
+// GetConversationsOk returns a tuple with the Conversations field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) GetConversationsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Conversations, true
+}
+
+// SetConversations sets field value
+func (o *GetAnalyticPerformanceResponseDataRows) SetConversations(v float32) {
+	o.Conversations = v
+}
+
+// GetUnitsSold returns the UnitsSold field value
+func (o *GetAnalyticPerformanceResponseDataRows) GetUnitsSold() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.UnitsSold
+}
+
+// GetUnitsSoldOk returns a tuple with the UnitsSold field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) GetUnitsSoldOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UnitsSold, true
+}
+
+// SetUnitsSold sets field value
+func (o *GetAnalyticPerformanceResponseDataRows) SetUnitsSold(v float32) {
+	o.UnitsSold = v
+}
+
+// GetNetSalesCents returns the NetSalesCents field value
+func (o *GetAnalyticPerformanceResponseDataRows) GetNetSalesCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetSalesCents
+}
+
+// GetNetSalesCentsOk returns a tuple with the NetSalesCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) GetNetSalesCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetSalesCents, true
+}
+
+// SetNetSalesCents sets field value
+func (o *GetAnalyticPerformanceResponseDataRows) SetNetSalesCents(v float32) {
+	o.NetSalesCents = v
+}
+
+// GetNetProfitCents returns the NetProfitCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetNetProfitCents() float32 {
+	if o == nil || o.NetProfitCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.NetProfitCents.Get()
+}
+
+// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetNetProfitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.NetProfitCents.Get(), o.NetProfitCents.IsSet()
+}
+
+// HasNetProfitCents returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasNetProfitCents() bool {
+	if o != nil && o.NetProfitCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNetProfitCents gets a reference to the given NullableFloat32 and assigns it to the NetProfitCents field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetNetProfitCents(v float32) {
+	o.NetProfitCents.Set(&v)
+}
+// SetNetProfitCentsNil sets the value for NetProfitCents to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetNetProfitCentsNil() {
+	o.NetProfitCents.Set(nil)
+}
+
+// UnsetNetProfitCents ensures that no value is present for NetProfitCents, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetNetProfitCents() {
+	o.NetProfitCents.Unset()
+}
+
+// GetMarginRate returns the MarginRate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetMarginRate() float32 {
+	if o == nil || o.MarginRate.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MarginRate.Get()
+}
+
+// GetMarginRateOk returns a tuple with the MarginRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetMarginRateOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MarginRate.Get(), o.MarginRate.IsSet()
+}
+
+// HasMarginRate returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasMarginRate() bool {
+	if o != nil && o.MarginRate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMarginRate gets a reference to the given NullableFloat32 and assigns it to the MarginRate field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetMarginRate(v float32) {
+	o.MarginRate.Set(&v)
+}
+// SetMarginRateNil sets the value for MarginRate to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetMarginRateNil() {
+	o.MarginRate.Set(nil)
+}
+
+// UnsetMarginRate ensures that no value is present for MarginRate, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetMarginRate() {
+	o.MarginRate.Unset()
+}
+
+// GetDaysToSell returns the DaysToSell field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetDaysToSell() float32 {
+	if o == nil || o.DaysToSell.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.DaysToSell.Get()
+}
+
+// GetDaysToSellOk returns a tuple with the DaysToSell field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetDaysToSellOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DaysToSell.Get(), o.DaysToSell.IsSet()
+}
+
+// HasDaysToSell returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasDaysToSell() bool {
+	if o != nil && o.DaysToSell.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDaysToSell gets a reference to the given NullableFloat32 and assigns it to the DaysToSell field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetDaysToSell(v float32) {
+	o.DaysToSell.Set(&v)
+}
+// SetDaysToSellNil sets the value for DaysToSell to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetDaysToSellNil() {
+	o.DaysToSell.Set(nil)
+}
+
+// UnsetDaysToSell ensures that no value is present for DaysToSell, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetDaysToSell() {
+	o.DaysToSell.Unset()
+}
+
+// GetCostKnown returns the CostKnown field value
+func (o *GetAnalyticPerformanceResponseDataRows) GetCostKnown() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CostKnown
+}
+
+// GetCostKnownOk returns a tuple with the CostKnown field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) GetCostKnownOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CostKnown, true
+}
+
+// SetCostKnown sets field value
+func (o *GetAnalyticPerformanceResponseDataRows) SetCostKnown(v bool) {
+	o.CostKnown = v
+}
+
+// GetDetailsPending returns the DetailsPending field value
+func (o *GetAnalyticPerformanceResponseDataRows) GetDetailsPending() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.DetailsPending
+}
+
+// GetDetailsPendingOk returns a tuple with the DetailsPending field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) GetDetailsPendingOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DetailsPending, true
+}
+
+// SetDetailsPending sets field value
+func (o *GetAnalyticPerformanceResponseDataRows) SetDetailsPending(v bool) {
+	o.DetailsPending = v
+}
+
+// GetLastActivityAt returns the LastActivityAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetLastActivityAt() string {
+	if o == nil || o.LastActivityAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LastActivityAt.Get()
+}
+
+// GetLastActivityAtOk returns a tuple with the LastActivityAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetLastActivityAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastActivityAt.Get(), o.LastActivityAt.IsSet()
+}
+
+// HasLastActivityAt returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasLastActivityAt() bool {
+	if o != nil && o.LastActivityAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastActivityAt gets a reference to the given NullableString and assigns it to the LastActivityAt field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetLastActivityAt(v string) {
+	o.LastActivityAt.Set(&v)
+}
+// SetLastActivityAtNil sets the value for LastActivityAt to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetLastActivityAtNil() {
+	o.LastActivityAt.Set(nil)
+}
+
+// UnsetLastActivityAt ensures that no value is present for LastActivityAt, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetLastActivityAt() {
+	o.LastActivityAt.Unset()
+}
+
+// GetHealthScore returns the HealthScore field value
+func (o *GetAnalyticPerformanceResponseDataRows) GetHealthScore() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.HealthScore
+}
+
+// GetHealthScoreOk returns a tuple with the HealthScore field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) GetHealthScoreOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.HealthScore, true
+}
+
+// SetHealthScore sets field value
+func (o *GetAnalyticPerformanceResponseDataRows) SetHealthScore(v float32) {
+	o.HealthScore = v
+}
+
+// GetSellProbability returns the SellProbability field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataRows) GetSellProbability() float32 {
+	if o == nil || o.SellProbability.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.SellProbability.Get()
+}
+
+// GetSellProbabilityOk returns a tuple with the SellProbability field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataRows) GetSellProbabilityOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SellProbability.Get(), o.SellProbability.IsSet()
+}
+
+// HasSellProbability returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataRows) HasSellProbability() bool {
+	if o != nil && o.SellProbability.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSellProbability gets a reference to the given NullableFloat32 and assigns it to the SellProbability field.
+func (o *GetAnalyticPerformanceResponseDataRows) SetSellProbability(v float32) {
+	o.SellProbability.Set(&v)
+}
+// SetSellProbabilityNil sets the value for SellProbability to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) SetSellProbabilityNil() {
+	o.SellProbability.Set(nil)
+}
+
+// UnsetSellProbability ensures that no value is present for SellProbability, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataRows) UnsetSellProbability() {
+	o.SellProbability.Unset()
+}
+
+func (o GetAnalyticPerformanceResponseDataRows) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["listingId"] = o.ListingId
+	}
+	if true {
+		toSerialize["inventoryItemIds"] = o.InventoryItemIds
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if o.ImageUrl.IsSet() {
+		toSerialize["imageUrl"] = o.ImageUrl.Get()
+	}
+	if o.Brand.IsSet() {
+		toSerialize["brand"] = o.Brand.Get()
+	}
+	if o.CategoryMain.IsSet() {
+		toSerialize["categoryMain"] = o.CategoryMain.Get()
+	}
+	if o.Condition.IsSet() {
+		toSerialize["condition"] = o.Condition.Get()
+	}
+	if o.Size.IsSet() {
+		toSerialize["size"] = o.Size.Get()
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if o.PriceCents.IsSet() {
+		toSerialize["priceCents"] = o.PriceCents.Get()
+	}
+	if o.FirstListedAt.IsSet() {
+		toSerialize["firstListedAt"] = o.FirstListedAt.Get()
+	}
+	if o.DaysListed.IsSet() {
+		toSerialize["daysListed"] = o.DaysListed.Get()
+	}
+	if true {
+		toSerialize["channels"] = o.Channels
+	}
+	if o.Views.IsSet() {
+		toSerialize["views"] = o.Views.Get()
+	}
+	if o.Favorites.IsSet() {
+		toSerialize["favorites"] = o.Favorites.Get()
+	}
+	if true {
+		toSerialize["offers"] = o.Offers
+	}
+	if true {
+		toSerialize["conversations"] = o.Conversations
+	}
+	if true {
+		toSerialize["unitsSold"] = o.UnitsSold
+	}
+	if true {
+		toSerialize["netSalesCents"] = o.NetSalesCents
+	}
+	if o.NetProfitCents.IsSet() {
+		toSerialize["netProfitCents"] = o.NetProfitCents.Get()
+	}
+	if o.MarginRate.IsSet() {
+		toSerialize["marginRate"] = o.MarginRate.Get()
+	}
+	if o.DaysToSell.IsSet() {
+		toSerialize["daysToSell"] = o.DaysToSell.Get()
+	}
+	if true {
+		toSerialize["costKnown"] = o.CostKnown
+	}
+	if true {
+		toSerialize["detailsPending"] = o.DetailsPending
+	}
+	if o.LastActivityAt.IsSet() {
+		toSerialize["lastActivityAt"] = o.LastActivityAt.Get()
+	}
+	if true {
+		toSerialize["healthScore"] = o.HealthScore
+	}
+	if o.SellProbability.IsSet() {
+		toSerialize["sellProbability"] = o.SellProbability.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticPerformanceResponseDataRows struct {
+	value *GetAnalyticPerformanceResponseDataRows
+	isSet bool
+}
+
+func (v NullableGetAnalyticPerformanceResponseDataRows) Get() *GetAnalyticPerformanceResponseDataRows {
+	return v.value
+}
+
+func (v *NullableGetAnalyticPerformanceResponseDataRows) Set(val *GetAnalyticPerformanceResponseDataRows) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticPerformanceResponseDataRows) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticPerformanceResponseDataRows) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticPerformanceResponseDataRows(val *GetAnalyticPerformanceResponseDataRows) *NullableGetAnalyticPerformanceResponseDataRows {
+	return &NullableGetAnalyticPerformanceResponseDataRows{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticPerformanceResponseDataRows) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticPerformanceResponseDataRows) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticPerformanceResponseDataTotals struct for GetAnalyticPerformanceResponseDataTotals
+type GetAnalyticPerformanceResponseDataTotals struct {
+	Listings float32 `json:"listings"`
+	Sold float32 `json:"sold"`
+	UnitsSold float32 `json:"unitsSold"`
+	NetSalesCents float32 `json:"netSalesCents"`
+	NetProfitCents NullableFloat32 `json:"netProfitCents,omitempty"`
+}
+
+// NewGetAnalyticPerformanceResponseDataTotals instantiates a new GetAnalyticPerformanceResponseDataTotals object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticPerformanceResponseDataTotals(listings float32, sold float32, unitsSold float32, netSalesCents float32) *GetAnalyticPerformanceResponseDataTotals {
+	this := GetAnalyticPerformanceResponseDataTotals{}
+	this.Listings = listings
+	this.Sold = sold
+	this.UnitsSold = unitsSold
+	this.NetSalesCents = netSalesCents
+	return &this
+}
+
+// NewGetAnalyticPerformanceResponseDataTotalsWithDefaults instantiates a new GetAnalyticPerformanceResponseDataTotals object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticPerformanceResponseDataTotalsWithDefaults() *GetAnalyticPerformanceResponseDataTotals {
+	this := GetAnalyticPerformanceResponseDataTotals{}
+	return &this
+}
+
+// GetListings returns the Listings field value
+func (o *GetAnalyticPerformanceResponseDataTotals) GetListings() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Listings
+}
+
+// GetListingsOk returns a tuple with the Listings field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataTotals) GetListingsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Listings, true
+}
+
+// SetListings sets field value
+func (o *GetAnalyticPerformanceResponseDataTotals) SetListings(v float32) {
+	o.Listings = v
+}
+
+// GetSold returns the Sold field value
+func (o *GetAnalyticPerformanceResponseDataTotals) GetSold() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Sold
+}
+
+// GetSoldOk returns a tuple with the Sold field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataTotals) GetSoldOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Sold, true
+}
+
+// SetSold sets field value
+func (o *GetAnalyticPerformanceResponseDataTotals) SetSold(v float32) {
+	o.Sold = v
+}
+
+// GetUnitsSold returns the UnitsSold field value
+func (o *GetAnalyticPerformanceResponseDataTotals) GetUnitsSold() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.UnitsSold
+}
+
+// GetUnitsSoldOk returns a tuple with the UnitsSold field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataTotals) GetUnitsSoldOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UnitsSold, true
+}
+
+// SetUnitsSold sets field value
+func (o *GetAnalyticPerformanceResponseDataTotals) SetUnitsSold(v float32) {
+	o.UnitsSold = v
+}
+
+// GetNetSalesCents returns the NetSalesCents field value
+func (o *GetAnalyticPerformanceResponseDataTotals) GetNetSalesCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetSalesCents
+}
+
+// GetNetSalesCentsOk returns a tuple with the NetSalesCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataTotals) GetNetSalesCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetSalesCents, true
+}
+
+// SetNetSalesCents sets field value
+func (o *GetAnalyticPerformanceResponseDataTotals) SetNetSalesCents(v float32) {
+	o.NetSalesCents = v
+}
+
+// GetNetProfitCents returns the NetProfitCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticPerformanceResponseDataTotals) GetNetProfitCents() float32 {
+	if o == nil || o.NetProfitCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.NetProfitCents.Get()
+}
+
+// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticPerformanceResponseDataTotals) GetNetProfitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.NetProfitCents.Get(), o.NetProfitCents.IsSet()
+}
+
+// HasNetProfitCents returns a boolean if a field has been set.
+func (o *GetAnalyticPerformanceResponseDataTotals) HasNetProfitCents() bool {
+	if o != nil && o.NetProfitCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNetProfitCents gets a reference to the given NullableFloat32 and assigns it to the NetProfitCents field.
+func (o *GetAnalyticPerformanceResponseDataTotals) SetNetProfitCents(v float32) {
+	o.NetProfitCents.Set(&v)
+}
+// SetNetProfitCentsNil sets the value for NetProfitCents to be an explicit nil
+func (o *GetAnalyticPerformanceResponseDataTotals) SetNetProfitCentsNil() {
+	o.NetProfitCents.Set(nil)
+}
+
+// UnsetNetProfitCents ensures that no value is present for NetProfitCents, not even an explicit nil
+func (o *GetAnalyticPerformanceResponseDataTotals) UnsetNetProfitCents() {
+	o.NetProfitCents.Unset()
+}
+
+func (o GetAnalyticPerformanceResponseDataTotals) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["listings"] = o.Listings
+	}
+	if true {
+		toSerialize["sold"] = o.Sold
+	}
+	if true {
+		toSerialize["unitsSold"] = o.UnitsSold
+	}
+	if true {
+		toSerialize["netSalesCents"] = o.NetSalesCents
+	}
+	if o.NetProfitCents.IsSet() {
+		toSerialize["netProfitCents"] = o.NetProfitCents.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticPerformanceResponseDataTotals struct {
+	value *GetAnalyticPerformanceResponseDataTotals
+	isSet bool
+}
+
+func (v NullableGetAnalyticPerformanceResponseDataTotals) Get() *GetAnalyticPerformanceResponseDataTotals {
+	return v.value
+}
+
+func (v *NullableGetAnalyticPerformanceResponseDataTotals) Set(val *GetAnalyticPerformanceResponseDataTotals) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticPerformanceResponseDataTotals) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticPerformanceResponseDataTotals) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticPerformanceResponseDataTotals(val *GetAnalyticPerformanceResponseDataTotals) *NullableGetAnalyticPerformanceResponseDataTotals {
+	return &NullableGetAnalyticPerformanceResponseDataTotals{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticPerformanceResponseDataTotals) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticPerformanceResponseDataTotals) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticPerformanceResponseDataUnlinkedSales struct for GetAnalyticPerformanceResponseDataUnlinkedSales
+type GetAnalyticPerformanceResponseDataUnlinkedSales struct {
+	Count float32 `json:"count"`
+	NetSalesCents float32 `json:"netSalesCents"`
+}
+
+// NewGetAnalyticPerformanceResponseDataUnlinkedSales instantiates a new GetAnalyticPerformanceResponseDataUnlinkedSales object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticPerformanceResponseDataUnlinkedSales(count float32, netSalesCents float32) *GetAnalyticPerformanceResponseDataUnlinkedSales {
+	this := GetAnalyticPerformanceResponseDataUnlinkedSales{}
+	this.Count = count
+	this.NetSalesCents = netSalesCents
+	return &this
+}
+
+// NewGetAnalyticPerformanceResponseDataUnlinkedSalesWithDefaults instantiates a new GetAnalyticPerformanceResponseDataUnlinkedSales object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticPerformanceResponseDataUnlinkedSalesWithDefaults() *GetAnalyticPerformanceResponseDataUnlinkedSales {
+	this := GetAnalyticPerformanceResponseDataUnlinkedSales{}
+	return &this
+}
+
+// GetCount returns the Count field value
+func (o *GetAnalyticPerformanceResponseDataUnlinkedSales) GetCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Count
+}
+
+// GetCountOk returns a tuple with the Count field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataUnlinkedSales) GetCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Count, true
+}
+
+// SetCount sets field value
+func (o *GetAnalyticPerformanceResponseDataUnlinkedSales) SetCount(v float32) {
+	o.Count = v
+}
+
+// GetNetSalesCents returns the NetSalesCents field value
+func (o *GetAnalyticPerformanceResponseDataUnlinkedSales) GetNetSalesCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NetSalesCents
+}
+
+// GetNetSalesCentsOk returns a tuple with the NetSalesCents field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticPerformanceResponseDataUnlinkedSales) GetNetSalesCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetSalesCents, true
+}
+
+// SetNetSalesCents sets field value
+func (o *GetAnalyticPerformanceResponseDataUnlinkedSales) SetNetSalesCents(v float32) {
+	o.NetSalesCents = v
+}
+
+func (o GetAnalyticPerformanceResponseDataUnlinkedSales) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["count"] = o.Count
+	}
+	if true {
+		toSerialize["netSalesCents"] = o.NetSalesCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticPerformanceResponseDataUnlinkedSales struct {
+	value *GetAnalyticPerformanceResponseDataUnlinkedSales
+	isSet bool
+}
+
+func (v NullableGetAnalyticPerformanceResponseDataUnlinkedSales) Get() *GetAnalyticPerformanceResponseDataUnlinkedSales {
+	return v.value
+}
+
+func (v *NullableGetAnalyticPerformanceResponseDataUnlinkedSales) Set(val *GetAnalyticPerformanceResponseDataUnlinkedSales) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticPerformanceResponseDataUnlinkedSales) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticPerformanceResponseDataUnlinkedSales) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticPerformanceResponseDataUnlinkedSales(val *GetAnalyticPerformanceResponseDataUnlinkedSales) *NullableGetAnalyticPerformanceResponseDataUnlinkedSales {
+	return &NullableGetAnalyticPerformanceResponseDataUnlinkedSales{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticPerformanceResponseDataUnlinkedSales) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticPerformanceResponseDataUnlinkedSales) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticProgramResponse struct for GetAnalyticProgramResponse
+type GetAnalyticProgramResponse struct {
+	Data GetAnalyticProgramResponseData `json:"data"`
+}
+
+// NewGetAnalyticProgramResponse instantiates a new GetAnalyticProgramResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticProgramResponse(data GetAnalyticProgramResponseData) *GetAnalyticProgramResponse {
+	this := GetAnalyticProgramResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetAnalyticProgramResponseWithDefaults instantiates a new GetAnalyticProgramResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticProgramResponseWithDefaults() *GetAnalyticProgramResponse {
+	this := GetAnalyticProgramResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetAnalyticProgramResponse) GetData() GetAnalyticProgramResponseData {
+	if o == nil {
+		var ret GetAnalyticProgramResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponse) GetDataOk() (*GetAnalyticProgramResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetAnalyticProgramResponse) SetData(v GetAnalyticProgramResponseData) {
+	o.Data = v
+}
+
+func (o GetAnalyticProgramResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticProgramResponse struct {
+	value *GetAnalyticProgramResponse
+	isSet bool
+}
+
+func (v NullableGetAnalyticProgramResponse) Get() *GetAnalyticProgramResponse {
+	return v.value
+}
+
+func (v *NullableGetAnalyticProgramResponse) Set(val *GetAnalyticProgramResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticProgramResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticProgramResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticProgramResponse(val *GetAnalyticProgramResponse) *NullableGetAnalyticProgramResponse {
+	return &NullableGetAnalyticProgramResponse{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticProgramResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticProgramResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticProgramResponseData struct for GetAnalyticProgramResponseData
+type GetAnalyticProgramResponseData struct {
+	Program string `json:"program"`
+	Label string `json:"label"`
+	Range CreateListingTagRenameRequest `json:"range"`
+	Kpis []GetAnalyticProgramResponseDataKpis `json:"kpis"`
+	Trend GetAnalyticProgramResponseDataTrend `json:"trend"`
+	Breakdown GetAnalyticProgramResponseDataBreakdown `json:"breakdown"`
+	// Further tables after the main one (Wholesale: aging, top catalogs, top items). Absent = none.
+	MoreBreakdowns []GetAnalyticProgramResponseDataMoreBreakdowns `json:"moreBreakdowns,omitempty"`
+	// Caveats a reader needs (a point-in-time figure, a window the source caps).
+	Notes []string `json:"notes"`
+	Dimension NullableGetAnalyticProgramResponseDataDimension `json:"dimension,omitempty"`
+}
+
+// NewGetAnalyticProgramResponseData instantiates a new GetAnalyticProgramResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticProgramResponseData(program string, label string, range_ CreateListingTagRenameRequest, kpis []GetAnalyticProgramResponseDataKpis, trend GetAnalyticProgramResponseDataTrend, breakdown GetAnalyticProgramResponseDataBreakdown, notes []string) *GetAnalyticProgramResponseData {
+	this := GetAnalyticProgramResponseData{}
+	this.Program = program
+	this.Label = label
+	this.Range = range_
+	this.Kpis = kpis
+	this.Trend = trend
+	this.Breakdown = breakdown
+	this.Notes = notes
+	return &this
+}
+
+// NewGetAnalyticProgramResponseDataWithDefaults instantiates a new GetAnalyticProgramResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticProgramResponseDataWithDefaults() *GetAnalyticProgramResponseData {
+	this := GetAnalyticProgramResponseData{}
+	return &this
+}
+
+// GetProgram returns the Program field value
+func (o *GetAnalyticProgramResponseData) GetProgram() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Program
+}
+
+// GetProgramOk returns a tuple with the Program field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseData) GetProgramOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Program, true
+}
+
+// SetProgram sets field value
+func (o *GetAnalyticProgramResponseData) SetProgram(v string) {
+	o.Program = v
+}
+
+// GetLabel returns the Label field value
+func (o *GetAnalyticProgramResponseData) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseData) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetAnalyticProgramResponseData) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetRange returns the Range field value
+func (o *GetAnalyticProgramResponseData) GetRange() CreateListingTagRenameRequest {
+	if o == nil {
+		var ret CreateListingTagRenameRequest
+		return ret
+	}
+
+	return o.Range
+}
+
+// GetRangeOk returns a tuple with the Range field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseData) GetRangeOk() (*CreateListingTagRenameRequest, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Range, true
+}
+
+// SetRange sets field value
+func (o *GetAnalyticProgramResponseData) SetRange(v CreateListingTagRenameRequest) {
+	o.Range = v
+}
+
+// GetKpis returns the Kpis field value
+func (o *GetAnalyticProgramResponseData) GetKpis() []GetAnalyticProgramResponseDataKpis {
+	if o == nil {
+		var ret []GetAnalyticProgramResponseDataKpis
+		return ret
+	}
+
+	return o.Kpis
+}
+
+// GetKpisOk returns a tuple with the Kpis field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseData) GetKpisOk() ([]GetAnalyticProgramResponseDataKpis, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Kpis, true
+}
+
+// SetKpis sets field value
+func (o *GetAnalyticProgramResponseData) SetKpis(v []GetAnalyticProgramResponseDataKpis) {
+	o.Kpis = v
+}
+
+// GetTrend returns the Trend field value
+func (o *GetAnalyticProgramResponseData) GetTrend() GetAnalyticProgramResponseDataTrend {
+	if o == nil {
+		var ret GetAnalyticProgramResponseDataTrend
+		return ret
+	}
+
+	return o.Trend
+}
+
+// GetTrendOk returns a tuple with the Trend field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseData) GetTrendOk() (*GetAnalyticProgramResponseDataTrend, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Trend, true
+}
+
+// SetTrend sets field value
+func (o *GetAnalyticProgramResponseData) SetTrend(v GetAnalyticProgramResponseDataTrend) {
+	o.Trend = v
+}
+
+// GetBreakdown returns the Breakdown field value
+func (o *GetAnalyticProgramResponseData) GetBreakdown() GetAnalyticProgramResponseDataBreakdown {
+	if o == nil {
+		var ret GetAnalyticProgramResponseDataBreakdown
+		return ret
+	}
+
+	return o.Breakdown
+}
+
+// GetBreakdownOk returns a tuple with the Breakdown field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseData) GetBreakdownOk() (*GetAnalyticProgramResponseDataBreakdown, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Breakdown, true
+}
+
+// SetBreakdown sets field value
+func (o *GetAnalyticProgramResponseData) SetBreakdown(v GetAnalyticProgramResponseDataBreakdown) {
+	o.Breakdown = v
+}
+
+// GetMoreBreakdowns returns the MoreBreakdowns field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticProgramResponseData) GetMoreBreakdowns() []GetAnalyticProgramResponseDataMoreBreakdowns {
+	if o == nil  {
+		var ret []GetAnalyticProgramResponseDataMoreBreakdowns
+		return ret
+	}
+	return o.MoreBreakdowns
+}
+
+// GetMoreBreakdownsOk returns a tuple with the MoreBreakdowns field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticProgramResponseData) GetMoreBreakdownsOk() ([]GetAnalyticProgramResponseDataMoreBreakdowns, bool) {
+	if o == nil || o.MoreBreakdowns == nil {
+		return nil, false
+	}
+	return o.MoreBreakdowns, true
+}
+
+// HasMoreBreakdowns returns a boolean if a field has been set.
+func (o *GetAnalyticProgramResponseData) HasMoreBreakdowns() bool {
+	if o != nil && o.MoreBreakdowns != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMoreBreakdowns gets a reference to the given []GetAnalyticProgramResponseDataMoreBreakdowns and assigns it to the MoreBreakdowns field.
+func (o *GetAnalyticProgramResponseData) SetMoreBreakdowns(v []GetAnalyticProgramResponseDataMoreBreakdowns) {
+	o.MoreBreakdowns = v
+}
+
+// GetNotes returns the Notes field value
+func (o *GetAnalyticProgramResponseData) GetNotes() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Notes
+}
+
+// GetNotesOk returns a tuple with the Notes field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseData) GetNotesOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Notes, true
+}
+
+// SetNotes sets field value
+func (o *GetAnalyticProgramResponseData) SetNotes(v []string) {
+	o.Notes = v
+}
+
+// GetDimension returns the Dimension field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticProgramResponseData) GetDimension() GetAnalyticProgramResponseDataDimension {
+	if o == nil || o.Dimension.Get() == nil {
+		var ret GetAnalyticProgramResponseDataDimension
+		return ret
+	}
+	return *o.Dimension.Get()
+}
+
+// GetDimensionOk returns a tuple with the Dimension field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticProgramResponseData) GetDimensionOk() (*GetAnalyticProgramResponseDataDimension, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Dimension.Get(), o.Dimension.IsSet()
+}
+
+// HasDimension returns a boolean if a field has been set.
+func (o *GetAnalyticProgramResponseData) HasDimension() bool {
+	if o != nil && o.Dimension.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDimension gets a reference to the given NullableGetAnalyticProgramResponseDataDimension and assigns it to the Dimension field.
+func (o *GetAnalyticProgramResponseData) SetDimension(v GetAnalyticProgramResponseDataDimension) {
+	o.Dimension.Set(&v)
+}
+// SetDimensionNil sets the value for Dimension to be an explicit nil
+func (o *GetAnalyticProgramResponseData) SetDimensionNil() {
+	o.Dimension.Set(nil)
+}
+
+// UnsetDimension ensures that no value is present for Dimension, not even an explicit nil
+func (o *GetAnalyticProgramResponseData) UnsetDimension() {
+	o.Dimension.Unset()
+}
+
+func (o GetAnalyticProgramResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["program"] = o.Program
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["range"] = o.Range
+	}
+	if true {
+		toSerialize["kpis"] = o.Kpis
+	}
+	if true {
+		toSerialize["trend"] = o.Trend
+	}
+	if true {
+		toSerialize["breakdown"] = o.Breakdown
+	}
+	if o.MoreBreakdowns != nil {
+		toSerialize["moreBreakdowns"] = o.MoreBreakdowns
+	}
+	if true {
+		toSerialize["notes"] = o.Notes
+	}
+	if o.Dimension.IsSet() {
+		toSerialize["dimension"] = o.Dimension.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticProgramResponseData struct {
+	value *GetAnalyticProgramResponseData
+	isSet bool
+}
+
+func (v NullableGetAnalyticProgramResponseData) Get() *GetAnalyticProgramResponseData {
+	return v.value
+}
+
+func (v *NullableGetAnalyticProgramResponseData) Set(val *GetAnalyticProgramResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticProgramResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticProgramResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticProgramResponseData(val *GetAnalyticProgramResponseData) *NullableGetAnalyticProgramResponseData {
+	return &NullableGetAnalyticProgramResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticProgramResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticProgramResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticProgramResponseDataBreakdown struct for GetAnalyticProgramResponseDataBreakdown
+type GetAnalyticProgramResponseDataBreakdown struct {
+	Title string `json:"title"`
+	Columns []GetAnalyticProgramResponseDataBreakdownColumns `json:"columns"`
+	Rows []map[string]interface{} `json:"rows"`
+	// Optional, one per row: the web page the row's first cell links to (Live: each show's recap).
+	RowLinks []*string `json:"rowLinks,omitempty"`
+}
+
+// NewGetAnalyticProgramResponseDataBreakdown instantiates a new GetAnalyticProgramResponseDataBreakdown object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticProgramResponseDataBreakdown(title string, columns []GetAnalyticProgramResponseDataBreakdownColumns, rows []map[string]interface{}) *GetAnalyticProgramResponseDataBreakdown {
+	this := GetAnalyticProgramResponseDataBreakdown{}
+	this.Title = title
+	this.Columns = columns
+	this.Rows = rows
+	return &this
+}
+
+// NewGetAnalyticProgramResponseDataBreakdownWithDefaults instantiates a new GetAnalyticProgramResponseDataBreakdown object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticProgramResponseDataBreakdownWithDefaults() *GetAnalyticProgramResponseDataBreakdown {
+	this := GetAnalyticProgramResponseDataBreakdown{}
+	return &this
+}
+
+// GetTitle returns the Title field value
+func (o *GetAnalyticProgramResponseDataBreakdown) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseDataBreakdown) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *GetAnalyticProgramResponseDataBreakdown) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetColumns returns the Columns field value
+func (o *GetAnalyticProgramResponseDataBreakdown) GetColumns() []GetAnalyticProgramResponseDataBreakdownColumns {
+	if o == nil {
+		var ret []GetAnalyticProgramResponseDataBreakdownColumns
+		return ret
+	}
+
+	return o.Columns
+}
+
+// GetColumnsOk returns a tuple with the Columns field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseDataBreakdown) GetColumnsOk() ([]GetAnalyticProgramResponseDataBreakdownColumns, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Columns, true
+}
+
+// SetColumns sets field value
+func (o *GetAnalyticProgramResponseDataBreakdown) SetColumns(v []GetAnalyticProgramResponseDataBreakdownColumns) {
+	o.Columns = v
+}
+
+// GetRows returns the Rows field value
+func (o *GetAnalyticProgramResponseDataBreakdown) GetRows() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+
+	return o.Rows
+}
+
+// GetRowsOk returns a tuple with the Rows field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseDataBreakdown) GetRowsOk() ([]map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Rows, true
+}
+
+// SetRows sets field value
+func (o *GetAnalyticProgramResponseDataBreakdown) SetRows(v []map[string]interface{}) {
+	o.Rows = v
+}
+
+// GetRowLinks returns the RowLinks field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticProgramResponseDataBreakdown) GetRowLinks() []*string {
+	if o == nil  {
+		var ret []*string
+		return ret
+	}
+	return o.RowLinks
+}
+
+// GetRowLinksOk returns a tuple with the RowLinks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticProgramResponseDataBreakdown) GetRowLinksOk() ([]*string, bool) {
+	if o == nil || o.RowLinks == nil {
+		return nil, false
+	}
+	return o.RowLinks, true
+}
+
+// HasRowLinks returns a boolean if a field has been set.
+func (o *GetAnalyticProgramResponseDataBreakdown) HasRowLinks() bool {
+	if o != nil && o.RowLinks != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRowLinks gets a reference to the given []*string and assigns it to the RowLinks field.
+func (o *GetAnalyticProgramResponseDataBreakdown) SetRowLinks(v []*string) {
+	o.RowLinks = v
+}
+
+func (o GetAnalyticProgramResponseDataBreakdown) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["columns"] = o.Columns
+	}
+	if true {
+		toSerialize["rows"] = o.Rows
+	}
+	if o.RowLinks != nil {
+		toSerialize["rowLinks"] = o.RowLinks
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticProgramResponseDataBreakdown struct {
+	value *GetAnalyticProgramResponseDataBreakdown
+	isSet bool
+}
+
+func (v NullableGetAnalyticProgramResponseDataBreakdown) Get() *GetAnalyticProgramResponseDataBreakdown {
+	return v.value
+}
+
+func (v *NullableGetAnalyticProgramResponseDataBreakdown) Set(val *GetAnalyticProgramResponseDataBreakdown) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticProgramResponseDataBreakdown) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticProgramResponseDataBreakdown) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticProgramResponseDataBreakdown(val *GetAnalyticProgramResponseDataBreakdown) *NullableGetAnalyticProgramResponseDataBreakdown {
+	return &NullableGetAnalyticProgramResponseDataBreakdown{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticProgramResponseDataBreakdown) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticProgramResponseDataBreakdown) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticProgramResponseDataBreakdownColumns struct for GetAnalyticProgramResponseDataBreakdownColumns
+type GetAnalyticProgramResponseDataBreakdownColumns struct {
+	Key string `json:"key"`
+	Label string `json:"label"`
+	Kind string `json:"kind"`
+}
+
+// NewGetAnalyticProgramResponseDataBreakdownColumns instantiates a new GetAnalyticProgramResponseDataBreakdownColumns object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticProgramResponseDataBreakdownColumns(key string, label string, kind string) *GetAnalyticProgramResponseDataBreakdownColumns {
+	this := GetAnalyticProgramResponseDataBreakdownColumns{}
+	this.Key = key
+	this.Label = label
+	this.Kind = kind
+	return &this
+}
+
+// NewGetAnalyticProgramResponseDataBreakdownColumnsWithDefaults instantiates a new GetAnalyticProgramResponseDataBreakdownColumns object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticProgramResponseDataBreakdownColumnsWithDefaults() *GetAnalyticProgramResponseDataBreakdownColumns {
+	this := GetAnalyticProgramResponseDataBreakdownColumns{}
+	return &this
+}
+
+// GetKey returns the Key field value
+func (o *GetAnalyticProgramResponseDataBreakdownColumns) GetKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Key
+}
+
+// GetKeyOk returns a tuple with the Key field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseDataBreakdownColumns) GetKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Key, true
+}
+
+// SetKey sets field value
+func (o *GetAnalyticProgramResponseDataBreakdownColumns) SetKey(v string) {
+	o.Key = v
+}
+
+// GetLabel returns the Label field value
+func (o *GetAnalyticProgramResponseDataBreakdownColumns) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseDataBreakdownColumns) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetAnalyticProgramResponseDataBreakdownColumns) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetKind returns the Kind field value
+func (o *GetAnalyticProgramResponseDataBreakdownColumns) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseDataBreakdownColumns) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *GetAnalyticProgramResponseDataBreakdownColumns) SetKind(v string) {
+	o.Kind = v
+}
+
+func (o GetAnalyticProgramResponseDataBreakdownColumns) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["key"] = o.Key
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticProgramResponseDataBreakdownColumns struct {
+	value *GetAnalyticProgramResponseDataBreakdownColumns
+	isSet bool
+}
+
+func (v NullableGetAnalyticProgramResponseDataBreakdownColumns) Get() *GetAnalyticProgramResponseDataBreakdownColumns {
+	return v.value
+}
+
+func (v *NullableGetAnalyticProgramResponseDataBreakdownColumns) Set(val *GetAnalyticProgramResponseDataBreakdownColumns) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticProgramResponseDataBreakdownColumns) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticProgramResponseDataBreakdownColumns) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticProgramResponseDataBreakdownColumns(val *GetAnalyticProgramResponseDataBreakdownColumns) *NullableGetAnalyticProgramResponseDataBreakdownColumns {
+	return &NullableGetAnalyticProgramResponseDataBreakdownColumns{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticProgramResponseDataBreakdownColumns) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticProgramResponseDataBreakdownColumns) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticProgramResponseDataDimension struct for GetAnalyticProgramResponseDataDimension
+type GetAnalyticProgramResponseDataDimension struct {
+	Param string `json:"param"`
+	Current string `json:"current"`
+	Options []GetAnalyticProgramResponseDataDimensionOptions `json:"options"`
+}
+
+// NewGetAnalyticProgramResponseDataDimension instantiates a new GetAnalyticProgramResponseDataDimension object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticProgramResponseDataDimension(param string, current string, options []GetAnalyticProgramResponseDataDimensionOptions) *GetAnalyticProgramResponseDataDimension {
+	this := GetAnalyticProgramResponseDataDimension{}
+	this.Param = param
+	this.Current = current
+	this.Options = options
+	return &this
+}
+
+// NewGetAnalyticProgramResponseDataDimensionWithDefaults instantiates a new GetAnalyticProgramResponseDataDimension object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticProgramResponseDataDimensionWithDefaults() *GetAnalyticProgramResponseDataDimension {
+	this := GetAnalyticProgramResponseDataDimension{}
+	return &this
+}
+
+// GetParam returns the Param field value
+func (o *GetAnalyticProgramResponseDataDimension) GetParam() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Param
+}
+
+// GetParamOk returns a tuple with the Param field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseDataDimension) GetParamOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Param, true
+}
+
+// SetParam sets field value
+func (o *GetAnalyticProgramResponseDataDimension) SetParam(v string) {
+	o.Param = v
+}
+
+// GetCurrent returns the Current field value
+func (o *GetAnalyticProgramResponseDataDimension) GetCurrent() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Current
+}
+
+// GetCurrentOk returns a tuple with the Current field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseDataDimension) GetCurrentOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Current, true
+}
+
+// SetCurrent sets field value
+func (o *GetAnalyticProgramResponseDataDimension) SetCurrent(v string) {
+	o.Current = v
+}
+
+// GetOptions returns the Options field value
+func (o *GetAnalyticProgramResponseDataDimension) GetOptions() []GetAnalyticProgramResponseDataDimensionOptions {
+	if o == nil {
+		var ret []GetAnalyticProgramResponseDataDimensionOptions
+		return ret
+	}
+
+	return o.Options
+}
+
+// GetOptionsOk returns a tuple with the Options field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseDataDimension) GetOptionsOk() ([]GetAnalyticProgramResponseDataDimensionOptions, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Options, true
+}
+
+// SetOptions sets field value
+func (o *GetAnalyticProgramResponseDataDimension) SetOptions(v []GetAnalyticProgramResponseDataDimensionOptions) {
+	o.Options = v
+}
+
+func (o GetAnalyticProgramResponseDataDimension) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["param"] = o.Param
+	}
+	if true {
+		toSerialize["current"] = o.Current
+	}
+	if true {
+		toSerialize["options"] = o.Options
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticProgramResponseDataDimension struct {
+	value *GetAnalyticProgramResponseDataDimension
+	isSet bool
+}
+
+func (v NullableGetAnalyticProgramResponseDataDimension) Get() *GetAnalyticProgramResponseDataDimension {
+	return v.value
+}
+
+func (v *NullableGetAnalyticProgramResponseDataDimension) Set(val *GetAnalyticProgramResponseDataDimension) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticProgramResponseDataDimension) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticProgramResponseDataDimension) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticProgramResponseDataDimension(val *GetAnalyticProgramResponseDataDimension) *NullableGetAnalyticProgramResponseDataDimension {
+	return &NullableGetAnalyticProgramResponseDataDimension{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticProgramResponseDataDimension) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticProgramResponseDataDimension) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticProgramResponseDataDimensionOptions struct for GetAnalyticProgramResponseDataDimensionOptions
+type GetAnalyticProgramResponseDataDimensionOptions struct {
+	Id string `json:"id"`
+	Label string `json:"label"`
+}
+
+// NewGetAnalyticProgramResponseDataDimensionOptions instantiates a new GetAnalyticProgramResponseDataDimensionOptions object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticProgramResponseDataDimensionOptions(id string, label string) *GetAnalyticProgramResponseDataDimensionOptions {
+	this := GetAnalyticProgramResponseDataDimensionOptions{}
+	this.Id = id
+	this.Label = label
+	return &this
+}
+
+// NewGetAnalyticProgramResponseDataDimensionOptionsWithDefaults instantiates a new GetAnalyticProgramResponseDataDimensionOptions object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticProgramResponseDataDimensionOptionsWithDefaults() *GetAnalyticProgramResponseDataDimensionOptions {
+	this := GetAnalyticProgramResponseDataDimensionOptions{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetAnalyticProgramResponseDataDimensionOptions) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseDataDimensionOptions) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetAnalyticProgramResponseDataDimensionOptions) SetId(v string) {
+	o.Id = v
+}
+
+// GetLabel returns the Label field value
+func (o *GetAnalyticProgramResponseDataDimensionOptions) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseDataDimensionOptions) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetAnalyticProgramResponseDataDimensionOptions) SetLabel(v string) {
+	o.Label = v
+}
+
+func (o GetAnalyticProgramResponseDataDimensionOptions) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticProgramResponseDataDimensionOptions struct {
+	value *GetAnalyticProgramResponseDataDimensionOptions
+	isSet bool
+}
+
+func (v NullableGetAnalyticProgramResponseDataDimensionOptions) Get() *GetAnalyticProgramResponseDataDimensionOptions {
+	return v.value
+}
+
+func (v *NullableGetAnalyticProgramResponseDataDimensionOptions) Set(val *GetAnalyticProgramResponseDataDimensionOptions) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticProgramResponseDataDimensionOptions) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticProgramResponseDataDimensionOptions) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticProgramResponseDataDimensionOptions(val *GetAnalyticProgramResponseDataDimensionOptions) *NullableGetAnalyticProgramResponseDataDimensionOptions {
+	return &NullableGetAnalyticProgramResponseDataDimensionOptions{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticProgramResponseDataDimensionOptions) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticProgramResponseDataDimensionOptions) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAnalyticProgramResponseDataKpis struct for GetAnalyticProgramResponseDataKpis
+type GetAnalyticProgramResponseDataKpis struct {
+	Id string `json:"id"`
+	Label string `json:"label"`
+	// null = not known (never 0 standing in for \"no data\").
+	Value NullableFloat32 `json:"value,omitempty"`
+	Unit string `json:"unit"`
+	// One short line under the number.
+	Note NullableString `json:"note,omitempty"`
+}
+
+// NewGetAnalyticProgramResponseDataKpis instantiates a new GetAnalyticProgramResponseDataKpis object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAnalyticProgramResponseDataKpis(id string, label string, unit string) *GetAnalyticProgramResponseDataKpis {
+	this := GetAnalyticProgramResponseDataKpis{}
+	this.Id = id
+	this.Label = label
+	this.Unit = unit
+	return &this
+}
+
+// NewGetAnalyticProgramResponseDataKpisWithDefaults instantiates a new GetAnalyticProgramResponseDataKpis object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAnalyticProgramResponseDataKpisWithDefaults() *GetAnalyticProgramResponseDataKpis {
+	this := GetAnalyticProgramResponseDataKpis{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetAnalyticProgramResponseDataKpis) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseDataKpis) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetAnalyticProgramResponseDataKpis) SetId(v string) {
+	o.Id = v
+}
+
+// GetLabel returns the Label field value
+func (o *GetAnalyticProgramResponseDataKpis) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseDataKpis) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetAnalyticProgramResponseDataKpis) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticProgramResponseDataKpis) GetValue() float32 {
+	if o == nil || o.Value.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Value.Get()
+}
+
+// GetValueOk returns a tuple with the Value field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticProgramResponseDataKpis) GetValueOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Value.Get(), o.Value.IsSet()
+}
+
+// HasValue returns a boolean if a field has been set.
+func (o *GetAnalyticProgramResponseDataKpis) HasValue() bool {
+	if o != nil && o.Value.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetValue gets a reference to the given NullableFloat32 and assigns it to the Value field.
+func (o *GetAnalyticProgramResponseDataKpis) SetValue(v float32) {
+	o.Value.Set(&v)
+}
+// SetValueNil sets the value for Value to be an explicit nil
+func (o *GetAnalyticProgramResponseDataKpis) SetValueNil() {
+	o.Value.Set(nil)
+}
+
+// UnsetValue ensures that no value is present for Value, not even an explicit nil
+func (o *GetAnalyticProgramResponseDataKpis) UnsetValue() {
+	o.Value.Unset()
+}
+
+// GetUnit returns the Unit field value
+func (o *GetAnalyticProgramResponseDataKpis) GetUnit() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Unit
+}
+
+// GetUnitOk returns a tuple with the Unit field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticProgramResponseDataKpis) GetUnitOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Unit, true
+}
+
+// SetUnit sets field value
+func (o *GetAnalyticProgramResponseDataKpis) SetUnit(v string) {
+	o.Unit = v
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticProgramResponseDataKpis) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticProgramResponseDataKpis) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *GetAnalyticProgramResponseDataKpis) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *GetAnalyticProgramResponseDataKpis) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *GetAnalyticProgramResponseDataKpis) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *GetAnalyticProgramResponseDataKpis) UnsetNote() {
+	o.Note.Unset()
+}
+
+func (o GetAnalyticProgramResponseDataKpis) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if o.Value.IsSet() {
+		toSerialize["value"] = o.Value.Get()
+	}
+	if true {
+		toSerialize["unit"] = o.Unit
+	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAnalyticProgramResponseDataKpis struct {
+	value *GetAnalyticProgramResponseDataKpis
+	isSet bool
+}
+
+func (v NullableGetAnalyticProgramResponseDataKpis) Get() *GetAnalyticProgramResponseDataKpis {
+	return v.value
+}
+
+func (v *NullableGetAnalyticProgramResponseDataKpis) Set(val *GetAnalyticProgramResponseDataKpis) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAnalyticProgramResponseDataKpis) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAnalyticProgramResponseDataKpis) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAnalyticProgramResponseDataKpis(val *GetAnalyticProgramResponseDataKpis) *NullableGetAnalyticProgramResponseDataKpis {
+	return &NullableGetAnalyticProgramResponseDataKpis{value: val, isSet: true}
+}
+
+func (v NullableGetAnalyticProgramResponseDataKpis) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAnalyticProgramResponseDataKpis) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // GetAnalyticProgramResponseDataMoreBreakdowns struct for GetAnalyticProgramResponseDataMoreBreakdowns
 type GetAnalyticProgramResponseDataMoreBreakdowns struct {
 	Title string `json:"title"`
 	Columns []map[string]interface{} `json:"columns"`
 	Rows []map[string]interface{} `json:"rows"`
+	// Optional, one per row: the web page the row's first cell links to (Live: each show's recap).
+	RowLinks []*string `json:"rowLinks,omitempty"`
 }
 
 // NewGetAnalyticProgramResponseDataMoreBreakdowns instantiates a new GetAnalyticProgramResponseDataMoreBreakdowns object
@@ -113,6 +11198,39 @@ func (o *GetAnalyticProgramResponseDataMoreBreakdowns) SetRows(v []map[string]in
 	o.Rows = v
 }
 
+// GetRowLinks returns the RowLinks field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAnalyticProgramResponseDataMoreBreakdowns) GetRowLinks() []*string {
+	if o == nil  {
+		var ret []*string
+		return ret
+	}
+	return o.RowLinks
+}
+
+// GetRowLinksOk returns a tuple with the RowLinks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAnalyticProgramResponseDataMoreBreakdowns) GetRowLinksOk() ([]*string, bool) {
+	if o == nil || o.RowLinks == nil {
+		return nil, false
+	}
+	return o.RowLinks, true
+}
+
+// HasRowLinks returns a boolean if a field has been set.
+func (o *GetAnalyticProgramResponseDataMoreBreakdowns) HasRowLinks() bool {
+	if o != nil && o.RowLinks != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRowLinks gets a reference to the given []*string and assigns it to the RowLinks field.
+func (o *GetAnalyticProgramResponseDataMoreBreakdowns) SetRowLinks(v []*string) {
+	o.RowLinks = v
+}
+
 func (o GetAnalyticProgramResponseDataMoreBreakdowns) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -123,6 +11241,9 @@ func (o GetAnalyticProgramResponseDataMoreBreakdowns) MarshalJSON() ([]byte, err
 	}
 	if true {
 		toSerialize["rows"] = o.Rows
+	}
+	if o.RowLinks != nil {
+		toSerialize["rowLinks"] = o.RowLinks
 	}
 	return json.Marshal(toSerialize)
 }
@@ -1217,4061 +12338,6 @@ func (v NullableGetAnalyticSegmentByKeyResponseDataPriceBands) MarshalJSON() ([]
 }
 
 func (v *NullableGetAnalyticSegmentByKeyResponseDataPriceBands) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetAnalyticSegmentByKeyResponseDataRow struct for GetAnalyticSegmentByKeyResponseDataRow
-type GetAnalyticSegmentByKeyResponseDataRow struct {
-	Key string `json:"key"`
-	Label string `json:"label"`
-	ListedCount float32 `json:"listedCount"`
-	ActiveCount float32 `json:"activeCount"`
-	UnitsSold float32 `json:"unitsSold"`
-	SellThrough GetAnalyticDashboardResponseSellThroughCohort `json:"sellThrough"`
-	MedianDaysToSell NullableFloat32 `json:"medianDaysToSell,omitempty"`
-	NetSalesCents float32 `json:"netSalesCents"`
-	NetProfitCents NullableFloat32 `json:"netProfitCents,omitempty"`
-	MarginRate NullableFloat32 `json:"marginRate,omitempty"`
-	Roi NullableFloat32 `json:"roi,omitempty"`
-	AspCents NullableFloat32 `json:"aspCents,omitempty"`
-	AvgDiscountFromAskRate NullableFloat32 `json:"avgDiscountFromAskRate,omitempty"`
-	Share float32 `json:"share"`
-	LowSample bool `json:"lowSample"`
-}
-
-// NewGetAnalyticSegmentByKeyResponseDataRow instantiates a new GetAnalyticSegmentByKeyResponseDataRow object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetAnalyticSegmentByKeyResponseDataRow(key string, label string, listedCount float32, activeCount float32, unitsSold float32, sellThrough GetAnalyticDashboardResponseSellThroughCohort, netSalesCents float32, share float32, lowSample bool) *GetAnalyticSegmentByKeyResponseDataRow {
-	this := GetAnalyticSegmentByKeyResponseDataRow{}
-	this.Key = key
-	this.Label = label
-	this.ListedCount = listedCount
-	this.ActiveCount = activeCount
-	this.UnitsSold = unitsSold
-	this.SellThrough = sellThrough
-	this.NetSalesCents = netSalesCents
-	this.Share = share
-	this.LowSample = lowSample
-	return &this
-}
-
-// NewGetAnalyticSegmentByKeyResponseDataRowWithDefaults instantiates a new GetAnalyticSegmentByKeyResponseDataRow object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetAnalyticSegmentByKeyResponseDataRowWithDefaults() *GetAnalyticSegmentByKeyResponseDataRow {
-	this := GetAnalyticSegmentByKeyResponseDataRow{}
-	return &this
-}
-
-// GetKey returns the Key field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetKey() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Key
-}
-
-// GetKeyOk returns a tuple with the Key field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetKeyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Key, true
-}
-
-// SetKey sets field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetKey(v string) {
-	o.Key = v
-}
-
-// GetLabel returns the Label field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetLabel() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Label
-}
-
-// GetLabelOk returns a tuple with the Label field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetLabelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Label, true
-}
-
-// SetLabel sets field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetLabel(v string) {
-	o.Label = v
-}
-
-// GetListedCount returns the ListedCount field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetListedCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ListedCount
-}
-
-// GetListedCountOk returns a tuple with the ListedCount field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetListedCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ListedCount, true
-}
-
-// SetListedCount sets field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetListedCount(v float32) {
-	o.ListedCount = v
-}
-
-// GetActiveCount returns the ActiveCount field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetActiveCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ActiveCount
-}
-
-// GetActiveCountOk returns a tuple with the ActiveCount field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetActiveCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ActiveCount, true
-}
-
-// SetActiveCount sets field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetActiveCount(v float32) {
-	o.ActiveCount = v
-}
-
-// GetUnitsSold returns the UnitsSold field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetUnitsSold() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.UnitsSold
-}
-
-// GetUnitsSoldOk returns a tuple with the UnitsSold field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetUnitsSoldOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UnitsSold, true
-}
-
-// SetUnitsSold sets field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetUnitsSold(v float32) {
-	o.UnitsSold = v
-}
-
-// GetSellThrough returns the SellThrough field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetSellThrough() GetAnalyticDashboardResponseSellThroughCohort {
-	if o == nil {
-		var ret GetAnalyticDashboardResponseSellThroughCohort
-		return ret
-	}
-
-	return o.SellThrough
-}
-
-// GetSellThroughOk returns a tuple with the SellThrough field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetSellThroughOk() (*GetAnalyticDashboardResponseSellThroughCohort, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SellThrough, true
-}
-
-// SetSellThrough sets field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetSellThrough(v GetAnalyticDashboardResponseSellThroughCohort) {
-	o.SellThrough = v
-}
-
-// GetMedianDaysToSell returns the MedianDaysToSell field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetMedianDaysToSell() float32 {
-	if o == nil || o.MedianDaysToSell.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.MedianDaysToSell.Get()
-}
-
-// GetMedianDaysToSellOk returns a tuple with the MedianDaysToSell field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetMedianDaysToSellOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MedianDaysToSell.Get(), o.MedianDaysToSell.IsSet()
-}
-
-// HasMedianDaysToSell returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) HasMedianDaysToSell() bool {
-	if o != nil && o.MedianDaysToSell.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMedianDaysToSell gets a reference to the given NullableFloat32 and assigns it to the MedianDaysToSell field.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetMedianDaysToSell(v float32) {
-	o.MedianDaysToSell.Set(&v)
-}
-// SetMedianDaysToSellNil sets the value for MedianDaysToSell to be an explicit nil
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetMedianDaysToSellNil() {
-	o.MedianDaysToSell.Set(nil)
-}
-
-// UnsetMedianDaysToSell ensures that no value is present for MedianDaysToSell, not even an explicit nil
-func (o *GetAnalyticSegmentByKeyResponseDataRow) UnsetMedianDaysToSell() {
-	o.MedianDaysToSell.Unset()
-}
-
-// GetNetSalesCents returns the NetSalesCents field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetNetSalesCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.NetSalesCents
-}
-
-// GetNetSalesCentsOk returns a tuple with the NetSalesCents field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetNetSalesCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.NetSalesCents, true
-}
-
-// SetNetSalesCents sets field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetNetSalesCents(v float32) {
-	o.NetSalesCents = v
-}
-
-// GetNetProfitCents returns the NetProfitCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetNetProfitCents() float32 {
-	if o == nil || o.NetProfitCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.NetProfitCents.Get()
-}
-
-// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetNetProfitCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.NetProfitCents.Get(), o.NetProfitCents.IsSet()
-}
-
-// HasNetProfitCents returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) HasNetProfitCents() bool {
-	if o != nil && o.NetProfitCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNetProfitCents gets a reference to the given NullableFloat32 and assigns it to the NetProfitCents field.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetNetProfitCents(v float32) {
-	o.NetProfitCents.Set(&v)
-}
-// SetNetProfitCentsNil sets the value for NetProfitCents to be an explicit nil
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetNetProfitCentsNil() {
-	o.NetProfitCents.Set(nil)
-}
-
-// UnsetNetProfitCents ensures that no value is present for NetProfitCents, not even an explicit nil
-func (o *GetAnalyticSegmentByKeyResponseDataRow) UnsetNetProfitCents() {
-	o.NetProfitCents.Unset()
-}
-
-// GetMarginRate returns the MarginRate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetMarginRate() float32 {
-	if o == nil || o.MarginRate.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.MarginRate.Get()
-}
-
-// GetMarginRateOk returns a tuple with the MarginRate field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetMarginRateOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MarginRate.Get(), o.MarginRate.IsSet()
-}
-
-// HasMarginRate returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) HasMarginRate() bool {
-	if o != nil && o.MarginRate.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMarginRate gets a reference to the given NullableFloat32 and assigns it to the MarginRate field.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetMarginRate(v float32) {
-	o.MarginRate.Set(&v)
-}
-// SetMarginRateNil sets the value for MarginRate to be an explicit nil
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetMarginRateNil() {
-	o.MarginRate.Set(nil)
-}
-
-// UnsetMarginRate ensures that no value is present for MarginRate, not even an explicit nil
-func (o *GetAnalyticSegmentByKeyResponseDataRow) UnsetMarginRate() {
-	o.MarginRate.Unset()
-}
-
-// GetRoi returns the Roi field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetRoi() float32 {
-	if o == nil || o.Roi.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Roi.Get()
-}
-
-// GetRoiOk returns a tuple with the Roi field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetRoiOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Roi.Get(), o.Roi.IsSet()
-}
-
-// HasRoi returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) HasRoi() bool {
-	if o != nil && o.Roi.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRoi gets a reference to the given NullableFloat32 and assigns it to the Roi field.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetRoi(v float32) {
-	o.Roi.Set(&v)
-}
-// SetRoiNil sets the value for Roi to be an explicit nil
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetRoiNil() {
-	o.Roi.Set(nil)
-}
-
-// UnsetRoi ensures that no value is present for Roi, not even an explicit nil
-func (o *GetAnalyticSegmentByKeyResponseDataRow) UnsetRoi() {
-	o.Roi.Unset()
-}
-
-// GetAspCents returns the AspCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetAspCents() float32 {
-	if o == nil || o.AspCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.AspCents.Get()
-}
-
-// GetAspCentsOk returns a tuple with the AspCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetAspCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AspCents.Get(), o.AspCents.IsSet()
-}
-
-// HasAspCents returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) HasAspCents() bool {
-	if o != nil && o.AspCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAspCents gets a reference to the given NullableFloat32 and assigns it to the AspCents field.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetAspCents(v float32) {
-	o.AspCents.Set(&v)
-}
-// SetAspCentsNil sets the value for AspCents to be an explicit nil
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetAspCentsNil() {
-	o.AspCents.Set(nil)
-}
-
-// UnsetAspCents ensures that no value is present for AspCents, not even an explicit nil
-func (o *GetAnalyticSegmentByKeyResponseDataRow) UnsetAspCents() {
-	o.AspCents.Unset()
-}
-
-// GetAvgDiscountFromAskRate returns the AvgDiscountFromAskRate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetAvgDiscountFromAskRate() float32 {
-	if o == nil || o.AvgDiscountFromAskRate.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.AvgDiscountFromAskRate.Get()
-}
-
-// GetAvgDiscountFromAskRateOk returns a tuple with the AvgDiscountFromAskRate field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetAvgDiscountFromAskRateOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AvgDiscountFromAskRate.Get(), o.AvgDiscountFromAskRate.IsSet()
-}
-
-// HasAvgDiscountFromAskRate returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) HasAvgDiscountFromAskRate() bool {
-	if o != nil && o.AvgDiscountFromAskRate.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAvgDiscountFromAskRate gets a reference to the given NullableFloat32 and assigns it to the AvgDiscountFromAskRate field.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetAvgDiscountFromAskRate(v float32) {
-	o.AvgDiscountFromAskRate.Set(&v)
-}
-// SetAvgDiscountFromAskRateNil sets the value for AvgDiscountFromAskRate to be an explicit nil
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetAvgDiscountFromAskRateNil() {
-	o.AvgDiscountFromAskRate.Set(nil)
-}
-
-// UnsetAvgDiscountFromAskRate ensures that no value is present for AvgDiscountFromAskRate, not even an explicit nil
-func (o *GetAnalyticSegmentByKeyResponseDataRow) UnsetAvgDiscountFromAskRate() {
-	o.AvgDiscountFromAskRate.Unset()
-}
-
-// GetShare returns the Share field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetShare() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Share
-}
-
-// GetShareOk returns a tuple with the Share field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetShareOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Share, true
-}
-
-// SetShare sets field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetShare(v float32) {
-	o.Share = v
-}
-
-// GetLowSample returns the LowSample field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetLowSample() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.LowSample
-}
-
-// GetLowSampleOk returns a tuple with the LowSample field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataRow) GetLowSampleOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.LowSample, true
-}
-
-// SetLowSample sets field value
-func (o *GetAnalyticSegmentByKeyResponseDataRow) SetLowSample(v bool) {
-	o.LowSample = v
-}
-
-func (o GetAnalyticSegmentByKeyResponseDataRow) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["key"] = o.Key
-	}
-	if true {
-		toSerialize["label"] = o.Label
-	}
-	if true {
-		toSerialize["listedCount"] = o.ListedCount
-	}
-	if true {
-		toSerialize["activeCount"] = o.ActiveCount
-	}
-	if true {
-		toSerialize["unitsSold"] = o.UnitsSold
-	}
-	if true {
-		toSerialize["sellThrough"] = o.SellThrough
-	}
-	if o.MedianDaysToSell.IsSet() {
-		toSerialize["medianDaysToSell"] = o.MedianDaysToSell.Get()
-	}
-	if true {
-		toSerialize["netSalesCents"] = o.NetSalesCents
-	}
-	if o.NetProfitCents.IsSet() {
-		toSerialize["netProfitCents"] = o.NetProfitCents.Get()
-	}
-	if o.MarginRate.IsSet() {
-		toSerialize["marginRate"] = o.MarginRate.Get()
-	}
-	if o.Roi.IsSet() {
-		toSerialize["roi"] = o.Roi.Get()
-	}
-	if o.AspCents.IsSet() {
-		toSerialize["aspCents"] = o.AspCents.Get()
-	}
-	if o.AvgDiscountFromAskRate.IsSet() {
-		toSerialize["avgDiscountFromAskRate"] = o.AvgDiscountFromAskRate.Get()
-	}
-	if true {
-		toSerialize["share"] = o.Share
-	}
-	if true {
-		toSerialize["lowSample"] = o.LowSample
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetAnalyticSegmentByKeyResponseDataRow struct {
-	value *GetAnalyticSegmentByKeyResponseDataRow
-	isSet bool
-}
-
-func (v NullableGetAnalyticSegmentByKeyResponseDataRow) Get() *GetAnalyticSegmentByKeyResponseDataRow {
-	return v.value
-}
-
-func (v *NullableGetAnalyticSegmentByKeyResponseDataRow) Set(val *GetAnalyticSegmentByKeyResponseDataRow) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetAnalyticSegmentByKeyResponseDataRow) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetAnalyticSegmentByKeyResponseDataRow) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetAnalyticSegmentByKeyResponseDataRow(val *GetAnalyticSegmentByKeyResponseDataRow) *NullableGetAnalyticSegmentByKeyResponseDataRow {
-	return &NullableGetAnalyticSegmentByKeyResponseDataRow{value: val, isSet: true}
-}
-
-func (v NullableGetAnalyticSegmentByKeyResponseDataRow) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetAnalyticSegmentByKeyResponseDataRow) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetAnalyticSegmentByKeyResponseDataSeries struct for GetAnalyticSegmentByKeyResponseDataSeries
-type GetAnalyticSegmentByKeyResponseDataSeries struct {
-	Date string `json:"date"`
-	NetSalesCents float32 `json:"netSalesCents"`
-	UnitsSold float32 `json:"unitsSold"`
-	ListedCount float32 `json:"listedCount"`
-}
-
-// NewGetAnalyticSegmentByKeyResponseDataSeries instantiates a new GetAnalyticSegmentByKeyResponseDataSeries object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetAnalyticSegmentByKeyResponseDataSeries(date string, netSalesCents float32, unitsSold float32, listedCount float32) *GetAnalyticSegmentByKeyResponseDataSeries {
-	this := GetAnalyticSegmentByKeyResponseDataSeries{}
-	this.Date = date
-	this.NetSalesCents = netSalesCents
-	this.UnitsSold = unitsSold
-	this.ListedCount = listedCount
-	return &this
-}
-
-// NewGetAnalyticSegmentByKeyResponseDataSeriesWithDefaults instantiates a new GetAnalyticSegmentByKeyResponseDataSeries object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetAnalyticSegmentByKeyResponseDataSeriesWithDefaults() *GetAnalyticSegmentByKeyResponseDataSeries {
-	this := GetAnalyticSegmentByKeyResponseDataSeries{}
-	return &this
-}
-
-// GetDate returns the Date field value
-func (o *GetAnalyticSegmentByKeyResponseDataSeries) GetDate() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Date
-}
-
-// GetDateOk returns a tuple with the Date field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataSeries) GetDateOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Date, true
-}
-
-// SetDate sets field value
-func (o *GetAnalyticSegmentByKeyResponseDataSeries) SetDate(v string) {
-	o.Date = v
-}
-
-// GetNetSalesCents returns the NetSalesCents field value
-func (o *GetAnalyticSegmentByKeyResponseDataSeries) GetNetSalesCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.NetSalesCents
-}
-
-// GetNetSalesCentsOk returns a tuple with the NetSalesCents field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataSeries) GetNetSalesCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.NetSalesCents, true
-}
-
-// SetNetSalesCents sets field value
-func (o *GetAnalyticSegmentByKeyResponseDataSeries) SetNetSalesCents(v float32) {
-	o.NetSalesCents = v
-}
-
-// GetUnitsSold returns the UnitsSold field value
-func (o *GetAnalyticSegmentByKeyResponseDataSeries) GetUnitsSold() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.UnitsSold
-}
-
-// GetUnitsSoldOk returns a tuple with the UnitsSold field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataSeries) GetUnitsSoldOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UnitsSold, true
-}
-
-// SetUnitsSold sets field value
-func (o *GetAnalyticSegmentByKeyResponseDataSeries) SetUnitsSold(v float32) {
-	o.UnitsSold = v
-}
-
-// GetListedCount returns the ListedCount field value
-func (o *GetAnalyticSegmentByKeyResponseDataSeries) GetListedCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ListedCount
-}
-
-// GetListedCountOk returns a tuple with the ListedCount field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentByKeyResponseDataSeries) GetListedCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ListedCount, true
-}
-
-// SetListedCount sets field value
-func (o *GetAnalyticSegmentByKeyResponseDataSeries) SetListedCount(v float32) {
-	o.ListedCount = v
-}
-
-func (o GetAnalyticSegmentByKeyResponseDataSeries) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["date"] = o.Date
-	}
-	if true {
-		toSerialize["netSalesCents"] = o.NetSalesCents
-	}
-	if true {
-		toSerialize["unitsSold"] = o.UnitsSold
-	}
-	if true {
-		toSerialize["listedCount"] = o.ListedCount
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetAnalyticSegmentByKeyResponseDataSeries struct {
-	value *GetAnalyticSegmentByKeyResponseDataSeries
-	isSet bool
-}
-
-func (v NullableGetAnalyticSegmentByKeyResponseDataSeries) Get() *GetAnalyticSegmentByKeyResponseDataSeries {
-	return v.value
-}
-
-func (v *NullableGetAnalyticSegmentByKeyResponseDataSeries) Set(val *GetAnalyticSegmentByKeyResponseDataSeries) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetAnalyticSegmentByKeyResponseDataSeries) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetAnalyticSegmentByKeyResponseDataSeries) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetAnalyticSegmentByKeyResponseDataSeries(val *GetAnalyticSegmentByKeyResponseDataSeries) *NullableGetAnalyticSegmentByKeyResponseDataSeries {
-	return &NullableGetAnalyticSegmentByKeyResponseDataSeries{value: val, isSet: true}
-}
-
-func (v NullableGetAnalyticSegmentByKeyResponseDataSeries) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetAnalyticSegmentByKeyResponseDataSeries) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetAnalyticSegmentResponse struct for GetAnalyticSegmentResponse
-type GetAnalyticSegmentResponse struct {
-	Data GetAnalyticSegmentResponseData `json:"data"`
-}
-
-// NewGetAnalyticSegmentResponse instantiates a new GetAnalyticSegmentResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetAnalyticSegmentResponse(data GetAnalyticSegmentResponseData) *GetAnalyticSegmentResponse {
-	this := GetAnalyticSegmentResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewGetAnalyticSegmentResponseWithDefaults instantiates a new GetAnalyticSegmentResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetAnalyticSegmentResponseWithDefaults() *GetAnalyticSegmentResponse {
-	this := GetAnalyticSegmentResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *GetAnalyticSegmentResponse) GetData() GetAnalyticSegmentResponseData {
-	if o == nil {
-		var ret GetAnalyticSegmentResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponse) GetDataOk() (*GetAnalyticSegmentResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *GetAnalyticSegmentResponse) SetData(v GetAnalyticSegmentResponseData) {
-	o.Data = v
-}
-
-func (o GetAnalyticSegmentResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetAnalyticSegmentResponse struct {
-	value *GetAnalyticSegmentResponse
-	isSet bool
-}
-
-func (v NullableGetAnalyticSegmentResponse) Get() *GetAnalyticSegmentResponse {
-	return v.value
-}
-
-func (v *NullableGetAnalyticSegmentResponse) Set(val *GetAnalyticSegmentResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetAnalyticSegmentResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetAnalyticSegmentResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetAnalyticSegmentResponse(val *GetAnalyticSegmentResponse) *NullableGetAnalyticSegmentResponse {
-	return &NullableGetAnalyticSegmentResponse{value: val, isSet: true}
-}
-
-func (v NullableGetAnalyticSegmentResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetAnalyticSegmentResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetAnalyticSegmentResponseData struct for GetAnalyticSegmentResponseData
-type GetAnalyticSegmentResponseData struct {
-	Period GetAnalyticInventoryResponseDataPeriod `json:"period"`
-	Dim string `json:"dim"`
-	Rows []GetAnalyticSegmentResponseDataRows `json:"rows"`
-	Other NullableGetAnalyticSegmentResponseDataOther `json:"other,omitempty"`
-	Health GetAnalyticInventoryResponseDataHealth `json:"health"`
-	Insights []GetAnalyticMarketplaceResponseDataInsights `json:"insights"`
-}
-
-// NewGetAnalyticSegmentResponseData instantiates a new GetAnalyticSegmentResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetAnalyticSegmentResponseData(period GetAnalyticInventoryResponseDataPeriod, dim string, rows []GetAnalyticSegmentResponseDataRows, health GetAnalyticInventoryResponseDataHealth, insights []GetAnalyticMarketplaceResponseDataInsights) *GetAnalyticSegmentResponseData {
-	this := GetAnalyticSegmentResponseData{}
-	this.Period = period
-	this.Dim = dim
-	this.Rows = rows
-	this.Health = health
-	this.Insights = insights
-	return &this
-}
-
-// NewGetAnalyticSegmentResponseDataWithDefaults instantiates a new GetAnalyticSegmentResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetAnalyticSegmentResponseDataWithDefaults() *GetAnalyticSegmentResponseData {
-	this := GetAnalyticSegmentResponseData{}
-	return &this
-}
-
-// GetPeriod returns the Period field value
-func (o *GetAnalyticSegmentResponseData) GetPeriod() GetAnalyticInventoryResponseDataPeriod {
-	if o == nil {
-		var ret GetAnalyticInventoryResponseDataPeriod
-		return ret
-	}
-
-	return o.Period
-}
-
-// GetPeriodOk returns a tuple with the Period field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseData) GetPeriodOk() (*GetAnalyticInventoryResponseDataPeriod, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Period, true
-}
-
-// SetPeriod sets field value
-func (o *GetAnalyticSegmentResponseData) SetPeriod(v GetAnalyticInventoryResponseDataPeriod) {
-	o.Period = v
-}
-
-// GetDim returns the Dim field value
-func (o *GetAnalyticSegmentResponseData) GetDim() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Dim
-}
-
-// GetDimOk returns a tuple with the Dim field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseData) GetDimOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Dim, true
-}
-
-// SetDim sets field value
-func (o *GetAnalyticSegmentResponseData) SetDim(v string) {
-	o.Dim = v
-}
-
-// GetRows returns the Rows field value
-func (o *GetAnalyticSegmentResponseData) GetRows() []GetAnalyticSegmentResponseDataRows {
-	if o == nil {
-		var ret []GetAnalyticSegmentResponseDataRows
-		return ret
-	}
-
-	return o.Rows
-}
-
-// GetRowsOk returns a tuple with the Rows field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseData) GetRowsOk() ([]GetAnalyticSegmentResponseDataRows, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Rows, true
-}
-
-// SetRows sets field value
-func (o *GetAnalyticSegmentResponseData) SetRows(v []GetAnalyticSegmentResponseDataRows) {
-	o.Rows = v
-}
-
-// GetOther returns the Other field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseData) GetOther() GetAnalyticSegmentResponseDataOther {
-	if o == nil || o.Other.Get() == nil {
-		var ret GetAnalyticSegmentResponseDataOther
-		return ret
-	}
-	return *o.Other.Get()
-}
-
-// GetOtherOk returns a tuple with the Other field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseData) GetOtherOk() (*GetAnalyticSegmentResponseDataOther, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Other.Get(), o.Other.IsSet()
-}
-
-// HasOther returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseData) HasOther() bool {
-	if o != nil && o.Other.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOther gets a reference to the given NullableGetAnalyticSegmentResponseDataOther and assigns it to the Other field.
-func (o *GetAnalyticSegmentResponseData) SetOther(v GetAnalyticSegmentResponseDataOther) {
-	o.Other.Set(&v)
-}
-// SetOtherNil sets the value for Other to be an explicit nil
-func (o *GetAnalyticSegmentResponseData) SetOtherNil() {
-	o.Other.Set(nil)
-}
-
-// UnsetOther ensures that no value is present for Other, not even an explicit nil
-func (o *GetAnalyticSegmentResponseData) UnsetOther() {
-	o.Other.Unset()
-}
-
-// GetHealth returns the Health field value
-func (o *GetAnalyticSegmentResponseData) GetHealth() GetAnalyticInventoryResponseDataHealth {
-	if o == nil {
-		var ret GetAnalyticInventoryResponseDataHealth
-		return ret
-	}
-
-	return o.Health
-}
-
-// GetHealthOk returns a tuple with the Health field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseData) GetHealthOk() (*GetAnalyticInventoryResponseDataHealth, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Health, true
-}
-
-// SetHealth sets field value
-func (o *GetAnalyticSegmentResponseData) SetHealth(v GetAnalyticInventoryResponseDataHealth) {
-	o.Health = v
-}
-
-// GetInsights returns the Insights field value
-func (o *GetAnalyticSegmentResponseData) GetInsights() []GetAnalyticMarketplaceResponseDataInsights {
-	if o == nil {
-		var ret []GetAnalyticMarketplaceResponseDataInsights
-		return ret
-	}
-
-	return o.Insights
-}
-
-// GetInsightsOk returns a tuple with the Insights field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseData) GetInsightsOk() ([]GetAnalyticMarketplaceResponseDataInsights, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Insights, true
-}
-
-// SetInsights sets field value
-func (o *GetAnalyticSegmentResponseData) SetInsights(v []GetAnalyticMarketplaceResponseDataInsights) {
-	o.Insights = v
-}
-
-func (o GetAnalyticSegmentResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["period"] = o.Period
-	}
-	if true {
-		toSerialize["dim"] = o.Dim
-	}
-	if true {
-		toSerialize["rows"] = o.Rows
-	}
-	if o.Other.IsSet() {
-		toSerialize["other"] = o.Other.Get()
-	}
-	if true {
-		toSerialize["health"] = o.Health
-	}
-	if true {
-		toSerialize["insights"] = o.Insights
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetAnalyticSegmentResponseData struct {
-	value *GetAnalyticSegmentResponseData
-	isSet bool
-}
-
-func (v NullableGetAnalyticSegmentResponseData) Get() *GetAnalyticSegmentResponseData {
-	return v.value
-}
-
-func (v *NullableGetAnalyticSegmentResponseData) Set(val *GetAnalyticSegmentResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetAnalyticSegmentResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetAnalyticSegmentResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetAnalyticSegmentResponseData(val *GetAnalyticSegmentResponseData) *NullableGetAnalyticSegmentResponseData {
-	return &NullableGetAnalyticSegmentResponseData{value: val, isSet: true}
-}
-
-func (v NullableGetAnalyticSegmentResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetAnalyticSegmentResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetAnalyticSegmentResponseDataOther struct for GetAnalyticSegmentResponseDataOther
-type GetAnalyticSegmentResponseDataOther struct {
-	Key string `json:"key"`
-	Label string `json:"label"`
-	ListedCount float32 `json:"listedCount"`
-	ActiveCount float32 `json:"activeCount"`
-	UnitsSold float32 `json:"unitsSold"`
-	SellThrough GetAnalyticDashboardResponseSellThroughCohort `json:"sellThrough"`
-	MedianDaysToSell NullableFloat32 `json:"medianDaysToSell,omitempty"`
-	NetSalesCents float32 `json:"netSalesCents"`
-	NetProfitCents NullableFloat32 `json:"netProfitCents,omitempty"`
-	MarginRate NullableFloat32 `json:"marginRate,omitempty"`
-	Roi NullableFloat32 `json:"roi,omitempty"`
-	AspCents NullableFloat32 `json:"aspCents,omitempty"`
-	AvgDiscountFromAskRate NullableFloat32 `json:"avgDiscountFromAskRate,omitempty"`
-	Share float32 `json:"share"`
-	LowSample bool `json:"lowSample"`
-}
-
-// NewGetAnalyticSegmentResponseDataOther instantiates a new GetAnalyticSegmentResponseDataOther object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetAnalyticSegmentResponseDataOther(key string, label string, listedCount float32, activeCount float32, unitsSold float32, sellThrough GetAnalyticDashboardResponseSellThroughCohort, netSalesCents float32, share float32, lowSample bool) *GetAnalyticSegmentResponseDataOther {
-	this := GetAnalyticSegmentResponseDataOther{}
-	this.Key = key
-	this.Label = label
-	this.ListedCount = listedCount
-	this.ActiveCount = activeCount
-	this.UnitsSold = unitsSold
-	this.SellThrough = sellThrough
-	this.NetSalesCents = netSalesCents
-	this.Share = share
-	this.LowSample = lowSample
-	return &this
-}
-
-// NewGetAnalyticSegmentResponseDataOtherWithDefaults instantiates a new GetAnalyticSegmentResponseDataOther object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetAnalyticSegmentResponseDataOtherWithDefaults() *GetAnalyticSegmentResponseDataOther {
-	this := GetAnalyticSegmentResponseDataOther{}
-	return &this
-}
-
-// GetKey returns the Key field value
-func (o *GetAnalyticSegmentResponseDataOther) GetKey() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Key
-}
-
-// GetKeyOk returns a tuple with the Key field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataOther) GetKeyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Key, true
-}
-
-// SetKey sets field value
-func (o *GetAnalyticSegmentResponseDataOther) SetKey(v string) {
-	o.Key = v
-}
-
-// GetLabel returns the Label field value
-func (o *GetAnalyticSegmentResponseDataOther) GetLabel() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Label
-}
-
-// GetLabelOk returns a tuple with the Label field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataOther) GetLabelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Label, true
-}
-
-// SetLabel sets field value
-func (o *GetAnalyticSegmentResponseDataOther) SetLabel(v string) {
-	o.Label = v
-}
-
-// GetListedCount returns the ListedCount field value
-func (o *GetAnalyticSegmentResponseDataOther) GetListedCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ListedCount
-}
-
-// GetListedCountOk returns a tuple with the ListedCount field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataOther) GetListedCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ListedCount, true
-}
-
-// SetListedCount sets field value
-func (o *GetAnalyticSegmentResponseDataOther) SetListedCount(v float32) {
-	o.ListedCount = v
-}
-
-// GetActiveCount returns the ActiveCount field value
-func (o *GetAnalyticSegmentResponseDataOther) GetActiveCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ActiveCount
-}
-
-// GetActiveCountOk returns a tuple with the ActiveCount field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataOther) GetActiveCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ActiveCount, true
-}
-
-// SetActiveCount sets field value
-func (o *GetAnalyticSegmentResponseDataOther) SetActiveCount(v float32) {
-	o.ActiveCount = v
-}
-
-// GetUnitsSold returns the UnitsSold field value
-func (o *GetAnalyticSegmentResponseDataOther) GetUnitsSold() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.UnitsSold
-}
-
-// GetUnitsSoldOk returns a tuple with the UnitsSold field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataOther) GetUnitsSoldOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UnitsSold, true
-}
-
-// SetUnitsSold sets field value
-func (o *GetAnalyticSegmentResponseDataOther) SetUnitsSold(v float32) {
-	o.UnitsSold = v
-}
-
-// GetSellThrough returns the SellThrough field value
-func (o *GetAnalyticSegmentResponseDataOther) GetSellThrough() GetAnalyticDashboardResponseSellThroughCohort {
-	if o == nil {
-		var ret GetAnalyticDashboardResponseSellThroughCohort
-		return ret
-	}
-
-	return o.SellThrough
-}
-
-// GetSellThroughOk returns a tuple with the SellThrough field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataOther) GetSellThroughOk() (*GetAnalyticDashboardResponseSellThroughCohort, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SellThrough, true
-}
-
-// SetSellThrough sets field value
-func (o *GetAnalyticSegmentResponseDataOther) SetSellThrough(v GetAnalyticDashboardResponseSellThroughCohort) {
-	o.SellThrough = v
-}
-
-// GetMedianDaysToSell returns the MedianDaysToSell field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseDataOther) GetMedianDaysToSell() float32 {
-	if o == nil || o.MedianDaysToSell.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.MedianDaysToSell.Get()
-}
-
-// GetMedianDaysToSellOk returns a tuple with the MedianDaysToSell field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseDataOther) GetMedianDaysToSellOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MedianDaysToSell.Get(), o.MedianDaysToSell.IsSet()
-}
-
-// HasMedianDaysToSell returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseDataOther) HasMedianDaysToSell() bool {
-	if o != nil && o.MedianDaysToSell.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMedianDaysToSell gets a reference to the given NullableFloat32 and assigns it to the MedianDaysToSell field.
-func (o *GetAnalyticSegmentResponseDataOther) SetMedianDaysToSell(v float32) {
-	o.MedianDaysToSell.Set(&v)
-}
-// SetMedianDaysToSellNil sets the value for MedianDaysToSell to be an explicit nil
-func (o *GetAnalyticSegmentResponseDataOther) SetMedianDaysToSellNil() {
-	o.MedianDaysToSell.Set(nil)
-}
-
-// UnsetMedianDaysToSell ensures that no value is present for MedianDaysToSell, not even an explicit nil
-func (o *GetAnalyticSegmentResponseDataOther) UnsetMedianDaysToSell() {
-	o.MedianDaysToSell.Unset()
-}
-
-// GetNetSalesCents returns the NetSalesCents field value
-func (o *GetAnalyticSegmentResponseDataOther) GetNetSalesCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.NetSalesCents
-}
-
-// GetNetSalesCentsOk returns a tuple with the NetSalesCents field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataOther) GetNetSalesCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.NetSalesCents, true
-}
-
-// SetNetSalesCents sets field value
-func (o *GetAnalyticSegmentResponseDataOther) SetNetSalesCents(v float32) {
-	o.NetSalesCents = v
-}
-
-// GetNetProfitCents returns the NetProfitCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseDataOther) GetNetProfitCents() float32 {
-	if o == nil || o.NetProfitCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.NetProfitCents.Get()
-}
-
-// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseDataOther) GetNetProfitCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.NetProfitCents.Get(), o.NetProfitCents.IsSet()
-}
-
-// HasNetProfitCents returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseDataOther) HasNetProfitCents() bool {
-	if o != nil && o.NetProfitCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNetProfitCents gets a reference to the given NullableFloat32 and assigns it to the NetProfitCents field.
-func (o *GetAnalyticSegmentResponseDataOther) SetNetProfitCents(v float32) {
-	o.NetProfitCents.Set(&v)
-}
-// SetNetProfitCentsNil sets the value for NetProfitCents to be an explicit nil
-func (o *GetAnalyticSegmentResponseDataOther) SetNetProfitCentsNil() {
-	o.NetProfitCents.Set(nil)
-}
-
-// UnsetNetProfitCents ensures that no value is present for NetProfitCents, not even an explicit nil
-func (o *GetAnalyticSegmentResponseDataOther) UnsetNetProfitCents() {
-	o.NetProfitCents.Unset()
-}
-
-// GetMarginRate returns the MarginRate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseDataOther) GetMarginRate() float32 {
-	if o == nil || o.MarginRate.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.MarginRate.Get()
-}
-
-// GetMarginRateOk returns a tuple with the MarginRate field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseDataOther) GetMarginRateOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MarginRate.Get(), o.MarginRate.IsSet()
-}
-
-// HasMarginRate returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseDataOther) HasMarginRate() bool {
-	if o != nil && o.MarginRate.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMarginRate gets a reference to the given NullableFloat32 and assigns it to the MarginRate field.
-func (o *GetAnalyticSegmentResponseDataOther) SetMarginRate(v float32) {
-	o.MarginRate.Set(&v)
-}
-// SetMarginRateNil sets the value for MarginRate to be an explicit nil
-func (o *GetAnalyticSegmentResponseDataOther) SetMarginRateNil() {
-	o.MarginRate.Set(nil)
-}
-
-// UnsetMarginRate ensures that no value is present for MarginRate, not even an explicit nil
-func (o *GetAnalyticSegmentResponseDataOther) UnsetMarginRate() {
-	o.MarginRate.Unset()
-}
-
-// GetRoi returns the Roi field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseDataOther) GetRoi() float32 {
-	if o == nil || o.Roi.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Roi.Get()
-}
-
-// GetRoiOk returns a tuple with the Roi field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseDataOther) GetRoiOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Roi.Get(), o.Roi.IsSet()
-}
-
-// HasRoi returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseDataOther) HasRoi() bool {
-	if o != nil && o.Roi.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRoi gets a reference to the given NullableFloat32 and assigns it to the Roi field.
-func (o *GetAnalyticSegmentResponseDataOther) SetRoi(v float32) {
-	o.Roi.Set(&v)
-}
-// SetRoiNil sets the value for Roi to be an explicit nil
-func (o *GetAnalyticSegmentResponseDataOther) SetRoiNil() {
-	o.Roi.Set(nil)
-}
-
-// UnsetRoi ensures that no value is present for Roi, not even an explicit nil
-func (o *GetAnalyticSegmentResponseDataOther) UnsetRoi() {
-	o.Roi.Unset()
-}
-
-// GetAspCents returns the AspCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseDataOther) GetAspCents() float32 {
-	if o == nil || o.AspCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.AspCents.Get()
-}
-
-// GetAspCentsOk returns a tuple with the AspCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseDataOther) GetAspCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AspCents.Get(), o.AspCents.IsSet()
-}
-
-// HasAspCents returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseDataOther) HasAspCents() bool {
-	if o != nil && o.AspCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAspCents gets a reference to the given NullableFloat32 and assigns it to the AspCents field.
-func (o *GetAnalyticSegmentResponseDataOther) SetAspCents(v float32) {
-	o.AspCents.Set(&v)
-}
-// SetAspCentsNil sets the value for AspCents to be an explicit nil
-func (o *GetAnalyticSegmentResponseDataOther) SetAspCentsNil() {
-	o.AspCents.Set(nil)
-}
-
-// UnsetAspCents ensures that no value is present for AspCents, not even an explicit nil
-func (o *GetAnalyticSegmentResponseDataOther) UnsetAspCents() {
-	o.AspCents.Unset()
-}
-
-// GetAvgDiscountFromAskRate returns the AvgDiscountFromAskRate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseDataOther) GetAvgDiscountFromAskRate() float32 {
-	if o == nil || o.AvgDiscountFromAskRate.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.AvgDiscountFromAskRate.Get()
-}
-
-// GetAvgDiscountFromAskRateOk returns a tuple with the AvgDiscountFromAskRate field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseDataOther) GetAvgDiscountFromAskRateOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AvgDiscountFromAskRate.Get(), o.AvgDiscountFromAskRate.IsSet()
-}
-
-// HasAvgDiscountFromAskRate returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseDataOther) HasAvgDiscountFromAskRate() bool {
-	if o != nil && o.AvgDiscountFromAskRate.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAvgDiscountFromAskRate gets a reference to the given NullableFloat32 and assigns it to the AvgDiscountFromAskRate field.
-func (o *GetAnalyticSegmentResponseDataOther) SetAvgDiscountFromAskRate(v float32) {
-	o.AvgDiscountFromAskRate.Set(&v)
-}
-// SetAvgDiscountFromAskRateNil sets the value for AvgDiscountFromAskRate to be an explicit nil
-func (o *GetAnalyticSegmentResponseDataOther) SetAvgDiscountFromAskRateNil() {
-	o.AvgDiscountFromAskRate.Set(nil)
-}
-
-// UnsetAvgDiscountFromAskRate ensures that no value is present for AvgDiscountFromAskRate, not even an explicit nil
-func (o *GetAnalyticSegmentResponseDataOther) UnsetAvgDiscountFromAskRate() {
-	o.AvgDiscountFromAskRate.Unset()
-}
-
-// GetShare returns the Share field value
-func (o *GetAnalyticSegmentResponseDataOther) GetShare() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Share
-}
-
-// GetShareOk returns a tuple with the Share field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataOther) GetShareOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Share, true
-}
-
-// SetShare sets field value
-func (o *GetAnalyticSegmentResponseDataOther) SetShare(v float32) {
-	o.Share = v
-}
-
-// GetLowSample returns the LowSample field value
-func (o *GetAnalyticSegmentResponseDataOther) GetLowSample() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.LowSample
-}
-
-// GetLowSampleOk returns a tuple with the LowSample field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataOther) GetLowSampleOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.LowSample, true
-}
-
-// SetLowSample sets field value
-func (o *GetAnalyticSegmentResponseDataOther) SetLowSample(v bool) {
-	o.LowSample = v
-}
-
-func (o GetAnalyticSegmentResponseDataOther) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["key"] = o.Key
-	}
-	if true {
-		toSerialize["label"] = o.Label
-	}
-	if true {
-		toSerialize["listedCount"] = o.ListedCount
-	}
-	if true {
-		toSerialize["activeCount"] = o.ActiveCount
-	}
-	if true {
-		toSerialize["unitsSold"] = o.UnitsSold
-	}
-	if true {
-		toSerialize["sellThrough"] = o.SellThrough
-	}
-	if o.MedianDaysToSell.IsSet() {
-		toSerialize["medianDaysToSell"] = o.MedianDaysToSell.Get()
-	}
-	if true {
-		toSerialize["netSalesCents"] = o.NetSalesCents
-	}
-	if o.NetProfitCents.IsSet() {
-		toSerialize["netProfitCents"] = o.NetProfitCents.Get()
-	}
-	if o.MarginRate.IsSet() {
-		toSerialize["marginRate"] = o.MarginRate.Get()
-	}
-	if o.Roi.IsSet() {
-		toSerialize["roi"] = o.Roi.Get()
-	}
-	if o.AspCents.IsSet() {
-		toSerialize["aspCents"] = o.AspCents.Get()
-	}
-	if o.AvgDiscountFromAskRate.IsSet() {
-		toSerialize["avgDiscountFromAskRate"] = o.AvgDiscountFromAskRate.Get()
-	}
-	if true {
-		toSerialize["share"] = o.Share
-	}
-	if true {
-		toSerialize["lowSample"] = o.LowSample
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetAnalyticSegmentResponseDataOther struct {
-	value *GetAnalyticSegmentResponseDataOther
-	isSet bool
-}
-
-func (v NullableGetAnalyticSegmentResponseDataOther) Get() *GetAnalyticSegmentResponseDataOther {
-	return v.value
-}
-
-func (v *NullableGetAnalyticSegmentResponseDataOther) Set(val *GetAnalyticSegmentResponseDataOther) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetAnalyticSegmentResponseDataOther) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetAnalyticSegmentResponseDataOther) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetAnalyticSegmentResponseDataOther(val *GetAnalyticSegmentResponseDataOther) *NullableGetAnalyticSegmentResponseDataOther {
-	return &NullableGetAnalyticSegmentResponseDataOther{value: val, isSet: true}
-}
-
-func (v NullableGetAnalyticSegmentResponseDataOther) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetAnalyticSegmentResponseDataOther) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetAnalyticSegmentResponseDataRows struct for GetAnalyticSegmentResponseDataRows
-type GetAnalyticSegmentResponseDataRows struct {
-	Key string `json:"key"`
-	Label string `json:"label"`
-	ListedCount float32 `json:"listedCount"`
-	ActiveCount float32 `json:"activeCount"`
-	UnitsSold float32 `json:"unitsSold"`
-	SellThrough GetAnalyticSegmentResponseDataRowsSellThrough `json:"sellThrough"`
-	MedianDaysToSell NullableFloat32 `json:"medianDaysToSell,omitempty"`
-	NetSalesCents float32 `json:"netSalesCents"`
-	NetProfitCents NullableFloat32 `json:"netProfitCents,omitempty"`
-	MarginRate NullableFloat32 `json:"marginRate,omitempty"`
-	Roi NullableFloat32 `json:"roi,omitempty"`
-	AspCents NullableFloat32 `json:"aspCents,omitempty"`
-	AvgDiscountFromAskRate NullableFloat32 `json:"avgDiscountFromAskRate,omitempty"`
-	Share float32 `json:"share"`
-	LowSample bool `json:"lowSample"`
-}
-
-// NewGetAnalyticSegmentResponseDataRows instantiates a new GetAnalyticSegmentResponseDataRows object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetAnalyticSegmentResponseDataRows(key string, label string, listedCount float32, activeCount float32, unitsSold float32, sellThrough GetAnalyticSegmentResponseDataRowsSellThrough, netSalesCents float32, share float32, lowSample bool) *GetAnalyticSegmentResponseDataRows {
-	this := GetAnalyticSegmentResponseDataRows{}
-	this.Key = key
-	this.Label = label
-	this.ListedCount = listedCount
-	this.ActiveCount = activeCount
-	this.UnitsSold = unitsSold
-	this.SellThrough = sellThrough
-	this.NetSalesCents = netSalesCents
-	this.Share = share
-	this.LowSample = lowSample
-	return &this
-}
-
-// NewGetAnalyticSegmentResponseDataRowsWithDefaults instantiates a new GetAnalyticSegmentResponseDataRows object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetAnalyticSegmentResponseDataRowsWithDefaults() *GetAnalyticSegmentResponseDataRows {
-	this := GetAnalyticSegmentResponseDataRows{}
-	return &this
-}
-
-// GetKey returns the Key field value
-func (o *GetAnalyticSegmentResponseDataRows) GetKey() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Key
-}
-
-// GetKeyOk returns a tuple with the Key field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRows) GetKeyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Key, true
-}
-
-// SetKey sets field value
-func (o *GetAnalyticSegmentResponseDataRows) SetKey(v string) {
-	o.Key = v
-}
-
-// GetLabel returns the Label field value
-func (o *GetAnalyticSegmentResponseDataRows) GetLabel() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Label
-}
-
-// GetLabelOk returns a tuple with the Label field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRows) GetLabelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Label, true
-}
-
-// SetLabel sets field value
-func (o *GetAnalyticSegmentResponseDataRows) SetLabel(v string) {
-	o.Label = v
-}
-
-// GetListedCount returns the ListedCount field value
-func (o *GetAnalyticSegmentResponseDataRows) GetListedCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ListedCount
-}
-
-// GetListedCountOk returns a tuple with the ListedCount field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRows) GetListedCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ListedCount, true
-}
-
-// SetListedCount sets field value
-func (o *GetAnalyticSegmentResponseDataRows) SetListedCount(v float32) {
-	o.ListedCount = v
-}
-
-// GetActiveCount returns the ActiveCount field value
-func (o *GetAnalyticSegmentResponseDataRows) GetActiveCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ActiveCount
-}
-
-// GetActiveCountOk returns a tuple with the ActiveCount field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRows) GetActiveCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ActiveCount, true
-}
-
-// SetActiveCount sets field value
-func (o *GetAnalyticSegmentResponseDataRows) SetActiveCount(v float32) {
-	o.ActiveCount = v
-}
-
-// GetUnitsSold returns the UnitsSold field value
-func (o *GetAnalyticSegmentResponseDataRows) GetUnitsSold() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.UnitsSold
-}
-
-// GetUnitsSoldOk returns a tuple with the UnitsSold field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRows) GetUnitsSoldOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UnitsSold, true
-}
-
-// SetUnitsSold sets field value
-func (o *GetAnalyticSegmentResponseDataRows) SetUnitsSold(v float32) {
-	o.UnitsSold = v
-}
-
-// GetSellThrough returns the SellThrough field value
-func (o *GetAnalyticSegmentResponseDataRows) GetSellThrough() GetAnalyticSegmentResponseDataRowsSellThrough {
-	if o == nil {
-		var ret GetAnalyticSegmentResponseDataRowsSellThrough
-		return ret
-	}
-
-	return o.SellThrough
-}
-
-// GetSellThroughOk returns a tuple with the SellThrough field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRows) GetSellThroughOk() (*GetAnalyticSegmentResponseDataRowsSellThrough, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SellThrough, true
-}
-
-// SetSellThrough sets field value
-func (o *GetAnalyticSegmentResponseDataRows) SetSellThrough(v GetAnalyticSegmentResponseDataRowsSellThrough) {
-	o.SellThrough = v
-}
-
-// GetMedianDaysToSell returns the MedianDaysToSell field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseDataRows) GetMedianDaysToSell() float32 {
-	if o == nil || o.MedianDaysToSell.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.MedianDaysToSell.Get()
-}
-
-// GetMedianDaysToSellOk returns a tuple with the MedianDaysToSell field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseDataRows) GetMedianDaysToSellOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MedianDaysToSell.Get(), o.MedianDaysToSell.IsSet()
-}
-
-// HasMedianDaysToSell returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseDataRows) HasMedianDaysToSell() bool {
-	if o != nil && o.MedianDaysToSell.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMedianDaysToSell gets a reference to the given NullableFloat32 and assigns it to the MedianDaysToSell field.
-func (o *GetAnalyticSegmentResponseDataRows) SetMedianDaysToSell(v float32) {
-	o.MedianDaysToSell.Set(&v)
-}
-// SetMedianDaysToSellNil sets the value for MedianDaysToSell to be an explicit nil
-func (o *GetAnalyticSegmentResponseDataRows) SetMedianDaysToSellNil() {
-	o.MedianDaysToSell.Set(nil)
-}
-
-// UnsetMedianDaysToSell ensures that no value is present for MedianDaysToSell, not even an explicit nil
-func (o *GetAnalyticSegmentResponseDataRows) UnsetMedianDaysToSell() {
-	o.MedianDaysToSell.Unset()
-}
-
-// GetNetSalesCents returns the NetSalesCents field value
-func (o *GetAnalyticSegmentResponseDataRows) GetNetSalesCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.NetSalesCents
-}
-
-// GetNetSalesCentsOk returns a tuple with the NetSalesCents field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRows) GetNetSalesCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.NetSalesCents, true
-}
-
-// SetNetSalesCents sets field value
-func (o *GetAnalyticSegmentResponseDataRows) SetNetSalesCents(v float32) {
-	o.NetSalesCents = v
-}
-
-// GetNetProfitCents returns the NetProfitCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseDataRows) GetNetProfitCents() float32 {
-	if o == nil || o.NetProfitCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.NetProfitCents.Get()
-}
-
-// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseDataRows) GetNetProfitCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.NetProfitCents.Get(), o.NetProfitCents.IsSet()
-}
-
-// HasNetProfitCents returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseDataRows) HasNetProfitCents() bool {
-	if o != nil && o.NetProfitCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNetProfitCents gets a reference to the given NullableFloat32 and assigns it to the NetProfitCents field.
-func (o *GetAnalyticSegmentResponseDataRows) SetNetProfitCents(v float32) {
-	o.NetProfitCents.Set(&v)
-}
-// SetNetProfitCentsNil sets the value for NetProfitCents to be an explicit nil
-func (o *GetAnalyticSegmentResponseDataRows) SetNetProfitCentsNil() {
-	o.NetProfitCents.Set(nil)
-}
-
-// UnsetNetProfitCents ensures that no value is present for NetProfitCents, not even an explicit nil
-func (o *GetAnalyticSegmentResponseDataRows) UnsetNetProfitCents() {
-	o.NetProfitCents.Unset()
-}
-
-// GetMarginRate returns the MarginRate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseDataRows) GetMarginRate() float32 {
-	if o == nil || o.MarginRate.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.MarginRate.Get()
-}
-
-// GetMarginRateOk returns a tuple with the MarginRate field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseDataRows) GetMarginRateOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MarginRate.Get(), o.MarginRate.IsSet()
-}
-
-// HasMarginRate returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseDataRows) HasMarginRate() bool {
-	if o != nil && o.MarginRate.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMarginRate gets a reference to the given NullableFloat32 and assigns it to the MarginRate field.
-func (o *GetAnalyticSegmentResponseDataRows) SetMarginRate(v float32) {
-	o.MarginRate.Set(&v)
-}
-// SetMarginRateNil sets the value for MarginRate to be an explicit nil
-func (o *GetAnalyticSegmentResponseDataRows) SetMarginRateNil() {
-	o.MarginRate.Set(nil)
-}
-
-// UnsetMarginRate ensures that no value is present for MarginRate, not even an explicit nil
-func (o *GetAnalyticSegmentResponseDataRows) UnsetMarginRate() {
-	o.MarginRate.Unset()
-}
-
-// GetRoi returns the Roi field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseDataRows) GetRoi() float32 {
-	if o == nil || o.Roi.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Roi.Get()
-}
-
-// GetRoiOk returns a tuple with the Roi field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseDataRows) GetRoiOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Roi.Get(), o.Roi.IsSet()
-}
-
-// HasRoi returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseDataRows) HasRoi() bool {
-	if o != nil && o.Roi.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRoi gets a reference to the given NullableFloat32 and assigns it to the Roi field.
-func (o *GetAnalyticSegmentResponseDataRows) SetRoi(v float32) {
-	o.Roi.Set(&v)
-}
-// SetRoiNil sets the value for Roi to be an explicit nil
-func (o *GetAnalyticSegmentResponseDataRows) SetRoiNil() {
-	o.Roi.Set(nil)
-}
-
-// UnsetRoi ensures that no value is present for Roi, not even an explicit nil
-func (o *GetAnalyticSegmentResponseDataRows) UnsetRoi() {
-	o.Roi.Unset()
-}
-
-// GetAspCents returns the AspCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseDataRows) GetAspCents() float32 {
-	if o == nil || o.AspCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.AspCents.Get()
-}
-
-// GetAspCentsOk returns a tuple with the AspCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseDataRows) GetAspCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AspCents.Get(), o.AspCents.IsSet()
-}
-
-// HasAspCents returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseDataRows) HasAspCents() bool {
-	if o != nil && o.AspCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAspCents gets a reference to the given NullableFloat32 and assigns it to the AspCents field.
-func (o *GetAnalyticSegmentResponseDataRows) SetAspCents(v float32) {
-	o.AspCents.Set(&v)
-}
-// SetAspCentsNil sets the value for AspCents to be an explicit nil
-func (o *GetAnalyticSegmentResponseDataRows) SetAspCentsNil() {
-	o.AspCents.Set(nil)
-}
-
-// UnsetAspCents ensures that no value is present for AspCents, not even an explicit nil
-func (o *GetAnalyticSegmentResponseDataRows) UnsetAspCents() {
-	o.AspCents.Unset()
-}
-
-// GetAvgDiscountFromAskRate returns the AvgDiscountFromAskRate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseDataRows) GetAvgDiscountFromAskRate() float32 {
-	if o == nil || o.AvgDiscountFromAskRate.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.AvgDiscountFromAskRate.Get()
-}
-
-// GetAvgDiscountFromAskRateOk returns a tuple with the AvgDiscountFromAskRate field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseDataRows) GetAvgDiscountFromAskRateOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AvgDiscountFromAskRate.Get(), o.AvgDiscountFromAskRate.IsSet()
-}
-
-// HasAvgDiscountFromAskRate returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseDataRows) HasAvgDiscountFromAskRate() bool {
-	if o != nil && o.AvgDiscountFromAskRate.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAvgDiscountFromAskRate gets a reference to the given NullableFloat32 and assigns it to the AvgDiscountFromAskRate field.
-func (o *GetAnalyticSegmentResponseDataRows) SetAvgDiscountFromAskRate(v float32) {
-	o.AvgDiscountFromAskRate.Set(&v)
-}
-// SetAvgDiscountFromAskRateNil sets the value for AvgDiscountFromAskRate to be an explicit nil
-func (o *GetAnalyticSegmentResponseDataRows) SetAvgDiscountFromAskRateNil() {
-	o.AvgDiscountFromAskRate.Set(nil)
-}
-
-// UnsetAvgDiscountFromAskRate ensures that no value is present for AvgDiscountFromAskRate, not even an explicit nil
-func (o *GetAnalyticSegmentResponseDataRows) UnsetAvgDiscountFromAskRate() {
-	o.AvgDiscountFromAskRate.Unset()
-}
-
-// GetShare returns the Share field value
-func (o *GetAnalyticSegmentResponseDataRows) GetShare() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Share
-}
-
-// GetShareOk returns a tuple with the Share field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRows) GetShareOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Share, true
-}
-
-// SetShare sets field value
-func (o *GetAnalyticSegmentResponseDataRows) SetShare(v float32) {
-	o.Share = v
-}
-
-// GetLowSample returns the LowSample field value
-func (o *GetAnalyticSegmentResponseDataRows) GetLowSample() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.LowSample
-}
-
-// GetLowSampleOk returns a tuple with the LowSample field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRows) GetLowSampleOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.LowSample, true
-}
-
-// SetLowSample sets field value
-func (o *GetAnalyticSegmentResponseDataRows) SetLowSample(v bool) {
-	o.LowSample = v
-}
-
-func (o GetAnalyticSegmentResponseDataRows) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["key"] = o.Key
-	}
-	if true {
-		toSerialize["label"] = o.Label
-	}
-	if true {
-		toSerialize["listedCount"] = o.ListedCount
-	}
-	if true {
-		toSerialize["activeCount"] = o.ActiveCount
-	}
-	if true {
-		toSerialize["unitsSold"] = o.UnitsSold
-	}
-	if true {
-		toSerialize["sellThrough"] = o.SellThrough
-	}
-	if o.MedianDaysToSell.IsSet() {
-		toSerialize["medianDaysToSell"] = o.MedianDaysToSell.Get()
-	}
-	if true {
-		toSerialize["netSalesCents"] = o.NetSalesCents
-	}
-	if o.NetProfitCents.IsSet() {
-		toSerialize["netProfitCents"] = o.NetProfitCents.Get()
-	}
-	if o.MarginRate.IsSet() {
-		toSerialize["marginRate"] = o.MarginRate.Get()
-	}
-	if o.Roi.IsSet() {
-		toSerialize["roi"] = o.Roi.Get()
-	}
-	if o.AspCents.IsSet() {
-		toSerialize["aspCents"] = o.AspCents.Get()
-	}
-	if o.AvgDiscountFromAskRate.IsSet() {
-		toSerialize["avgDiscountFromAskRate"] = o.AvgDiscountFromAskRate.Get()
-	}
-	if true {
-		toSerialize["share"] = o.Share
-	}
-	if true {
-		toSerialize["lowSample"] = o.LowSample
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetAnalyticSegmentResponseDataRows struct {
-	value *GetAnalyticSegmentResponseDataRows
-	isSet bool
-}
-
-func (v NullableGetAnalyticSegmentResponseDataRows) Get() *GetAnalyticSegmentResponseDataRows {
-	return v.value
-}
-
-func (v *NullableGetAnalyticSegmentResponseDataRows) Set(val *GetAnalyticSegmentResponseDataRows) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetAnalyticSegmentResponseDataRows) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetAnalyticSegmentResponseDataRows) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetAnalyticSegmentResponseDataRows(val *GetAnalyticSegmentResponseDataRows) *NullableGetAnalyticSegmentResponseDataRows {
-	return &NullableGetAnalyticSegmentResponseDataRows{value: val, isSet: true}
-}
-
-func (v NullableGetAnalyticSegmentResponseDataRows) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetAnalyticSegmentResponseDataRows) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetAnalyticSegmentResponseDataRowsSellThrough struct for GetAnalyticSegmentResponseDataRowsSellThrough
-type GetAnalyticSegmentResponseDataRowsSellThrough struct {
-	Window map[string]interface{} `json:"window"`
-	MaturityDays float32 `json:"maturityDays"`
-	Rate NullableFloat32 `json:"rate,omitempty"`
-	Sold float32 `json:"sold"`
-	N float32 `json:"n"`
-	Immature float32 `json:"immature"`
-	Prev map[string]interface{} `json:"prev,omitempty"`
-	Delta map[string]interface{} `json:"delta"`
-}
-
-// NewGetAnalyticSegmentResponseDataRowsSellThrough instantiates a new GetAnalyticSegmentResponseDataRowsSellThrough object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetAnalyticSegmentResponseDataRowsSellThrough(window map[string]interface{}, maturityDays float32, sold float32, n float32, immature float32, delta map[string]interface{}) *GetAnalyticSegmentResponseDataRowsSellThrough {
-	this := GetAnalyticSegmentResponseDataRowsSellThrough{}
-	this.Window = window
-	this.MaturityDays = maturityDays
-	this.Sold = sold
-	this.N = n
-	this.Immature = immature
-	this.Delta = delta
-	return &this
-}
-
-// NewGetAnalyticSegmentResponseDataRowsSellThroughWithDefaults instantiates a new GetAnalyticSegmentResponseDataRowsSellThrough object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetAnalyticSegmentResponseDataRowsSellThroughWithDefaults() *GetAnalyticSegmentResponseDataRowsSellThrough {
-	this := GetAnalyticSegmentResponseDataRowsSellThrough{}
-	return &this
-}
-
-// GetWindow returns the Window field value
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetWindow() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.Window
-}
-
-// GetWindowOk returns a tuple with the Window field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetWindowOk() (map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Window, true
-}
-
-// SetWindow sets field value
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) SetWindow(v map[string]interface{}) {
-	o.Window = v
-}
-
-// GetMaturityDays returns the MaturityDays field value
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetMaturityDays() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.MaturityDays
-}
-
-// GetMaturityDaysOk returns a tuple with the MaturityDays field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetMaturityDaysOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MaturityDays, true
-}
-
-// SetMaturityDays sets field value
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) SetMaturityDays(v float32) {
-	o.MaturityDays = v
-}
-
-// GetRate returns the Rate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetRate() float32 {
-	if o == nil || o.Rate.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Rate.Get()
-}
-
-// GetRateOk returns a tuple with the Rate field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetRateOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Rate.Get(), o.Rate.IsSet()
-}
-
-// HasRate returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) HasRate() bool {
-	if o != nil && o.Rate.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRate gets a reference to the given NullableFloat32 and assigns it to the Rate field.
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) SetRate(v float32) {
-	o.Rate.Set(&v)
-}
-// SetRateNil sets the value for Rate to be an explicit nil
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) SetRateNil() {
-	o.Rate.Set(nil)
-}
-
-// UnsetRate ensures that no value is present for Rate, not even an explicit nil
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) UnsetRate() {
-	o.Rate.Unset()
-}
-
-// GetSold returns the Sold field value
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetSold() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Sold
-}
-
-// GetSoldOk returns a tuple with the Sold field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetSoldOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Sold, true
-}
-
-// SetSold sets field value
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) SetSold(v float32) {
-	o.Sold = v
-}
-
-// GetN returns the N field value
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetN() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.N
-}
-
-// GetNOk returns a tuple with the N field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetNOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.N, true
-}
-
-// SetN sets field value
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) SetN(v float32) {
-	o.N = v
-}
-
-// GetImmature returns the Immature field value
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetImmature() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Immature
-}
-
-// GetImmatureOk returns a tuple with the Immature field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetImmatureOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Immature, true
-}
-
-// SetImmature sets field value
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) SetImmature(v float32) {
-	o.Immature = v
-}
-
-// GetPrev returns the Prev field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetPrev() map[string]interface{} {
-	if o == nil  {
-		var ret map[string]interface{}
-		return ret
-	}
-	return o.Prev
-}
-
-// GetPrevOk returns a tuple with the Prev field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetPrevOk() (map[string]interface{}, bool) {
-	if o == nil || o.Prev == nil {
-		return nil, false
-	}
-	return o.Prev, true
-}
-
-// HasPrev returns a boolean if a field has been set.
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) HasPrev() bool {
-	if o != nil && o.Prev != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPrev gets a reference to the given map[string]interface{} and assigns it to the Prev field.
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) SetPrev(v map[string]interface{}) {
-	o.Prev = v
-}
-
-// GetDelta returns the Delta field value
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetDelta() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.Delta
-}
-
-// GetDeltaOk returns a tuple with the Delta field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) GetDeltaOk() (map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Delta, true
-}
-
-// SetDelta sets field value
-func (o *GetAnalyticSegmentResponseDataRowsSellThrough) SetDelta(v map[string]interface{}) {
-	o.Delta = v
-}
-
-func (o GetAnalyticSegmentResponseDataRowsSellThrough) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["window"] = o.Window
-	}
-	if true {
-		toSerialize["maturityDays"] = o.MaturityDays
-	}
-	if o.Rate.IsSet() {
-		toSerialize["rate"] = o.Rate.Get()
-	}
-	if true {
-		toSerialize["sold"] = o.Sold
-	}
-	if true {
-		toSerialize["n"] = o.N
-	}
-	if true {
-		toSerialize["immature"] = o.Immature
-	}
-	if o.Prev != nil {
-		toSerialize["prev"] = o.Prev
-	}
-	if true {
-		toSerialize["delta"] = o.Delta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetAnalyticSegmentResponseDataRowsSellThrough struct {
-	value *GetAnalyticSegmentResponseDataRowsSellThrough
-	isSet bool
-}
-
-func (v NullableGetAnalyticSegmentResponseDataRowsSellThrough) Get() *GetAnalyticSegmentResponseDataRowsSellThrough {
-	return v.value
-}
-
-func (v *NullableGetAnalyticSegmentResponseDataRowsSellThrough) Set(val *GetAnalyticSegmentResponseDataRowsSellThrough) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetAnalyticSegmentResponseDataRowsSellThrough) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetAnalyticSegmentResponseDataRowsSellThrough) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetAnalyticSegmentResponseDataRowsSellThrough(val *GetAnalyticSegmentResponseDataRowsSellThrough) *NullableGetAnalyticSegmentResponseDataRowsSellThrough {
-	return &NullableGetAnalyticSegmentResponseDataRowsSellThrough{value: val, isSet: true}
-}
-
-func (v NullableGetAnalyticSegmentResponseDataRowsSellThrough) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetAnalyticSegmentResponseDataRowsSellThrough) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetAnalyticSummaryResponse struct for GetAnalyticSummaryResponse
-type GetAnalyticSummaryResponse struct {
-	Days float32 `json:"days"`
-	Sales float32 `json:"sales"`
-	Revenue float32 `json:"revenue"`
-	Fees float32 `json:"fees"`
-	PendingDetailsCount float32 `json:"pendingDetailsCount"`
-	UnitsSold float32 `json:"unitsSold"`
-	NetSalesCents float32 `json:"netSalesCents"`
-	FeesCents float32 `json:"feesCents"`
-	NetProfitCents NullableFloat32 `json:"netProfitCents,omitempty"`
-}
-
-// NewGetAnalyticSummaryResponse instantiates a new GetAnalyticSummaryResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetAnalyticSummaryResponse(days float32, sales float32, revenue float32, fees float32, pendingDetailsCount float32, unitsSold float32, netSalesCents float32, feesCents float32) *GetAnalyticSummaryResponse {
-	this := GetAnalyticSummaryResponse{}
-	this.Days = days
-	this.Sales = sales
-	this.Revenue = revenue
-	this.Fees = fees
-	this.PendingDetailsCount = pendingDetailsCount
-	this.UnitsSold = unitsSold
-	this.NetSalesCents = netSalesCents
-	this.FeesCents = feesCents
-	return &this
-}
-
-// NewGetAnalyticSummaryResponseWithDefaults instantiates a new GetAnalyticSummaryResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetAnalyticSummaryResponseWithDefaults() *GetAnalyticSummaryResponse {
-	this := GetAnalyticSummaryResponse{}
-	return &this
-}
-
-// GetDays returns the Days field value
-func (o *GetAnalyticSummaryResponse) GetDays() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Days
-}
-
-// GetDaysOk returns a tuple with the Days field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSummaryResponse) GetDaysOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Days, true
-}
-
-// SetDays sets field value
-func (o *GetAnalyticSummaryResponse) SetDays(v float32) {
-	o.Days = v
-}
-
-// GetSales returns the Sales field value
-func (o *GetAnalyticSummaryResponse) GetSales() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Sales
-}
-
-// GetSalesOk returns a tuple with the Sales field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSummaryResponse) GetSalesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Sales, true
-}
-
-// SetSales sets field value
-func (o *GetAnalyticSummaryResponse) SetSales(v float32) {
-	o.Sales = v
-}
-
-// GetRevenue returns the Revenue field value
-func (o *GetAnalyticSummaryResponse) GetRevenue() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Revenue
-}
-
-// GetRevenueOk returns a tuple with the Revenue field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSummaryResponse) GetRevenueOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Revenue, true
-}
-
-// SetRevenue sets field value
-func (o *GetAnalyticSummaryResponse) SetRevenue(v float32) {
-	o.Revenue = v
-}
-
-// GetFees returns the Fees field value
-func (o *GetAnalyticSummaryResponse) GetFees() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Fees
-}
-
-// GetFeesOk returns a tuple with the Fees field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSummaryResponse) GetFeesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Fees, true
-}
-
-// SetFees sets field value
-func (o *GetAnalyticSummaryResponse) SetFees(v float32) {
-	o.Fees = v
-}
-
-// GetPendingDetailsCount returns the PendingDetailsCount field value
-func (o *GetAnalyticSummaryResponse) GetPendingDetailsCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.PendingDetailsCount
-}
-
-// GetPendingDetailsCountOk returns a tuple with the PendingDetailsCount field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSummaryResponse) GetPendingDetailsCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PendingDetailsCount, true
-}
-
-// SetPendingDetailsCount sets field value
-func (o *GetAnalyticSummaryResponse) SetPendingDetailsCount(v float32) {
-	o.PendingDetailsCount = v
-}
-
-// GetUnitsSold returns the UnitsSold field value
-func (o *GetAnalyticSummaryResponse) GetUnitsSold() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.UnitsSold
-}
-
-// GetUnitsSoldOk returns a tuple with the UnitsSold field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSummaryResponse) GetUnitsSoldOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UnitsSold, true
-}
-
-// SetUnitsSold sets field value
-func (o *GetAnalyticSummaryResponse) SetUnitsSold(v float32) {
-	o.UnitsSold = v
-}
-
-// GetNetSalesCents returns the NetSalesCents field value
-func (o *GetAnalyticSummaryResponse) GetNetSalesCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.NetSalesCents
-}
-
-// GetNetSalesCentsOk returns a tuple with the NetSalesCents field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSummaryResponse) GetNetSalesCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.NetSalesCents, true
-}
-
-// SetNetSalesCents sets field value
-func (o *GetAnalyticSummaryResponse) SetNetSalesCents(v float32) {
-	o.NetSalesCents = v
-}
-
-// GetFeesCents returns the FeesCents field value
-func (o *GetAnalyticSummaryResponse) GetFeesCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.FeesCents
-}
-
-// GetFeesCentsOk returns a tuple with the FeesCents field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticSummaryResponse) GetFeesCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.FeesCents, true
-}
-
-// SetFeesCents sets field value
-func (o *GetAnalyticSummaryResponse) SetFeesCents(v float32) {
-	o.FeesCents = v
-}
-
-// GetNetProfitCents returns the NetProfitCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticSummaryResponse) GetNetProfitCents() float32 {
-	if o == nil || o.NetProfitCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.NetProfitCents.Get()
-}
-
-// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticSummaryResponse) GetNetProfitCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.NetProfitCents.Get(), o.NetProfitCents.IsSet()
-}
-
-// HasNetProfitCents returns a boolean if a field has been set.
-func (o *GetAnalyticSummaryResponse) HasNetProfitCents() bool {
-	if o != nil && o.NetProfitCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNetProfitCents gets a reference to the given NullableFloat32 and assigns it to the NetProfitCents field.
-func (o *GetAnalyticSummaryResponse) SetNetProfitCents(v float32) {
-	o.NetProfitCents.Set(&v)
-}
-// SetNetProfitCentsNil sets the value for NetProfitCents to be an explicit nil
-func (o *GetAnalyticSummaryResponse) SetNetProfitCentsNil() {
-	o.NetProfitCents.Set(nil)
-}
-
-// UnsetNetProfitCents ensures that no value is present for NetProfitCents, not even an explicit nil
-func (o *GetAnalyticSummaryResponse) UnsetNetProfitCents() {
-	o.NetProfitCents.Unset()
-}
-
-func (o GetAnalyticSummaryResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["days"] = o.Days
-	}
-	if true {
-		toSerialize["sales"] = o.Sales
-	}
-	if true {
-		toSerialize["revenue"] = o.Revenue
-	}
-	if true {
-		toSerialize["fees"] = o.Fees
-	}
-	if true {
-		toSerialize["pendingDetailsCount"] = o.PendingDetailsCount
-	}
-	if true {
-		toSerialize["unitsSold"] = o.UnitsSold
-	}
-	if true {
-		toSerialize["netSalesCents"] = o.NetSalesCents
-	}
-	if true {
-		toSerialize["feesCents"] = o.FeesCents
-	}
-	if o.NetProfitCents.IsSet() {
-		toSerialize["netProfitCents"] = o.NetProfitCents.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetAnalyticSummaryResponse struct {
-	value *GetAnalyticSummaryResponse
-	isSet bool
-}
-
-func (v NullableGetAnalyticSummaryResponse) Get() *GetAnalyticSummaryResponse {
-	return v.value
-}
-
-func (v *NullableGetAnalyticSummaryResponse) Set(val *GetAnalyticSummaryResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetAnalyticSummaryResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetAnalyticSummaryResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetAnalyticSummaryResponse(val *GetAnalyticSummaryResponse) *NullableGetAnalyticSummaryResponse {
-	return &NullableGetAnalyticSummaryResponse{value: val, isSet: true}
-}
-
-func (v NullableGetAnalyticSummaryResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetAnalyticSummaryResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetAnalyticTimeseryResponse struct for GetAnalyticTimeseryResponse
-type GetAnalyticTimeseryResponse struct {
-	Days float32 `json:"days"`
-	Granularity string `json:"granularity"`
-	Series []GetAnalyticTimeseryResponseSeries `json:"series"`
-}
-
-// NewGetAnalyticTimeseryResponse instantiates a new GetAnalyticTimeseryResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetAnalyticTimeseryResponse(days float32, granularity string, series []GetAnalyticTimeseryResponseSeries) *GetAnalyticTimeseryResponse {
-	this := GetAnalyticTimeseryResponse{}
-	this.Days = days
-	this.Granularity = granularity
-	this.Series = series
-	return &this
-}
-
-// NewGetAnalyticTimeseryResponseWithDefaults instantiates a new GetAnalyticTimeseryResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetAnalyticTimeseryResponseWithDefaults() *GetAnalyticTimeseryResponse {
-	this := GetAnalyticTimeseryResponse{}
-	return &this
-}
-
-// GetDays returns the Days field value
-func (o *GetAnalyticTimeseryResponse) GetDays() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Days
-}
-
-// GetDaysOk returns a tuple with the Days field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTimeseryResponse) GetDaysOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Days, true
-}
-
-// SetDays sets field value
-func (o *GetAnalyticTimeseryResponse) SetDays(v float32) {
-	o.Days = v
-}
-
-// GetGranularity returns the Granularity field value
-func (o *GetAnalyticTimeseryResponse) GetGranularity() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Granularity
-}
-
-// GetGranularityOk returns a tuple with the Granularity field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTimeseryResponse) GetGranularityOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Granularity, true
-}
-
-// SetGranularity sets field value
-func (o *GetAnalyticTimeseryResponse) SetGranularity(v string) {
-	o.Granularity = v
-}
-
-// GetSeries returns the Series field value
-func (o *GetAnalyticTimeseryResponse) GetSeries() []GetAnalyticTimeseryResponseSeries {
-	if o == nil {
-		var ret []GetAnalyticTimeseryResponseSeries
-		return ret
-	}
-
-	return o.Series
-}
-
-// GetSeriesOk returns a tuple with the Series field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTimeseryResponse) GetSeriesOk() ([]GetAnalyticTimeseryResponseSeries, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Series, true
-}
-
-// SetSeries sets field value
-func (o *GetAnalyticTimeseryResponse) SetSeries(v []GetAnalyticTimeseryResponseSeries) {
-	o.Series = v
-}
-
-func (o GetAnalyticTimeseryResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["days"] = o.Days
-	}
-	if true {
-		toSerialize["granularity"] = o.Granularity
-	}
-	if true {
-		toSerialize["series"] = o.Series
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetAnalyticTimeseryResponse struct {
-	value *GetAnalyticTimeseryResponse
-	isSet bool
-}
-
-func (v NullableGetAnalyticTimeseryResponse) Get() *GetAnalyticTimeseryResponse {
-	return v.value
-}
-
-func (v *NullableGetAnalyticTimeseryResponse) Set(val *GetAnalyticTimeseryResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetAnalyticTimeseryResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetAnalyticTimeseryResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetAnalyticTimeseryResponse(val *GetAnalyticTimeseryResponse) *NullableGetAnalyticTimeseryResponse {
-	return &NullableGetAnalyticTimeseryResponse{value: val, isSet: true}
-}
-
-func (v NullableGetAnalyticTimeseryResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetAnalyticTimeseryResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetAnalyticTimeseryResponseSeries struct for GetAnalyticTimeseryResponseSeries
-type GetAnalyticTimeseryResponseSeries struct {
-	Day string `json:"day"`
-	Sales float32 `json:"sales"`
-	Revenue float32 `json:"revenue"`
-	NetSalesCents float32 `json:"netSalesCents"`
-	NetProfitCents float32 `json:"netProfitCents"`
-}
-
-// NewGetAnalyticTimeseryResponseSeries instantiates a new GetAnalyticTimeseryResponseSeries object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetAnalyticTimeseryResponseSeries(day string, sales float32, revenue float32, netSalesCents float32, netProfitCents float32) *GetAnalyticTimeseryResponseSeries {
-	this := GetAnalyticTimeseryResponseSeries{}
-	this.Day = day
-	this.Sales = sales
-	this.Revenue = revenue
-	this.NetSalesCents = netSalesCents
-	this.NetProfitCents = netProfitCents
-	return &this
-}
-
-// NewGetAnalyticTimeseryResponseSeriesWithDefaults instantiates a new GetAnalyticTimeseryResponseSeries object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetAnalyticTimeseryResponseSeriesWithDefaults() *GetAnalyticTimeseryResponseSeries {
-	this := GetAnalyticTimeseryResponseSeries{}
-	return &this
-}
-
-// GetDay returns the Day field value
-func (o *GetAnalyticTimeseryResponseSeries) GetDay() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Day
-}
-
-// GetDayOk returns a tuple with the Day field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTimeseryResponseSeries) GetDayOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Day, true
-}
-
-// SetDay sets field value
-func (o *GetAnalyticTimeseryResponseSeries) SetDay(v string) {
-	o.Day = v
-}
-
-// GetSales returns the Sales field value
-func (o *GetAnalyticTimeseryResponseSeries) GetSales() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Sales
-}
-
-// GetSalesOk returns a tuple with the Sales field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTimeseryResponseSeries) GetSalesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Sales, true
-}
-
-// SetSales sets field value
-func (o *GetAnalyticTimeseryResponseSeries) SetSales(v float32) {
-	o.Sales = v
-}
-
-// GetRevenue returns the Revenue field value
-func (o *GetAnalyticTimeseryResponseSeries) GetRevenue() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Revenue
-}
-
-// GetRevenueOk returns a tuple with the Revenue field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTimeseryResponseSeries) GetRevenueOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Revenue, true
-}
-
-// SetRevenue sets field value
-func (o *GetAnalyticTimeseryResponseSeries) SetRevenue(v float32) {
-	o.Revenue = v
-}
-
-// GetNetSalesCents returns the NetSalesCents field value
-func (o *GetAnalyticTimeseryResponseSeries) GetNetSalesCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.NetSalesCents
-}
-
-// GetNetSalesCentsOk returns a tuple with the NetSalesCents field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTimeseryResponseSeries) GetNetSalesCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.NetSalesCents, true
-}
-
-// SetNetSalesCents sets field value
-func (o *GetAnalyticTimeseryResponseSeries) SetNetSalesCents(v float32) {
-	o.NetSalesCents = v
-}
-
-// GetNetProfitCents returns the NetProfitCents field value
-func (o *GetAnalyticTimeseryResponseSeries) GetNetProfitCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.NetProfitCents
-}
-
-// GetNetProfitCentsOk returns a tuple with the NetProfitCents field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTimeseryResponseSeries) GetNetProfitCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.NetProfitCents, true
-}
-
-// SetNetProfitCents sets field value
-func (o *GetAnalyticTimeseryResponseSeries) SetNetProfitCents(v float32) {
-	o.NetProfitCents = v
-}
-
-func (o GetAnalyticTimeseryResponseSeries) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["day"] = o.Day
-	}
-	if true {
-		toSerialize["sales"] = o.Sales
-	}
-	if true {
-		toSerialize["revenue"] = o.Revenue
-	}
-	if true {
-		toSerialize["netSalesCents"] = o.NetSalesCents
-	}
-	if true {
-		toSerialize["netProfitCents"] = o.NetProfitCents
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetAnalyticTimeseryResponseSeries struct {
-	value *GetAnalyticTimeseryResponseSeries
-	isSet bool
-}
-
-func (v NullableGetAnalyticTimeseryResponseSeries) Get() *GetAnalyticTimeseryResponseSeries {
-	return v.value
-}
-
-func (v *NullableGetAnalyticTimeseryResponseSeries) Set(val *GetAnalyticTimeseryResponseSeries) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetAnalyticTimeseryResponseSeries) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetAnalyticTimeseryResponseSeries) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetAnalyticTimeseryResponseSeries(val *GetAnalyticTimeseryResponseSeries) *NullableGetAnalyticTimeseryResponseSeries {
-	return &NullableGetAnalyticTimeseryResponseSeries{value: val, isSet: true}
-}
-
-func (v NullableGetAnalyticTimeseryResponseSeries) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetAnalyticTimeseryResponseSeries) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetAnalyticTodayResponse struct for GetAnalyticTodayResponse
-type GetAnalyticTodayResponse struct {
-	Checklist GetAnalyticTodayResponseChecklist `json:"checklist"`
-	Streak GetAnalyticTodayResponseStreak `json:"streak"`
-	ActivitySparkline []float32 `json:"activitySparkline"`
-	Inbox GetAnalyticTodayResponseInbox `json:"inbox"`
-}
-
-// NewGetAnalyticTodayResponse instantiates a new GetAnalyticTodayResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetAnalyticTodayResponse(checklist GetAnalyticTodayResponseChecklist, streak GetAnalyticTodayResponseStreak, activitySparkline []float32, inbox GetAnalyticTodayResponseInbox) *GetAnalyticTodayResponse {
-	this := GetAnalyticTodayResponse{}
-	this.Checklist = checklist
-	this.Streak = streak
-	this.ActivitySparkline = activitySparkline
-	this.Inbox = inbox
-	return &this
-}
-
-// NewGetAnalyticTodayResponseWithDefaults instantiates a new GetAnalyticTodayResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetAnalyticTodayResponseWithDefaults() *GetAnalyticTodayResponse {
-	this := GetAnalyticTodayResponse{}
-	return &this
-}
-
-// GetChecklist returns the Checklist field value
-func (o *GetAnalyticTodayResponse) GetChecklist() GetAnalyticTodayResponseChecklist {
-	if o == nil {
-		var ret GetAnalyticTodayResponseChecklist
-		return ret
-	}
-
-	return o.Checklist
-}
-
-// GetChecklistOk returns a tuple with the Checklist field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTodayResponse) GetChecklistOk() (*GetAnalyticTodayResponseChecklist, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Checklist, true
-}
-
-// SetChecklist sets field value
-func (o *GetAnalyticTodayResponse) SetChecklist(v GetAnalyticTodayResponseChecklist) {
-	o.Checklist = v
-}
-
-// GetStreak returns the Streak field value
-func (o *GetAnalyticTodayResponse) GetStreak() GetAnalyticTodayResponseStreak {
-	if o == nil {
-		var ret GetAnalyticTodayResponseStreak
-		return ret
-	}
-
-	return o.Streak
-}
-
-// GetStreakOk returns a tuple with the Streak field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTodayResponse) GetStreakOk() (*GetAnalyticTodayResponseStreak, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Streak, true
-}
-
-// SetStreak sets field value
-func (o *GetAnalyticTodayResponse) SetStreak(v GetAnalyticTodayResponseStreak) {
-	o.Streak = v
-}
-
-// GetActivitySparkline returns the ActivitySparkline field value
-func (o *GetAnalyticTodayResponse) GetActivitySparkline() []float32 {
-	if o == nil {
-		var ret []float32
-		return ret
-	}
-
-	return o.ActivitySparkline
-}
-
-// GetActivitySparklineOk returns a tuple with the ActivitySparkline field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTodayResponse) GetActivitySparklineOk() ([]float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ActivitySparkline, true
-}
-
-// SetActivitySparkline sets field value
-func (o *GetAnalyticTodayResponse) SetActivitySparkline(v []float32) {
-	o.ActivitySparkline = v
-}
-
-// GetInbox returns the Inbox field value
-func (o *GetAnalyticTodayResponse) GetInbox() GetAnalyticTodayResponseInbox {
-	if o == nil {
-		var ret GetAnalyticTodayResponseInbox
-		return ret
-	}
-
-	return o.Inbox
-}
-
-// GetInboxOk returns a tuple with the Inbox field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTodayResponse) GetInboxOk() (*GetAnalyticTodayResponseInbox, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Inbox, true
-}
-
-// SetInbox sets field value
-func (o *GetAnalyticTodayResponse) SetInbox(v GetAnalyticTodayResponseInbox) {
-	o.Inbox = v
-}
-
-func (o GetAnalyticTodayResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["checklist"] = o.Checklist
-	}
-	if true {
-		toSerialize["streak"] = o.Streak
-	}
-	if true {
-		toSerialize["activitySparkline"] = o.ActivitySparkline
-	}
-	if true {
-		toSerialize["inbox"] = o.Inbox
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetAnalyticTodayResponse struct {
-	value *GetAnalyticTodayResponse
-	isSet bool
-}
-
-func (v NullableGetAnalyticTodayResponse) Get() *GetAnalyticTodayResponse {
-	return v.value
-}
-
-func (v *NullableGetAnalyticTodayResponse) Set(val *GetAnalyticTodayResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetAnalyticTodayResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetAnalyticTodayResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetAnalyticTodayResponse(val *GetAnalyticTodayResponse) *NullableGetAnalyticTodayResponse {
-	return &NullableGetAnalyticTodayResponse{value: val, isSet: true}
-}
-
-func (v NullableGetAnalyticTodayResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetAnalyticTodayResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetAnalyticTodayResponseChecklist struct for GetAnalyticTodayResponseChecklist
-type GetAnalyticTodayResponseChecklist struct {
-	OrdersToShip float32 `json:"ordersToShip"`
-	UnreadMessages float32 `json:"unreadMessages"`
-	ListingsStaleEnoughToRelist float32 `json:"listingsStaleEnoughToRelist"`
-	DraftsWaiting float32 `json:"draftsWaiting"`
-}
-
-// NewGetAnalyticTodayResponseChecklist instantiates a new GetAnalyticTodayResponseChecklist object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetAnalyticTodayResponseChecklist(ordersToShip float32, unreadMessages float32, listingsStaleEnoughToRelist float32, draftsWaiting float32) *GetAnalyticTodayResponseChecklist {
-	this := GetAnalyticTodayResponseChecklist{}
-	this.OrdersToShip = ordersToShip
-	this.UnreadMessages = unreadMessages
-	this.ListingsStaleEnoughToRelist = listingsStaleEnoughToRelist
-	this.DraftsWaiting = draftsWaiting
-	return &this
-}
-
-// NewGetAnalyticTodayResponseChecklistWithDefaults instantiates a new GetAnalyticTodayResponseChecklist object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetAnalyticTodayResponseChecklistWithDefaults() *GetAnalyticTodayResponseChecklist {
-	this := GetAnalyticTodayResponseChecklist{}
-	return &this
-}
-
-// GetOrdersToShip returns the OrdersToShip field value
-func (o *GetAnalyticTodayResponseChecklist) GetOrdersToShip() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.OrdersToShip
-}
-
-// GetOrdersToShipOk returns a tuple with the OrdersToShip field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTodayResponseChecklist) GetOrdersToShipOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.OrdersToShip, true
-}
-
-// SetOrdersToShip sets field value
-func (o *GetAnalyticTodayResponseChecklist) SetOrdersToShip(v float32) {
-	o.OrdersToShip = v
-}
-
-// GetUnreadMessages returns the UnreadMessages field value
-func (o *GetAnalyticTodayResponseChecklist) GetUnreadMessages() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.UnreadMessages
-}
-
-// GetUnreadMessagesOk returns a tuple with the UnreadMessages field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTodayResponseChecklist) GetUnreadMessagesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UnreadMessages, true
-}
-
-// SetUnreadMessages sets field value
-func (o *GetAnalyticTodayResponseChecklist) SetUnreadMessages(v float32) {
-	o.UnreadMessages = v
-}
-
-// GetListingsStaleEnoughToRelist returns the ListingsStaleEnoughToRelist field value
-func (o *GetAnalyticTodayResponseChecklist) GetListingsStaleEnoughToRelist() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ListingsStaleEnoughToRelist
-}
-
-// GetListingsStaleEnoughToRelistOk returns a tuple with the ListingsStaleEnoughToRelist field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTodayResponseChecklist) GetListingsStaleEnoughToRelistOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ListingsStaleEnoughToRelist, true
-}
-
-// SetListingsStaleEnoughToRelist sets field value
-func (o *GetAnalyticTodayResponseChecklist) SetListingsStaleEnoughToRelist(v float32) {
-	o.ListingsStaleEnoughToRelist = v
-}
-
-// GetDraftsWaiting returns the DraftsWaiting field value
-func (o *GetAnalyticTodayResponseChecklist) GetDraftsWaiting() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.DraftsWaiting
-}
-
-// GetDraftsWaitingOk returns a tuple with the DraftsWaiting field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTodayResponseChecklist) GetDraftsWaitingOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.DraftsWaiting, true
-}
-
-// SetDraftsWaiting sets field value
-func (o *GetAnalyticTodayResponseChecklist) SetDraftsWaiting(v float32) {
-	o.DraftsWaiting = v
-}
-
-func (o GetAnalyticTodayResponseChecklist) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["ordersToShip"] = o.OrdersToShip
-	}
-	if true {
-		toSerialize["unreadMessages"] = o.UnreadMessages
-	}
-	if true {
-		toSerialize["listingsStaleEnoughToRelist"] = o.ListingsStaleEnoughToRelist
-	}
-	if true {
-		toSerialize["draftsWaiting"] = o.DraftsWaiting
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetAnalyticTodayResponseChecklist struct {
-	value *GetAnalyticTodayResponseChecklist
-	isSet bool
-}
-
-func (v NullableGetAnalyticTodayResponseChecklist) Get() *GetAnalyticTodayResponseChecklist {
-	return v.value
-}
-
-func (v *NullableGetAnalyticTodayResponseChecklist) Set(val *GetAnalyticTodayResponseChecklist) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetAnalyticTodayResponseChecklist) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetAnalyticTodayResponseChecklist) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetAnalyticTodayResponseChecklist(val *GetAnalyticTodayResponseChecklist) *NullableGetAnalyticTodayResponseChecklist {
-	return &NullableGetAnalyticTodayResponseChecklist{value: val, isSet: true}
-}
-
-func (v NullableGetAnalyticTodayResponseChecklist) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetAnalyticTodayResponseChecklist) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetAnalyticTodayResponseInbox struct for GetAnalyticTodayResponseInbox
-type GetAnalyticTodayResponseInbox struct {
-	// Unread conversations + unopened offers — the Unread tab's rows (services/inbox/attention.ts).
-	Unread float32 `json:"unread"`
-	// Threads and offers waiting on the seller — the Needs reply tab's rows.
-	AwaitingReply float32 `json:"awaitingReply"`
-	// Median hours from a buyer's question to the seller's reply, last 90 days; null below MIN_ANSWERED.
-	MedianResponseHours NullableFloat32 `json:"medianResponseHours,omitempty"`
-	// Questions answered in the window (the median's sample).
-	Answered float32 `json:"answered"`
-}
-
-// NewGetAnalyticTodayResponseInbox instantiates a new GetAnalyticTodayResponseInbox object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetAnalyticTodayResponseInbox(unread float32, awaitingReply float32, answered float32) *GetAnalyticTodayResponseInbox {
-	this := GetAnalyticTodayResponseInbox{}
-	this.Unread = unread
-	this.AwaitingReply = awaitingReply
-	this.Answered = answered
-	return &this
-}
-
-// NewGetAnalyticTodayResponseInboxWithDefaults instantiates a new GetAnalyticTodayResponseInbox object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetAnalyticTodayResponseInboxWithDefaults() *GetAnalyticTodayResponseInbox {
-	this := GetAnalyticTodayResponseInbox{}
-	return &this
-}
-
-// GetUnread returns the Unread field value
-func (o *GetAnalyticTodayResponseInbox) GetUnread() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Unread
-}
-
-// GetUnreadOk returns a tuple with the Unread field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTodayResponseInbox) GetUnreadOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Unread, true
-}
-
-// SetUnread sets field value
-func (o *GetAnalyticTodayResponseInbox) SetUnread(v float32) {
-	o.Unread = v
-}
-
-// GetAwaitingReply returns the AwaitingReply field value
-func (o *GetAnalyticTodayResponseInbox) GetAwaitingReply() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.AwaitingReply
-}
-
-// GetAwaitingReplyOk returns a tuple with the AwaitingReply field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTodayResponseInbox) GetAwaitingReplyOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AwaitingReply, true
-}
-
-// SetAwaitingReply sets field value
-func (o *GetAnalyticTodayResponseInbox) SetAwaitingReply(v float32) {
-	o.AwaitingReply = v
-}
-
-// GetMedianResponseHours returns the MedianResponseHours field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticTodayResponseInbox) GetMedianResponseHours() float32 {
-	if o == nil || o.MedianResponseHours.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.MedianResponseHours.Get()
-}
-
-// GetMedianResponseHoursOk returns a tuple with the MedianResponseHours field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticTodayResponseInbox) GetMedianResponseHoursOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MedianResponseHours.Get(), o.MedianResponseHours.IsSet()
-}
-
-// HasMedianResponseHours returns a boolean if a field has been set.
-func (o *GetAnalyticTodayResponseInbox) HasMedianResponseHours() bool {
-	if o != nil && o.MedianResponseHours.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMedianResponseHours gets a reference to the given NullableFloat32 and assigns it to the MedianResponseHours field.
-func (o *GetAnalyticTodayResponseInbox) SetMedianResponseHours(v float32) {
-	o.MedianResponseHours.Set(&v)
-}
-// SetMedianResponseHoursNil sets the value for MedianResponseHours to be an explicit nil
-func (o *GetAnalyticTodayResponseInbox) SetMedianResponseHoursNil() {
-	o.MedianResponseHours.Set(nil)
-}
-
-// UnsetMedianResponseHours ensures that no value is present for MedianResponseHours, not even an explicit nil
-func (o *GetAnalyticTodayResponseInbox) UnsetMedianResponseHours() {
-	o.MedianResponseHours.Unset()
-}
-
-// GetAnswered returns the Answered field value
-func (o *GetAnalyticTodayResponseInbox) GetAnswered() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Answered
-}
-
-// GetAnsweredOk returns a tuple with the Answered field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTodayResponseInbox) GetAnsweredOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Answered, true
-}
-
-// SetAnswered sets field value
-func (o *GetAnalyticTodayResponseInbox) SetAnswered(v float32) {
-	o.Answered = v
-}
-
-func (o GetAnalyticTodayResponseInbox) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["unread"] = o.Unread
-	}
-	if true {
-		toSerialize["awaitingReply"] = o.AwaitingReply
-	}
-	if o.MedianResponseHours.IsSet() {
-		toSerialize["medianResponseHours"] = o.MedianResponseHours.Get()
-	}
-	if true {
-		toSerialize["answered"] = o.Answered
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetAnalyticTodayResponseInbox struct {
-	value *GetAnalyticTodayResponseInbox
-	isSet bool
-}
-
-func (v NullableGetAnalyticTodayResponseInbox) Get() *GetAnalyticTodayResponseInbox {
-	return v.value
-}
-
-func (v *NullableGetAnalyticTodayResponseInbox) Set(val *GetAnalyticTodayResponseInbox) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetAnalyticTodayResponseInbox) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetAnalyticTodayResponseInbox) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetAnalyticTodayResponseInbox(val *GetAnalyticTodayResponseInbox) *NullableGetAnalyticTodayResponseInbox {
-	return &NullableGetAnalyticTodayResponseInbox{value: val, isSet: true}
-}
-
-func (v NullableGetAnalyticTodayResponseInbox) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetAnalyticTodayResponseInbox) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetAnalyticTodayResponseStreak struct for GetAnalyticTodayResponseStreak
-type GetAnalyticTodayResponseStreak struct {
-	Current float32 `json:"current"`
-	Longest float32 `json:"longest"`
-	LastActiveDate NullableString `json:"lastActiveDate,omitempty"`
-}
-
-// NewGetAnalyticTodayResponseStreak instantiates a new GetAnalyticTodayResponseStreak object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetAnalyticTodayResponseStreak(current float32, longest float32) *GetAnalyticTodayResponseStreak {
-	this := GetAnalyticTodayResponseStreak{}
-	this.Current = current
-	this.Longest = longest
-	return &this
-}
-
-// NewGetAnalyticTodayResponseStreakWithDefaults instantiates a new GetAnalyticTodayResponseStreak object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetAnalyticTodayResponseStreakWithDefaults() *GetAnalyticTodayResponseStreak {
-	this := GetAnalyticTodayResponseStreak{}
-	return &this
-}
-
-// GetCurrent returns the Current field value
-func (o *GetAnalyticTodayResponseStreak) GetCurrent() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Current
-}
-
-// GetCurrentOk returns a tuple with the Current field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTodayResponseStreak) GetCurrentOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Current, true
-}
-
-// SetCurrent sets field value
-func (o *GetAnalyticTodayResponseStreak) SetCurrent(v float32) {
-	o.Current = v
-}
-
-// GetLongest returns the Longest field value
-func (o *GetAnalyticTodayResponseStreak) GetLongest() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Longest
-}
-
-// GetLongestOk returns a tuple with the Longest field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticTodayResponseStreak) GetLongestOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Longest, true
-}
-
-// SetLongest sets field value
-func (o *GetAnalyticTodayResponseStreak) SetLongest(v float32) {
-	o.Longest = v
-}
-
-// GetLastActiveDate returns the LastActiveDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAnalyticTodayResponseStreak) GetLastActiveDate() string {
-	if o == nil || o.LastActiveDate.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LastActiveDate.Get()
-}
-
-// GetLastActiveDateOk returns a tuple with the LastActiveDate field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAnalyticTodayResponseStreak) GetLastActiveDateOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastActiveDate.Get(), o.LastActiveDate.IsSet()
-}
-
-// HasLastActiveDate returns a boolean if a field has been set.
-func (o *GetAnalyticTodayResponseStreak) HasLastActiveDate() bool {
-	if o != nil && o.LastActiveDate.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastActiveDate gets a reference to the given NullableString and assigns it to the LastActiveDate field.
-func (o *GetAnalyticTodayResponseStreak) SetLastActiveDate(v string) {
-	o.LastActiveDate.Set(&v)
-}
-// SetLastActiveDateNil sets the value for LastActiveDate to be an explicit nil
-func (o *GetAnalyticTodayResponseStreak) SetLastActiveDateNil() {
-	o.LastActiveDate.Set(nil)
-}
-
-// UnsetLastActiveDate ensures that no value is present for LastActiveDate, not even an explicit nil
-func (o *GetAnalyticTodayResponseStreak) UnsetLastActiveDate() {
-	o.LastActiveDate.Unset()
-}
-
-func (o GetAnalyticTodayResponseStreak) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["current"] = o.Current
-	}
-	if true {
-		toSerialize["longest"] = o.Longest
-	}
-	if o.LastActiveDate.IsSet() {
-		toSerialize["lastActiveDate"] = o.LastActiveDate.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetAnalyticTodayResponseStreak struct {
-	value *GetAnalyticTodayResponseStreak
-	isSet bool
-}
-
-func (v NullableGetAnalyticTodayResponseStreak) Get() *GetAnalyticTodayResponseStreak {
-	return v.value
-}
-
-func (v *NullableGetAnalyticTodayResponseStreak) Set(val *GetAnalyticTodayResponseStreak) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetAnalyticTodayResponseStreak) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetAnalyticTodayResponseStreak) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetAnalyticTodayResponseStreak(val *GetAnalyticTodayResponseStreak) *NullableGetAnalyticTodayResponseStreak {
-	return &NullableGetAnalyticTodayResponseStreak{value: val, isSet: true}
-}
-
-func (v NullableGetAnalyticTodayResponseStreak) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetAnalyticTodayResponseStreak) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

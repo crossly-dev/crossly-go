@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1048,9 +1048,9 @@ type CreateBulkBatchItemResponse struct {
 	CostBasisCents NullableFloat32 `json:"costBasisCents,omitempty"`
 	Title NullableString `json:"title,omitempty"`
 	ListingId NullableString `json:"listingId,omitempty"`
-	BatchId string `json:"batchId"`
-	Error NullableString `json:"error,omitempty"`
 	Position float32 `json:"position"`
+	Error NullableString `json:"error,omitempty"`
+	BatchId string `json:"batchId"`
 	IdentifyRoute NullableString `json:"identifyRoute,omitempty"`
 	SourceImageUrl string `json:"sourceImageUrl"`
 	ImageUrls []string `json:"imageUrls"`
@@ -1076,14 +1076,14 @@ type CreateBulkBatchItemResponse struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateBulkBatchItemResponse(id string, createdAt time.Time, status string, quantity float32, batchId string, position float32, sourceImageUrl string, imageUrls []string) *CreateBulkBatchItemResponse {
+func NewCreateBulkBatchItemResponse(id string, createdAt time.Time, status string, quantity float32, position float32, batchId string, sourceImageUrl string, imageUrls []string) *CreateBulkBatchItemResponse {
 	this := CreateBulkBatchItemResponse{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.Status = status
 	this.Quantity = quantity
-	this.BatchId = batchId
 	this.Position = position
+	this.BatchId = batchId
 	this.SourceImageUrl = sourceImageUrl
 	this.ImageUrls = imageUrls
 	return &this
@@ -1445,28 +1445,28 @@ func (o *CreateBulkBatchItemResponse) UnsetListingId() {
 	o.ListingId.Unset()
 }
 
-// GetBatchId returns the BatchId field value
-func (o *CreateBulkBatchItemResponse) GetBatchId() string {
+// GetPosition returns the Position field value
+func (o *CreateBulkBatchItemResponse) GetPosition() float32 {
 	if o == nil {
-		var ret string
+		var ret float32
 		return ret
 	}
 
-	return o.BatchId
+	return o.Position
 }
 
-// GetBatchIdOk returns a tuple with the BatchId field value
+// GetPositionOk returns a tuple with the Position field value
 // and a boolean to check if the value has been set.
-func (o *CreateBulkBatchItemResponse) GetBatchIdOk() (*string, bool) {
+func (o *CreateBulkBatchItemResponse) GetPositionOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.BatchId, true
+	return &o.Position, true
 }
 
-// SetBatchId sets field value
-func (o *CreateBulkBatchItemResponse) SetBatchId(v string) {
-	o.BatchId = v
+// SetPosition sets field value
+func (o *CreateBulkBatchItemResponse) SetPosition(v float32) {
+	o.Position = v
 }
 
 // GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1511,28 +1511,28 @@ func (o *CreateBulkBatchItemResponse) UnsetError() {
 	o.Error.Unset()
 }
 
-// GetPosition returns the Position field value
-func (o *CreateBulkBatchItemResponse) GetPosition() float32 {
+// GetBatchId returns the BatchId field value
+func (o *CreateBulkBatchItemResponse) GetBatchId() string {
 	if o == nil {
-		var ret float32
+		var ret string
 		return ret
 	}
 
-	return o.Position
+	return o.BatchId
 }
 
-// GetPositionOk returns a tuple with the Position field value
+// GetBatchIdOk returns a tuple with the BatchId field value
 // and a boolean to check if the value has been set.
-func (o *CreateBulkBatchItemResponse) GetPositionOk() (*float32, bool) {
+func (o *CreateBulkBatchItemResponse) GetBatchIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Position, true
+	return &o.BatchId, true
 }
 
-// SetPosition sets field value
-func (o *CreateBulkBatchItemResponse) SetPosition(v float32) {
-	o.Position = v
+// SetBatchId sets field value
+func (o *CreateBulkBatchItemResponse) SetBatchId(v string) {
+	o.BatchId = v
 }
 
 // GetIdentifyRoute returns the IdentifyRoute field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -2330,13 +2330,13 @@ func (o CreateBulkBatchItemResponse) MarshalJSON() ([]byte, error) {
 		toSerialize["listingId"] = o.ListingId.Get()
 	}
 	if true {
-		toSerialize["batchId"] = o.BatchId
+		toSerialize["position"] = o.Position
 	}
 	if o.Error.IsSet() {
 		toSerialize["error"] = o.Error.Get()
 	}
 	if true {
-		toSerialize["position"] = o.Position
+		toSerialize["batchId"] = o.BatchId
 	}
 	if o.IdentifyRoute.IsSet() {
 		toSerialize["identifyRoute"] = o.IdentifyRoute.Get()
@@ -4159,6 +4159,7 @@ type ListBulkBatchesItem struct {
 	UserId string `json:"userId"`
 	Status string `json:"status"`
 	LastError NullableString `json:"lastError,omitempty"`
+	Stage string `json:"stage"`
 	StartedAt NullableTime `json:"startedAt,omitempty"`
 	FinishedAt NullableTime `json:"finishedAt,omitempty"`
 	TotalItems float32 `json:"totalItems"`
@@ -4168,7 +4169,6 @@ type ListBulkBatchesItem struct {
 	Vertical string `json:"vertical"`
 	Preset NullableString `json:"preset,omitempty"`
 	IdentifyRoute string `json:"identifyRoute"`
-	Stage string `json:"stage"`
 	Destinations []string `json:"destinations"`
 	ResolvedItems float32 `json:"resolvedItems"`
 }
@@ -4177,18 +4177,18 @@ type ListBulkBatchesItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListBulkBatchesItem(id string, mode string, createdAt time.Time, userId string, status string, totalItems float32, failedItems float32, vertical string, identifyRoute string, stage string, destinations []string, resolvedItems float32) *ListBulkBatchesItem {
+func NewListBulkBatchesItem(id string, mode string, createdAt time.Time, userId string, status string, stage string, totalItems float32, failedItems float32, vertical string, identifyRoute string, destinations []string, resolvedItems float32) *ListBulkBatchesItem {
 	this := ListBulkBatchesItem{}
 	this.Id = id
 	this.Mode = mode
 	this.CreatedAt = createdAt
 	this.UserId = userId
 	this.Status = status
+	this.Stage = stage
 	this.TotalItems = totalItems
 	this.FailedItems = failedItems
 	this.Vertical = vertical
 	this.IdentifyRoute = identifyRoute
-	this.Stage = stage
 	this.Destinations = destinations
 	this.ResolvedItems = resolvedItems
 	return &this
@@ -4362,6 +4362,30 @@ func (o *ListBulkBatchesItem) SetLastErrorNil() {
 // UnsetLastError ensures that no value is present for LastError, not even an explicit nil
 func (o *ListBulkBatchesItem) UnsetLastError() {
 	o.LastError.Unset()
+}
+
+// GetStage returns the Stage field value
+func (o *ListBulkBatchesItem) GetStage() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Stage
+}
+
+// GetStageOk returns a tuple with the Stage field value
+// and a boolean to check if the value has been set.
+func (o *ListBulkBatchesItem) GetStageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Stage, true
+}
+
+// SetStage sets field value
+func (o *ListBulkBatchesItem) SetStage(v string) {
+	o.Stage = v
 }
 
 // GetStartedAt returns the StartedAt field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -4670,30 +4694,6 @@ func (o *ListBulkBatchesItem) SetIdentifyRoute(v string) {
 	o.IdentifyRoute = v
 }
 
-// GetStage returns the Stage field value
-func (o *ListBulkBatchesItem) GetStage() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Stage
-}
-
-// GetStageOk returns a tuple with the Stage field value
-// and a boolean to check if the value has been set.
-func (o *ListBulkBatchesItem) GetStageOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Stage, true
-}
-
-// SetStage sets field value
-func (o *ListBulkBatchesItem) SetStage(v string) {
-	o.Stage = v
-}
-
 // GetDestinations returns the Destinations field value
 func (o *ListBulkBatchesItem) GetDestinations() []string {
 	if o == nil {
@@ -4762,6 +4762,9 @@ func (o ListBulkBatchesItem) MarshalJSON() ([]byte, error) {
 	if o.LastError.IsSet() {
 		toSerialize["lastError"] = o.LastError.Get()
 	}
+	if true {
+		toSerialize["stage"] = o.Stage
+	}
 	if o.StartedAt.IsSet() {
 		toSerialize["startedAt"] = o.StartedAt.Get()
 	}
@@ -4788,9 +4791,6 @@ func (o ListBulkBatchesItem) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["identifyRoute"] = o.IdentifyRoute
-	}
-	if true {
-		toSerialize["stage"] = o.Stage
 	}
 	if true {
 		toSerialize["destinations"] = o.Destinations

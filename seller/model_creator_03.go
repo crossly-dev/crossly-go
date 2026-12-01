@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1438,7 +1438,7 @@ type ListCreatorCreationsItem struct {
 	Id string `json:"id"`
 	Name string `json:"name"`
 	Status string `json:"status"`
-	Collection NullableNameObject2 `json:"collection,omitempty"`
+	Collection NullableNameObject3 `json:"collection,omitempty"`
 	Rail NullableString `json:"rail,omitempty"`
 	PriceCents NullableFloat32 `json:"priceCents,omitempty"`
 	PriceBaseUnits NullableString `json:"priceBaseUnits,omitempty"`
@@ -1628,9 +1628,9 @@ func (o *ListCreatorCreationsItem) SetStatus(v string) {
 }
 
 // GetCollection returns the Collection field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListCreatorCreationsItem) GetCollection() NameObject2 {
+func (o *ListCreatorCreationsItem) GetCollection() NameObject3 {
 	if o == nil || o.Collection.Get() == nil {
-		var ret NameObject2
+		var ret NameObject3
 		return ret
 	}
 	return *o.Collection.Get()
@@ -1639,7 +1639,7 @@ func (o *ListCreatorCreationsItem) GetCollection() NameObject2 {
 // GetCollectionOk returns a tuple with the Collection field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListCreatorCreationsItem) GetCollectionOk() (*NameObject2, bool) {
+func (o *ListCreatorCreationsItem) GetCollectionOk() (*NameObject3, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1655,8 +1655,8 @@ func (o *ListCreatorCreationsItem) HasCollection() bool {
 	return false
 }
 
-// SetCollection gets a reference to the given NullableNameObject2 and assigns it to the Collection field.
-func (o *ListCreatorCreationsItem) SetCollection(v NameObject2) {
+// SetCollection gets a reference to the given NullableNameObject3 and assigns it to the Collection field.
+func (o *ListCreatorCreationsItem) SetCollection(v NameObject3) {
 	o.Collection.Set(&v)
 }
 // SetCollectionNil sets the value for Collection to be an explicit nil

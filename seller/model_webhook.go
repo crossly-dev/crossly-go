@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -603,6 +603,7 @@ type CreateWebhookResponse struct {
 	LastErrorAt NullableTime `json:"lastErrorAt,omitempty"`
 	Events []string `json:"events"`
 	Url string `json:"url"`
+	SecretRotatedAt NullableTime `json:"secretRotatedAt,omitempty"`
 	LastDeliveryAt NullableTime `json:"lastDeliveryAt,omitempty"`
 	OauthAppId NullableString `json:"oauthAppId,omitempty"`
 	Destination map[string]interface{} `json:"destination"`
@@ -1060,6 +1061,48 @@ func (o *CreateWebhookResponse) SetUrl(v string) {
 	o.Url = v
 }
 
+// GetSecretRotatedAt returns the SecretRotatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWebhookResponse) GetSecretRotatedAt() time.Time {
+	if o == nil || o.SecretRotatedAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.SecretRotatedAt.Get()
+}
+
+// GetSecretRotatedAtOk returns a tuple with the SecretRotatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWebhookResponse) GetSecretRotatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SecretRotatedAt.Get(), o.SecretRotatedAt.IsSet()
+}
+
+// HasSecretRotatedAt returns a boolean if a field has been set.
+func (o *CreateWebhookResponse) HasSecretRotatedAt() bool {
+	if o != nil && o.SecretRotatedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretRotatedAt gets a reference to the given NullableTime and assigns it to the SecretRotatedAt field.
+func (o *CreateWebhookResponse) SetSecretRotatedAt(v time.Time) {
+	o.SecretRotatedAt.Set(&v)
+}
+// SetSecretRotatedAtNil sets the value for SecretRotatedAt to be an explicit nil
+func (o *CreateWebhookResponse) SetSecretRotatedAtNil() {
+	o.SecretRotatedAt.Set(nil)
+}
+
+// UnsetSecretRotatedAt ensures that no value is present for SecretRotatedAt, not even an explicit nil
+func (o *CreateWebhookResponse) UnsetSecretRotatedAt() {
+	o.SecretRotatedAt.Unset()
+}
+
 // GetLastDeliveryAt returns the LastDeliveryAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateWebhookResponse) GetLastDeliveryAt() time.Time {
 	if o == nil || o.LastDeliveryAt.Get() == nil {
@@ -1281,6 +1324,9 @@ func (o CreateWebhookResponse) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["url"] = o.Url
 	}
+	if o.SecretRotatedAt.IsSet() {
+		toSerialize["secretRotatedAt"] = o.SecretRotatedAt.Get()
+	}
 	if o.LastDeliveryAt.IsSet() {
 		toSerialize["lastDeliveryAt"] = o.LastDeliveryAt.Get()
 	}
@@ -1341,46 +1387,19 @@ func (v *NullableCreateWebhookResponse) UnmarshalJSON(src []byte) error {
 // CreateWebhookRotateSecretResponse struct for CreateWebhookRotateSecretResponse
 type CreateWebhookRotateSecretResponse struct {
 	Secret string `json:"secret"`
-	Id string `json:"id"`
-	Name NullableString `json:"name,omitempty"`
-	CreatedAt time.Time `json:"createdAt"`
-	Description NullableString `json:"description,omitempty"`
-	// The store it belongs to (1500); null = the default store, hearing every store's events for one release.
-	StorefrontId NullableString `json:"storefrontId,omitempty"`
-	Kind string `json:"kind"`
-	Enabled bool `json:"enabled"`
-	ConsecutiveFailures float32 `json:"consecutiveFailures"`
-	LastError NullableString `json:"lastError,omitempty"`
-	LastErrorAt NullableTime `json:"lastErrorAt,omitempty"`
-	Events []string `json:"events"`
-	Url string `json:"url"`
-	LastDeliveryAt NullableTime `json:"lastDeliveryAt,omitempty"`
-	OauthAppId NullableString `json:"oauthAppId,omitempty"`
-	Destination map[string]interface{} `json:"destination"`
-	EventDelivery bool `json:"eventDelivery"`
-	HasBotToken bool `json:"hasBotToken"`
-	// json: the custom header NAMES (values are credentials and never leave the api).
-	HeaderNames []string `json:"headerNames"`
+	RotatedAt string `json:"rotatedAt"`
+	PreviousValidUntil string `json:"previousValidUntil"`
 }
 
 // NewCreateWebhookRotateSecretResponse instantiates a new CreateWebhookRotateSecretResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateWebhookRotateSecretResponse(secret string, id string, createdAt time.Time, kind string, enabled bool, consecutiveFailures float32, events []string, url string, destination map[string]interface{}, eventDelivery bool, hasBotToken bool, headerNames []string) *CreateWebhookRotateSecretResponse {
+func NewCreateWebhookRotateSecretResponse(secret string, rotatedAt string, previousValidUntil string) *CreateWebhookRotateSecretResponse {
 	this := CreateWebhookRotateSecretResponse{}
 	this.Secret = secret
-	this.Id = id
-	this.CreatedAt = createdAt
-	this.Kind = kind
-	this.Enabled = enabled
-	this.ConsecutiveFailures = consecutiveFailures
-	this.Events = events
-	this.Url = url
-	this.Destination = destination
-	this.EventDelivery = eventDelivery
-	this.HasBotToken = hasBotToken
-	this.HeaderNames = headerNames
+	this.RotatedAt = rotatedAt
+	this.PreviousValidUntil = previousValidUntil
 	return &this
 }
 
@@ -1416,562 +1435,52 @@ func (o *CreateWebhookRotateSecretResponse) SetSecret(v string) {
 	o.Secret = v
 }
 
-// GetId returns the Id field value
-func (o *CreateWebhookRotateSecretResponse) GetId() string {
+// GetRotatedAt returns the RotatedAt field value
+func (o *CreateWebhookRotateSecretResponse) GetRotatedAt() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Id
+	return o.RotatedAt
 }
 
-// GetIdOk returns a tuple with the Id field value
+// GetRotatedAtOk returns a tuple with the RotatedAt field value
 // and a boolean to check if the value has been set.
-func (o *CreateWebhookRotateSecretResponse) GetIdOk() (*string, bool) {
+func (o *CreateWebhookRotateSecretResponse) GetRotatedAtOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Id, true
+	return &o.RotatedAt, true
 }
 
-// SetId sets field value
-func (o *CreateWebhookRotateSecretResponse) SetId(v string) {
-	o.Id = v
+// SetRotatedAt sets field value
+func (o *CreateWebhookRotateSecretResponse) SetRotatedAt(v string) {
+	o.RotatedAt = v
 }
 
-// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWebhookRotateSecretResponse) GetName() string {
-	if o == nil || o.Name.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Name.Get()
-}
-
-// GetNameOk returns a tuple with the Name field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWebhookRotateSecretResponse) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Name.Get(), o.Name.IsSet()
-}
-
-// HasName returns a boolean if a field has been set.
-func (o *CreateWebhookRotateSecretResponse) HasName() bool {
-	if o != nil && o.Name.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetName gets a reference to the given NullableString and assigns it to the Name field.
-func (o *CreateWebhookRotateSecretResponse) SetName(v string) {
-	o.Name.Set(&v)
-}
-// SetNameNil sets the value for Name to be an explicit nil
-func (o *CreateWebhookRotateSecretResponse) SetNameNil() {
-	o.Name.Set(nil)
-}
-
-// UnsetName ensures that no value is present for Name, not even an explicit nil
-func (o *CreateWebhookRotateSecretResponse) UnsetName() {
-	o.Name.Unset()
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *CreateWebhookRotateSecretResponse) GetCreatedAt() time.Time {
-	if o == nil {
-		var ret time.Time
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *CreateWebhookRotateSecretResponse) GetCreatedAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *CreateWebhookRotateSecretResponse) SetCreatedAt(v time.Time) {
-	o.CreatedAt = v
-}
-
-// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWebhookRotateSecretResponse) GetDescription() string {
-	if o == nil || o.Description.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Description.Get()
-}
-
-// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWebhookRotateSecretResponse) GetDescriptionOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Description.Get(), o.Description.IsSet()
-}
-
-// HasDescription returns a boolean if a field has been set.
-func (o *CreateWebhookRotateSecretResponse) HasDescription() bool {
-	if o != nil && o.Description.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
-func (o *CreateWebhookRotateSecretResponse) SetDescription(v string) {
-	o.Description.Set(&v)
-}
-// SetDescriptionNil sets the value for Description to be an explicit nil
-func (o *CreateWebhookRotateSecretResponse) SetDescriptionNil() {
-	o.Description.Set(nil)
-}
-
-// UnsetDescription ensures that no value is present for Description, not even an explicit nil
-func (o *CreateWebhookRotateSecretResponse) UnsetDescription() {
-	o.Description.Unset()
-}
-
-// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWebhookRotateSecretResponse) GetStorefrontId() string {
-	if o == nil || o.StorefrontId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.StorefrontId.Get()
-}
-
-// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWebhookRotateSecretResponse) GetStorefrontIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
-}
-
-// HasStorefrontId returns a boolean if a field has been set.
-func (o *CreateWebhookRotateSecretResponse) HasStorefrontId() bool {
-	if o != nil && o.StorefrontId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
-func (o *CreateWebhookRotateSecretResponse) SetStorefrontId(v string) {
-	o.StorefrontId.Set(&v)
-}
-// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
-func (o *CreateWebhookRotateSecretResponse) SetStorefrontIdNil() {
-	o.StorefrontId.Set(nil)
-}
-
-// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
-func (o *CreateWebhookRotateSecretResponse) UnsetStorefrontId() {
-	o.StorefrontId.Unset()
-}
-
-// GetKind returns the Kind field value
-func (o *CreateWebhookRotateSecretResponse) GetKind() string {
+// GetPreviousValidUntil returns the PreviousValidUntil field value
+func (o *CreateWebhookRotateSecretResponse) GetPreviousValidUntil() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Kind
+	return o.PreviousValidUntil
 }
 
-// GetKindOk returns a tuple with the Kind field value
+// GetPreviousValidUntilOk returns a tuple with the PreviousValidUntil field value
 // and a boolean to check if the value has been set.
-func (o *CreateWebhookRotateSecretResponse) GetKindOk() (*string, bool) {
+func (o *CreateWebhookRotateSecretResponse) GetPreviousValidUntilOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Kind, true
+	return &o.PreviousValidUntil, true
 }
 
-// SetKind sets field value
-func (o *CreateWebhookRotateSecretResponse) SetKind(v string) {
-	o.Kind = v
-}
-
-// GetEnabled returns the Enabled field value
-func (o *CreateWebhookRotateSecretResponse) GetEnabled() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Enabled
-}
-
-// GetEnabledOk returns a tuple with the Enabled field value
-// and a boolean to check if the value has been set.
-func (o *CreateWebhookRotateSecretResponse) GetEnabledOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Enabled, true
-}
-
-// SetEnabled sets field value
-func (o *CreateWebhookRotateSecretResponse) SetEnabled(v bool) {
-	o.Enabled = v
-}
-
-// GetConsecutiveFailures returns the ConsecutiveFailures field value
-func (o *CreateWebhookRotateSecretResponse) GetConsecutiveFailures() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ConsecutiveFailures
-}
-
-// GetConsecutiveFailuresOk returns a tuple with the ConsecutiveFailures field value
-// and a boolean to check if the value has been set.
-func (o *CreateWebhookRotateSecretResponse) GetConsecutiveFailuresOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ConsecutiveFailures, true
-}
-
-// SetConsecutiveFailures sets field value
-func (o *CreateWebhookRotateSecretResponse) SetConsecutiveFailures(v float32) {
-	o.ConsecutiveFailures = v
-}
-
-// GetLastError returns the LastError field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWebhookRotateSecretResponse) GetLastError() string {
-	if o == nil || o.LastError.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LastError.Get()
-}
-
-// GetLastErrorOk returns a tuple with the LastError field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWebhookRotateSecretResponse) GetLastErrorOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastError.Get(), o.LastError.IsSet()
-}
-
-// HasLastError returns a boolean if a field has been set.
-func (o *CreateWebhookRotateSecretResponse) HasLastError() bool {
-	if o != nil && o.LastError.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastError gets a reference to the given NullableString and assigns it to the LastError field.
-func (o *CreateWebhookRotateSecretResponse) SetLastError(v string) {
-	o.LastError.Set(&v)
-}
-// SetLastErrorNil sets the value for LastError to be an explicit nil
-func (o *CreateWebhookRotateSecretResponse) SetLastErrorNil() {
-	o.LastError.Set(nil)
-}
-
-// UnsetLastError ensures that no value is present for LastError, not even an explicit nil
-func (o *CreateWebhookRotateSecretResponse) UnsetLastError() {
-	o.LastError.Unset()
-}
-
-// GetLastErrorAt returns the LastErrorAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWebhookRotateSecretResponse) GetLastErrorAt() time.Time {
-	if o == nil || o.LastErrorAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.LastErrorAt.Get()
-}
-
-// GetLastErrorAtOk returns a tuple with the LastErrorAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWebhookRotateSecretResponse) GetLastErrorAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastErrorAt.Get(), o.LastErrorAt.IsSet()
-}
-
-// HasLastErrorAt returns a boolean if a field has been set.
-func (o *CreateWebhookRotateSecretResponse) HasLastErrorAt() bool {
-	if o != nil && o.LastErrorAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastErrorAt gets a reference to the given NullableTime and assigns it to the LastErrorAt field.
-func (o *CreateWebhookRotateSecretResponse) SetLastErrorAt(v time.Time) {
-	o.LastErrorAt.Set(&v)
-}
-// SetLastErrorAtNil sets the value for LastErrorAt to be an explicit nil
-func (o *CreateWebhookRotateSecretResponse) SetLastErrorAtNil() {
-	o.LastErrorAt.Set(nil)
-}
-
-// UnsetLastErrorAt ensures that no value is present for LastErrorAt, not even an explicit nil
-func (o *CreateWebhookRotateSecretResponse) UnsetLastErrorAt() {
-	o.LastErrorAt.Unset()
-}
-
-// GetEvents returns the Events field value
-func (o *CreateWebhookRotateSecretResponse) GetEvents() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Events
-}
-
-// GetEventsOk returns a tuple with the Events field value
-// and a boolean to check if the value has been set.
-func (o *CreateWebhookRotateSecretResponse) GetEventsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Events, true
-}
-
-// SetEvents sets field value
-func (o *CreateWebhookRotateSecretResponse) SetEvents(v []string) {
-	o.Events = v
-}
-
-// GetUrl returns the Url field value
-func (o *CreateWebhookRotateSecretResponse) GetUrl() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Url
-}
-
-// GetUrlOk returns a tuple with the Url field value
-// and a boolean to check if the value has been set.
-func (o *CreateWebhookRotateSecretResponse) GetUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Url, true
-}
-
-// SetUrl sets field value
-func (o *CreateWebhookRotateSecretResponse) SetUrl(v string) {
-	o.Url = v
-}
-
-// GetLastDeliveryAt returns the LastDeliveryAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWebhookRotateSecretResponse) GetLastDeliveryAt() time.Time {
-	if o == nil || o.LastDeliveryAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.LastDeliveryAt.Get()
-}
-
-// GetLastDeliveryAtOk returns a tuple with the LastDeliveryAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWebhookRotateSecretResponse) GetLastDeliveryAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastDeliveryAt.Get(), o.LastDeliveryAt.IsSet()
-}
-
-// HasLastDeliveryAt returns a boolean if a field has been set.
-func (o *CreateWebhookRotateSecretResponse) HasLastDeliveryAt() bool {
-	if o != nil && o.LastDeliveryAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastDeliveryAt gets a reference to the given NullableTime and assigns it to the LastDeliveryAt field.
-func (o *CreateWebhookRotateSecretResponse) SetLastDeliveryAt(v time.Time) {
-	o.LastDeliveryAt.Set(&v)
-}
-// SetLastDeliveryAtNil sets the value for LastDeliveryAt to be an explicit nil
-func (o *CreateWebhookRotateSecretResponse) SetLastDeliveryAtNil() {
-	o.LastDeliveryAt.Set(nil)
-}
-
-// UnsetLastDeliveryAt ensures that no value is present for LastDeliveryAt, not even an explicit nil
-func (o *CreateWebhookRotateSecretResponse) UnsetLastDeliveryAt() {
-	o.LastDeliveryAt.Unset()
-}
-
-// GetOauthAppId returns the OauthAppId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWebhookRotateSecretResponse) GetOauthAppId() string {
-	if o == nil || o.OauthAppId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.OauthAppId.Get()
-}
-
-// GetOauthAppIdOk returns a tuple with the OauthAppId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWebhookRotateSecretResponse) GetOauthAppIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.OauthAppId.Get(), o.OauthAppId.IsSet()
-}
-
-// HasOauthAppId returns a boolean if a field has been set.
-func (o *CreateWebhookRotateSecretResponse) HasOauthAppId() bool {
-	if o != nil && o.OauthAppId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOauthAppId gets a reference to the given NullableString and assigns it to the OauthAppId field.
-func (o *CreateWebhookRotateSecretResponse) SetOauthAppId(v string) {
-	o.OauthAppId.Set(&v)
-}
-// SetOauthAppIdNil sets the value for OauthAppId to be an explicit nil
-func (o *CreateWebhookRotateSecretResponse) SetOauthAppIdNil() {
-	o.OauthAppId.Set(nil)
-}
-
-// UnsetOauthAppId ensures that no value is present for OauthAppId, not even an explicit nil
-func (o *CreateWebhookRotateSecretResponse) UnsetOauthAppId() {
-	o.OauthAppId.Unset()
-}
-
-// GetDestination returns the Destination field value
-func (o *CreateWebhookRotateSecretResponse) GetDestination() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.Destination
-}
-
-// GetDestinationOk returns a tuple with the Destination field value
-// and a boolean to check if the value has been set.
-func (o *CreateWebhookRotateSecretResponse) GetDestinationOk() (map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Destination, true
-}
-
-// SetDestination sets field value
-func (o *CreateWebhookRotateSecretResponse) SetDestination(v map[string]interface{}) {
-	o.Destination = v
-}
-
-// GetEventDelivery returns the EventDelivery field value
-func (o *CreateWebhookRotateSecretResponse) GetEventDelivery() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.EventDelivery
-}
-
-// GetEventDeliveryOk returns a tuple with the EventDelivery field value
-// and a boolean to check if the value has been set.
-func (o *CreateWebhookRotateSecretResponse) GetEventDeliveryOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.EventDelivery, true
-}
-
-// SetEventDelivery sets field value
-func (o *CreateWebhookRotateSecretResponse) SetEventDelivery(v bool) {
-	o.EventDelivery = v
-}
-
-// GetHasBotToken returns the HasBotToken field value
-func (o *CreateWebhookRotateSecretResponse) GetHasBotToken() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.HasBotToken
-}
-
-// GetHasBotTokenOk returns a tuple with the HasBotToken field value
-// and a boolean to check if the value has been set.
-func (o *CreateWebhookRotateSecretResponse) GetHasBotTokenOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.HasBotToken, true
-}
-
-// SetHasBotToken sets field value
-func (o *CreateWebhookRotateSecretResponse) SetHasBotToken(v bool) {
-	o.HasBotToken = v
-}
-
-// GetHeaderNames returns the HeaderNames field value
-func (o *CreateWebhookRotateSecretResponse) GetHeaderNames() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.HeaderNames
-}
-
-// GetHeaderNamesOk returns a tuple with the HeaderNames field value
-// and a boolean to check if the value has been set.
-func (o *CreateWebhookRotateSecretResponse) GetHeaderNamesOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.HeaderNames, true
-}
-
-// SetHeaderNames sets field value
-func (o *CreateWebhookRotateSecretResponse) SetHeaderNames(v []string) {
-	o.HeaderNames = v
+// SetPreviousValidUntil sets field value
+func (o *CreateWebhookRotateSecretResponse) SetPreviousValidUntil(v string) {
+	o.PreviousValidUntil = v
 }
 
 func (o CreateWebhookRotateSecretResponse) MarshalJSON() ([]byte, error) {
@@ -1980,58 +1489,10 @@ func (o CreateWebhookRotateSecretResponse) MarshalJSON() ([]byte, error) {
 		toSerialize["secret"] = o.Secret
 	}
 	if true {
-		toSerialize["id"] = o.Id
-	}
-	if o.Name.IsSet() {
-		toSerialize["name"] = o.Name.Get()
+		toSerialize["rotatedAt"] = o.RotatedAt
 	}
 	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	if o.Description.IsSet() {
-		toSerialize["description"] = o.Description.Get()
-	}
-	if o.StorefrontId.IsSet() {
-		toSerialize["storefrontId"] = o.StorefrontId.Get()
-	}
-	if true {
-		toSerialize["kind"] = o.Kind
-	}
-	if true {
-		toSerialize["enabled"] = o.Enabled
-	}
-	if true {
-		toSerialize["consecutiveFailures"] = o.ConsecutiveFailures
-	}
-	if o.LastError.IsSet() {
-		toSerialize["lastError"] = o.LastError.Get()
-	}
-	if o.LastErrorAt.IsSet() {
-		toSerialize["lastErrorAt"] = o.LastErrorAt.Get()
-	}
-	if true {
-		toSerialize["events"] = o.Events
-	}
-	if true {
-		toSerialize["url"] = o.Url
-	}
-	if o.LastDeliveryAt.IsSet() {
-		toSerialize["lastDeliveryAt"] = o.LastDeliveryAt.Get()
-	}
-	if o.OauthAppId.IsSet() {
-		toSerialize["oauthAppId"] = o.OauthAppId.Get()
-	}
-	if true {
-		toSerialize["destination"] = o.Destination
-	}
-	if true {
-		toSerialize["eventDelivery"] = o.EventDelivery
-	}
-	if true {
-		toSerialize["hasBotToken"] = o.HasBotToken
-	}
-	if true {
-		toSerialize["headerNames"] = o.HeaderNames
+		toSerialize["previousValidUntil"] = o.PreviousValidUntil
 	}
 	return json.Marshal(toSerialize)
 }
@@ -2353,8 +1814,10 @@ func (v *NullableCreateWebhookTestResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListWebhookDeliveriesItem struct for ListWebhookDeliveriesItem
-type ListWebhookDeliveriesItem struct {
+// GetWebhookDeliveryResponse struct for GetWebhookDeliveryResponse
+type GetWebhookDeliveryResponse struct {
+	Request GetWebhookDeliveryResponseRequest `json:"request"`
+	Response GetWebhookDeliveryResponseResponse `json:"response"`
 	Id string `json:"id"`
 	CreatedAt time.Time `json:"createdAt"`
 	UserId string `json:"userId"`
@@ -2364,18 +1827,22 @@ type ListWebhookDeliveriesItem struct {
 	Attempts float32 `json:"attempts"`
 	LastAttemptAt NullableTime `json:"lastAttemptAt,omitempty"`
 	EventId string `json:"eventId"`
+	ResponseBody NullableString `json:"responseBody,omitempty"`
 	WebhookId string `json:"webhookId"`
 	EventName string `json:"eventName"`
 	LastStatusCode NullableFloat32 `json:"lastStatusCode,omitempty"`
+	DurationMs NullableFloat32 `json:"durationMs,omitempty"`
 	RedeliveryOf NullableString `json:"redeliveryOf,omitempty"`
 }
 
-// NewListWebhookDeliveriesItem instantiates a new ListWebhookDeliveriesItem object
+// NewGetWebhookDeliveryResponse instantiates a new GetWebhookDeliveryResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListWebhookDeliveriesItem(id string, createdAt time.Time, userId string, status string, attempts float32, eventId string, webhookId string, eventName string) *ListWebhookDeliveriesItem {
-	this := ListWebhookDeliveriesItem{}
+func NewGetWebhookDeliveryResponse(request GetWebhookDeliveryResponseRequest, response GetWebhookDeliveryResponseResponse, id string, createdAt time.Time, userId string, status string, attempts float32, eventId string, webhookId string, eventName string) *GetWebhookDeliveryResponse {
+	this := GetWebhookDeliveryResponse{}
+	this.Request = request
+	this.Response = response
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.UserId = userId
@@ -2384,6 +1851,1029 @@ func NewListWebhookDeliveriesItem(id string, createdAt time.Time, userId string,
 	this.EventId = eventId
 	this.WebhookId = webhookId
 	this.EventName = eventName
+	return &this
+}
+
+// NewGetWebhookDeliveryResponseWithDefaults instantiates a new GetWebhookDeliveryResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetWebhookDeliveryResponseWithDefaults() *GetWebhookDeliveryResponse {
+	this := GetWebhookDeliveryResponse{}
+	return &this
+}
+
+// GetRequest returns the Request field value
+func (o *GetWebhookDeliveryResponse) GetRequest() GetWebhookDeliveryResponseRequest {
+	if o == nil {
+		var ret GetWebhookDeliveryResponseRequest
+		return ret
+	}
+
+	return o.Request
+}
+
+// GetRequestOk returns a tuple with the Request field value
+// and a boolean to check if the value has been set.
+func (o *GetWebhookDeliveryResponse) GetRequestOk() (*GetWebhookDeliveryResponseRequest, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Request, true
+}
+
+// SetRequest sets field value
+func (o *GetWebhookDeliveryResponse) SetRequest(v GetWebhookDeliveryResponseRequest) {
+	o.Request = v
+}
+
+// GetResponse returns the Response field value
+func (o *GetWebhookDeliveryResponse) GetResponse() GetWebhookDeliveryResponseResponse {
+	if o == nil {
+		var ret GetWebhookDeliveryResponseResponse
+		return ret
+	}
+
+	return o.Response
+}
+
+// GetResponseOk returns a tuple with the Response field value
+// and a boolean to check if the value has been set.
+func (o *GetWebhookDeliveryResponse) GetResponseOk() (*GetWebhookDeliveryResponseResponse, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Response, true
+}
+
+// SetResponse sets field value
+func (o *GetWebhookDeliveryResponse) SetResponse(v GetWebhookDeliveryResponseResponse) {
+	o.Response = v
+}
+
+// GetId returns the Id field value
+func (o *GetWebhookDeliveryResponse) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetWebhookDeliveryResponse) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetWebhookDeliveryResponse) SetId(v string) {
+	o.Id = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *GetWebhookDeliveryResponse) GetCreatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetWebhookDeliveryResponse) GetCreatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *GetWebhookDeliveryResponse) SetCreatedAt(v time.Time) {
+	o.CreatedAt = v
+}
+
+// GetUserId returns the UserId field value
+func (o *GetWebhookDeliveryResponse) GetUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UserId
+}
+
+// GetUserIdOk returns a tuple with the UserId field value
+// and a boolean to check if the value has been set.
+func (o *GetWebhookDeliveryResponse) GetUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UserId, true
+}
+
+// SetUserId sets field value
+func (o *GetWebhookDeliveryResponse) SetUserId(v string) {
+	o.UserId = v
+}
+
+// GetStatus returns the Status field value
+func (o *GetWebhookDeliveryResponse) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *GetWebhookDeliveryResponse) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *GetWebhookDeliveryResponse) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetDeliveredAt returns the DeliveredAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWebhookDeliveryResponse) GetDeliveredAt() time.Time {
+	if o == nil || o.DeliveredAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.DeliveredAt.Get()
+}
+
+// GetDeliveredAtOk returns a tuple with the DeliveredAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWebhookDeliveryResponse) GetDeliveredAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DeliveredAt.Get(), o.DeliveredAt.IsSet()
+}
+
+// HasDeliveredAt returns a boolean if a field has been set.
+func (o *GetWebhookDeliveryResponse) HasDeliveredAt() bool {
+	if o != nil && o.DeliveredAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDeliveredAt gets a reference to the given NullableTime and assigns it to the DeliveredAt field.
+func (o *GetWebhookDeliveryResponse) SetDeliveredAt(v time.Time) {
+	o.DeliveredAt.Set(&v)
+}
+// SetDeliveredAtNil sets the value for DeliveredAt to be an explicit nil
+func (o *GetWebhookDeliveryResponse) SetDeliveredAtNil() {
+	o.DeliveredAt.Set(nil)
+}
+
+// UnsetDeliveredAt ensures that no value is present for DeliveredAt, not even an explicit nil
+func (o *GetWebhookDeliveryResponse) UnsetDeliveredAt() {
+	o.DeliveredAt.Unset()
+}
+
+// GetLastError returns the LastError field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWebhookDeliveryResponse) GetLastError() string {
+	if o == nil || o.LastError.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LastError.Get()
+}
+
+// GetLastErrorOk returns a tuple with the LastError field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWebhookDeliveryResponse) GetLastErrorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastError.Get(), o.LastError.IsSet()
+}
+
+// HasLastError returns a boolean if a field has been set.
+func (o *GetWebhookDeliveryResponse) HasLastError() bool {
+	if o != nil && o.LastError.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastError gets a reference to the given NullableString and assigns it to the LastError field.
+func (o *GetWebhookDeliveryResponse) SetLastError(v string) {
+	o.LastError.Set(&v)
+}
+// SetLastErrorNil sets the value for LastError to be an explicit nil
+func (o *GetWebhookDeliveryResponse) SetLastErrorNil() {
+	o.LastError.Set(nil)
+}
+
+// UnsetLastError ensures that no value is present for LastError, not even an explicit nil
+func (o *GetWebhookDeliveryResponse) UnsetLastError() {
+	o.LastError.Unset()
+}
+
+// GetAttempts returns the Attempts field value
+func (o *GetWebhookDeliveryResponse) GetAttempts() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Attempts
+}
+
+// GetAttemptsOk returns a tuple with the Attempts field value
+// and a boolean to check if the value has been set.
+func (o *GetWebhookDeliveryResponse) GetAttemptsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Attempts, true
+}
+
+// SetAttempts sets field value
+func (o *GetWebhookDeliveryResponse) SetAttempts(v float32) {
+	o.Attempts = v
+}
+
+// GetLastAttemptAt returns the LastAttemptAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWebhookDeliveryResponse) GetLastAttemptAt() time.Time {
+	if o == nil || o.LastAttemptAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.LastAttemptAt.Get()
+}
+
+// GetLastAttemptAtOk returns a tuple with the LastAttemptAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWebhookDeliveryResponse) GetLastAttemptAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastAttemptAt.Get(), o.LastAttemptAt.IsSet()
+}
+
+// HasLastAttemptAt returns a boolean if a field has been set.
+func (o *GetWebhookDeliveryResponse) HasLastAttemptAt() bool {
+	if o != nil && o.LastAttemptAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastAttemptAt gets a reference to the given NullableTime and assigns it to the LastAttemptAt field.
+func (o *GetWebhookDeliveryResponse) SetLastAttemptAt(v time.Time) {
+	o.LastAttemptAt.Set(&v)
+}
+// SetLastAttemptAtNil sets the value for LastAttemptAt to be an explicit nil
+func (o *GetWebhookDeliveryResponse) SetLastAttemptAtNil() {
+	o.LastAttemptAt.Set(nil)
+}
+
+// UnsetLastAttemptAt ensures that no value is present for LastAttemptAt, not even an explicit nil
+func (o *GetWebhookDeliveryResponse) UnsetLastAttemptAt() {
+	o.LastAttemptAt.Unset()
+}
+
+// GetEventId returns the EventId field value
+func (o *GetWebhookDeliveryResponse) GetEventId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.EventId
+}
+
+// GetEventIdOk returns a tuple with the EventId field value
+// and a boolean to check if the value has been set.
+func (o *GetWebhookDeliveryResponse) GetEventIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EventId, true
+}
+
+// SetEventId sets field value
+func (o *GetWebhookDeliveryResponse) SetEventId(v string) {
+	o.EventId = v
+}
+
+// GetResponseBody returns the ResponseBody field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWebhookDeliveryResponse) GetResponseBody() string {
+	if o == nil || o.ResponseBody.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ResponseBody.Get()
+}
+
+// GetResponseBodyOk returns a tuple with the ResponseBody field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWebhookDeliveryResponse) GetResponseBodyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ResponseBody.Get(), o.ResponseBody.IsSet()
+}
+
+// HasResponseBody returns a boolean if a field has been set.
+func (o *GetWebhookDeliveryResponse) HasResponseBody() bool {
+	if o != nil && o.ResponseBody.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetResponseBody gets a reference to the given NullableString and assigns it to the ResponseBody field.
+func (o *GetWebhookDeliveryResponse) SetResponseBody(v string) {
+	o.ResponseBody.Set(&v)
+}
+// SetResponseBodyNil sets the value for ResponseBody to be an explicit nil
+func (o *GetWebhookDeliveryResponse) SetResponseBodyNil() {
+	o.ResponseBody.Set(nil)
+}
+
+// UnsetResponseBody ensures that no value is present for ResponseBody, not even an explicit nil
+func (o *GetWebhookDeliveryResponse) UnsetResponseBody() {
+	o.ResponseBody.Unset()
+}
+
+// GetWebhookId returns the WebhookId field value
+func (o *GetWebhookDeliveryResponse) GetWebhookId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.WebhookId
+}
+
+// GetWebhookIdOk returns a tuple with the WebhookId field value
+// and a boolean to check if the value has been set.
+func (o *GetWebhookDeliveryResponse) GetWebhookIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.WebhookId, true
+}
+
+// SetWebhookId sets field value
+func (o *GetWebhookDeliveryResponse) SetWebhookId(v string) {
+	o.WebhookId = v
+}
+
+// GetEventName returns the EventName field value
+func (o *GetWebhookDeliveryResponse) GetEventName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.EventName
+}
+
+// GetEventNameOk returns a tuple with the EventName field value
+// and a boolean to check if the value has been set.
+func (o *GetWebhookDeliveryResponse) GetEventNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EventName, true
+}
+
+// SetEventName sets field value
+func (o *GetWebhookDeliveryResponse) SetEventName(v string) {
+	o.EventName = v
+}
+
+// GetLastStatusCode returns the LastStatusCode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWebhookDeliveryResponse) GetLastStatusCode() float32 {
+	if o == nil || o.LastStatusCode.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.LastStatusCode.Get()
+}
+
+// GetLastStatusCodeOk returns a tuple with the LastStatusCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWebhookDeliveryResponse) GetLastStatusCodeOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastStatusCode.Get(), o.LastStatusCode.IsSet()
+}
+
+// HasLastStatusCode returns a boolean if a field has been set.
+func (o *GetWebhookDeliveryResponse) HasLastStatusCode() bool {
+	if o != nil && o.LastStatusCode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastStatusCode gets a reference to the given NullableFloat32 and assigns it to the LastStatusCode field.
+func (o *GetWebhookDeliveryResponse) SetLastStatusCode(v float32) {
+	o.LastStatusCode.Set(&v)
+}
+// SetLastStatusCodeNil sets the value for LastStatusCode to be an explicit nil
+func (o *GetWebhookDeliveryResponse) SetLastStatusCodeNil() {
+	o.LastStatusCode.Set(nil)
+}
+
+// UnsetLastStatusCode ensures that no value is present for LastStatusCode, not even an explicit nil
+func (o *GetWebhookDeliveryResponse) UnsetLastStatusCode() {
+	o.LastStatusCode.Unset()
+}
+
+// GetDurationMs returns the DurationMs field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWebhookDeliveryResponse) GetDurationMs() float32 {
+	if o == nil || o.DurationMs.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.DurationMs.Get()
+}
+
+// GetDurationMsOk returns a tuple with the DurationMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWebhookDeliveryResponse) GetDurationMsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DurationMs.Get(), o.DurationMs.IsSet()
+}
+
+// HasDurationMs returns a boolean if a field has been set.
+func (o *GetWebhookDeliveryResponse) HasDurationMs() bool {
+	if o != nil && o.DurationMs.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDurationMs gets a reference to the given NullableFloat32 and assigns it to the DurationMs field.
+func (o *GetWebhookDeliveryResponse) SetDurationMs(v float32) {
+	o.DurationMs.Set(&v)
+}
+// SetDurationMsNil sets the value for DurationMs to be an explicit nil
+func (o *GetWebhookDeliveryResponse) SetDurationMsNil() {
+	o.DurationMs.Set(nil)
+}
+
+// UnsetDurationMs ensures that no value is present for DurationMs, not even an explicit nil
+func (o *GetWebhookDeliveryResponse) UnsetDurationMs() {
+	o.DurationMs.Unset()
+}
+
+// GetRedeliveryOf returns the RedeliveryOf field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWebhookDeliveryResponse) GetRedeliveryOf() string {
+	if o == nil || o.RedeliveryOf.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RedeliveryOf.Get()
+}
+
+// GetRedeliveryOfOk returns a tuple with the RedeliveryOf field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWebhookDeliveryResponse) GetRedeliveryOfOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RedeliveryOf.Get(), o.RedeliveryOf.IsSet()
+}
+
+// HasRedeliveryOf returns a boolean if a field has been set.
+func (o *GetWebhookDeliveryResponse) HasRedeliveryOf() bool {
+	if o != nil && o.RedeliveryOf.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRedeliveryOf gets a reference to the given NullableString and assigns it to the RedeliveryOf field.
+func (o *GetWebhookDeliveryResponse) SetRedeliveryOf(v string) {
+	o.RedeliveryOf.Set(&v)
+}
+// SetRedeliveryOfNil sets the value for RedeliveryOf to be an explicit nil
+func (o *GetWebhookDeliveryResponse) SetRedeliveryOfNil() {
+	o.RedeliveryOf.Set(nil)
+}
+
+// UnsetRedeliveryOf ensures that no value is present for RedeliveryOf, not even an explicit nil
+func (o *GetWebhookDeliveryResponse) UnsetRedeliveryOf() {
+	o.RedeliveryOf.Unset()
+}
+
+func (o GetWebhookDeliveryResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["request"] = o.Request
+	}
+	if true {
+		toSerialize["response"] = o.Response
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["userId"] = o.UserId
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if o.DeliveredAt.IsSet() {
+		toSerialize["deliveredAt"] = o.DeliveredAt.Get()
+	}
+	if o.LastError.IsSet() {
+		toSerialize["lastError"] = o.LastError.Get()
+	}
+	if true {
+		toSerialize["attempts"] = o.Attempts
+	}
+	if o.LastAttemptAt.IsSet() {
+		toSerialize["lastAttemptAt"] = o.LastAttemptAt.Get()
+	}
+	if true {
+		toSerialize["eventId"] = o.EventId
+	}
+	if o.ResponseBody.IsSet() {
+		toSerialize["responseBody"] = o.ResponseBody.Get()
+	}
+	if true {
+		toSerialize["webhookId"] = o.WebhookId
+	}
+	if true {
+		toSerialize["eventName"] = o.EventName
+	}
+	if o.LastStatusCode.IsSet() {
+		toSerialize["lastStatusCode"] = o.LastStatusCode.Get()
+	}
+	if o.DurationMs.IsSet() {
+		toSerialize["durationMs"] = o.DurationMs.Get()
+	}
+	if o.RedeliveryOf.IsSet() {
+		toSerialize["redeliveryOf"] = o.RedeliveryOf.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetWebhookDeliveryResponse struct {
+	value *GetWebhookDeliveryResponse
+	isSet bool
+}
+
+func (v NullableGetWebhookDeliveryResponse) Get() *GetWebhookDeliveryResponse {
+	return v.value
+}
+
+func (v *NullableGetWebhookDeliveryResponse) Set(val *GetWebhookDeliveryResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetWebhookDeliveryResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetWebhookDeliveryResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetWebhookDeliveryResponse(val *GetWebhookDeliveryResponse) *NullableGetWebhookDeliveryResponse {
+	return &NullableGetWebhookDeliveryResponse{value: val, isSet: true}
+}
+
+func (v NullableGetWebhookDeliveryResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetWebhookDeliveryResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetWebhookDeliveryResponseRequest struct for GetWebhookDeliveryResponseRequest
+type GetWebhookDeliveryResponseRequest struct {
+	// The body as sent (cut to REQUEST_BODY_MAX characters).
+	Body string `json:"body"`
+	Truncated bool `json:"truncated"`
+	// The non-secret headers Crossly set (a json endpoint's custom header values are left out).
+	Headers map[string]interface{} `json:"headers"`
+}
+
+// NewGetWebhookDeliveryResponseRequest instantiates a new GetWebhookDeliveryResponseRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetWebhookDeliveryResponseRequest(body string, truncated bool, headers map[string]interface{}) *GetWebhookDeliveryResponseRequest {
+	this := GetWebhookDeliveryResponseRequest{}
+	this.Body = body
+	this.Truncated = truncated
+	this.Headers = headers
+	return &this
+}
+
+// NewGetWebhookDeliveryResponseRequestWithDefaults instantiates a new GetWebhookDeliveryResponseRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetWebhookDeliveryResponseRequestWithDefaults() *GetWebhookDeliveryResponseRequest {
+	this := GetWebhookDeliveryResponseRequest{}
+	return &this
+}
+
+// GetBody returns the Body field value
+func (o *GetWebhookDeliveryResponseRequest) GetBody() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Body
+}
+
+// GetBodyOk returns a tuple with the Body field value
+// and a boolean to check if the value has been set.
+func (o *GetWebhookDeliveryResponseRequest) GetBodyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Body, true
+}
+
+// SetBody sets field value
+func (o *GetWebhookDeliveryResponseRequest) SetBody(v string) {
+	o.Body = v
+}
+
+// GetTruncated returns the Truncated field value
+func (o *GetWebhookDeliveryResponseRequest) GetTruncated() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Truncated
+}
+
+// GetTruncatedOk returns a tuple with the Truncated field value
+// and a boolean to check if the value has been set.
+func (o *GetWebhookDeliveryResponseRequest) GetTruncatedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Truncated, true
+}
+
+// SetTruncated sets field value
+func (o *GetWebhookDeliveryResponseRequest) SetTruncated(v bool) {
+	o.Truncated = v
+}
+
+// GetHeaders returns the Headers field value
+func (o *GetWebhookDeliveryResponseRequest) GetHeaders() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Headers
+}
+
+// GetHeadersOk returns a tuple with the Headers field value
+// and a boolean to check if the value has been set.
+func (o *GetWebhookDeliveryResponseRequest) GetHeadersOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Headers, true
+}
+
+// SetHeaders sets field value
+func (o *GetWebhookDeliveryResponseRequest) SetHeaders(v map[string]interface{}) {
+	o.Headers = v
+}
+
+func (o GetWebhookDeliveryResponseRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["body"] = o.Body
+	}
+	if true {
+		toSerialize["truncated"] = o.Truncated
+	}
+	if true {
+		toSerialize["headers"] = o.Headers
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetWebhookDeliveryResponseRequest struct {
+	value *GetWebhookDeliveryResponseRequest
+	isSet bool
+}
+
+func (v NullableGetWebhookDeliveryResponseRequest) Get() *GetWebhookDeliveryResponseRequest {
+	return v.value
+}
+
+func (v *NullableGetWebhookDeliveryResponseRequest) Set(val *GetWebhookDeliveryResponseRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetWebhookDeliveryResponseRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetWebhookDeliveryResponseRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetWebhookDeliveryResponseRequest(val *GetWebhookDeliveryResponseRequest) *NullableGetWebhookDeliveryResponseRequest {
+	return &NullableGetWebhookDeliveryResponseRequest{value: val, isSet: true}
+}
+
+func (v NullableGetWebhookDeliveryResponseRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetWebhookDeliveryResponseRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetWebhookDeliveryResponseResponse struct for GetWebhookDeliveryResponseResponse
+type GetWebhookDeliveryResponseResponse struct {
+	StatusCode NullableFloat32 `json:"statusCode,omitempty"`
+	Body NullableString `json:"body,omitempty"`
+	DurationMs NullableFloat32 `json:"durationMs,omitempty"`
+}
+
+// NewGetWebhookDeliveryResponseResponse instantiates a new GetWebhookDeliveryResponseResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetWebhookDeliveryResponseResponse() *GetWebhookDeliveryResponseResponse {
+	this := GetWebhookDeliveryResponseResponse{}
+	return &this
+}
+
+// NewGetWebhookDeliveryResponseResponseWithDefaults instantiates a new GetWebhookDeliveryResponseResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetWebhookDeliveryResponseResponseWithDefaults() *GetWebhookDeliveryResponseResponse {
+	this := GetWebhookDeliveryResponseResponse{}
+	return &this
+}
+
+// GetStatusCode returns the StatusCode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWebhookDeliveryResponseResponse) GetStatusCode() float32 {
+	if o == nil || o.StatusCode.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.StatusCode.Get()
+}
+
+// GetStatusCodeOk returns a tuple with the StatusCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWebhookDeliveryResponseResponse) GetStatusCodeOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StatusCode.Get(), o.StatusCode.IsSet()
+}
+
+// HasStatusCode returns a boolean if a field has been set.
+func (o *GetWebhookDeliveryResponseResponse) HasStatusCode() bool {
+	if o != nil && o.StatusCode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStatusCode gets a reference to the given NullableFloat32 and assigns it to the StatusCode field.
+func (o *GetWebhookDeliveryResponseResponse) SetStatusCode(v float32) {
+	o.StatusCode.Set(&v)
+}
+// SetStatusCodeNil sets the value for StatusCode to be an explicit nil
+func (o *GetWebhookDeliveryResponseResponse) SetStatusCodeNil() {
+	o.StatusCode.Set(nil)
+}
+
+// UnsetStatusCode ensures that no value is present for StatusCode, not even an explicit nil
+func (o *GetWebhookDeliveryResponseResponse) UnsetStatusCode() {
+	o.StatusCode.Unset()
+}
+
+// GetBody returns the Body field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWebhookDeliveryResponseResponse) GetBody() string {
+	if o == nil || o.Body.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Body.Get()
+}
+
+// GetBodyOk returns a tuple with the Body field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWebhookDeliveryResponseResponse) GetBodyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Body.Get(), o.Body.IsSet()
+}
+
+// HasBody returns a boolean if a field has been set.
+func (o *GetWebhookDeliveryResponseResponse) HasBody() bool {
+	if o != nil && o.Body.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBody gets a reference to the given NullableString and assigns it to the Body field.
+func (o *GetWebhookDeliveryResponseResponse) SetBody(v string) {
+	o.Body.Set(&v)
+}
+// SetBodyNil sets the value for Body to be an explicit nil
+func (o *GetWebhookDeliveryResponseResponse) SetBodyNil() {
+	o.Body.Set(nil)
+}
+
+// UnsetBody ensures that no value is present for Body, not even an explicit nil
+func (o *GetWebhookDeliveryResponseResponse) UnsetBody() {
+	o.Body.Unset()
+}
+
+// GetDurationMs returns the DurationMs field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetWebhookDeliveryResponseResponse) GetDurationMs() float32 {
+	if o == nil || o.DurationMs.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.DurationMs.Get()
+}
+
+// GetDurationMsOk returns a tuple with the DurationMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetWebhookDeliveryResponseResponse) GetDurationMsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DurationMs.Get(), o.DurationMs.IsSet()
+}
+
+// HasDurationMs returns a boolean if a field has been set.
+func (o *GetWebhookDeliveryResponseResponse) HasDurationMs() bool {
+	if o != nil && o.DurationMs.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDurationMs gets a reference to the given NullableFloat32 and assigns it to the DurationMs field.
+func (o *GetWebhookDeliveryResponseResponse) SetDurationMs(v float32) {
+	o.DurationMs.Set(&v)
+}
+// SetDurationMsNil sets the value for DurationMs to be an explicit nil
+func (o *GetWebhookDeliveryResponseResponse) SetDurationMsNil() {
+	o.DurationMs.Set(nil)
+}
+
+// UnsetDurationMs ensures that no value is present for DurationMs, not even an explicit nil
+func (o *GetWebhookDeliveryResponseResponse) UnsetDurationMs() {
+	o.DurationMs.Unset()
+}
+
+func (o GetWebhookDeliveryResponseResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.StatusCode.IsSet() {
+		toSerialize["statusCode"] = o.StatusCode.Get()
+	}
+	if o.Body.IsSet() {
+		toSerialize["body"] = o.Body.Get()
+	}
+	if o.DurationMs.IsSet() {
+		toSerialize["durationMs"] = o.DurationMs.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetWebhookDeliveryResponseResponse struct {
+	value *GetWebhookDeliveryResponseResponse
+	isSet bool
+}
+
+func (v NullableGetWebhookDeliveryResponseResponse) Get() *GetWebhookDeliveryResponseResponse {
+	return v.value
+}
+
+func (v *NullableGetWebhookDeliveryResponseResponse) Set(val *GetWebhookDeliveryResponseResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetWebhookDeliveryResponseResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetWebhookDeliveryResponseResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetWebhookDeliveryResponseResponse(val *GetWebhookDeliveryResponseResponse) *NullableGetWebhookDeliveryResponseResponse {
+	return &NullableGetWebhookDeliveryResponseResponse{value: val, isSet: true}
+}
+
+func (v NullableGetWebhookDeliveryResponseResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetWebhookDeliveryResponseResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWebhookDeliveriesItem struct for ListWebhookDeliveriesItem
+type ListWebhookDeliveriesItem struct {
+	Id string `json:"id"`
+	WebhookId string `json:"webhookId"`
+	UserId string `json:"userId"`
+	EventName string `json:"eventName"`
+	EventId string `json:"eventId"`
+	// pending (retrying) | succeeded | failed (attempts exhausted, or a refused URL).
+	Status string `json:"status"`
+	Attempts float32 `json:"attempts"`
+	LastStatusCode NullableFloat32 `json:"lastStatusCode,omitempty"`
+	LastError NullableString `json:"lastError,omitempty"`
+	// How long the last attempt took, request to answer or timeout (migration 1616).
+	DurationMs NullableFloat32 `json:"durationMs,omitempty"`
+	// The delivery this one re-sends, when it is a redelivery.
+	RedeliveryOf NullableString `json:"redeliveryOf,omitempty"`
+	CreatedAt time.Time `json:"createdAt"`
+	LastAttemptAt NullableTime `json:"lastAttemptAt,omitempty"`
+	DeliveredAt NullableTime `json:"deliveredAt,omitempty"`
+}
+
+// NewListWebhookDeliveriesItem instantiates a new ListWebhookDeliveriesItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWebhookDeliveriesItem(id string, webhookId string, userId string, eventName string, eventId string, status string, attempts float32, createdAt time.Time) *ListWebhookDeliveriesItem {
+	this := ListWebhookDeliveriesItem{}
+	this.Id = id
+	this.WebhookId = webhookId
+	this.UserId = userId
+	this.EventName = eventName
+	this.EventId = eventId
+	this.Status = status
+	this.Attempts = attempts
+	this.CreatedAt = createdAt
 	return &this
 }
 
@@ -2419,28 +2909,28 @@ func (o *ListWebhookDeliveriesItem) SetId(v string) {
 	o.Id = v
 }
 
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListWebhookDeliveriesItem) GetCreatedAt() time.Time {
+// GetWebhookId returns the WebhookId field value
+func (o *ListWebhookDeliveriesItem) GetWebhookId() string {
 	if o == nil {
-		var ret time.Time
+		var ret string
 		return ret
 	}
 
-	return o.CreatedAt
+	return o.WebhookId
 }
 
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// GetWebhookIdOk returns a tuple with the WebhookId field value
 // and a boolean to check if the value has been set.
-func (o *ListWebhookDeliveriesItem) GetCreatedAtOk() (*time.Time, bool) {
+func (o *ListWebhookDeliveriesItem) GetWebhookIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.CreatedAt, true
+	return &o.WebhookId, true
 }
 
-// SetCreatedAt sets field value
-func (o *ListWebhookDeliveriesItem) SetCreatedAt(v time.Time) {
-	o.CreatedAt = v
+// SetWebhookId sets field value
+func (o *ListWebhookDeliveriesItem) SetWebhookId(v string) {
+	o.WebhookId = v
 }
 
 // GetUserId returns the UserId field value
@@ -2467,178 +2957,28 @@ func (o *ListWebhookDeliveriesItem) SetUserId(v string) {
 	o.UserId = v
 }
 
-// GetStatus returns the Status field value
-func (o *ListWebhookDeliveriesItem) GetStatus() string {
+// GetEventName returns the EventName field value
+func (o *ListWebhookDeliveriesItem) GetEventName() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Status
+	return o.EventName
 }
 
-// GetStatusOk returns a tuple with the Status field value
+// GetEventNameOk returns a tuple with the EventName field value
 // and a boolean to check if the value has been set.
-func (o *ListWebhookDeliveriesItem) GetStatusOk() (*string, bool) {
+func (o *ListWebhookDeliveriesItem) GetEventNameOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Status, true
+	return &o.EventName, true
 }
 
-// SetStatus sets field value
-func (o *ListWebhookDeliveriesItem) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetDeliveredAt returns the DeliveredAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWebhookDeliveriesItem) GetDeliveredAt() time.Time {
-	if o == nil || o.DeliveredAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.DeliveredAt.Get()
-}
-
-// GetDeliveredAtOk returns a tuple with the DeliveredAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWebhookDeliveriesItem) GetDeliveredAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DeliveredAt.Get(), o.DeliveredAt.IsSet()
-}
-
-// HasDeliveredAt returns a boolean if a field has been set.
-func (o *ListWebhookDeliveriesItem) HasDeliveredAt() bool {
-	if o != nil && o.DeliveredAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDeliveredAt gets a reference to the given NullableTime and assigns it to the DeliveredAt field.
-func (o *ListWebhookDeliveriesItem) SetDeliveredAt(v time.Time) {
-	o.DeliveredAt.Set(&v)
-}
-// SetDeliveredAtNil sets the value for DeliveredAt to be an explicit nil
-func (o *ListWebhookDeliveriesItem) SetDeliveredAtNil() {
-	o.DeliveredAt.Set(nil)
-}
-
-// UnsetDeliveredAt ensures that no value is present for DeliveredAt, not even an explicit nil
-func (o *ListWebhookDeliveriesItem) UnsetDeliveredAt() {
-	o.DeliveredAt.Unset()
-}
-
-// GetLastError returns the LastError field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWebhookDeliveriesItem) GetLastError() string {
-	if o == nil || o.LastError.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LastError.Get()
-}
-
-// GetLastErrorOk returns a tuple with the LastError field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWebhookDeliveriesItem) GetLastErrorOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastError.Get(), o.LastError.IsSet()
-}
-
-// HasLastError returns a boolean if a field has been set.
-func (o *ListWebhookDeliveriesItem) HasLastError() bool {
-	if o != nil && o.LastError.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastError gets a reference to the given NullableString and assigns it to the LastError field.
-func (o *ListWebhookDeliveriesItem) SetLastError(v string) {
-	o.LastError.Set(&v)
-}
-// SetLastErrorNil sets the value for LastError to be an explicit nil
-func (o *ListWebhookDeliveriesItem) SetLastErrorNil() {
-	o.LastError.Set(nil)
-}
-
-// UnsetLastError ensures that no value is present for LastError, not even an explicit nil
-func (o *ListWebhookDeliveriesItem) UnsetLastError() {
-	o.LastError.Unset()
-}
-
-// GetAttempts returns the Attempts field value
-func (o *ListWebhookDeliveriesItem) GetAttempts() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Attempts
-}
-
-// GetAttemptsOk returns a tuple with the Attempts field value
-// and a boolean to check if the value has been set.
-func (o *ListWebhookDeliveriesItem) GetAttemptsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Attempts, true
-}
-
-// SetAttempts sets field value
-func (o *ListWebhookDeliveriesItem) SetAttempts(v float32) {
-	o.Attempts = v
-}
-
-// GetLastAttemptAt returns the LastAttemptAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWebhookDeliveriesItem) GetLastAttemptAt() time.Time {
-	if o == nil || o.LastAttemptAt.Get() == nil {
-		var ret time.Time
-		return ret
-	}
-	return *o.LastAttemptAt.Get()
-}
-
-// GetLastAttemptAtOk returns a tuple with the LastAttemptAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWebhookDeliveriesItem) GetLastAttemptAtOk() (*time.Time, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastAttemptAt.Get(), o.LastAttemptAt.IsSet()
-}
-
-// HasLastAttemptAt returns a boolean if a field has been set.
-func (o *ListWebhookDeliveriesItem) HasLastAttemptAt() bool {
-	if o != nil && o.LastAttemptAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastAttemptAt gets a reference to the given NullableTime and assigns it to the LastAttemptAt field.
-func (o *ListWebhookDeliveriesItem) SetLastAttemptAt(v time.Time) {
-	o.LastAttemptAt.Set(&v)
-}
-// SetLastAttemptAtNil sets the value for LastAttemptAt to be an explicit nil
-func (o *ListWebhookDeliveriesItem) SetLastAttemptAtNil() {
-	o.LastAttemptAt.Set(nil)
-}
-
-// UnsetLastAttemptAt ensures that no value is present for LastAttemptAt, not even an explicit nil
-func (o *ListWebhookDeliveriesItem) UnsetLastAttemptAt() {
-	o.LastAttemptAt.Unset()
+// SetEventName sets field value
+func (o *ListWebhookDeliveriesItem) SetEventName(v string) {
+	o.EventName = v
 }
 
 // GetEventId returns the EventId field value
@@ -2665,52 +3005,52 @@ func (o *ListWebhookDeliveriesItem) SetEventId(v string) {
 	o.EventId = v
 }
 
-// GetWebhookId returns the WebhookId field value
-func (o *ListWebhookDeliveriesItem) GetWebhookId() string {
+// GetStatus returns the Status field value
+func (o *ListWebhookDeliveriesItem) GetStatus() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.WebhookId
+	return o.Status
 }
 
-// GetWebhookIdOk returns a tuple with the WebhookId field value
+// GetStatusOk returns a tuple with the Status field value
 // and a boolean to check if the value has been set.
-func (o *ListWebhookDeliveriesItem) GetWebhookIdOk() (*string, bool) {
+func (o *ListWebhookDeliveriesItem) GetStatusOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.WebhookId, true
+	return &o.Status, true
 }
 
-// SetWebhookId sets field value
-func (o *ListWebhookDeliveriesItem) SetWebhookId(v string) {
-	o.WebhookId = v
+// SetStatus sets field value
+func (o *ListWebhookDeliveriesItem) SetStatus(v string) {
+	o.Status = v
 }
 
-// GetEventName returns the EventName field value
-func (o *ListWebhookDeliveriesItem) GetEventName() string {
+// GetAttempts returns the Attempts field value
+func (o *ListWebhookDeliveriesItem) GetAttempts() float32 {
 	if o == nil {
-		var ret string
+		var ret float32
 		return ret
 	}
 
-	return o.EventName
+	return o.Attempts
 }
 
-// GetEventNameOk returns a tuple with the EventName field value
+// GetAttemptsOk returns a tuple with the Attempts field value
 // and a boolean to check if the value has been set.
-func (o *ListWebhookDeliveriesItem) GetEventNameOk() (*string, bool) {
+func (o *ListWebhookDeliveriesItem) GetAttemptsOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.EventName, true
+	return &o.Attempts, true
 }
 
-// SetEventName sets field value
-func (o *ListWebhookDeliveriesItem) SetEventName(v string) {
-	o.EventName = v
+// SetAttempts sets field value
+func (o *ListWebhookDeliveriesItem) SetAttempts(v float32) {
+	o.Attempts = v
 }
 
 // GetLastStatusCode returns the LastStatusCode field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -2755,6 +3095,90 @@ func (o *ListWebhookDeliveriesItem) UnsetLastStatusCode() {
 	o.LastStatusCode.Unset()
 }
 
+// GetLastError returns the LastError field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWebhookDeliveriesItem) GetLastError() string {
+	if o == nil || o.LastError.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LastError.Get()
+}
+
+// GetLastErrorOk returns a tuple with the LastError field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWebhookDeliveriesItem) GetLastErrorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastError.Get(), o.LastError.IsSet()
+}
+
+// HasLastError returns a boolean if a field has been set.
+func (o *ListWebhookDeliveriesItem) HasLastError() bool {
+	if o != nil && o.LastError.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastError gets a reference to the given NullableString and assigns it to the LastError field.
+func (o *ListWebhookDeliveriesItem) SetLastError(v string) {
+	o.LastError.Set(&v)
+}
+// SetLastErrorNil sets the value for LastError to be an explicit nil
+func (o *ListWebhookDeliveriesItem) SetLastErrorNil() {
+	o.LastError.Set(nil)
+}
+
+// UnsetLastError ensures that no value is present for LastError, not even an explicit nil
+func (o *ListWebhookDeliveriesItem) UnsetLastError() {
+	o.LastError.Unset()
+}
+
+// GetDurationMs returns the DurationMs field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWebhookDeliveriesItem) GetDurationMs() float32 {
+	if o == nil || o.DurationMs.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.DurationMs.Get()
+}
+
+// GetDurationMsOk returns a tuple with the DurationMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWebhookDeliveriesItem) GetDurationMsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DurationMs.Get(), o.DurationMs.IsSet()
+}
+
+// HasDurationMs returns a boolean if a field has been set.
+func (o *ListWebhookDeliveriesItem) HasDurationMs() bool {
+	if o != nil && o.DurationMs.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDurationMs gets a reference to the given NullableFloat32 and assigns it to the DurationMs field.
+func (o *ListWebhookDeliveriesItem) SetDurationMs(v float32) {
+	o.DurationMs.Set(&v)
+}
+// SetDurationMsNil sets the value for DurationMs to be an explicit nil
+func (o *ListWebhookDeliveriesItem) SetDurationMsNil() {
+	o.DurationMs.Set(nil)
+}
+
+// UnsetDurationMs ensures that no value is present for DurationMs, not even an explicit nil
+func (o *ListWebhookDeliveriesItem) UnsetDurationMs() {
+	o.DurationMs.Unset()
+}
+
 // GetRedeliveryOf returns the RedeliveryOf field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ListWebhookDeliveriesItem) GetRedeliveryOf() string {
 	if o == nil || o.RedeliveryOf.Get() == nil {
@@ -2797,46 +3221,157 @@ func (o *ListWebhookDeliveriesItem) UnsetRedeliveryOf() {
 	o.RedeliveryOf.Unset()
 }
 
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListWebhookDeliveriesItem) GetCreatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListWebhookDeliveriesItem) GetCreatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListWebhookDeliveriesItem) SetCreatedAt(v time.Time) {
+	o.CreatedAt = v
+}
+
+// GetLastAttemptAt returns the LastAttemptAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWebhookDeliveriesItem) GetLastAttemptAt() time.Time {
+	if o == nil || o.LastAttemptAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.LastAttemptAt.Get()
+}
+
+// GetLastAttemptAtOk returns a tuple with the LastAttemptAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWebhookDeliveriesItem) GetLastAttemptAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastAttemptAt.Get(), o.LastAttemptAt.IsSet()
+}
+
+// HasLastAttemptAt returns a boolean if a field has been set.
+func (o *ListWebhookDeliveriesItem) HasLastAttemptAt() bool {
+	if o != nil && o.LastAttemptAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastAttemptAt gets a reference to the given NullableTime and assigns it to the LastAttemptAt field.
+func (o *ListWebhookDeliveriesItem) SetLastAttemptAt(v time.Time) {
+	o.LastAttemptAt.Set(&v)
+}
+// SetLastAttemptAtNil sets the value for LastAttemptAt to be an explicit nil
+func (o *ListWebhookDeliveriesItem) SetLastAttemptAtNil() {
+	o.LastAttemptAt.Set(nil)
+}
+
+// UnsetLastAttemptAt ensures that no value is present for LastAttemptAt, not even an explicit nil
+func (o *ListWebhookDeliveriesItem) UnsetLastAttemptAt() {
+	o.LastAttemptAt.Unset()
+}
+
+// GetDeliveredAt returns the DeliveredAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWebhookDeliveriesItem) GetDeliveredAt() time.Time {
+	if o == nil || o.DeliveredAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.DeliveredAt.Get()
+}
+
+// GetDeliveredAtOk returns a tuple with the DeliveredAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWebhookDeliveriesItem) GetDeliveredAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DeliveredAt.Get(), o.DeliveredAt.IsSet()
+}
+
+// HasDeliveredAt returns a boolean if a field has been set.
+func (o *ListWebhookDeliveriesItem) HasDeliveredAt() bool {
+	if o != nil && o.DeliveredAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDeliveredAt gets a reference to the given NullableTime and assigns it to the DeliveredAt field.
+func (o *ListWebhookDeliveriesItem) SetDeliveredAt(v time.Time) {
+	o.DeliveredAt.Set(&v)
+}
+// SetDeliveredAtNil sets the value for DeliveredAt to be an explicit nil
+func (o *ListWebhookDeliveriesItem) SetDeliveredAtNil() {
+	o.DeliveredAt.Set(nil)
+}
+
+// UnsetDeliveredAt ensures that no value is present for DeliveredAt, not even an explicit nil
+func (o *ListWebhookDeliveriesItem) UnsetDeliveredAt() {
+	o.DeliveredAt.Unset()
+}
+
 func (o ListWebhookDeliveriesItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["id"] = o.Id
 	}
 	if true {
-		toSerialize["createdAt"] = o.CreatedAt
+		toSerialize["webhookId"] = o.WebhookId
 	}
 	if true {
 		toSerialize["userId"] = o.UserId
 	}
 	if true {
-		toSerialize["status"] = o.Status
-	}
-	if o.DeliveredAt.IsSet() {
-		toSerialize["deliveredAt"] = o.DeliveredAt.Get()
-	}
-	if o.LastError.IsSet() {
-		toSerialize["lastError"] = o.LastError.Get()
-	}
-	if true {
-		toSerialize["attempts"] = o.Attempts
-	}
-	if o.LastAttemptAt.IsSet() {
-		toSerialize["lastAttemptAt"] = o.LastAttemptAt.Get()
+		toSerialize["eventName"] = o.EventName
 	}
 	if true {
 		toSerialize["eventId"] = o.EventId
 	}
 	if true {
-		toSerialize["webhookId"] = o.WebhookId
+		toSerialize["status"] = o.Status
 	}
 	if true {
-		toSerialize["eventName"] = o.EventName
+		toSerialize["attempts"] = o.Attempts
 	}
 	if o.LastStatusCode.IsSet() {
 		toSerialize["lastStatusCode"] = o.LastStatusCode.Get()
 	}
+	if o.LastError.IsSet() {
+		toSerialize["lastError"] = o.LastError.Get()
+	}
+	if o.DurationMs.IsSet() {
+		toSerialize["durationMs"] = o.DurationMs.Get()
+	}
 	if o.RedeliveryOf.IsSet() {
 		toSerialize["redeliveryOf"] = o.RedeliveryOf.Get()
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if o.LastAttemptAt.IsSet() {
+		toSerialize["lastAttemptAt"] = o.LastAttemptAt.Get()
+	}
+	if o.DeliveredAt.IsSet() {
+		toSerialize["deliveredAt"] = o.DeliveredAt.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -3427,6 +3962,10 @@ type ListWebhookTypesItem struct {
 	Body string `json:"body"`
 	// The host a pasted URL must be on (null = any https URL, private networks refused by the delivery guard).
 	Hosts []string `json:"hosts,omitempty"`
+	// The URL path a pasted address must match, as a RegExp source (kept a string so the meta serializes).
+	PathPattern NullableString `json:"pathPattern,omitempty"`
+	// What to tell the seller when the address is not of this type (default: names the hosts).
+	UrlError NullableString `json:"urlError,omitempty"`
 	Fields []ListWebhookTypesItemFields `json:"fields"`
 	HelpUrl NullableString `json:"helpUrl,omitempty"`
 }
@@ -3607,6 +4146,90 @@ func (o *ListWebhookTypesItem) SetHosts(v []string) {
 	o.Hosts = v
 }
 
+// GetPathPattern returns the PathPattern field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWebhookTypesItem) GetPathPattern() string {
+	if o == nil || o.PathPattern.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PathPattern.Get()
+}
+
+// GetPathPatternOk returns a tuple with the PathPattern field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWebhookTypesItem) GetPathPatternOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PathPattern.Get(), o.PathPattern.IsSet()
+}
+
+// HasPathPattern returns a boolean if a field has been set.
+func (o *ListWebhookTypesItem) HasPathPattern() bool {
+	if o != nil && o.PathPattern.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPathPattern gets a reference to the given NullableString and assigns it to the PathPattern field.
+func (o *ListWebhookTypesItem) SetPathPattern(v string) {
+	o.PathPattern.Set(&v)
+}
+// SetPathPatternNil sets the value for PathPattern to be an explicit nil
+func (o *ListWebhookTypesItem) SetPathPatternNil() {
+	o.PathPattern.Set(nil)
+}
+
+// UnsetPathPattern ensures that no value is present for PathPattern, not even an explicit nil
+func (o *ListWebhookTypesItem) UnsetPathPattern() {
+	o.PathPattern.Unset()
+}
+
+// GetUrlError returns the UrlError field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWebhookTypesItem) GetUrlError() string {
+	if o == nil || o.UrlError.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.UrlError.Get()
+}
+
+// GetUrlErrorOk returns a tuple with the UrlError field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWebhookTypesItem) GetUrlErrorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UrlError.Get(), o.UrlError.IsSet()
+}
+
+// HasUrlError returns a boolean if a field has been set.
+func (o *ListWebhookTypesItem) HasUrlError() bool {
+	if o != nil && o.UrlError.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUrlError gets a reference to the given NullableString and assigns it to the UrlError field.
+func (o *ListWebhookTypesItem) SetUrlError(v string) {
+	o.UrlError.Set(&v)
+}
+// SetUrlErrorNil sets the value for UrlError to be an explicit nil
+func (o *ListWebhookTypesItem) SetUrlErrorNil() {
+	o.UrlError.Set(nil)
+}
+
+// UnsetUrlError ensures that no value is present for UrlError, not even an explicit nil
+func (o *ListWebhookTypesItem) UnsetUrlError() {
+	o.UrlError.Unset()
+}
+
 // GetFields returns the Fields field value
 func (o *ListWebhookTypesItem) GetFields() []ListWebhookTypesItemFields {
 	if o == nil {
@@ -3693,6 +4316,12 @@ func (o ListWebhookTypesItem) MarshalJSON() ([]byte, error) {
 	if o.Hosts != nil {
 		toSerialize["hosts"] = o.Hosts
 	}
+	if o.PathPattern.IsSet() {
+		toSerialize["pathPattern"] = o.PathPattern.Get()
+	}
+	if o.UrlError.IsSet() {
+		toSerialize["urlError"] = o.UrlError.Get()
+	}
 	if true {
 		toSerialize["fields"] = o.Fields
 	}
@@ -3746,6 +4375,8 @@ type ListWebhookTypesItemFields struct {
 	Secret NullableBool `json:"secret,omitempty"`
 	Required bool `json:"required"`
 	Placeholder NullableString `json:"placeholder,omitempty"`
+	// One line under the field: where to find the value.
+	Hint NullableString `json:"hint,omitempty"`
 }
 
 // NewListWebhookTypesItemFields instantiates a new ListWebhookTypesItemFields object
@@ -3924,6 +4555,48 @@ func (o *ListWebhookTypesItemFields) UnsetPlaceholder() {
 	o.Placeholder.Unset()
 }
 
+// GetHint returns the Hint field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWebhookTypesItemFields) GetHint() string {
+	if o == nil || o.Hint.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Hint.Get()
+}
+
+// GetHintOk returns a tuple with the Hint field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWebhookTypesItemFields) GetHintOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Hint.Get(), o.Hint.IsSet()
+}
+
+// HasHint returns a boolean if a field has been set.
+func (o *ListWebhookTypesItemFields) HasHint() bool {
+	if o != nil && o.Hint.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHint gets a reference to the given NullableString and assigns it to the Hint field.
+func (o *ListWebhookTypesItemFields) SetHint(v string) {
+	o.Hint.Set(&v)
+}
+// SetHintNil sets the value for Hint to be an explicit nil
+func (o *ListWebhookTypesItemFields) SetHintNil() {
+	o.Hint.Set(nil)
+}
+
+// UnsetHint ensures that no value is present for Hint, not even an explicit nil
+func (o *ListWebhookTypesItemFields) UnsetHint() {
+	o.Hint.Unset()
+}
+
 func (o ListWebhookTypesItemFields) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -3940,6 +4613,9 @@ func (o ListWebhookTypesItemFields) MarshalJSON() ([]byte, error) {
 	}
 	if o.Placeholder.IsSet() {
 		toSerialize["placeholder"] = o.Placeholder.Get()
+	}
+	if o.Hint.IsSet() {
+		toSerialize["hint"] = o.Hint.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -4161,6 +4837,8 @@ type ListWebhooksItem struct {
 	Events []string `json:"events"`
 	Url string `json:"url"`
 	AppName NullableString `json:"appName,omitempty"`
+	// When the signing secret was last rotated (json; null = never). The secrets themselves never leave the api.
+	SecretRotatedAt NullableTime `json:"secretRotatedAt,omitempty"`
 	LastDeliveryAt NullableTime `json:"lastDeliveryAt,omitempty"`
 	OauthAppId NullableString `json:"oauthAppId,omitempty"`
 	Destination map[string]interface{} `json:"destination"`
@@ -4618,6 +5296,48 @@ func (o *ListWebhooksItem) UnsetAppName() {
 	o.AppName.Unset()
 }
 
+// GetSecretRotatedAt returns the SecretRotatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWebhooksItem) GetSecretRotatedAt() time.Time {
+	if o == nil || o.SecretRotatedAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.SecretRotatedAt.Get()
+}
+
+// GetSecretRotatedAtOk returns a tuple with the SecretRotatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWebhooksItem) GetSecretRotatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SecretRotatedAt.Get(), o.SecretRotatedAt.IsSet()
+}
+
+// HasSecretRotatedAt returns a boolean if a field has been set.
+func (o *ListWebhooksItem) HasSecretRotatedAt() bool {
+	if o != nil && o.SecretRotatedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretRotatedAt gets a reference to the given NullableTime and assigns it to the SecretRotatedAt field.
+func (o *ListWebhooksItem) SetSecretRotatedAt(v time.Time) {
+	o.SecretRotatedAt.Set(&v)
+}
+// SetSecretRotatedAtNil sets the value for SecretRotatedAt to be an explicit nil
+func (o *ListWebhooksItem) SetSecretRotatedAtNil() {
+	o.SecretRotatedAt.Set(nil)
+}
+
+// UnsetSecretRotatedAt ensures that no value is present for SecretRotatedAt, not even an explicit nil
+func (o *ListWebhooksItem) UnsetSecretRotatedAt() {
+	o.SecretRotatedAt.Unset()
+}
+
 // GetLastDeliveryAt returns the LastDeliveryAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ListWebhooksItem) GetLastDeliveryAt() time.Time {
 	if o == nil || o.LastDeliveryAt.Get() == nil {
@@ -4838,6 +5558,9 @@ func (o ListWebhooksItem) MarshalJSON() ([]byte, error) {
 	}
 	if o.AppName.IsSet() {
 		toSerialize["appName"] = o.AppName.Get()
+	}
+	if o.SecretRotatedAt.IsSet() {
+		toSerialize["secretRotatedAt"] = o.SecretRotatedAt.Get()
 	}
 	if o.LastDeliveryAt.IsSet() {
 		toSerialize["lastDeliveryAt"] = o.LastDeliveryAt.Get()
@@ -5645,6 +6368,7 @@ type UpdateWebhookResponseWebhook struct {
 	LastErrorAt NullableTime `json:"lastErrorAt,omitempty"`
 	Events []string `json:"events"`
 	Url string `json:"url"`
+	SecretRotatedAt NullableTime `json:"secretRotatedAt,omitempty"`
 	LastDeliveryAt NullableTime `json:"lastDeliveryAt,omitempty"`
 	OauthAppId NullableString `json:"oauthAppId,omitempty"`
 	Destination map[string]interface{} `json:"destination"`
@@ -6060,6 +6784,48 @@ func (o *UpdateWebhookResponseWebhook) SetUrl(v string) {
 	o.Url = v
 }
 
+// GetSecretRotatedAt returns the SecretRotatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateWebhookResponseWebhook) GetSecretRotatedAt() time.Time {
+	if o == nil || o.SecretRotatedAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.SecretRotatedAt.Get()
+}
+
+// GetSecretRotatedAtOk returns a tuple with the SecretRotatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateWebhookResponseWebhook) GetSecretRotatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SecretRotatedAt.Get(), o.SecretRotatedAt.IsSet()
+}
+
+// HasSecretRotatedAt returns a boolean if a field has been set.
+func (o *UpdateWebhookResponseWebhook) HasSecretRotatedAt() bool {
+	if o != nil && o.SecretRotatedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretRotatedAt gets a reference to the given NullableTime and assigns it to the SecretRotatedAt field.
+func (o *UpdateWebhookResponseWebhook) SetSecretRotatedAt(v time.Time) {
+	o.SecretRotatedAt.Set(&v)
+}
+// SetSecretRotatedAtNil sets the value for SecretRotatedAt to be an explicit nil
+func (o *UpdateWebhookResponseWebhook) SetSecretRotatedAtNil() {
+	o.SecretRotatedAt.Set(nil)
+}
+
+// UnsetSecretRotatedAt ensures that no value is present for SecretRotatedAt, not even an explicit nil
+func (o *UpdateWebhookResponseWebhook) UnsetSecretRotatedAt() {
+	o.SecretRotatedAt.Unset()
+}
+
 // GetLastDeliveryAt returns the LastDeliveryAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *UpdateWebhookResponseWebhook) GetLastDeliveryAt() time.Time {
 	if o == nil || o.LastDeliveryAt.Get() == nil {
@@ -6277,6 +7043,9 @@ func (o UpdateWebhookResponseWebhook) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["url"] = o.Url
+	}
+	if o.SecretRotatedAt.IsSet() {
+		toSerialize["secretRotatedAt"] = o.SecretRotatedAt.Get()
 	}
 	if o.LastDeliveryAt.IsSet() {
 		toSerialize["lastDeliveryAt"] = o.LastDeliveryAt.Get()

@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -103,6 +103,8 @@ type APIClient struct {
 
 	CrosslyWalletApi *CrosslyWalletApiService
 
+	CustomDataApi *CustomDataApiService
+
 	CustomersApi *CustomersApiService
 
 	DAOApi *DAOApiService
@@ -125,6 +127,8 @@ type APIClient struct {
 
 	GroupBuysApi *GroupBuysApiService
 
+	HubApi *HubApiService
+
 	ImportsApi *ImportsApiService
 
 	InboxApi *InboxApiService
@@ -138,6 +142,8 @@ type APIClient struct {
 	LookbooksApi *LookbooksApiService
 
 	MagicApi *MagicApiService
+
+	MarketingApi *MarketingApiService
 
 	MobileApi *MobileApiService
 
@@ -194,6 +200,8 @@ type APIClient struct {
 	SourcingApi *SourcingApiService
 
 	StallsApi *StallsApiService
+
+	StoreSettingsApi *StoreSettingsApiService
 
 	StorefrontApi *StorefrontApiService
 
@@ -297,6 +305,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.CreatorRewardsApi = (*CreatorRewardsApiService)(&c.common)
 	c.CreatorStudioApi = (*CreatorStudioApiService)(&c.common)
 	c.CrosslyWalletApi = (*CrosslyWalletApiService)(&c.common)
+	c.CustomDataApi = (*CustomDataApiService)(&c.common)
 	c.CustomersApi = (*CustomersApiService)(&c.common)
 	c.DAOApi = (*DAOApiService)(&c.common)
 	c.DefaultApi = (*DefaultApiService)(&c.common)
@@ -308,6 +317,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.FundingApi = (*FundingApiService)(&c.common)
 	c.GradingApi = (*GradingApiService)(&c.common)
 	c.GroupBuysApi = (*GroupBuysApiService)(&c.common)
+	c.HubApi = (*HubApiService)(&c.common)
 	c.ImportsApi = (*ImportsApiService)(&c.common)
 	c.InboxApi = (*InboxApiService)(&c.common)
 	c.IntegrationsApi = (*IntegrationsApiService)(&c.common)
@@ -315,6 +325,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.ListingsApi = (*ListingsApiService)(&c.common)
 	c.LookbooksApi = (*LookbooksApiService)(&c.common)
 	c.MagicApi = (*MagicApiService)(&c.common)
+	c.MarketingApi = (*MarketingApiService)(&c.common)
 	c.MobileApi = (*MobileApiService)(&c.common)
 	c.NFTMarketApi = (*NFTMarketApiService)(&c.common)
 	c.NeighbourhoodsApi = (*NeighbourhoodsApiService)(&c.common)
@@ -343,6 +354,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.SourceSyncApi = (*SourceSyncApiService)(&c.common)
 	c.SourcingApi = (*SourcingApiService)(&c.common)
 	c.StallsApi = (*StallsApiService)(&c.common)
+	c.StoreSettingsApi = (*StoreSettingsApiService)(&c.common)
 	c.StorefrontApi = (*StorefrontApiService)(&c.common)
 	c.StorefrontsApi = (*StorefrontsApiService)(&c.common)
 	c.TCGApi = (*TCGApiService)(&c.common)

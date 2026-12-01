@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -1950,6 +1950,7 @@ func (v *NullableCreateDetectedEventRuleReorderRequest) UnmarshalJSON(src []byte
 type CreateDetectedEventRuleReorderResponse struct {
 	Data []CreateDetectedEventRuleReorderResponseData `json:"data"`
 	Pagination CreateDetectedEventRuleReorderResponsePagination `json:"pagination"`
+	Meta map[string]interface{} `json:"meta,omitempty"`
 }
 
 // NewCreateDetectedEventRuleReorderResponse instantiates a new CreateDetectedEventRuleReorderResponse object
@@ -2019,6 +2020,39 @@ func (o *CreateDetectedEventRuleReorderResponse) SetPagination(v CreateDetectedE
 	o.Pagination = v
 }
 
+// GetMeta returns the Meta field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDetectedEventRuleReorderResponse) GetMeta() map[string]interface{} {
+	if o == nil  {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDetectedEventRuleReorderResponse) GetMetaOk() (map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *CreateDetectedEventRuleReorderResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]interface{} and assigns it to the Meta field.
+func (o *CreateDetectedEventRuleReorderResponse) SetMeta(v map[string]interface{}) {
+	o.Meta = v
+}
+
 func (o CreateDetectedEventRuleReorderResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -2026,6 +2060,9 @@ func (o CreateDetectedEventRuleReorderResponse) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
 	}
 	return json.Marshal(toSerialize)
 }
@@ -3436,7 +3473,8 @@ func (v *NullableCreateDetectedEventRuleReorderResponseDataFilterKindsItem) Unma
 // CreateDetectedEventRuleReorderResponsePagination struct for CreateDetectedEventRuleReorderResponsePagination
 type CreateDetectedEventRuleReorderResponsePagination struct {
 	Limit float32 `json:"limit"`
-	NextCursor interface{} `json:"nextCursor"`
+	// Pass back as `?cursor=` for the next page; null when this was the last.
+	NextCursor NullableString `json:"nextCursor,omitempty"`
 	HasMore bool `json:"hasMore"`
 }
 
@@ -3444,10 +3482,9 @@ type CreateDetectedEventRuleReorderResponsePagination struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateDetectedEventRuleReorderResponsePagination(limit float32, nextCursor interface{}, hasMore bool) *CreateDetectedEventRuleReorderResponsePagination {
+func NewCreateDetectedEventRuleReorderResponsePagination(limit float32, hasMore bool) *CreateDetectedEventRuleReorderResponsePagination {
 	this := CreateDetectedEventRuleReorderResponsePagination{}
 	this.Limit = limit
-	this.NextCursor = nextCursor
 	this.HasMore = hasMore
 	return &this
 }
@@ -3484,30 +3521,46 @@ func (o *CreateDetectedEventRuleReorderResponsePagination) SetLimit(v float32) {
 	o.Limit = v
 }
 
-// GetNextCursor returns the NextCursor field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *CreateDetectedEventRuleReorderResponsePagination) GetNextCursor() interface{} {
-	if o == nil {
-		var ret interface{}
+// GetNextCursor returns the NextCursor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDetectedEventRuleReorderResponsePagination) GetNextCursor() string {
+	if o == nil || o.NextCursor.Get() == nil {
+		var ret string
 		return ret
 	}
-
-	return o.NextCursor
+	return *o.NextCursor.Get()
 }
 
-// GetNextCursorOk returns a tuple with the NextCursor field value
+// GetNextCursorOk returns a tuple with the NextCursor field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateDetectedEventRuleReorderResponsePagination) GetNextCursorOk() (*interface{}, bool) {
-	if o == nil || o.NextCursor == nil {
+func (o *CreateDetectedEventRuleReorderResponsePagination) GetNextCursorOk() (*string, bool) {
+	if o == nil  {
 		return nil, false
 	}
-	return &o.NextCursor, true
+	return o.NextCursor.Get(), o.NextCursor.IsSet()
 }
 
-// SetNextCursor sets field value
-func (o *CreateDetectedEventRuleReorderResponsePagination) SetNextCursor(v interface{}) {
-	o.NextCursor = v
+// HasNextCursor returns a boolean if a field has been set.
+func (o *CreateDetectedEventRuleReorderResponsePagination) HasNextCursor() bool {
+	if o != nil && o.NextCursor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNextCursor gets a reference to the given NullableString and assigns it to the NextCursor field.
+func (o *CreateDetectedEventRuleReorderResponsePagination) SetNextCursor(v string) {
+	o.NextCursor.Set(&v)
+}
+// SetNextCursorNil sets the value for NextCursor to be an explicit nil
+func (o *CreateDetectedEventRuleReorderResponsePagination) SetNextCursorNil() {
+	o.NextCursor.Set(nil)
+}
+
+// UnsetNextCursor ensures that no value is present for NextCursor, not even an explicit nil
+func (o *CreateDetectedEventRuleReorderResponsePagination) UnsetNextCursor() {
+	o.NextCursor.Unset()
 }
 
 // GetHasMore returns the HasMore field value
@@ -3539,8 +3592,8 @@ func (o CreateDetectedEventRuleReorderResponsePagination) MarshalJSON() ([]byte,
 	if true {
 		toSerialize["limit"] = o.Limit
 	}
-	if o.NextCursor != nil {
-		toSerialize["nextCursor"] = o.NextCursor
+	if o.NextCursor.IsSet() {
+		toSerialize["nextCursor"] = o.NextCursor.Get()
 	}
 	if true {
 		toSerialize["hasMore"] = o.HasMore
@@ -8001,10 +8054,10 @@ func (v *NullableGetDetectedEventOverviewResponseData) UnmarshalJSON(src []byte)
 
 // GetDetectedEventOverviewResponseDataHeadlines Headline keys per topic card, in order.
 type GetDetectedEventOverviewResponseDataHeadlines struct {
+	Sales []string `json:"sales"`
 	Listings []string `json:"listings"`
 	Orders []string `json:"orders"`
 	Account []string `json:"account"`
-	Sales []string `json:"sales"`
 	Buyers []string `json:"buyers"`
 }
 
@@ -8012,12 +8065,12 @@ type GetDetectedEventOverviewResponseDataHeadlines struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetDetectedEventOverviewResponseDataHeadlines(listings []string, orders []string, account []string, sales []string, buyers []string) *GetDetectedEventOverviewResponseDataHeadlines {
+func NewGetDetectedEventOverviewResponseDataHeadlines(sales []string, listings []string, orders []string, account []string, buyers []string) *GetDetectedEventOverviewResponseDataHeadlines {
 	this := GetDetectedEventOverviewResponseDataHeadlines{}
+	this.Sales = sales
 	this.Listings = listings
 	this.Orders = orders
 	this.Account = account
-	this.Sales = sales
 	this.Buyers = buyers
 	return &this
 }
@@ -8028,6 +8081,30 @@ func NewGetDetectedEventOverviewResponseDataHeadlines(listings []string, orders 
 func NewGetDetectedEventOverviewResponseDataHeadlinesWithDefaults() *GetDetectedEventOverviewResponseDataHeadlines {
 	this := GetDetectedEventOverviewResponseDataHeadlines{}
 	return &this
+}
+
+// GetSales returns the Sales field value
+func (o *GetDetectedEventOverviewResponseDataHeadlines) GetSales() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Sales
+}
+
+// GetSalesOk returns a tuple with the Sales field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataHeadlines) GetSalesOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Sales, true
+}
+
+// SetSales sets field value
+func (o *GetDetectedEventOverviewResponseDataHeadlines) SetSales(v []string) {
+	o.Sales = v
 }
 
 // GetListings returns the Listings field value
@@ -8102,30 +8179,6 @@ func (o *GetDetectedEventOverviewResponseDataHeadlines) SetAccount(v []string) {
 	o.Account = v
 }
 
-// GetSales returns the Sales field value
-func (o *GetDetectedEventOverviewResponseDataHeadlines) GetSales() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Sales
-}
-
-// GetSalesOk returns a tuple with the Sales field value
-// and a boolean to check if the value has been set.
-func (o *GetDetectedEventOverviewResponseDataHeadlines) GetSalesOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Sales, true
-}
-
-// SetSales sets field value
-func (o *GetDetectedEventOverviewResponseDataHeadlines) SetSales(v []string) {
-	o.Sales = v
-}
-
 // GetBuyers returns the Buyers field value
 func (o *GetDetectedEventOverviewResponseDataHeadlines) GetBuyers() []string {
 	if o == nil {
@@ -8153,6 +8206,9 @@ func (o *GetDetectedEventOverviewResponseDataHeadlines) SetBuyers(v []string) {
 func (o GetDetectedEventOverviewResponseDataHeadlines) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
+		toSerialize["sales"] = o.Sales
+	}
+	if true {
 		toSerialize["listings"] = o.Listings
 	}
 	if true {
@@ -8160,9 +8216,6 @@ func (o GetDetectedEventOverviewResponseDataHeadlines) MarshalJSON() ([]byte, er
 	}
 	if true {
 		toSerialize["account"] = o.Account
-	}
-	if true {
-		toSerialize["sales"] = o.Sales
 	}
 	if true {
 		toSerialize["buyers"] = o.Buyers
@@ -10737,9 +10790,11 @@ type ListDetectedEventEventsItemGuardsHeldItem string
 
 // List of ListDetectedEventEventsItemGuardsHeldItem
 const (
-	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_IGNORE ListDetectedEventEventsItemGuardsHeldItem = "ignore"
+	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_SHARE ListDetectedEventEventsItemGuardsHeldItem = "share"
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_RELIST ListDetectedEventEventsItemGuardsHeldItem = "relist"
+	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_IGNORE ListDetectedEventEventsItemGuardsHeldItem = "ignore"
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_CANCEL_ORDER ListDetectedEventEventsItemGuardsHeldItem = "cancel_order"
+	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_NOTIFY ListDetectedEventEventsItemGuardsHeldItem = "notify"
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_ASK ListDetectedEventEventsItemGuardsHeldItem = "ask"
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_RECORD_SALE ListDetectedEventEventsItemGuardsHeldItem = "record_sale"
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_VOID_SALE ListDetectedEventEventsItemGuardsHeldItem = "void_sale"
@@ -10763,7 +10818,6 @@ const (
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_REVERT_REMOTE_CHANGE ListDetectedEventEventsItemGuardsHeldItem = "revert_remote_change"
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_MARK_ENDED ListDetectedEventEventsItemGuardsHeldItem = "mark_ended"
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_RECORD_PLATFORM_CHANGE ListDetectedEventEventsItemGuardsHeldItem = "record_platform_change"
-	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_SHARE ListDetectedEventEventsItemGuardsHeldItem = "share"
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_APPLY_ORDER_EVENT ListDetectedEventEventsItemGuardsHeldItem = "apply_order_event"
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_ACCEPT_CANCEL_REQUEST ListDetectedEventEventsItemGuardsHeldItem = "accept_cancel_request"
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_DECLINE_CANCEL_REQUEST ListDetectedEventEventsItemGuardsHeldItem = "decline_cancel_request"
@@ -10782,16 +10836,17 @@ const (
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_AWAIT_CONFIRMATION ListDetectedEventEventsItemGuardsHeldItem = "await_confirmation"
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_FIRE_AUTOMATION ListDetectedEventEventsItemGuardsHeldItem = "fire_automation"
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_OUTBOUND_WEBHOOK ListDetectedEventEventsItemGuardsHeldItem = "outbound_webhook"
-	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_NOTIFY ListDetectedEventEventsItemGuardsHeldItem = "notify"
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_CONFIRM_JOB ListDetectedEventEventsItemGuardsHeldItem = "confirm_job"
 	LISTDETECTEDEVENTEVENTSITEMGUARDSHELDITEM_LOG_ONLY ListDetectedEventEventsItemGuardsHeldItem = "log_only"
 )
 
 // All allowed values of ListDetectedEventEventsItemGuardsHeldItem enum
 var AllowedListDetectedEventEventsItemGuardsHeldItemEnumValues = []ListDetectedEventEventsItemGuardsHeldItem{
-	"ignore",
+	"share",
 	"relist",
+	"ignore",
 	"cancel_order",
+	"notify",
 	"ask",
 	"record_sale",
 	"void_sale",
@@ -10815,7 +10870,6 @@ var AllowedListDetectedEventEventsItemGuardsHeldItemEnumValues = []ListDetectedE
 	"revert_remote_change",
 	"mark_ended",
 	"record_platform_change",
-	"share",
 	"apply_order_event",
 	"accept_cancel_request",
 	"decline_cancel_request",
@@ -10834,7 +10888,6 @@ var AllowedListDetectedEventEventsItemGuardsHeldItemEnumValues = []ListDetectedE
 	"await_confirmation",
 	"fire_automation",
 	"outbound_webhook",
-	"notify",
 	"confirm_job",
 	"log_only",
 }

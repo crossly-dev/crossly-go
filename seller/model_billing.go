@@ -1,7 +1,7 @@
 /*
 Crossly Seller API
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 API version: 1.0.0
 */
@@ -468,6 +468,330 @@ func (v NullableCreateBillingUpgradeResponseData) MarshalJSON() ([]byte, error) 
 }
 
 func (v *NullableCreateBillingUpgradeResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetBillingUsagePolicyResponse struct for GetBillingUsagePolicyResponse
+type GetBillingUsagePolicyResponse struct {
+	Data *GetBillingUsagePolicyResponseData `json:"data,omitempty"`
+}
+
+// NewGetBillingUsagePolicyResponse instantiates a new GetBillingUsagePolicyResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetBillingUsagePolicyResponse() *GetBillingUsagePolicyResponse {
+	this := GetBillingUsagePolicyResponse{}
+	return &this
+}
+
+// NewGetBillingUsagePolicyResponseWithDefaults instantiates a new GetBillingUsagePolicyResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetBillingUsagePolicyResponseWithDefaults() *GetBillingUsagePolicyResponse {
+	this := GetBillingUsagePolicyResponse{}
+	return &this
+}
+
+// GetData returns the Data field value if set, zero value otherwise.
+func (o *GetBillingUsagePolicyResponse) GetData() GetBillingUsagePolicyResponseData {
+	if o == nil || o.Data == nil {
+		var ret GetBillingUsagePolicyResponseData
+		return ret
+	}
+	return *o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsagePolicyResponse) GetDataOk() (*GetBillingUsagePolicyResponseData, bool) {
+	if o == nil || o.Data == nil {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// HasData returns a boolean if a field has been set.
+func (o *GetBillingUsagePolicyResponse) HasData() bool {
+	if o != nil && o.Data != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetData gets a reference to the given GetBillingUsagePolicyResponseData and assigns it to the Data field.
+func (o *GetBillingUsagePolicyResponse) SetData(v GetBillingUsagePolicyResponseData) {
+	o.Data = &v
+}
+
+func (o GetBillingUsagePolicyResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Data != nil {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetBillingUsagePolicyResponse struct {
+	value *GetBillingUsagePolicyResponse
+	isSet bool
+}
+
+func (v NullableGetBillingUsagePolicyResponse) Get() *GetBillingUsagePolicyResponse {
+	return v.value
+}
+
+func (v *NullableGetBillingUsagePolicyResponse) Set(val *GetBillingUsagePolicyResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetBillingUsagePolicyResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetBillingUsagePolicyResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetBillingUsagePolicyResponse(val *GetBillingUsagePolicyResponse) *NullableGetBillingUsagePolicyResponse {
+	return &NullableGetBillingUsagePolicyResponse{value: val, isSet: true}
+}
+
+func (v NullableGetBillingUsagePolicyResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetBillingUsagePolicyResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetBillingUsagePolicyResponseData struct for GetBillingUsagePolicyResponseData
+type GetBillingUsagePolicyResponseData struct {
+	StorefrontId *string `json:"storefrontId,omitempty"`
+	AtLimit *string `json:"atLimit,omitempty"`
+	PausedUntil NullableTime `json:"pausedUntil,omitempty"`
+	PausedBy NullableString `json:"pausedBy,omitempty"`
+}
+
+// NewGetBillingUsagePolicyResponseData instantiates a new GetBillingUsagePolicyResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetBillingUsagePolicyResponseData() *GetBillingUsagePolicyResponseData {
+	this := GetBillingUsagePolicyResponseData{}
+	return &this
+}
+
+// NewGetBillingUsagePolicyResponseDataWithDefaults instantiates a new GetBillingUsagePolicyResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetBillingUsagePolicyResponseDataWithDefaults() *GetBillingUsagePolicyResponseData {
+	this := GetBillingUsagePolicyResponseData{}
+	return &this
+}
+
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise.
+func (o *GetBillingUsagePolicyResponseData) GetStorefrontId() string {
+	if o == nil || o.StorefrontId == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsagePolicyResponseData) GetStorefrontIdOk() (*string, bool) {
+	if o == nil || o.StorefrontId == nil {
+		return nil, false
+	}
+	return o.StorefrontId, true
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *GetBillingUsagePolicyResponseData) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given string and assigns it to the StorefrontId field.
+func (o *GetBillingUsagePolicyResponseData) SetStorefrontId(v string) {
+	o.StorefrontId = &v
+}
+
+// GetAtLimit returns the AtLimit field value if set, zero value otherwise.
+func (o *GetBillingUsagePolicyResponseData) GetAtLimit() string {
+	if o == nil || o.AtLimit == nil {
+		var ret string
+		return ret
+	}
+	return *o.AtLimit
+}
+
+// GetAtLimitOk returns a tuple with the AtLimit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsagePolicyResponseData) GetAtLimitOk() (*string, bool) {
+	if o == nil || o.AtLimit == nil {
+		return nil, false
+	}
+	return o.AtLimit, true
+}
+
+// HasAtLimit returns a boolean if a field has been set.
+func (o *GetBillingUsagePolicyResponseData) HasAtLimit() bool {
+	if o != nil && o.AtLimit != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAtLimit gets a reference to the given string and assigns it to the AtLimit field.
+func (o *GetBillingUsagePolicyResponseData) SetAtLimit(v string) {
+	o.AtLimit = &v
+}
+
+// GetPausedUntil returns the PausedUntil field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBillingUsagePolicyResponseData) GetPausedUntil() time.Time {
+	if o == nil || o.PausedUntil.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.PausedUntil.Get()
+}
+
+// GetPausedUntilOk returns a tuple with the PausedUntil field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBillingUsagePolicyResponseData) GetPausedUntilOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PausedUntil.Get(), o.PausedUntil.IsSet()
+}
+
+// HasPausedUntil returns a boolean if a field has been set.
+func (o *GetBillingUsagePolicyResponseData) HasPausedUntil() bool {
+	if o != nil && o.PausedUntil.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPausedUntil gets a reference to the given NullableTime and assigns it to the PausedUntil field.
+func (o *GetBillingUsagePolicyResponseData) SetPausedUntil(v time.Time) {
+	o.PausedUntil.Set(&v)
+}
+// SetPausedUntilNil sets the value for PausedUntil to be an explicit nil
+func (o *GetBillingUsagePolicyResponseData) SetPausedUntilNil() {
+	o.PausedUntil.Set(nil)
+}
+
+// UnsetPausedUntil ensures that no value is present for PausedUntil, not even an explicit nil
+func (o *GetBillingUsagePolicyResponseData) UnsetPausedUntil() {
+	o.PausedUntil.Unset()
+}
+
+// GetPausedBy returns the PausedBy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBillingUsagePolicyResponseData) GetPausedBy() string {
+	if o == nil || o.PausedBy.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PausedBy.Get()
+}
+
+// GetPausedByOk returns a tuple with the PausedBy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBillingUsagePolicyResponseData) GetPausedByOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PausedBy.Get(), o.PausedBy.IsSet()
+}
+
+// HasPausedBy returns a boolean if a field has been set.
+func (o *GetBillingUsagePolicyResponseData) HasPausedBy() bool {
+	if o != nil && o.PausedBy.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPausedBy gets a reference to the given NullableString and assigns it to the PausedBy field.
+func (o *GetBillingUsagePolicyResponseData) SetPausedBy(v string) {
+	o.PausedBy.Set(&v)
+}
+// SetPausedByNil sets the value for PausedBy to be an explicit nil
+func (o *GetBillingUsagePolicyResponseData) SetPausedByNil() {
+	o.PausedBy.Set(nil)
+}
+
+// UnsetPausedBy ensures that no value is present for PausedBy, not even an explicit nil
+func (o *GetBillingUsagePolicyResponseData) UnsetPausedBy() {
+	o.PausedBy.Unset()
+}
+
+func (o GetBillingUsagePolicyResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.StorefrontId != nil {
+		toSerialize["storefrontId"] = o.StorefrontId
+	}
+	if o.AtLimit != nil {
+		toSerialize["atLimit"] = o.AtLimit
+	}
+	if o.PausedUntil.IsSet() {
+		toSerialize["pausedUntil"] = o.PausedUntil.Get()
+	}
+	if o.PausedBy.IsSet() {
+		toSerialize["pausedBy"] = o.PausedBy.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetBillingUsagePolicyResponseData struct {
+	value *GetBillingUsagePolicyResponseData
+	isSet bool
+}
+
+func (v NullableGetBillingUsagePolicyResponseData) Get() *GetBillingUsagePolicyResponseData {
+	return v.value
+}
+
+func (v *NullableGetBillingUsagePolicyResponseData) Set(val *GetBillingUsagePolicyResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetBillingUsagePolicyResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetBillingUsagePolicyResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetBillingUsagePolicyResponseData(val *GetBillingUsagePolicyResponseData) *NullableGetBillingUsagePolicyResponseData {
+	return &NullableGetBillingUsagePolicyResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetBillingUsagePolicyResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetBillingUsagePolicyResponseData) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -3323,6 +3647,97 @@ func (v NullableListBillingPlansResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListBillingPlansResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBillingUsagePolicyRequest struct for UpdateBillingUsagePolicyRequest
+type UpdateBillingUsagePolicyRequest struct {
+	AtLimit string `json:"atLimit"`
+}
+
+// NewUpdateBillingUsagePolicyRequest instantiates a new UpdateBillingUsagePolicyRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBillingUsagePolicyRequest(atLimit string) *UpdateBillingUsagePolicyRequest {
+	this := UpdateBillingUsagePolicyRequest{}
+	this.AtLimit = atLimit
+	return &this
+}
+
+// NewUpdateBillingUsagePolicyRequestWithDefaults instantiates a new UpdateBillingUsagePolicyRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBillingUsagePolicyRequestWithDefaults() *UpdateBillingUsagePolicyRequest {
+	this := UpdateBillingUsagePolicyRequest{}
+	return &this
+}
+
+// GetAtLimit returns the AtLimit field value
+func (o *UpdateBillingUsagePolicyRequest) GetAtLimit() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AtLimit
+}
+
+// GetAtLimitOk returns a tuple with the AtLimit field value
+// and a boolean to check if the value has been set.
+func (o *UpdateBillingUsagePolicyRequest) GetAtLimitOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AtLimit, true
+}
+
+// SetAtLimit sets field value
+func (o *UpdateBillingUsagePolicyRequest) SetAtLimit(v string) {
+	o.AtLimit = v
+}
+
+func (o UpdateBillingUsagePolicyRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["atLimit"] = o.AtLimit
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBillingUsagePolicyRequest struct {
+	value *UpdateBillingUsagePolicyRequest
+	isSet bool
+}
+
+func (v NullableUpdateBillingUsagePolicyRequest) Get() *UpdateBillingUsagePolicyRequest {
+	return v.value
+}
+
+func (v *NullableUpdateBillingUsagePolicyRequest) Set(val *UpdateBillingUsagePolicyRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBillingUsagePolicyRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBillingUsagePolicyRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBillingUsagePolicyRequest(val *UpdateBillingUsagePolicyRequest) *NullableUpdateBillingUsagePolicyRequest {
+	return &NullableUpdateBillingUsagePolicyRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateBillingUsagePolicyRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBillingUsagePolicyRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

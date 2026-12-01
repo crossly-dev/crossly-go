@@ -4,6 +4,7 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**CreateSetupStoreDismiss**](StorefrontsApi.md#CreateSetupStoreDismiss) | **Post** /v1/setup/store/{stepId}/dismiss | Dismiss one step of the store&#39;s setup checklist (staying on Free, keeping the default detection rules). A dismissed step counts as handled. Idempotent. Answers the checklist again.
 [**CreateStorefront**](StorefrontsApi.md#CreateStorefront) | **Post** /v1/storefronts | Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
 [**CreateStorefrontListingMove**](StorefrontsApi.md#CreateStorefrontListingMove) | **Post** /v1/storefronts/{id}/listings/{platformListingId}/move | Move a Crossly listing (by its platform_listing id) into this store.
 [**CreateStorefrontOnboardingSkip**](StorefrontsApi.md#CreateStorefrontOnboardingSkip) | **Post** /v1/storefronts/onboarding/skip | Skip (or dismiss) the setup wizard: ensures your default store exists, with a generated name you can rename any time. Idempotent.
@@ -15,7 +16,10 @@ Method | HTTP request | Description
 [**DeleteStorefront**](StorefrontsApi.md#DeleteStorefront) | **Delete** /v1/storefronts/{id} | Archive a store. If it was the default, your oldest remaining store becomes the default.
 [**DeleteStorefrontSectionBySectionId**](StorefrontsApi.md#DeleteStorefrontSectionBySectionId) | **Delete** /v1/storefronts/{id}/sections/{sectionId} | Remove a section from a store. Listings on a removed shelf stay live.
 [**DeleteStorefrontTeamAccess**](StorefrontsApi.md#DeleteStorefrontTeamAccess) | **Delete** /v1/storefronts/team-access | Revoke a team member&#39;s access to one store (or their all-stores grant).
+[**GetHubCapability**](StorefrontsApi.md#GetHubCapability) | **Get** /v1/hub/capabilities | What is usable in the Hub right now, from real state: funding (the pool can lend, you have a line, your notify-me entry), staking (pool deposits open, you hold a position), invoiceAdvance (an advance can be drawn against a wholesale invoice) and decor (showroom decor is provisioned). A surface that is off is hidden in the apps, never shown as unavailable.
 [**GetHubSetup**](StorefrontsApi.md#GetHubSetup) | **Get** /v1/hub/setup/{section} | A Hub section&#39;s setup checklist: each step, whether it is done and the page that completes it. Derived from what exists, never stored.
+[**GetSetupStore**](StorefrontsApi.md#GetSetupStore) | **Get** /v1/setup/store | The store&#39;s setup checklist: each step (marketplace connected, ship-from, default policies, plan, extension, detected-events rules, and the optional desktop app, email inbox and teammate) with whether it is done, dismissed, optional, and the page that completes it. Derived from live state; &#x60;complete&#x60; once every required step is done or dismissed.
+[**GetStorefrontBrandKit**](StorefrontsApi.md#GetStorefrontBrandKit) | **Get** /v1/storefronts/{id}/brand-kit | A store&#39;s brand kit: kit (what you saved: logoUrl, markUrl, colors { primary, accent, ink, paper }, fonts { heading, body }, voice { tone, use, avoid, signOff }, packagingNote; null &#x3D; not set) and effective (the kit with unset logo/colours filled from the store&#39;s theme and Shop profile: what its site, profile, lookbooks, stories and Write with AI start from).
 [**GetStorefrontById**](StorefrontsApi.md#GetStorefrontById) | **Get** /v1/storefronts/{id} | One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null &#x3D; never chosen).
 [**GetStorefrontOnboarding**](StorefrontsApi.md#GetStorefrontOnboarding) | **Get** /v1/storefronts/onboarding | Crossly Shop setup state: whether you have a store, the generated name/slug a skip would use, each optional step and whether it is done, the listing-gate requirements, payouts readiness and the public URL once live.
 [**GetStorefrontPolicy**](StorefrontsApi.md#GetStorefrontPolicy) | **Get** /v1/storefronts/{id}/policies | A store&#39;s policies: per kind (shipping, return, payment) the preset the store picked (presetId, null &#x3D; your default) and what the store resolves to (resolvedPresetId, resolvedPresetName, level: store | seller_default | legacy | default, body).
@@ -25,6 +29,7 @@ Method | HTTP request | Description
 [**ListStorefrontSectionsById**](StorefrontsApi.md#ListStorefrontSectionsById) | **Get** /v1/storefronts/{id}/sections | A store&#39;s sections in display order.
 [**ListStorefrontTeamAccess**](StorefrontsApi.md#ListStorefrontTeamAccess) | **Get** /v1/storefronts/team-access | Every active per-store grant you have made to team members (storefrontId null &#x3D; all stores).
 [**ListStorefronts**](StorefrontsApi.md#ListStorefronts) | **Get** /v1/storefronts | Your stores (default first). includeArchived&#x3D;true adds archived ones.
+[**UpdateStorefrontBrandKit**](StorefrontsApi.md#UpdateStorefrontBrandKit) | **Put** /v1/storefronts/{id}/brand-kit | Change a store&#39;s brand kit (any subset; null clears a field; colors, fonts and voice merge). Colours are hex (#1a2b3c); fonts one of the curated list (inter, dm-sans, manrope, poppins, montserrat, space-grotesk, syne, playfair, cormorant, fraunces, dm-serif, libre-baskerville, bebas-neue, archivo-black, caveat, jetbrains-mono); voice.tone friendly | professional | playful | minimal; voice.use / voice.avoid up to 20 phrases each.
 [**UpdateStorefrontById**](StorefrontsApi.md#UpdateStorefrontById) | **Patch** /v1/storefronts/{id} | Rename a store. Never changes the slug or your @handle.
 [**UpdateStorefrontCurrency**](StorefrontsApi.md#UpdateStorefrontCurrency) | **Put** /v1/storefronts/{id}/currency | Set a store&#39;s currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
 [**UpdateStorefrontDefault**](StorefrontsApi.md#UpdateStorefrontDefault) | **Put** /v1/storefronts/{id}/default | Make this store your default (where a Crossly publish with no storefrontId lands).
@@ -38,9 +43,76 @@ Method | HTTP request | Description
 
 
 
+## CreateSetupStoreDismiss
+
+> GetSetupStoreResponse CreateSetupStoreDismiss(ctx, stepId).Execute()
+
+Dismiss one step of the store's setup checklist (staying on Free, keeping the default detection rules). A dismissed step counts as handled. Idempotent. Answers the checklist again.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    stepId := "stepId_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.StorefrontsApi.CreateSetupStoreDismiss(context.Background(), stepId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `StorefrontsApi.CreateSetupStoreDismiss``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateSetupStoreDismiss`: GetSetupStoreResponse
+    fmt.Fprintf(os.Stdout, "Response from `StorefrontsApi.CreateSetupStoreDismiss`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**stepId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateSetupStoreDismissRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetSetupStoreResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## CreateStorefront
 
-> StorefrontResponse CreateStorefront(ctx).Execute()
+> StorefrontResponse CreateStorefront(ctx).CreateStorefrontRequest(createStorefrontRequest).Execute()
 
 Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
 
@@ -57,10 +129,11 @@ import (
 )
 
 func main() {
+    createStorefrontRequest := *openapiclient.NewCreateStorefrontRequest("Name_example") // CreateStorefrontRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontsApi.CreateStorefront(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontsApi.CreateStorefront(context.Background()).CreateStorefrontRequest(createStorefrontRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontsApi.CreateStorefront``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -72,12 +145,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateStorefrontRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createStorefrontRequest** | **CreateStorefrontRequest** |  | 
 
 ### Return type
 
@@ -89,7 +166,7 @@ Other parameters are passed through a pointer to a apiCreateStorefrontRequest st
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -745,6 +822,64 @@ Other parameters are passed through a pointer to a apiDeleteStorefrontTeamAccess
 [[Back to README]](../README.md)
 
 
+## GetHubCapability
+
+> GetHubCapabilityResponse GetHubCapability(ctx).Execute()
+
+What is usable in the Hub right now, from real state: funding (the pool can lend, you have a line, your notify-me entry), staking (pool deposits open, you hold a position), invoiceAdvance (an advance can be drawn against a wholesale invoice) and decor (showroom decor is provisioned). A surface that is off is hidden in the apps, never shown as unavailable.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.StorefrontsApi.GetHubCapability(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `StorefrontsApi.GetHubCapability``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetHubCapability`: GetHubCapabilityResponse
+    fmt.Fprintf(os.Stdout, "Response from `StorefrontsApi.GetHubCapability`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetHubCapabilityRequest struct via the builder pattern
+
+
+### Return type
+
+**GetHubCapabilityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## GetHubSetup
 
 > GetHubSetupResponse GetHubSetup(ctx, section).Execute()
@@ -798,6 +933,131 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetHubSetupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetSetupStore
+
+> GetSetupStoreResponse GetSetupStore(ctx).Execute()
+
+The store's setup checklist: each step (marketplace connected, ship-from, default policies, plan, extension, detected-events rules, and the optional desktop app, email inbox and teammate) with whether it is done, dismissed, optional, and the page that completes it. Derived from live state; `complete` once every required step is done or dismissed.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.StorefrontsApi.GetSetupStore(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `StorefrontsApi.GetSetupStore``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetSetupStore`: GetSetupStoreResponse
+    fmt.Fprintf(os.Stdout, "Response from `StorefrontsApi.GetSetupStore`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSetupStoreRequest struct via the builder pattern
+
+
+### Return type
+
+**GetSetupStoreResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetStorefrontBrandKit
+
+> GetStorefrontBrandKitResponse GetStorefrontBrandKit(ctx, id).Execute()
+
+A store's brand kit: kit (what you saved: logoUrl, markUrl, colors { primary, accent, ink, paper }, fonts { heading, body }, voice { tone, use, avoid, signOff }, packagingNote; null = not set) and effective (the kit with unset logo/colours filled from the store's theme and Shop profile: what its site, profile, lookbooks, stories and Write with AI start from).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.StorefrontsApi.GetStorefrontBrandKit(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `StorefrontsApi.GetStorefrontBrandKit``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetStorefrontBrandKit`: GetStorefrontBrandKitResponse
+    fmt.Fprintf(os.Stdout, "Response from `StorefrontsApi.GetStorefrontBrandKit`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetStorefrontBrandKitRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetStorefrontBrandKitResponse**
 
 ### Authorization
 
@@ -1345,7 +1605,7 @@ import (
 )
 
 func main() {
-    includeArchived := "includeArchived_example" // string |  (optional)
+    includeArchived := true // bool |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -1370,7 +1630,7 @@ Other parameters are passed through a pointer to a apiListStorefrontsRequest str
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **includeArchived** | **string** |  | 
+ **includeArchived** | **bool** |  | 
 
 ### Return type
 
@@ -1389,11 +1649,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## UpdateStorefrontById
+## UpdateStorefrontBrandKit
 
-> StorefrontResponse UpdateStorefrontById(ctx, id).Execute()
+> GetStorefrontBrandKitResponse UpdateStorefrontBrandKit(ctx, id).Execute()
 
-Rename a store. Never changes the slug or your @handle.
+Change a store's brand kit (any subset; null clears a field; colors, fonts and voice merge). Colours are hex (#1a2b3c); fonts one of the curated list (inter, dm-sans, manrope, poppins, montserrat, space-grotesk, syne, playfair, cormorant, fraunces, dm-serif, libre-baskerville, bebas-neue, archivo-black, caveat, jetbrains-mono); voice.tone friendly | professional | playful | minimal; voice.use / voice.avoid up to 20 phrases each.
 
 ### Example
 
@@ -1412,7 +1672,75 @@ func main() {
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontsApi.UpdateStorefrontById(context.Background(), id).Execute()
+    resp, r, err := apiClient.StorefrontsApi.UpdateStorefrontBrandKit(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `StorefrontsApi.UpdateStorefrontBrandKit``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateStorefrontBrandKit`: GetStorefrontBrandKitResponse
+    fmt.Fprintf(os.Stdout, "Response from `StorefrontsApi.UpdateStorefrontBrandKit`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateStorefrontBrandKitRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetStorefrontBrandKitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateStorefrontById
+
+> StorefrontResponse UpdateStorefrontById(ctx, id).UpdateStorefrontByIdRequest(updateStorefrontByIdRequest).Execute()
+
+Rename a store. Never changes the slug or your @handle.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+    updateStorefrontByIdRequest := *openapiclient.NewUpdateStorefrontByIdRequest("Name_example") // UpdateStorefrontByIdRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.StorefrontsApi.UpdateStorefrontById(context.Background(), id).UpdateStorefrontByIdRequest(updateStorefrontByIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontsApi.UpdateStorefrontById``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1438,6 +1766,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontByIdReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateStorefrontByIdRequest** | **UpdateStorefrontByIdRequest** |  | 
 
 ### Return type
 
@@ -1449,7 +1778,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
