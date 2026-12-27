@@ -20,13 +20,14 @@ cat > lib/crossly_version.dart <<EOF
 // Written by codegen/ci/check-dart.sh from pubspec.yaml: the version the Crossly facade reports as its User-Agent.
 const String crosslySdkVersion = '$version';
 EOF
-# Two 5.4.0 dart-template defects the current spec trips, fixed the way castDartFreeFormLists in
+# Three 5.4.0 dart-template defects the current spec trips, fixed the way castDartFreeFormLists in
 # generate-sdks.mjs fixes another (scoped, on every build, so part of the output). They belong in that script's
 # dart post-step; they live here until it has them, and do nothing once the output no longer needs them.
 #   a) a model property named `override` becomes a field that shadows dart:core's `override`, so every
 #      `@override` in that class is invalid_annotation: the Dart field is renamed `override_` (JSON key unchanged).
 #   b) a parameter whose schema is anyOf/oneOf is typed with a class the template never writes
 #      (`AnyOfstringarray`): typed `Object` instead, which _queryParams already accepts.
+#   c) a list of lists of free-form values maps the outer list through a Map.listFromJson that does not exist.
 node - "$pkg" <<'JS'
 const fs = require('fs');
 const path = require('path');
@@ -59,6 +60,17 @@ for (const [f, before] of texts) {
       return `${field}: json[r'${key}'] is List${s1}?${s2}(json[r'${key}'] as List).map((e) => e is List ? e.cast<${inner}>() : <${inner}>[])`;
     },
   );
+  // Any other `.map(Map.listFromJson(json[r'k']))` shape: same cast, element type from the field named k.
+  t = t.replace(/\.map\(\s*(?:Map|Object)\.listFromJson\(json\[r'([^']+)'\]\)\s*\)/g, (whole, key) => {
+    const inner = declaredLists.get(key);
+    if (!inner) return whole;
+    nested += 1;
+    return `.map((e) => e is List ? e.cast<${inner}>() : <${inner}>[])`;
+  });
+  for (const m of t.matchAll(/\b(?:Map|Object)\.listFromJson\(/g)) {
+    const line = t.slice(0, m.index).split('\n').length;
+    console.log(`dart fix-ups: unhandled ${path.relative(root, f)}:${line}: ${t.split('\n')[line - 1].trim()}`);
+  }
   t = t.replace(/\b(?:AnyOf|OneOf)[A-Za-z0-9]+\b/g, (name) => {
     if (declared.has(name)) return name;
     retyped += 1;

@@ -1,29 +1,32 @@
-# Crossly Go SDK
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
+<h1 align="center">Crossly Go SDK</h1>
+<p align="center">Official Go clients for the Crossly API: list once, sell across every marketplace, read orders, manage inventory and verify signed webhooks.</p>
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/official-sdk.svg" alt="Official Crossly SDK" height="28"></a><br>
+  <a href="https://github.com/crossly-dev/crossly-go/actions/workflows/ci.yml"><img src="https://github.com/crossly-dev/crossly-go/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/crossly-dev/crossly-go/actions/workflows/release.yml"><img src="https://github.com/crossly-dev/crossly-go/actions/workflows/release.yml/badge.svg" alt="Release"></a>
+  <a href="https://github.com/crossly-dev/crossly-go/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-go" alt="License"></a>
+</p>
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/api-sdks">SDK guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
 
-[![ci](https://github.com/crossly-dev/crossly-go/actions/workflows/ci.yml/badge.svg)](https://github.com/crossly-dev/crossly-go/actions/workflows/ci.yml) [![release](https://github.com/crossly-dev/crossly-go/actions/workflows/release.yml/badge.svg)](https://github.com/crossly-dev/crossly-go/actions/workflows/release.yml) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![docs](https://img.shields.io/badge/docs-crossly.net-0a7cff)](https://crossly.net/docs/api-sdks)
+Generated from the public OpenAPI specs and released automatically when they change, with signed build provenance.
 
-Official Go clients for the [Crossly](https://crossly.net) API: list once and sell across every marketplace, read
-orders, manage inventory, and receive signed webhooks. Generated from the public OpenAPI specs and released
-automatically when they change, with signed build provenance.
-
-## Install
+## Quick start
 
 | client | for | install |
 |---|---|---|
 | seller | your store: listings, crossposting, orders, analytics | `go get github.com/crossly-dev/crossly-go/seller` |
 | buyer | shopping: cart, orders, wishlists, offers, cashback | `go get github.com/crossly-dev/crossly-go/buyer` |
 
-## Two clients, two credentials
-
-| client | credential |
-|---|---|
-| seller | a Personal Access Token (`crossly_pat_…`, Settings → Developer) or a seller OAuth token |
-| buyer | a buyer OAuth token (`crossly_oat_…`) with `buyer:*` scopes |
-
-They are not interchangeable: a seller token is refused by the buyer API and the reverse, even for the same
-Crossly account. A 401 from a call that looks right usually means the other client's token.
-
-## First call
+Make a first call with the seller client (a Personal Access Token is in Crossly under Settings → Developer; see
+[Two clients, two credentials](#two-clients-two-credentials)):
 
 ```go
 import (
@@ -52,6 +55,16 @@ for _, item := range page.Data {
 
 List calls return `{ data, pagination }` and page with `page` and `limit`. Money fields named `…_cents` are
 integer cents. A failed call returns an error; `crossly.AsAPIError(err, resp)` gives an `*APIError` with `StatusCode`, `Code`, `Message`, `Details` and the `CorrelationID` support can trace.
+
+## Two clients, two credentials
+
+| client | credential |
+|---|---|
+| seller | a Personal Access Token (`crossly_pat_…`, Settings → Developer) or a seller OAuth token |
+| buyer | a buyer OAuth token (an Atlas access token) with `buyer:*` scopes; a seller token is refused |
+
+They are not interchangeable: a seller token is refused by the buyer API and the reverse, even for the same
+Crossly account. A 401 from a call that looks right usually means the other client's token.
 
 ## Webhooks
 
@@ -179,6 +192,20 @@ up. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to regenerate locally.
 - Other languages and all Crossly developer tools: https://github.com/crossly-dev
 - TypeScript (Node and browsers): [`@crossly/sdk`](https://github.com/crossly-dev/crossly-sdk); command line: [`@crossly/cli`](https://github.com/crossly-dev/crossly-cli); AI agents: [`@crossly/mcp`](https://github.com/crossly-dev/crossly-mcp)
 
+## Help
+
+Questions or bugs: [support@crossly.net](mailto:support@crossly.net), [crossly.net/contact](https://crossly.net/contact), or open an issue here.
+
 ## License
 
 [MIT](LICENSE)
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
