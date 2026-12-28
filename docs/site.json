@@ -1,0 +1,24 @@
+{
+  "repo": "https://github.com/crossly-dev/crossly-go",
+  "pages": "docs",
+  "readme": "README.md",
+  "registry": "pkg.go.dev",
+  "models": null,
+  "examples": true,
+  "sides": {
+    "seller": {
+      "package": "github.com/crossly-dev/crossly-go/seller",
+      "url": "https://pkg.go.dev/github.com/crossly-dev/crossly-go/seller",
+      "install": "go get github.com/crossly-dev/crossly-go/seller",
+      "import": null,
+      "modelsIn": null
+    },
+    "buyer": {
+      "package": "github.com/crossly-dev/crossly-go/buyer",
+      "url": "https://pkg.go.dev/github.com/crossly-dev/crossly-go/buyer",
+      "install": "go get github.com/crossly-dev/crossly-go/buyer",
+      "import": null,
+      "modelsIn": null
+    }
+  }
+}

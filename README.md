@@ -25,7 +25,7 @@ Generated from the public OpenAPI specs and released automatically when they cha
 | seller | your store: listings, crossposting, orders, analytics | `go get github.com/crossly-dev/crossly-go/seller` |
 | buyer | shopping: cart, orders, wishlists, offers, cashback | `go get github.com/crossly-dev/crossly-go/buyer` |
 
-Make a first call with the seller client (a Personal Access Token is in Crossly under Settings → Developer; see
+Make a first call with the seller client (a Personal Access Token is in Crossly under Settings → API & developers → Personal access tokens; see
 [Two clients, two credentials](#two-clients-two-credentials)):
 
 ```go
@@ -60,7 +60,7 @@ integer cents. A failed call returns an error; `crossly.AsAPIError(err, resp)` g
 
 | client | credential |
 |---|---|
-| seller | a Personal Access Token (`crossly_pat_…`, Settings → Developer) or a seller OAuth token |
+| seller | a Personal Access Token (`crossly_pat_…`, Settings → API & developers → Personal access tokens) or a seller OAuth token |
 | buyer | a buyer OAuth token (an Atlas access token) with `buyer:*` scopes; a seller token is refused |
 
 They are not interchangeable: a seller token is refused by the buyer API and the reverse, even for the same
@@ -87,6 +87,12 @@ event, err := webhooks.Verify(rawBody, r.Header.Get("Crossly-Signature"), secret
 
 Verify the raw bytes, not a re-serialised body. `webhooks/` holds the same verifier on its own, with the shared
 test vectors every language's port is checked against on each build.
+
+## Reference documentation
+
+Every API class, method and parameter of both packages, with an example per call, is at
+[crossly-go.readthedocs.io](https://crossly-go.readthedocs.io/). It is rebuilt from this repository on every release.
+Guides and the HTTP API itself are in the [Crossly docs](https://crossly.net/docs).
 
 ## Client helpers
 
